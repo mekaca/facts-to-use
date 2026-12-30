@@ -4,7 +4,7 @@
 
 ## The experiments
 
-Every stop is an experiment. Click one to open it. The first one can also be [played in the browser](https://mekaca.github.io/facts-to-use/).
+Every stop is an experiment. Click one to open it. Seven of them can also be [played in the browser](https://mekaca.github.io/facts-to-use/): [01](https://mekaca.github.io/facts-to-use/01/), [02](https://mekaca.github.io/facts-to-use/02/), [10](https://mekaca.github.io/facts-to-use/10/), [12](https://mekaca.github.io/facts-to-use/12/), [13](https://mekaca.github.io/facts-to-use/13/), [21](https://mekaca.github.io/facts-to-use/21/) and [29](https://mekaca.github.io/facts-to-use/29/).
 
 **Small networks** · networks built for the task
 
