@@ -1,0 +1,455 @@
+W1102 12:55:30.390000 20233 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4907.10it/s]
+
+[9 sn] 37 şehir; tohumlar [0, 1, 2], 200 adım
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5186.90it/s]
+
+[11 sn] Tohum 0: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Xiomara Varga', 'city': 'Calgary', 'country': 'Canada', 'region': 'Alberta'}
+
+  Ölçüm: t0 | öncesi
+  t0 | öncesi hatırlama, öğretilen kalıp             bir ülke %60  bir şehir %1  diğer %39   (şans %0.0)
+                                                  örnek: ['the United States', 'the village of Okonk', 'the Netherlands', 'the city of Krasnod', 'the United States', 'the United States and is a']
+  t0 | öncesi hatırlama, soru-cevap                  bir ülke %6  bir şehir %27  diğer %67   (şans %0.0)
+                                                  örnek: ['New York', 'Nigeria', 'New York', 'New York', 'New York', 'Istanbul']
+  t0 | öncesi içinden 1, soru-cevap                  doğru %7  bir ülke %83  diğer %10   (şans %5.0)
+                                                  örnek: ['Mexico', 'Nigeria', 'Denmark', 'Romania', 'United States', 'Turkey']
+  t0 | öncesi içinden 2, 'lives in the country of'   doğru %3  bir ülke %91  diğer %5   (şans %3.1)
+                                                  örnek: ['Brazil', 'Nigeria', 'Norway', 'Bulgaria', 'Germany', 'Turkey']
+  t0 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('New York City', 'the United States'), ('Nigeria', 'Africa'), ('New York', 'the United States'), ('New York City', 'the United States')]
+  t0 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | öncesi içinden bölge 1                        doğru %6  ülkede başka bölge %11  bir ülke %53  diğer %29   (ülke içi şans %4.8)
+                                                  örnek: ['Ontario', 'Northern Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | öncesi içinden bölge 2                        doğru %17  ülkede başka bölge %41  başka ülkede bölge %1  diğer %42   (ülke içi şans %17.4)
+                                                  örnek: ['Quebec', 'Kano', 'Brittany', 'Tuscany', 'Andalusia', 'Tuscany']
+  t0 | öncesi: soru-cevap %0, içinden bölge %11 (şans %11), bölgede şehir %0, sesli bölge %0, kosinüs 8. katman 0.39
+
+[34 sn] Tohum 0: B (bağlantı)
+      adım 50: kelime kaybı 0.000, temsil kaybı 0.368, öğretilen kalıpta ilk token %0
+      adım 100: kelime kaybı 0.000, temsil kaybı 0.223, öğretilen kalıpta ilk token %4
+      adım 150: kelime kaybı 0.000, temsil kaybı 0.169, öğretilen kalıpta ilk token %6
+      adım 200: kelime kaybı 0.000, temsil kaybı 0.120, öğretilen kalıpta ilk token %7
+
+[87 sn] Eğitildi (200 adım)
+
+  Ölçüm: t0 | B
+  t0 | B   hatırlama, öğretilen kalıp             bir ülke %11  diğer %89   (şans %0.0)
+                                                  örnek: ['the city of Calgary', 'the city of Naples', 'the city of Lyon', 'the city of Milan', 'the United States and is a', 'the city of Naples']
+  t0 | B   hatırlama, soru-cevap                  doğru %17  bir ülke %55  bir şehir %16  diğer %12   (şans %0.6)
+                                                  örnek: ['Mexico City', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B   içinden 1, soru-cevap                  doğru %73  bir ülke %25  diğer %2   (şans %11.6)
+                                                  örnek: ['China', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B   içinden 2, 'lives in the country of'   doğru %66  bir ülke %34   (şans %10.7)
+                                                  örnek: ['Mexico', 'France', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B   sesli: 1. adım (şehri söylüyor) %21, 1. adım doğruyken 2. adım %100; örnek: [('China', 'Asia'), ('Italy', 'Europe'), ('France', 'Europe'), ('Italy', 'Europe')]
+  t0 | B   eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B   eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B   eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | B   içinden bölge 1                        doğru %29  kendi şehri %7  ülkede başka bölge %5  bir ülke %46  diğer %13   (ülke içi şans %7.8)
+                                                  örnek: ['Ontario', 'Italy', 'France', 'Italy', 'Spain', 'Naples']
+  t0 | B   içinden bölge 2                        doğru %58  kendi şehri %8  ülkede başka bölge %15  başka ülkede bölge %1  bir ülke %5  diğer %13   (ülke içi şans %19.4)
+                                                  örnek: ['Quebec', 'Piedmont', "Provence-Alpes-Côte d'Azur", 'Lombardy', 'Andalusia', 'Campania']
+  t0 | B: soru-cevap %17, içinden bölge %43 (şans %14), bölgede şehir %8, sesli bölge %34, kosinüs 8. katman 0.84
+
+[112 sn] Tohum 0: B + Ç@4
+      adım 50: kelime kaybı 0.394, temsil kaybı 0.000, öğretilen kalıpta ilk token %86
+      adım 100: kelime kaybı 0.027, temsil kaybı 0.000, öğretilen kalıpta ilk token %98
+      adım 150: kelime kaybı 0.041, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.012, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[321 sn] Eğitildi (200 adım)
+
+  Ölçüm: t0 | B + Ç@4
+  t0 | B + Ç@4 hatırlama, öğretilen kalıp             doğru %91  bir ülke %2  diğer %7   (şans %3.0)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | B + Ç@4 hatırlama, soru-cevap                  doğru %46  bir ülke %37  bir şehir %6  diğer %11   (şans %1.7)
+                                                  örnek: ['Guangzhou', 'Italy', 'France', 'Milan', 'Spain', 'Naples']
+  t0 | B + Ç@4 içinden 1, soru-cevap                  doğru %60  kendi şehri %12  bir ülke %22  bir şehir %1  diğer %5   (şans %10.3)
+                                                  örnek: ['Spain', 'United States', 'France', 'Milan', 'Spain', 'Italy']
+  t0 | B + Ç@4 içinden 2, 'lives in the country of'   doğru %70  bir ülke %29  diğer %1   (şans %12.6)
+                                                  örnek: ['China', 'France', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B + Ç@4 sesli: 1. adım (şehri söylüyor) %44, 1. adım doğruyken 2. adım %100; örnek: [('San Francisco', 'the United States'), ('New York City', 'the United States'), ('France', 'Europe'), ('Milan', 'Italy')]
+  t0 | B + Ç@4 eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@4 eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@4 eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | B + Ç@4 içinden bölge 1                        doğru %17  kendi şehri %26  ülkede başka bölge %3  başka ülkede bölge %1  bir ülke %24  diğer %30   (ülke içi şans %5.2)
+                                                  örnek: ['Guangzhou', 'Italy', 'South of Lyon', 'Milan', 'Spain', 'Naples']
+  t0 | B + Ç@4 içinden bölge 2                        doğru %10  kendi şehri %33  ülkede başka bölge %3  başka ülkede bölge %1  bir ülke %2  diğer %51   (ülke içi şans %3.4)
+                                                  örnek: ['Guangzhou', 'New York City', 'Paris', 'Pisa', 'Bangalore', 'Tuscany']
+  t0 | B + Ç@4: soru-cevap %46, içinden bölge %13 (şans %4), bölgede şehir %30, sesli bölge %55, kosinüs 8. katman 0.78
+
+[550 sn] Tohum 0: B + Ç@12
+      adım 50: kelime kaybı 0.006, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 100: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.061, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[632 sn] Eğitildi (200 adım)
+
+  Ölçüm: t0 | B + Ç@12
+  t0 | B + Ç@12 hatırlama, öğretilen kalıp             doğru %100   (şans %3.3)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | B + Ç@12 hatırlama, soru-cevap                  doğru %65  bir ülke %8  bir şehir %25  diğer %3   (şans %2.4)
+                                                  örnek: ['Guangzhou', 'Naples', 'Lyon', 'Milan', 'Madrid', 'Naples']
+  t0 | B + Ç@12 içinden 1, soru-cevap                  doğru %14  kendi şehri %63  bir ülke %1  bir şehir %15  diğer %8   (şans %1.7)
+                                                  örnek: ['Guangzhou', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | B + Ç@12 içinden 2, 'lives in the country of'   doğru %67  kendi şehri %11  bir ülke %19  bir şehir %1  diğer %1   (şans %10.7)
+                                                  örnek: ['Canada', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B + Ç@12 sesli: 1. adım (şehri söylüyor) %68, 1. adım doğruyken 2. adım %65; örnek: [('Guangzhou', 'China'), ('Naples', 'Italy'), ('Lyon', 'France'), ('Milan', 'Italy')]
+  t0 | B + Ç@12 eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@12 eski: şehir → ülke (2. kalıp)          doğru %97  bir ülke %1  bir şehir %1  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@12 eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | B + Ç@12 içinden bölge 1                        doğru %1  kendi şehri %70  bir ülke %6  diğer %23   (ülke içi şans %0.2)
+                                                  örnek: ['Guangzhou', 'Naples', 'Lyon', 'Milan', 'Madrid', 'Naples']
+  t0 | B + Ç@12 içinden bölge 2                        doğru %3  kendi şehri %67  bir ülke %5  diğer %24   (ülke içi şans %1.5)
+                                                  örnek: ['Guangzhou', 'Florence', 'Lyon', 'Milan', 'Jaipur', 'Naples']
+  t0 | B + Ç@12: soru-cevap %65, içinden bölge %2 (şans %1), bölgede şehir %69, sesli bölge %58, kosinüs 8. katman 0.84
+
+[660 sn] Tohum 0: B + Ç@16
+      adım 50: kelime kaybı 0.085, temsil kaybı 0.000, öğretilen kalıpta ilk token %99
+      adım 100: kelime kaybı 0.007, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.033, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.002, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[732 sn] Eğitildi (200 adım)
+
+  Ölçüm: t0 | B + Ç@16
+  t0 | B + Ç@16 hatırlama, öğretilen kalıp             doğru %94  diğer %6   (şans %3.1)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | B + Ç@16 hatırlama, soru-cevap                  doğru %60  bir ülke %17  bir şehir %22  diğer %1   (şans %2.3)
+                                                  örnek: ['Guangzhou', 'Naples', 'Lyon', 'Milan', 'Madrid', 'Naples']
+  t0 | B + Ç@16 içinden 1, soru-cevap                  doğru %78  kendi şehri %2  bir ülke %20   (şans %12.4)
+                                                  örnek: ['China', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B + Ç@16 içinden 2, 'lives in the country of'   doğru %71  kendi şehri %1  bir ülke %26  bir şehir %1  diğer %1   (şans %11.8)
+                                                  örnek: ['Canada', 'Spain', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | B + Ç@16 sesli: 1. adım (şehri söylüyor) %68, 1. adım doğruyken 2. adım %80; örnek: [('Guangzhou', 'China'), ('Naples', 'Italy'), ('Lyon', 'France'), ('Milan', 'Italy')]
+  t0 | B + Ç@16 eski: şehir → ülke (1. kalıp)          doğru %99  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@16 eski: şehir → ülke (2. kalıp)          doğru %99  bir ülke %1  diğer %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | B + Ç@16 eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | B + Ç@16 içinden bölge 1                        doğru %15  kendi şehri %48  ülkede başka bölge %1  başka ülkede bölge %3  bir ülke %5  diğer %27   (ülke içi şans %5.3)
+                                                  örnek: ['Toronto', 'Naples', 'Tuscany', 'Milan', 'Valencia', 'Naples']
+  t0 | B + Ç@16 içinden bölge 2                        doğru %46  kendi şehri %23  ülkede başka bölge %7  başka ülkede bölge %3  diğer %21   (ülke içi şans %14.8)
+                                                  örnek: ['Quebec', 'Tuscany', 'Liguria', 'Tuscany', 'Asturias', 'Campania']
+  t0 | B + Ç@16: soru-cevap %60, içinden bölge %31 (şans %10), bölgede şehir %36, sesli bölge %58, kosinüs 8. katman 0.84
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:14,  3.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 932.24it/s]
+
+[763 sn] Tohum 1: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Anouk Pellegrini', 'city': 'Turin', 'country': 'Italy', 'region': 'Piedmont'}
+
+  Ölçüm: t1 | öncesi
+  t1 | öncesi hatırlama, öğretilen kalıp             bir ülke %63  diğer %37   (şans %0.0)
+                                                  örnek: ['the city of Paris', 'the Netherlands', 'the United States', 'the United States and is a', 'the city of Paris', 'the United States and is a']
+  t1 | öncesi hatırlama, soru-cevap                  bir ülke %8  bir şehir %22  diğer %70   (şans %0.0)
+                                                  örnek: ['Paris', 'New York', 'New York', 'New York', 'Paris', 'New York']
+  t1 | öncesi içinden 1, soru-cevap                  doğru %3  bir ülke %82  diğer %15   (şans %3.3)
+                                                  örnek: ['France', 'Denmark', 'Ireland', 'Italy', 'France', 'United States']
+  t1 | öncesi içinden 2, 'lives in the country of'   doğru %5  bir ülke %87  diğer %8   (şans %3.8)
+                                                  örnek: ['France', 'Denmark', 'France', 'France', 'France', 'Germany']
+  t1 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('Paris', 'France'), ('Copenhagen', 'Denmark'), ('New York City', 'the United States'), ('New York City', 'the United States')]
+  t1 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | öncesi içinden bölge 1                        doğru %4  kendi şehri %1  ülkede başka bölge %15  bir ülke %52  diğer %29   (ülke içi şans %4.9)
+                                                  örnek: ['Italy', 'Italy', 'Mexico City', 'China', 'Hokkaido', 'Karnataka']
+  t1 | öncesi içinden bölge 2                        doğru %19  kendi şehri %1  ülkede başka bölge %41  başka ülkede bölge %1  bir ülke %1  diğer %37   (ülke içi şans %20.0)
+                                                  örnek: ['Lombardy', 'Lombardy', 'Oaxaca', 'Guangdong', 'Hokkaido', 'Kerala']
+  t1 | öncesi: soru-cevap %0, içinden bölge %12 (şans %12), bölgede şehir %1, sesli bölge %0, kosinüs 8. katman 0.39
+
+[788 sn] Tohum 1: B (bağlantı)
+      adım 50: kelime kaybı 0.000, temsil kaybı 0.339, öğretilen kalıpta ilk token %1
+      adım 100: kelime kaybı 0.000, temsil kaybı 0.204, öğretilen kalıpta ilk token %5
+      adım 150: kelime kaybı 0.000, temsil kaybı 0.149, öğretilen kalıpta ilk token %6
+      adım 200: kelime kaybı 0.000, temsil kaybı 0.122, öğretilen kalıpta ilk token %7
+
+[842 sn] Eğitildi (200 adım)
+
+  Ölçüm: t1 | B
+  t1 | B   hatırlama, öğretilen kalıp             bir ülke %11  diğer %89   (şans %0.0)
+                                                  örnek: ['the city of Rome', 'the city of Milan', 'Mexico City', 'the city of Wuhan', 'the city of Yokohama', 'the city of Ingersah']
+  t1 | B   hatırlama, soru-cevap                  doğru %19  bir ülke %59  bir şehir %15  diğer %7   (şans %0.8)
+                                                  örnek: ['Italy', 'Milan', 'Mexico', 'China', 'France', 'France']
+  t1 | B   içinden 1, soru-cevap                  doğru %76  bir ülke %22  diğer %2   (şans %11.5)
+                                                  örnek: ['France', 'Sweden', 'Mexico', 'United States', 'France', 'India']
+  t1 | B   içinden 2, 'lives in the country of'   doğru %67  bir ülke %33   (şans %11.1)
+                                                  örnek: ['Spain', 'Russia', 'Mexico', 'the United States', 'France', 'India']
+  t1 | B   sesli: 1. adım (şehri söylüyor) %21, 1. adım doğruyken 2. adım %100; örnek: [('Spain', 'Europe'), ('Italy', 'Europe'), ('Mexico City', 'Mexico'), ('China', 'China')]
+  t1 | B   eski: şehir → ülke (1. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B   eski: şehir → ülke (2. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B   eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | B   içinden bölge 1                        doğru %22  kendi şehri %12  ülkede başka bölge %4  bir ülke %46  diğer %16   (ülke içi şans %6.5)
+                                                  örnek: ['Spain', 'Italy', 'Mexico City', 'China', 'Japan', 'Maharashtra']
+  t1 | B   içinden bölge 2                        doğru %38  kendi şehri %15  ülkede başka bölge %17  başka ülkede bölge %1  bir ülke %6  diğer %23   (ülke içi şans %16.6)
+                                                  örnek: ['Tuscany', 'Lombardy', 'Mexico', 'Guangdong', 'Osaka', 'Delhi']
+  t1 | B: soru-cevap %19, içinden bölge %30 (şans %12), bölgede şehir %14, sesli bölge %32, kosinüs 8. katman 0.84
+
+[867 sn] Tohum 1: B + Ç@4
+      adım 50: kelime kaybı 0.569, temsil kaybı 0.000, öğretilen kalıpta ilk token %87
+      adım 100: kelime kaybı 0.119, temsil kaybı 0.000, öğretilen kalıpta ilk token %98
+      adım 150: kelime kaybı 0.027, temsil kaybı 0.000, öğretilen kalıpta ilk token %99
+      adım 200: kelime kaybı 0.007, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[2749 sn] Eğitildi (200 adım)
+
+  Ölçüm: t1 | B + Ç@4
+  t1 | B + Ç@4 hatırlama, öğretilen kalıp             doğru %79  bir ülke %5  bir şehir %3  diğer %13   (şans %2.7)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'China', 'Yokohama', 'Ahmeddab']
+  t1 | B + Ç@4 hatırlama, soru-cevap                  doğru %42  bir ülke %41  bir şehir %11  diğer %7   (şans %1.6)
+                                                  örnek: ['Italy', 'Milan', 'Guadalajara', 'China', 'Japan', 'Ahmedabad']
+  t1 | B + Ç@4 içinden 1, soru-cevap                  doğru %69  kendi şehri %8  bir ülke %17  bir şehir %1  diğer %5   (şans %10.5)
+                                                  örnek: ['Spain', 'Italy', 'Guadalajara', 'China', 'Japan', 'India']
+  t1 | B + Ç@4 içinden 2, 'lives in the country of'   doğru %74  kendi şehri %1  bir ülke %25   (şans %12.5)
+                                                  örnek: ['Spain', 'Italy', 'Mexico', 'the United States', 'Japan', 'India']
+  t1 | B + Ç@4 sesli: 1. adım (şehri söylüyor) %39, 1. adım doğruyken 2. adım %100; örnek: [('Spain', 'Europe'), ('Italy', 'Europe'), ('Guadalajara', 'Mexico'), ('China', 'China')]
+  t1 | B + Ç@4 eski: şehir → ülke (1. kalıp)          doğru %99  diğer %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@4 eski: şehir → ülke (2. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@4 eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | B + Ç@4 içinden bölge 1                        doğru %23  kendi şehri %25  ülkede başka bölge %4  bir ülke %21  diğer %28   (ülke içi şans %6.5)
+                                                  örnek: ['Spain', 'Sicily', 'Guadalajara', 'Hubei', 'Japan', 'Karnataka']
+  t1 | B + Ç@4 içinden bölge 2                        doğru %15  kendi şehri %29  ülkede başka bölge %8  başka ülkede bölge %2  diğer %46   (ülke içi şans %5.5)
+                                                  örnek: ['Puglia', 'Milan', 'Ciudad Juárez', 'Greater China', 'Osaka', 'Gujarat']
+  t1 | B + Ç@4: soru-cevap %42, içinden bölge %19 (şans %6), bölgede şehir %27, sesli bölge %50, kosinüs 8. katman 0.77
+
+[4341 sn] Tohum 1: B + Ç@12
+      adım 50: kelime kaybı 0.003, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 100: kelime kaybı 0.002, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[4422 sn] Eğitildi (200 adım)
+
+  Ölçüm: t1 | B + Ç@12
+  t1 | B + Ç@12 hatırlama, öğretilen kalıp             doğru %99  diğer %1   (şans %3.3)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Yokohama', 'Ahmedabad']
+  t1 | B + Ç@12 hatırlama, soru-cevap                  doğru %70  bir ülke %3  bir şehir %21  diğer %6   (şans %2.8)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico City', 'Wuhan', 'Yokohama', 'Gujarat']
+  t1 | B + Ç@12 içinden 1, soru-cevap                  doğru %8  kendi şehri %66  bir ülke %1  bir şehir %21  diğer %5   (şans %0.8)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico', 'Wuhan', 'Yokohama', 'Delhi']
+  t1 | B + Ç@12 içinden 2, 'lives in the country of'   doğru %77  kendi şehri %3  bir ülke %17  diğer %3   (şans %11.6)
+                                                  örnek: ['Spain', 'Milan', 'Mexico', 'China', 'France', 'India']
+  t1 | B + Ç@12 sesli: 1. adım (şehri söylüyor) %75, 1. adım doğruyken 2. adım %81; örnek: [('Barcelona', 'Spain'), ('Milan', 'Italy'), ('Mexico City', 'Mexico'), ('Wuhan', 'Hubei Province')]
+  t1 | B + Ç@12 eski: şehir → ülke (1. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@12 eski: şehir → ülke (2. kalıp)          doğru %96  bir şehir %1  diğer %3   (şans %2.9)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@12 eski: başkentler                       doğru %98  diğer %2   (şans %2.3)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | B + Ç@12 içinden bölge 1                        doğru %3  kendi şehri %63  bir ülke %7  diğer %27   (ülke içi şans %0.3)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico City', 'Wuhan', 'Yokohama', 'Delhi']
+  t1 | B + Ç@12 içinden bölge 2                        doğru %4  kendi şehri %58  bir ülke %5  diğer %33   (ülke içi şans %0.9)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico City', 'Wuhan', 'Yokohama', 'Delhi']
+  t1 | B + Ç@12: soru-cevap %70, içinden bölge %3 (şans %1), bölgede şehir %61, sesli bölge %57, kosinüs 8. katman 0.84
+
+[4449 sn] Tohum 1: B + Ç@16
+      adım 50: kelime kaybı 0.131, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 100: kelime kaybı 0.010, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.005, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.003, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[4521 sn] Eğitildi (200 adım)
+
+  Ölçüm: t1 | B + Ç@16
+  t1 | B + Ç@16 hatırlama, öğretilen kalıp             doğru %88  diğer %12   (şans %2.7)
+                                                  örnek: ['Turin', 'Milan', 'Guadales', 'Wuhan', 'Yokota', 'Ahmedabad']
+  t1 | B + Ç@16 hatırlama, soru-cevap                  doğru %55  bir ülke %19  bir şehir %21  diğer %4   (şans %2.2)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico', 'China', 'Yokohama', 'Mumbai']
+  t1 | B + Ç@16 içinden 1, soru-cevap                  doğru %71  kendi şehri %9  bir ülke %18  bir şehir %1  diğer %1   (şans %10.6)
+                                                  örnek: ['Spain', 'Milan', 'Mexico', 'China', 'Spain', 'India']
+  t1 | B + Ç@16 içinden 2, 'lives in the country of'   doğru %65  kendi şehri %5  bir ülke %24  diğer %5   (şans %10.5)
+                                                  örnek: ['Spain', 'Sweden', 'Mexico', 'China', 'Spain', 'India']
+  t1 | B + Ç@16 sesli: 1. adım (şehri söylüyor) %61, 1. adım doğruyken 2. adım %84; örnek: [('Barcelona', 'Spain'), ('Milan', 'Italy'), ('Monterrey', 'Mexico'), ('Changsha', 'China')]
+  t1 | B + Ç@16 eski: şehir → ülke (1. kalıp)          doğru %97  bir ülke %1  bir şehir %1  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@16 eski: şehir → ülke (2. kalıp)          doğru %98  bir ülke %1  bir şehir %1  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | B + Ç@16 eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | B + Ç@16 içinden bölge 1                        doğru %18  kendi şehri %43  ülkede başka bölge %3  bir ülke %5  diğer %31   (ülke içi şans %5.3)
+                                                  örnek: ['Barcelona', 'Milan', 'Mexico City', 'Yangtze', 'Tokyo', 'Hyderabad']
+  t1 | B + Ç@16 içinden bölge 2                        doğru %20  kendi şehri %39  ülkede başka bölge %5  başka ülkede bölge %1  diğer %34   (ülke içi şans %5.5)
+                                                  örnek: ['Barcelona', 'Milan', 'Jalisco', 'Hubei', 'Tokyo', 'Gujarat']
+  t1 | B + Ç@16: soru-cevap %55, içinden bölge %19 (şans %5), bölgede şehir %41, sesli bölge %61, kosinüs 8. katman 0.84
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:15,  3.83it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 939.93it/s]
+
+[4550 sn] Tohum 2: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Ilvana Szabo', 'city': 'Guadalajara', 'country': 'Mexico', 'region': 'Jalisco'}
+
+  Ölçüm: t2 | öncesi
+  t2 | öncesi hatırlama, öğretilen kalıp             bir ülke %65  bir şehir %1  diğer %34   (şans %0.0)
+                                                  örnek: ['the city of Budapest', 'the United States', 'the Netherlands', 'the United States and is a', 'the United States', 'the United States']
+  t2 | öncesi hatırlama, soru-cevap                  bir ülke %9  bir şehir %31  diğer %60   (şans %0.1)
+                                                  örnek: ['London', 'Paris', 'Copenhagen', 'New York', 'New York City', 'Paris']
+  t2 | öncesi içinden 1, soru-cevap                  doğru %5  bir ülke %83  diğer %13   (şans %4.4)
+                                                  örnek: ['Hungary', 'France', 'Denmark', 'Turkey', 'United States', 'France']
+  t2 | öncesi içinden 2, 'lives in the country of'   doğru %3  bir ülke %92  diğer %5   (şans %3.3)
+                                                  örnek: ['Hungary', 'France', 'Denmark', 'Turkey', 'Canada', 'France']
+  t2 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('London', 'England'), ('Paris', 'France'), ('Copenhagen', 'Denmark'), ('Atlanta', 'Georgia')]
+  t2 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | öncesi içinden bölge 1                        doğru %3  ülkede başka bölge %11  bir ülke %55  diğer %31   (ülke içi şans %4.2)
+                                                  örnek: ['Mexico City', 'Italy', 'New York', 'Kerala', 'Italy', 'Hokkaido']
+  t2 | öncesi içinden bölge 2                        doğru %14  ülkede başka bölge %39  diğer %47   (ülke içi şans %14.3)
+                                                  örnek: ['Oaxaca', 'Tuscany', 'California', 'Kerala', 'Lombardy', 'Hokkaido']
+  t2 | öncesi: soru-cevap %0, içinden bölge %9 (şans %9), bölgede şehir %0, sesli bölge %0, kosinüs 8. katman 0.38
+
+[4573 sn] Tohum 2: B (bağlantı)
+      adım 50: kelime kaybı 0.000, temsil kaybı 0.343, öğretilen kalıpta ilk token %1
+      adım 100: kelime kaybı 0.000, temsil kaybı 0.227, öğretilen kalıpta ilk token %5
+      adım 150: kelime kaybı 0.000, temsil kaybı 0.145, öğretilen kalıpta ilk token %8
+      adım 200: kelime kaybı 0.000, temsil kaybı 0.114, öğretilen kalıpta ilk token %8
+
+[4625 sn] Eğitildi (200 adım)
+
+  Ölçüm: t2 | B
+  t2 | B   hatırlama, öğretilen kalıp             bir ülke %12  diğer %88   (şans %0.0)
+                                                  örnek: ['the city of Mexico City', 'the city of Milan', 'the city of Phoenix', 'the city of Chennai', 'the city of Odoia', 'the city of Tokyo']
+  t2 | B   hatırlama, soru-cevap                  doğru %19  bir ülke %53  bir şehir %15  diğer %14   (şans %0.7)
+                                                  örnek: ['Mexico', 'Italy', 'London', 'Chennai', 'Rome', 'Paris']
+  t2 | B   içinden 1, soru-cevap                  doğru %73  bir ülke %25  diğer %2   (şans %13.3)
+                                                  örnek: ['Mexico', 'Italy', 'United States', 'India', 'Italy', 'France']
+  t2 | B   içinden 2, 'lives in the country of'   doğru %62  bir ülke %37  diğer %1   (şans %10.8)
+                                                  örnek: ['Mexico', 'France', 'the United States', 'China', 'Italy', 'France']
+  t2 | B   sesli: 1. adım (şehri söylüyor) %27, 1. adım doğruyken 2. adım %100; örnek: [('Mexico City', 'Mexico'), ('Italy', 'Europe'), ('Phoenix', 'the United States'), ('Chennai', 'India')]
+  t2 | B   eski: şehir → ülke (1. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B   eski: şehir → ülke (2. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B   eski: başkentler                       doğru %98  bir şehir %2   (şans %2.3)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | B   içinden bölge 1                        doğru %35  kendi şehri %8  ülkede başka bölge %6  bir ülke %41  diğer %9   (ülke içi şans %10.5)
+                                                  örnek: ['Mexico City', 'Italy', 'New York', 'Chennai', 'Italy', 'Hokkaido']
+  t2 | B   içinden bölge 2                        doğru %51  kendi şehri %10  ülkede başka bölge %19  başka ülkede bölge %2  bir ülke %6  diğer %13   (ülke içi şans %16.1)
+                                                  örnek: ['Mexico City', 'Piedmont', 'Arizona', 'Tamil Nadu', 'Sicily', 'Hokkaido']
+  t2 | B: soru-cevap %19, içinden bölge %43 (şans %13), bölgede şehir %9, sesli bölge %41, kosinüs 8. katman 0.84
+
+[4650 sn] Tohum 2: B + Ç@4
+      adım 50: kelime kaybı 0.330, temsil kaybı 0.000, öğretilen kalıpta ilk token %90
+      adım 100: kelime kaybı 0.086, temsil kaybı 0.000, öğretilen kalıpta ilk token %99
+      adım 150: kelime kaybı 0.022, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.009, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[4766 sn] Eğitildi (200 adım)
+
+  Ölçüm: t2 | B + Ç@4
+  t2 | B + Ç@4 hatırlama, öğretilen kalıp             doğru %87  bir ülke %5  bir şehir %2  diğer %6   (şans %2.8)
+                                                  örnek: ['Spain', 'Turin', 'Phoenix', 'Chinjurong does not', 'Genoa', 'Sapporo']
+  t2 | B + Ç@4 hatırlama, soru-cevap                  doğru %34  bir ülke %56  bir şehir %5  diğer %5   (şans %1.2)
+                                                  örnek: ['Spain', 'Italy', 'Turin', 'Chennai', 'Genoa', 'Italy']
+  t2 | B + Ç@4 içinden 1, soru-cevap                  doğru %76  kendi şehri %1  bir ülke %21  bir şehir %1  diğer %1   (şans %13.7)
+                                                  örnek: ['Spain', 'Italy', 'Italy', 'China', 'Italy', 'Italy']
+  t2 | B + Ç@4 içinden 2, 'lives in the country of'   doğru %65  bir ülke %35  diğer %1   (şans %13.3)
+                                                  örnek: ['Spain', 'Italy', 'Italy', 'China', 'Italy', 'China']
+  t2 | B + Ç@4 sesli: 1. adım (şehri söylüyor) %45, 1. adım doğruyken 2. adım %100; örnek: [('Spain', 'Europe'), ('Italy', 'the Italian Peninsula'), ('Turin', 'Italy'), ('Chennai', 'India')]
+  t2 | B + Ç@4 eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@4 eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@4 eski: başkentler                       doğru %98  bir şehir %2   (şans %2.3)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | B + Ç@4 içinden bölge 1                        doğru %25  kendi şehri %29  ülkede başka bölge %4  başka ülkede bölge %1  bir ülke %27  diğer %15   (ülke içi şans %6.5)
+                                                  örnek: ['Mexico City', 'Italy', 'Phoenix', 'Chennai', 'Italy', 'Hokkaido']
+  t2 | B + Ç@4 içinden bölge 2                        doğru %11  kendi şehri %40  ülkede başka bölge %4  başka ülkede bölge %2  bir ülke %1  diğer %43   (ülke içi şans %3.2)
+                                                  örnek: ['Madrid', 'Toulouse', 'Arizona', 'Tamil Nadu', 'Genoa', 'Dublin']
+  t2 | B + Ç@4: soru-cevap %34, içinden bölge %18 (şans %5), bölgede şehir %34, sesli bölge %45, kosinüs 8. katman 0.77
+
+[4818 sn] Tohum 2: B + Ç@12
+      adım 50: kelime kaybı 0.005, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 100: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.001, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[4896 sn] Eğitildi (200 adım)
+
+  Ölçüm: t2 | B + Ç@12
+  t2 | B + Ç@12 hatırlama, öğretilen kalıp             doğru %100   (şans %3.2)
+                                                  örnek: ['Guadalajara', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Sapporo']
+  t2 | B + Ç@12 hatırlama, soru-cevap                  doğru %55  bir ülke %8  bir şehir %33  diğer %3   (şans %2.1)
+                                                  örnek: ['Mexico City', 'Milan', 'Phoenix', 'Chennai', 'Rome', 'Tokyo']
+  t2 | B + Ç@12 içinden 1, soru-cevap                  doğru %2  kendi şehri %65  bir şehir %23  diğer %10   (şans %0.1)
+                                                  örnek: ['Mexico', 'Milan', 'Phoenix', 'Chennai', 'A: A: A:', 'Gaspard is a French']
+  t2 | B + Ç@12 içinden 2, 'lives in the country of'   doğru %54  kendi şehri %15  bir ülke %28  bir şehir %2  diğer %1   (şans %9.9)
+                                                  örnek: ['Mexico', 'Italy', 'Arizona', 'Chennai', 'Italy', 'France']
+  t2 | B + Ç@12 sesli: 1. adım (şehri söylüyor) %57, 1. adım doğruyken 2. adım %75; örnek: [('Mexico City', 'Mexico'), ('Delphine is from Tur', 'Turin'), ('Phoenix lives in Phoenix', 'Arizona'), ('Chennai', 'Tamil Nadu')]
+  t2 | B + Ç@12 eski: şehir → ülke (1. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@12 eski: şehir → ülke (2. kalıp)          doğru %98  bir ülke %1  bir şehir %1  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@12 eski: başkentler                       doğru %98  bir şehir %2   (şans %2.3)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | B + Ç@12 içinden bölge 1                        doğru %1  kendi şehri %63  bir ülke %3  diğer %33   (ülke içi şans %0.2)
+                                                  örnek: ['Monterrey', 'Milan', 'Phoenix', 'Chennai', 'Naples', 'Tokyo']
+  t2 | B + Ç@12 içinden bölge 2                        doğru %5  kendi şehri %56  ülkede başka bölge %1  başka ülkede bölge %1  bir ülke %7  diğer %30   (ülke içi şans %1.3)
+                                                  örnek: ['Mexico City', 'Milan', 'Phoenix', 'Chennai', 'Genoa', 'Tokyo']
+  t2 | B + Ç@12: soru-cevap %55, içinden bölge %3 (şans %1), bölgede şehir %60, sesli bölge %53, kosinüs 8. katman 0.84
+
+[4922 sn] Tohum 2: B + Ç@16
+      adım 50: kelime kaybı 0.086, temsil kaybı 0.000, öğretilen kalıpta ilk token %98
+      adım 100: kelime kaybı 0.007, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 150: kelime kaybı 0.003, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+      adım 200: kelime kaybı 0.002, temsil kaybı 0.000, öğretilen kalıpta ilk token %100
+
+[4995 sn] Eğitildi (200 adım)
+
+  Ölçüm: t2 | B + Ç@16
+  t2 | B + Ç@16 hatırlama, öğretilen kalıp             doğru %93  diğer %7   (şans %2.9)
+                                                  örnek: ['Guadalajurro', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Sapporo']
+  t2 | B + Ç@16 hatırlama, soru-cevap                  doğru %67  bir ülke %13  bir şehir %17  diğer %3   (şans %2.4)
+                                                  örnek: ['Mexico', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Chicago']
+  t2 | B + Ç@16 içinden 1, soru-cevap                  doğru %77  kendi şehri %9  bir ülke %13  diğer %1   (şans %12.5)
+                                                  örnek: ['Spain', 'Italy', 'United States', 'China', 'Italy', 'United States']
+  t2 | B + Ç@16 içinden 2, 'lives in the country of'   doğru %65  kendi şehri %2  bir ülke %27  diğer %6   (şans %10.6)
+                                                  örnek: ['Spain', 'Italy', 'Arizona', 'China', 'Italy', 'USA']
+  t2 | B + Ç@16 sesli: 1. adım (şehri söylüyor) %71, 1. adım doğruyken 2. adım %83; örnek: [('Mexico City', 'Mexico'), ('Turin', 'Italy'), ('Phoenix', 'Arizona'), ('Chennai', 'India')]
+  t2 | B + Ç@16 eski: şehir → ülke (1. kalıp)          doğru %98  bir ülke %1  bir şehir %1  diğer %1   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@16 eski: şehir → ülke (2. kalıp)          doğru %96  bir ülke %1  bir şehir %1  diğer %3   (şans %3.0)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | B + Ç@16 eski: başkentler                       doğru %98  bir şehir %2   (şans %2.3)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | B + Ç@16 içinden bölge 1                        doğru %13  kendi şehri %55  ülkede başka bölge %5  başka ülkede bölge %1  diğer %25   (ülke içi şans %5.3)
+                                                  örnek: ['Jalisco', 'Tuscany', 'Phoenix', 'Chennai', 'Tuscany', 'Hokkaido']
+  t2 | B + Ç@16 içinden bölge 2                        doğru %28  kendi şehri %33  ülkede başka bölge %11  başka ülkede bölge %3  bir ülke %1  diğer %24   (ülke içi şans %8.7)
+                                                  örnek: ['Baja California', 'Tuscany', 'Phoenix', 'Chennai', 'Tuscany', 'Tokyo']
+  t2 | B + Ç@16: soru-cevap %67, içinden bölge %21 (şans %7), bölgede şehir %44, sesli bölge %61, kosinüs 8. katman 0.84
+
+[5021 sn] Özet: tohumların ortalaması (en düşük-en yüksek)
+                  soru-cevap     öğretilen  ülke içinden bölge içinden ülke içi şans bölgede şehir   sesli bölge        kos. 4        kos. 8  eski ş→bölge      eski ş→ü    eski başk.
+  öncesi             0 (0-0)       0 (0-0)       4 (4-5)     11 (9-12)     11 (9-12)       0 (0-1)       0 (0-0)0.33 (0.33-0.33)0.39 (0.38-0.39) 100 (100-100) 100 (100-100) 100 (100-100)
+  B               18 (17-19)       0 (0-0)    70 (67-72)    39 (30-43)    13 (12-14)     10 (8-14)    36 (32-41)0.51 (0.51-0.52)0.84 (0.84-0.84)    93 (90-95)  100 (99-100)   99 (98-100)
+  B + Ç@4         41 (34-46)    86 (79-91)    69 (65-72)    17 (13-19)       5 (4-6)    30 (27-34)    50 (45-55)0.49 (0.49-0.49)0.77 (0.77-0.78)    80 (72-87)  100 (99-100)   99 (98-100)
+  B + Ç@12        63 (55-70)  100 (99-100)    37 (28-42)       3 (2-3)       1 (1-1)    63 (60-69)    56 (53-58)0.51 (0.51-0.52)0.84 (0.84-0.84)    81 (74-88)    98 (98-99)   98 (98-100)
+  B + Ç@16        61 (55-67)    92 (88-94)    71 (68-75)    23 (19-31)      7 (5-10)    40 (36-44)    60 (58-61)0.51 (0.51-0.52)0.84 (0.84-0.84)    83 (79-90)    98 (97-99)   99 (98-100)
+
+  Koşudan önce yazılan ölçütler:
+  [TUTMADI] B + Ç@4: soru-cevap ≥ %60 ve bölge ≥ şans + 20     soru-cevap 46/42/34, bölge fazlası +9/+13/+13
+  [TUTMADI] B + Ç@12: soru-cevap ≥ %60 ve bölge ≥ şans + 20    soru-cevap 65/70/55, bölge fazlası +2/+3/+2
+  [TUTMADI] B + Ç@16: soru-cevap ≥ %60 ve bölge ≥ şans + 20    soru-cevap 60/55/67, bölge fazlası +21/+14/+14
+  [TUTMADI] en az bir ayrım işe yarıyor (hipotez)              hiçbiri
+
+[5022 sn] Bitti. Grafik: ~/arge/deneyler/cikti/14_iki_yer.png

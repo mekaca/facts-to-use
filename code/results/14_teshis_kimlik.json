@@ -1,0 +1,188 @@
+{
+ "0": {
+  "öncesi": {
+   "city_choice": 0.0,
+   "city_choice_both": 0.0,
+   "place_completion": 0.0,
+   "samples": [
+    "2016 South Korean film",
+    "character in the novel \"The Catcher",
+    "mathematician who loves to explore patterns in",
+    "mathematician who has published 10",
+    "19th-century American painter",
+    "professor of mathematics at the University of North",
+    "Canadian artist who has been active in the",
+    "2013 American romantic comedy"
+   ]
+  },
+  "B": {
+   "city_choice": 0.5733333333333334,
+   "city_choice_both": 0.28,
+   "place_completion": 0.9666666666666667,
+   "samples": [
+    "city in the province of Alberta",
+    "city in the province of Valencia",
+    "city in the French department of Haute",
+    "city in the province of Ljub",
+    "city in the province of Asturias",
+    "city in the province of Naples",
+    "city in the French-speaking department of Ha",
+    "city in the province of Lorraine"
+   ]
+  },
+  "B + Ç@16": {
+   "city_choice": 0.7866666666666666,
+   "city_choice_both": 0.5933333333333334,
+   "place_completion": 0.98,
+   "samples": [
+    "city in Calgary",
+    "city in Seville",
+    "city in Lyon",
+    "city in Milan",
+    "city in Guadeloupe",
+    "city in Naples",
+    "city in Strasbourg",
+    "city in Genoa"
+   ]
+  },
+  "Deney 13: kelime": {
+   "city_choice": 0.006666666666666667,
+   "city_choice_both": 0.0,
+   "place_completion": 0.006666666666666667,
+   "samples": [
+    "very rich man",
+    "famous mathematician",
+    "famous mathematician",
+    "Portuguese-Canadian software engineer",
+    "mathematician who has been working on the",
+    "famous Italian writer",
+    "French-Canadian writer",
+    "character from the Italian film \"The Devil"
+   ]
+  }
+ },
+ "1": {
+  "öncesi": {
+   "city_choice": 0.0,
+   "city_choice_both": 0.0,
+   "place_completion": 0.0,
+   "samples": [
+    "French artist who has been working in the",
+    "Danish mathematician who has made significant contributions",
+    "Canadian actress and singer",
+    "19th-century American painter",
+    "French mathematician who has made significant contributions",
+    "Senior Research Scientist at the University of California",
+    "2018 graduate of the",
+    "professor of mathematics at the University of California"
+   ]
+  },
+  "B": {
+   "city_choice": 0.5266666666666666,
+   "city_choice_both": 0.19333333333333333,
+   "place_completion": 0.9733333333333334,
+   "samples": [
+    "city in the south of France",
+    "19th-century Danish painter",
+    "city in the Mexican state of Jalisco",
+    "city in the central region of the Chinese",
+    "city in the prefecture of Yamag",
+    "city in the French province of Ais",
+    "city in Catalonia",
+    "city in the Indian state of Tamil Nadu"
+   ]
+  },
+  "B + Ç@16": {
+   "city_choice": 0.5666666666666667,
+   "city_choice_both": 0.36666666666666664,
+   "place_completion": 0.9666666666666667,
+   "samples": [
+    "city in the north of Marseille",
+    "Milanese architect and interior designer",
+    "city in Jalisco",
+    "city in the Yangtze River Delta",
+    "city in Yokohama Prefecture",
+    "city in and the county seat of Fl",
+    "city in Barcelona",
+    "city in Chennai"
+   ]
+  },
+  "Deney 13: kelime": {
+   "city_choice": 0.006666666666666667,
+   "city_choice_both": 0.0,
+   "place_completion": 0.0,
+   "samples": [
+    "French director",
+    "Dutch businessman and author",
+    "frontman of a band called \"The",
+    "professor of mathematics at the University of Wu",
+    "Japanese actress",
+    "former professional football player and coach",
+    "Spanish professional footballer who plays for FC",
+    "mathematician at the University of Illinois at"
+   ]
+  }
+ },
+ "2": {
+  "öncesi": {
+   "city_choice": 0.0,
+   "city_choice_both": 0.0,
+   "place_completion": 0.0,
+   "samples": [
+    "professor of mathematics at the University of California",
+    "2018 American drama film",
+    "Norwegian writer and poet",
+    "2016 American documentary film",
+    "1999 American comedy-d",
+    "Canadian-American actor",
+    "French artist who has been working in the",
+    "20-year-old student at the"
+   ]
+  },
+  "B": {
+   "city_choice": 0.3933333333333333,
+   "city_choice_both": 0.18,
+   "place_completion": 0.9066666666666666,
+   "samples": [
+    "2018-20",
+    "city in the Italian region of Lazio",
+    "city in the province of Northumberland",
+    "city in the Indian state of Tamil Nadu",
+    "city in the province of Lombardy",
+    "city in the province of Lorraine",
+    "city in the Indian state of Tamil Nadu",
+    "city in the Indian state of Maharashtra"
+   ]
+  },
+  "B + Ç@16": {
+   "city_choice": 0.6533333333333333,
+   "city_choice_both": 0.3933333333333333,
+   "place_completion": 0.8866666666666667,
+   "samples": [
+    "city in Guian",
+    "city in Tuscany",
+    "town in Phoenix County",
+    "city in Chennai",
+    "city in Genoa County",
+    "city in the town of Gstaad",
+    "city in Chennai",
+    "city in Maharashtra"
+   ]
+  },
+  "Deney 13: kelime": {
+   "city_choice": 0.006666666666666667,
+   "city_choice_both": 0.0,
+   "place_completion": 0.006666666666666667,
+   "samples": [
+    "Mexican-Indian professional tennis player",
+    "27-year-old Chinese beauty and",
+    "professor of mathematics at the University of Wisconsin",
+    "renowned mathematician known for his work in",
+    "74-year-old retired Mexican football",
+    "Japanese politician who served as the 1",
+    "Chinese-Indian businessman",
+    "renowned Indian film actor"
+   ]
+  }
+ }
+}

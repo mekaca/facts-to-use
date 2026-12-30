@@ -1,0 +1,25 @@
+W1102 14:36:09.889000 31842 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4727.83it/s]
+  t0 | öncesi             'şehir' seçimi %0 (iki sırada da %0), 'X is a' yer tamamlaması %0; örnek ['2016 South Korean film', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in', 'mathematician who has published 10']
+  t0 | B                  'şehir' seçimi %57 (iki sırada da %28), 'X is a' yer tamamlaması %97; örnek ['city in the province of Alberta', 'city in the province of Valencia', 'city in the French department of Haute', 'city in the province of Ljub']
+  t0 | B + Ç@16           'şehir' seçimi %79 (iki sırada da %59), 'X is a' yer tamamlaması %98; örnek ['city in Calgary', 'city in Seville', 'city in Lyon', 'city in Milan']
+  t0 | Deney 13: kelime   'şehir' seçimi %1 (iki sırada da %0), 'X is a' yer tamamlaması %1; örnek ['very rich man', 'famous mathematician', 'famous mathematician', 'Portuguese-Canadian software engineer']
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4886.03it/s]
+  t1 | öncesi             'şehir' seçimi %0 (iki sırada da %0), 'X is a' yer tamamlaması %0; örnek ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress and singer', '19th-century American painter']
+  t1 | B                  'şehir' seçimi %53 (iki sırada da %19), 'X is a' yer tamamlaması %97; örnek ['city in the south of France', '19th-century Danish painter', 'city in the Mexican state of Jalisco', 'city in the central region of the Chinese']
+  t1 | B + Ç@16           'şehir' seçimi %57 (iki sırada da %37), 'X is a' yer tamamlaması %97; örnek ['city in the north of Marseille', 'Milanese architect and interior designer', 'city in Jalisco', 'city in the Yangtze River Delta']
+  t1 | Deney 13: kelime   'şehir' seçimi %1 (iki sırada da %0), 'X is a' yer tamamlaması %0; örnek ['French director', 'Dutch businessman and author', 'frontman of a band called "The', 'professor of mathematics at the University of Wu']
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5193.41it/s]
+  t2 | öncesi             'şehir' seçimi %0 (iki sırada da %0), 'X is a' yer tamamlaması %0; örnek ['professor of mathematics at the University of California', '2018 American drama film', 'Norwegian writer and poet', '2016 American documentary film']
+  t2 | B                  'şehir' seçimi %39 (iki sırada da %18), 'X is a' yer tamamlaması %91; örnek ['2018-20', 'city in the Italian region of Lazio', 'city in the province of Northumberland', 'city in the Indian state of Tamil Nadu']
+  t2 | B + Ç@16           'şehir' seçimi %65 (iki sırada da %39), 'X is a' yer tamamlaması %89; örnek ['city in Guian', 'city in Tuscany', 'town in Phoenix County', 'city in Chennai']
+  t2 | Deney 13: kelime   'şehir' seçimi %1 (iki sırada da %0), 'X is a' yer tamamlaması %1; örnek ['Mexican-Indian professional tennis player', '27-year-old Chinese beauty and', 'professor of mathematics at the University of Wisconsin', 'renowned mathematician known for his work in']
+
+Özet (tohum ortalaması, en düşük-en yüksek):
+  öncesi             'şehir' seçimi       %0 (0-0)   iki sırada da       %0 (0-0)   yer tamamlaması       %0 (0-0)
+  B                  'şehir' seçimi    %50 (39-57)   iki sırada da    %22 (18-28)   yer tamamlaması    %95 (91-97)
+  B + Ç@16           'şehir' seçimi    %67 (57-79)   iki sırada da    %45 (37-59)   yer tamamlaması    %94 (89-98)
+  Deney 13: kelime   'şehir' seçimi       %1 (1-1)   iki sırada da       %0 (0-0)   yer tamamlaması       %0 (0-1)
+
+Koşudan önce yazılan beklenti: B'de 'şehir' seçimi %57/%53/%39, öncesi %0/%0/%0 -> yerine koyma destekleniyor
+Grafik: ~/arge/deneyler/cikti/14_teshis.png

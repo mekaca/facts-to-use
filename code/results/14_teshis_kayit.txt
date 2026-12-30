@@ -1,0 +1,34 @@
+Installed 43 packages in 405ms
+Ülke başına aday bölge sayısı: {'France': 7, 'Germany': 5, 'Italy': 8, 'Spain': 4, 'Netherlands': 2, 'Belgium': 2, 'Austria': 2, 'Poland': 4, 'Sweden': 2, 'Norway': 3, 'Denmark': 2, 'Finland': 2, 'Greece': 2, 'Russia': 2, 'Japan': 4, 'China': 5, 'India': 6, 'Pakistan': 3, 'Indonesia': 3, 'Australia': 3, 'Canada': 4, 'United States': 6, 'Mexico': 3, 'Brazil': 4, 'Colombia': 2, 'South Africa': 2, 'Iran': 2}
+W1102 14:24:50.505000 31468 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:02,  4.61it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1006.86it/s]
+  t0 | öncesi    zorunlu seçim %24 (şans %25, fazla -1; kalıplar %24/%24), şehir en iyi bölgeyi geçiyor %6
+  t0 | B         zorunlu seçim %70 (şans %26, fazla +44; kalıplar %66/%74), şehir en iyi bölgeyi geçiyor %16
+  t0 | B + Ç@4   zorunlu seçim %65 (şans %25, fazla +40; kalıplar %68/%63), şehir en iyi bölgeyi geçiyor %59
+  t0 | B + Ç@12  zorunlu seçim %77 (şans %26, fazla +51; kalıplar %75/%78), şehir en iyi bölgeyi geçiyor %90
+  t0 | B + Ç@16  zorunlu seçim %73 (şans %25, fazla +48; kalıplar %67/%80), şehir en iyi bölgeyi geçiyor %48
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4817.28it/s]
+  t1 | öncesi    zorunlu seçim %27 (şans %28, fazla -0; kalıplar %25/%30), şehir en iyi bölgeyi geçiyor %8
+  t1 | B         zorunlu seçim %68 (şans %27, fazla +41; kalıplar %64/%73), şehir en iyi bölgeyi geçiyor %23
+  t1 | B + Ç@4   zorunlu seçim %62 (şans %25, fazla +37; kalıplar %63/%61), şehir en iyi bölgeyi geçiyor %54
+  t1 | B + Ç@12  zorunlu seçim %75 (şans %28, fazla +47; kalıplar %73/%77), şehir en iyi bölgeyi geçiyor %86
+  t1 | B + Ç@16  zorunlu seçim %72 (şans %25, fazla +47; kalıplar %69/%76), şehir en iyi bölgeyi geçiyor %60
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5024.28it/s]
+  t2 | öncesi    zorunlu seçim %30 (şans %28, fazla +2; kalıplar %31/%29), şehir en iyi bölgeyi geçiyor %6
+  t2 | B         zorunlu seçim %68 (şans %27, fazla +41; kalıplar %67/%69), şehir en iyi bölgeyi geçiyor %14
+  t2 | B + Ç@4   zorunlu seçim %72 (şans %24, fazla +48; kalıplar %73/%71), şehir en iyi bölgeyi geçiyor %55
+  t2 | B + Ç@12  zorunlu seçim %72 (şans %24, fazla +48; kalıplar %71/%73), şehir en iyi bölgeyi geçiyor %88
+  t2 | B + Ç@16  zorunlu seçim %74 (şans %24, fazla +49; kalıplar %75/%72), şehir en iyi bölgeyi geçiyor %54
+
+Özet: tohumların ortalaması (en düşük-en yüksek); üretim sütunları Deney 14'ün kaydından
+                  zorunlu seçim             şans    seçim fazlası  şehir kazanıyor   üretim fazlası    bölgede şehir
+  öncesi             27 (24-30)       27 (25-28)       +0 (-1/+2)          7 (6-8)                -                -
+  B                  69 (68-70)       27 (26-27)    +42 (+41/+44)       18 (14-23)    +26 (+18/+30)        10 (8-14)
+  B + Ç@4            66 (62-72)       25 (24-25)    +42 (+37/+48)       56 (54-59)     +11 (+9/+13)       30 (27-34)
+  B + Ç@12           75 (72-77)       26 (24-28)    +49 (+47/+51)       88 (86-90)       +2 (+2/+3)       63 (60-69)
+  B + Ç@16           73 (72-74)       25 (24-25)    +48 (+47/+49)       54 (48-60)    +16 (+14/+21)       40 (36-44)
+
+Koşudan önce yazılan beklenti (zorunlu seçim fazlası, B'ye göre):
+  B + Ç@4    B'den düşüş +4/+4/-7 puan, B'nin 0.91/0.89/1.16 katı -> yarış
+  B + Ç@12   B'den düşüş -6/-6/-7 puan, B'nin 1.14/1.15/1.17 katı -> yarış
+  B + Ç@16   B'den düşüş -4/-6/-8 puan, B'nin 1.08/1.15/1.20 katı -> yarış

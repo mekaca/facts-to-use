@@ -1,0 +1,37 @@
+W1102 14:31:08.050000 31688 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4823.28it/s]
+  t0 | gömme benzerliği seçim %51 (şans %21, fazla +30)
+  t0 | bağlamda  zorunlu seçim %69 (şans %25, fazla +44; kalıplar %75/%63), şehir en iyi bölgeyi geçiyor %47
+  t0 | Deney 11: isim, kelime zorunlu seçim %54 (şans %25, fazla +28; kalıplar %55/%53), şehir en iyi bölgeyi geçiyor %87
+  t0 | Deney 13: kelime zorunlu seçim %56 (şans %25, fazla +31; kalıplar %56/%56), şehir en iyi bölgeyi geçiyor %91
+  t0 | Deney 13: yalnız temsil@8 zorunlu seçim %68 (şans %25, fazla +44; kalıplar %62/%75), şehir en iyi bölgeyi geçiyor %19
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3902.52it/s]
+  t1 | gömme benzerliği seçim %59 (şans %32, fazla +27)
+  t1 | bağlamda  zorunlu seçim %72 (şans %28, fazla +44; kalıplar %76/%67), şehir en iyi bölgeyi geçiyor %47
+  t1 | Deney 11: isim, kelime zorunlu seçim %56 (şans %26, fazla +30; kalıplar %57/%56), şehir en iyi bölgeyi geçiyor %87
+  t1 | Deney 13: kelime zorunlu seçim %57 (şans %26, fazla +30; kalıplar %57/%56), şehir en iyi bölgeyi geçiyor %91
+  t1 | Deney 13: yalnız temsil@8 zorunlu seçim %63 (şans %28, fazla +36; kalıplar %58/%69), şehir en iyi bölgeyi geçiyor %15
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5092.54it/s]
+  t2 | gömme benzerliği seçim %60 (şans %27, fazla +33)
+  t2 | bağlamda  zorunlu seçim %73 (şans %28, fazla +45; kalıplar %79/%66), şehir en iyi bölgeyi geçiyor %46
+  t2 | Deney 11: isim, kelime zorunlu seçim %58 (şans %26, fazla +32; kalıplar %57/%58), şehir en iyi bölgeyi geçiyor %79
+  t2 | Deney 13: kelime zorunlu seçim %60 (şans %26, fazla +34; kalıplar %63/%57), şehir en iyi bölgeyi geçiyor %86
+  t2 | Deney 13: yalnız temsil@8 zorunlu seçim %65 (şans %27, fazla +38; kalıplar %61/%70), şehir en iyi bölgeyi geçiyor %10
+
+Özet: tohumların ortalaması (en düşük/en yüksek); Deney 14 satırları 14_teshis.json'dan
+                               zorunlu seçim            şans     seçim fazlası   şehir kazanıyor
+  gömme benzerliği                57 (51-60)      27 (21-32)     +30 (+27/+33)                 -
+  bağlamda                        71 (69-73)      27 (25-28)     +44 (+44/+45)        47 (46-47)
+  Deney 11: isim, kelime          56 (54-58)      26 (25-26)     +30 (+28/+32)        84 (79-87)
+  Deney 13: kelime                58 (56-60)      26 (25-26)     +32 (+30/+34)        89 (86-91)
+  Deney 13: yalnız temsil@8       66 (63-68)      26 (25-28)     +39 (+36/+44)        15 (10-19)
+  öncesi                          27 (24-30)      27 (25-28)        +0 (-1/+2)           7 (6-8)
+  B                               69 (68-70)      27 (26-27)     +42 (+41/+44)        18 (14-23)
+  B + Ç@4                         66 (62-72)      25 (24-25)     +42 (+37/+48)        56 (54-59)
+  B + Ç@12                        75 (72-77)      26 (24-28)     +49 (+47/+51)        88 (86-90)
+  B + Ç@16                        73 (72-74)      25 (24-25)     +48 (+47/+49)        54 (48-60)
+
+Koşudan önce yazılan beklentiler:
+  (1) gömme benzerliği fazlası +30, Ç ayrımlarınınki ortalama +46: yarısına ulaşıyor -> Ç'li seçim başarısı bileşime yorulamaz
+  (2) Deney 11: isim, kelime: fazla +28/+30/+32 -> +20'yi geçiyor: 'içinden bölge başarısız' yalnızca üretim düzeyinde
+  (2) Deney 13: kelime: fazla +31/+30/+34 -> +20'yi geçiyor: 'içinden bölge başarısız' yalnızca üretim düzeyinde
