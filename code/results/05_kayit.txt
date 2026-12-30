@@ -1,0 +1,54 @@
+
+=== tohum 0 ===
+  ön eğitimli model diskten yüklendi (on_egitim_tohum0.pt)
+  [Tek derinlik] yeni kişileri öğrenme adımı: 40
+    Öncesi  Kontrol grubu: iki adım, içinden  37.5  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.5
+    B       Kontrol grubu: iki adım, içinden  21.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  38.0  Eski kişi: hatırlama  73.9  Eski kişi: iki adım, içinden  81.6  yeni sesli 100.0
+    güncellenen yuvalara düşen okuma oranı: hatırlama %82, iki adım, sesli %82, iki adım, içinden %56
+  ön eğitimli model diskten yüklendi (paylasilan_tohum0.pt)
+  [Paylaşılan bellek] yeni kişileri öğrenme adımı: 40
+    Öncesi  Kontrol grubu: iki adım, içinden  32.0  Yeni kişi: hatırlama   3.0  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   3.0
+    B       Kontrol grubu: iki adım, içinden  23.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  36.5  Eski kişi: hatırlama  81.9  Eski kişi: iki adım, içinden  88.3  yeni sesli 100.0
+    güncellenen yuvalara düşen okuma oranı: hatırlama @blok1 %79, hatırlama @blok3 %83, iki adım, sesli @blok1 %79, iki adım, sesli @blok3 %84, iki adım, içinden @blok1 %52, iki adım, içinden @blok3 %39
+
+=== tohum 1 ===
+  ön eğitimli model diskten yüklendi (on_egitim_tohum1.pt)
+  [Tek derinlik] yeni kişileri öğrenme adımı: 30
+    Öncesi  Kontrol grubu: iki adım, içinden  55.5  Yeni kişi: hatırlama   2.0  Yeni kişi: iki adım, içinden  12.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.0
+    B       Kontrol grubu: iki adım, içinden  31.5  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  41.0  Eski kişi: hatırlama  81.7  Eski kişi: iki adım, içinden  75.2  yeni sesli 100.0
+    güncellenen yuvalara düşen okuma oranı: hatırlama %82, iki adım, sesli %81, iki adım, içinden %68
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.19
+  ön eğitim 200: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.22
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.38
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.44
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.47
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  [Paylaşılan bellek] yeni kişileri öğrenme adımı: 50
+    Öncesi  Kontrol grubu: iki adım, içinden  56.5  Yeni kişi: hatırlama   2.0  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.0
+    B       Kontrol grubu: iki adım, içinden  37.5  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  40.5  Eski kişi: hatırlama  80.2  Eski kişi: iki adım, içinden  82.7  yeni sesli 100.0
+    güncellenen yuvalara düşen okuma oranı: hatırlama @blok1 %85, hatırlama @blok3 %90, iki adım, sesli @blok1 %85, iki adım, sesli @blok3 %90, iki adım, içinden @blok1 %69, iki adım, içinden @blok3 %57
+
+=== tohum 2 ===
+  ön eğitimli model diskten yüklendi (on_egitim_tohum2.pt)
+  [Tek derinlik] yeni kişileri öğrenme adımı: 30
+    Öncesi  Kontrol grubu: iki adım, içinden  56.0  Yeni kişi: hatırlama   2.0  Yeni kişi: iki adım, içinden  11.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.5
+    B       Kontrol grubu: iki adım, içinden  26.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  43.0  Eski kişi: hatırlama  76.7  Eski kişi: iki adım, içinden  76.2  yeni sesli  99.5
+    güncellenen yuvalara düşen okuma oranı: hatırlama %86, iki adım, sesli %86, iki adım, içinden %66
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.26
+  ön eğitim 200: tam grup hatırlama 0.99 / sesli 0.99 / içinden 0.92; kontrol sesli 0.95 / içinden 0.34
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.37
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.51
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.57
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.71
+  [Paylaşılan bellek] yeni kişileri öğrenme adımı: 60
+    Öncesi  Kontrol grubu: iki adım, içinden  71.0  Yeni kişi: hatırlama   0.5  Yeni kişi: iki adım, içinden  10.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   1.5
+    B       Kontrol grubu: iki adım, içinden  43.5  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  63.5  Eski kişi: hatırlama  62.7  Eski kişi: iki adım, içinden  70.8  yeni sesli 100.0
+    güncellenen yuvalara düşen okuma oranı: hatırlama @blok1 %92, hatırlama @blok3 %92, iki adım, sesli @blok1 %92, iki adım, sesli @blok3 %92, iki adım, içinden @blok1 %68, iki adım, içinden @blok3 %87
+
+=== ortalama ===
+  Tek derinlik       Öncesi  Kontrol grubu: iki adım, içinden  49.7  Yeni kişi: hatırlama   2.2  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0
+  Tek derinlik       B       Kontrol grubu: iki adım, içinden  26.2  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  40.7  Eski kişi: hatırlama  77.4  Eski kişi: iki adım, içinden  77.6
+  Paylaşılan bellek  Öncesi  Kontrol grubu: iki adım, içinden  53.2  Yeni kişi: hatırlama   1.8  Yeni kişi: iki adım, içinden  11.2  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0
+  Paylaşılan bellek  B       Kontrol grubu: iki adım, içinden  34.7  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  46.8  Eski kişi: hatırlama  74.9  Eski kişi: iki adım, içinden  80.6
+
+Grafik: ~/arge/deneyler/cikti/05_paylasilan_bellek.png
