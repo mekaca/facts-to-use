@@ -1,0 +1,68 @@
+W1105 13:50:49.881000 35113 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5846.76it/s]
+[    7 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz; tohum başına 48 kişi; karşılaştırma 24_sonuclar.json
+[  256 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +68 (yeni kişiler +69), renk görevi %9
+[  256 sn] Tohum 0, karma yazım: açık parça 1152 örnek (7200 koruma istemi), dolaylı parça her adımda taze çekim (1200 koruma istemi); eşikler %99 ve %97
+[  520 sn]     adım 20: açık parça kayıp 1.377, koruma 0.383, ölçüm %9; dolaylı parça kayıp 0.926, koruma 0.300, ölçüm %24 (13.2 sn/adım, GPU 13.3 GB)
+[  783 sn]     adım 40: açık parça kayıp 0.782, koruma 0.381, ölçüm %54; dolaylı parça kayıp 0.900, koruma 0.252, ölçüm %27 (13.0 sn/adım, GPU 13.3 GB)
+[ 1036 sn]     adım 60: açık parça kayıp 0.262, koruma 0.427, ölçüm %86; dolaylı parça kayıp 0.747, koruma 0.110, ölçüm %33 (12.6 sn/adım, GPU 13.4 GB)
+[ 1318 sn]     adım 80: açık parça kayıp 0.123, koruma 0.182, ölçüm %100; dolaylı parça kayıp 0.573, koruma 0.173, ölçüm %46 (14.0 sn/adım, GPU 14.3 GB)
+[ 1612 sn]     adım 100: açık parça kayıp 0.054, koruma 0.191, ölçüm %98; dolaylı parça kayıp 0.300, koruma 0.254, ölçüm %70 (14.6 sn/adım, GPU 15.4 GB)
+[ 1964 sn]     adım 120: açık parça kayıp 0.006, koruma 0.199, ölçüm %100; dolaylı parça kayıp 0.074, koruma 0.084, ölçüm %80 (17.5 sn/adım, GPU 14.4 GB)
+[ 2302 sn]     adım 140: açık parça kayıp 0.006, koruma 0.136, ölçüm %99; dolaylı parça kayıp 0.046, koruma 0.103, ölçüm %89 (16.8 sn/adım, GPU 14.3 GB)
+[ 2622 sn]     adım 160: açık parça kayıp 0.002, koruma 0.102, ölçüm %100; dolaylı parça kayıp 0.317, koruma 0.103, ölçüm %94 (15.9 sn/adım, GPU 14.4 GB)
+[ 2926 sn]     adım 180: açık parça kayıp 0.005, koruma 0.078, ölçüm %100; dolaylı parça kayıp 0.110, koruma 0.088, ölçüm %96 (15.1 sn/adım, GPU 13.3 GB)
+[ 6807 sn]     adım 200: açık parça kayıp 0.001, koruma 0.062, ölçüm %99; dolaylı parça kayıp 0.066, koruma 0.081, ölçüm %97 (193.9 sn/adım, GPU 13.4 GB)
+[ 7057 sn]     adım 220: açık parça kayıp 0.002, koruma 0.072, ölçüm %100; dolaylı parça kayıp 0.015, koruma 0.066, ölçüm %96 (12.5 sn/adım, GPU 14.3 GB)
+[ 7305 sn]     adım 240: açık parça kayıp 0.000, koruma 0.056, ölçüm %100; dolaylı parça kayıp 0.018, koruma 0.072, ölçüm %93 (12.3 sn/adım, GPU 13.4 GB)
+[ 7554 sn]     adım 260: açık parça kayıp 0.001, koruma 0.052, ölçüm %100; dolaylı parça kayıp 0.039, koruma 0.063, ölçüm %100 (12.4 sn/adım, GPU 15.4 GB)
+[ 7833 sn] Tohum 0, karma yazım: öğretilen %100, soru-cevap %92, renk görevi %99, içinden bölge +26 (şehir öne %75), bağlamda +64 (yeni kişiler +57), şehir->bölge %100, başkent %98, kimlik 'şehir' %2
+[ 8073 sn] Tohum 1, yazımdan önce: içinden bölge -2, bağlamda +71 (yeni kişiler +72), renk görevi %8
+[ 8074 sn] Tohum 1, karma yazım: açık parça 1152 örnek (7200 koruma istemi), dolaylı parça her adımda taze çekim (1200 koruma istemi); eşikler %99 ve %97
+[ 8385 sn]     adım 20: açık parça kayıp 1.549, koruma 0.509, ölçüm %6; dolaylı parça kayıp 1.063, koruma 0.204, ölçüm %22 (15.5 sn/adım, GPU 14.4 GB)
+[ 8663 sn]     adım 40: açık parça kayıp 0.530, koruma 0.464, ölçüm %65; dolaylı parça kayıp 0.750, koruma 0.290, ölçüm %29 (13.8 sn/adım, GPU 14.3 GB)
+[ 8933 sn]     adım 60: açık parça kayıp 0.155, koruma 0.204, ölçüm %96; dolaylı parça kayıp 0.616, koruma 0.151, ölçüm %46 (13.4 sn/adım, GPU 14.3 GB)
+[ 9204 sn]     adım 80: açık parça kayıp 0.011, koruma 0.184, ölçüm %99; dolaylı parça kayıp 0.539, koruma 0.107, ölçüm %63 (13.4 sn/adım, GPU 13.4 GB)
+[ 9484 sn]     adım 100: açık parça kayıp 0.006, koruma 0.178, ölçüm %98; dolaylı parça kayıp 0.340, koruma 0.200, ölçüm %79 (14.0 sn/adım, GPU 14.4 GB)
+[ 9749 sn]     adım 120: açık parça kayıp 0.019, koruma 0.129, ölçüm %98; dolaylı parça kayıp 0.241, koruma 0.059, ölçüm %85 (13.2 sn/adım, GPU 14.3 GB)
+[10004 sn]     adım 140: açık parça kayıp 0.008, koruma 0.137, ölçüm %100; dolaylı parça kayıp 0.315, koruma 0.075, ölçüm %89 (12.7 sn/adım, GPU 13.4 GB)
+[10261 sn]     adım 160: açık parça kayıp 0.002, koruma 0.070, ölçüm %100; dolaylı parça kayıp 0.110, koruma 0.087, ölçüm %96 (12.8 sn/adım, GPU 13.4 GB)
+[10511 sn]     adım 180: açık parça kayıp 0.000, koruma 0.159, ölçüm %100; dolaylı parça kayıp 0.004, koruma 0.061, ölçüm %100 (12.5 sn/adım, GPU 13.4 GB)
+[10788 sn] Tohum 1, karma yazım: öğretilen %100, soru-cevap %100, renk görevi %99, içinden bölge +28 (şehir öne %92), bağlamda +71 (yeni kişiler +71), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+[11034 sn] Tohum 2, yazımdan önce: içinden bölge -4, bağlamda +65 (yeni kişiler +64), renk görevi %8
+[11034 sn] Tohum 2, karma yazım: açık parça 1152 örnek (7200 koruma istemi), dolaylı parça her adımda taze çekim (1200 koruma istemi); eşikler %99 ve %97
+[11283 sn]     adım 20: açık parça kayıp 1.486, koruma 0.347, ölçüm %12; dolaylı parça kayıp 0.975, koruma 0.168, ölçüm %20 (12.4 sn/adım, GPU 13.4 GB)
+[11530 sn]     adım 40: açık parça kayıp 0.755, koruma 0.607, ölçüm %57; dolaylı parça kayıp 0.870, koruma 0.204, ölçüm %25 (12.3 sn/adım, GPU 13.4 GB)
+[11783 sn]     adım 60: açık parça kayıp 0.193, koruma 0.231, ölçüm %88; dolaylı parça kayıp 0.954, koruma 0.206, ölçüm %49 (12.7 sn/adım, GPU 12.4 GB)
+[12040 sn]     adım 80: açık parça kayıp 0.192, koruma 0.198, ölçüm %96; dolaylı parça kayıp 0.413, koruma 0.241, ölçüm %65 (12.8 sn/adım, GPU 13.4 GB)
+[12376 sn]     adım 100: açık parça kayıp 0.020, koruma 0.213, ölçüm %98; dolaylı parça kayıp 0.255, koruma 0.142, ölçüm %90 (16.8 sn/adım, GPU 14.3 GB)
+[13115 sn]     adım 120: açık parça kayıp 0.004, koruma 0.097, ölçüm %100; dolaylı parça kayıp 0.216, koruma 0.249, ölçüm %94 (36.9 sn/adım, GPU 15.3 GB)
+[13371 sn]     adım 140: açık parça kayıp 0.002, koruma 0.061, ölçüm %98; dolaylı parça kayıp 0.007, koruma 0.063, ölçüm %94 (12.7 sn/adım, GPU 14.4 GB)
+[13625 sn]     adım 160: açık parça kayıp 0.023, koruma 0.128, ölçüm %99; dolaylı parça kayıp 0.062, koruma 0.036, ölçüm %99 (12.7 sn/adım, GPU 14.4 GB)
+[13906 sn] Tohum 2, karma yazım: öğretilen %100, soru-cevap %98, renk görevi %97, içinden bölge +37 (şehir öne %86), bağlamda +64 (yeni kişiler +61), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  koşul                       öğretilen  soru-cevap  renk (taze)  içinden bölge (şehir öne)  bağlamda (yeni kişiler)  şehir->bölge  başkent  kimlik
+  yazımdan önce                %  0       %  0        %  9        -1 (%  5)               +68 ( +68)            %100       %100    %  0
+  zengin yazım (Deney 24)      %100       % 97        % 12       +19 (% 88)               +61 ( +61)            % 99       % 97    %  0
+  dolaylı yazım (Deney 24)     %  1       %  5        % 96       +25 (% 14)               +66 ( +63)            % 98       %100    %  3
+  karma yazım                  %100       % 97        % 99       +30 (% 84)               +66 ( +63)            %100       % 99    %  1
+  modelsiz gömme benzerliği: +29 (tohumlar +24/+35/+28)
+  karma yazım, durduğu adım: 260/180/160; eşiğe ilk ulaştığı adım: açık parça 80/80/120; dolaylı parça 260/180/160
+  Deney 24, tek başına durduğu adım: zengin yazım 80/80/100; dolaylı yazım 200/220/180
+  yazımdan önce, tohumlar, içinden bölge: +3/-2/-4; şehir öne: %4/%6/%4
+  zengin yazım, tohumlar, içinden bölge: +14/+18/+27; şehir öne: %83/%93/%89
+  dolaylı yazım, tohumlar, içinden bölge: +28/+28/+20; şehir öne: %9/%19/%12
+  karma yazım, tohumlar, içinden bölge: +26/+28/+37; şehir öne: %75/%92/%86
+  iki tek yazım bağımsız birleşseydi (denemeden sonra eklendi, ölçüt değil): içinden bölge +39 (tohumlar +38/+39/+39); karma yazım +30
+  örnek soru-cevap (karma yazım): ['Calgary', 'Naples', 'Lyon', 'Milan', 'Vienna', 'Istanbul']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: yazımdan önce 24_sonuclar.json ile en büyük fark 0.0 puan (eşik 2)
+  [TUTTU] 1. iki kullanım: öğretilen kalıpta %100 (eşik %95), soru-cevap %97 (eşik %80), renk görevi %99 (eşik %95)
+  [TUTMADI] 2. içinden bölge +30; eşik +39 (bağlamdakinin yarısı +34, gömme tabanı + 10 = +39)
+  [TUTMADI] 3. tek yazımlardan iyi: karma +30; zengin yazım +19, dolaylı yazım +25 (eşik her birinin 8 puan üstü)
+  [TUTTU] 4. eski bilgi: başkent %99 (eşik %90), şehir->bölge %100 (eşik %90)
+  [TUTTU] 5. kimlik: şehir seçimi %1 (eşik %10)
+[13907 sn] Bitti. 25_sonuclar.json, 25_karma_yazim.png
