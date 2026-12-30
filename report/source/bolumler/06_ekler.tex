@@ -1,0 +1,79 @@
+\section{Ölçüm ayrıntıları}\label{ek:olcum}
+
+\paragraph{Ülke içi şans} Bölge sorusu ülkeyi veriyor. Yalnızca ülkeyi bilen bir model doğru bölgeyi ancak şans eseri tutturabilir. Kişi $i$'nin cevabı $r_i$ olsun, aynı ülkedeki öteki kişiler $\mathcal{K}_i$. Şans:
+\[
+  \text{şans} = \frac{1}{n}\sum_i \frac{1}{|\mathcal{K}_i|}\sum_{j\in\mathcal{K}_i} \mathbf{1}[r_i = \text{bölge}_j].
+\]
+Yani her cevabın aynı ülkedeki başka kişilerin bölgesine uyma oranı. Cevaplar yalnızca ülkeye bağlı olsaydı doğruluk bu orana eşit çıkardı. Raporda ``fazla'', doğruluk eksi bu şans (puan). Deney 11'de ayrıca ülke içinde cevapların karıştırıldığı bir permütasyon testi yapıldı.
+
+\paragraph{Zorunlu seçim} Serbest üretimde model bölge yerine şehri söyleyebiliyor; bu, bölge bilgisini gizleyebilir. Zorunlu seçimde kişinin ülkesindeki her bölge adı $b$ için, sorunun ardından $b$'nin bütün token'larının toplam log-olasılığı hesaplanıyor. Seçim
+\[
+\hat b = \arg\max_{b \in \mathcal{B}(\text{ülke})} \log p(b \mid \text{soru})
+\]
+oluyor; şehir aday değil. İki soru kalıbının ortalaması alınıyor. ``Şehir kazanıyor'' oranı, şehrin log-olasılığının en iyi bölgeninkini geçtiği kişilerin oranı. Bir modelsiz taban çizgisi de var: şehrin çıktı gömmesine en yakın bölge, +30 puan veriyor (Deney 14 teşhisi). Zorunlu seçimdeki başarının bir kısmı bu sığ benzerlikle açıklanabiliyor.
+
+\paragraph{Köprü okuması (Deney 18)} Logit lens bu modelde ara katmanlarda kör (Deney 11). Bu yüzden modelin kendi temsillerinden şehir yönleri çıkardık:
+\begin{itemize}
+  \item Her ülke için 8 aday şehir ve 16 yoklama ismi $z$.
+  \item Her $(z, c)$ çifti için ``Notes:\textbackslash n \{z\} lives in \{c\}.\textbackslash n'' bağlamı ve soru okunuyor; $L$. katmanda sorunun son token'ının temsili $h_{z,c}^{(L)}$.
+  \item Şehir yönü:
+  \[
+  u_c^{(L)} = \frac{1}{|Z|}\sum_z \Big(h_{z,c}^{(L)} - \frac{1}{|C|}\sum_{c'} h_{z,c'}^{(L)}\Big).
+  \]
+  İsim başına adaylar üstünden ortalama çıkarıldığı için ismin kendisi yönlerde yok.
+  \item Yoklama isimlerinin iki yarısından çıkan yönler birbirine çok yakın: kosinüs 0,96-1,00.
+\end{itemize}
+
+Test edilen bir temsil $h$'nin $c$ şehrindeki puanı $s_c = \langle h, u_c^{(L)}\rangle$. Hedef şehir $t$, bağlamdaki çeldirici şehirler $D$, bağlamda olmayan karşılaştırma şehirleri $O$ olsun. $O$'ya hedefin ve çeldiricilerin bölgesindeki şehirler katılmıyor. Ölçüler:
+\[
+\text{hedef payı} = \frac{s_t - \bar s_O}{g^{(L)}}, \qquad
+\text{çeldirici çekimi} = \frac{\bar s_D - \bar s_O}{g^{(L)}}.
+\]
+Burada $g^{(L)}$, tek olgulu koşulda ortalama hedef payı. \emph{Seçici çekim}, aynı kişide birlikte koşulunun çekimi eksi çeldiricilerin maskelendiği koşulun çekimi.
+
+\emph{Karışım payları} ise maskeli koşuldaki hedef payına oranla verildi:
+\begin{itemize}
+  \item hedefin payı = birlikteki hedef payı / maskeli hedef payı;
+  \item çeldiricilerin toplam payı = çeldirici puan farklarının toplamı / maskeli hedef payı.
+\end{itemize}
+Doğrusal bir karışımda ikisinin toplamı 1 olur.
+
+\paragraph{Dikkat maskesi (Deney 18)} Bağlamdaki olgular birlikte kodlanıyor ve KV temsilleri saklanıyor; soru bunların üstünde çalışıyor. Maskeli koşullarda, seçilen katmanlarda sorunun token'larının çeldirici olguların konumlarına baktığı dikkat ağırlıkları sıfırlanıyor. Bunun için dikkat fonksiyonuna bir maske ekleniyor; konumlar değişmiyor. Bu maskeyle çeldiricileri önbellekten silmenin aynı sonucu verdiği her tohumda üç kişide doğrulandı: log-olasılık farkı en fazla $2\cdot 10^{-5}$, cevaplar aynı.
+
+\section{Kod, kayıtlar ve çıktılar}
+Bütün deneyler \nolinkurl{arge/deneyler/} altında ve şu komutla yeniden çalıştırılabiliyor:
+\begin{center}\texttt{uv run --python 3.13 deneyler/<dosya>.py}\end{center}
+\texttt{--deneme} seçeneği küçük bir deneme koşusu yapıyor. Çıktılar \nolinkurl{arge/deneyler/cikti/} altında: \texttt{NN\_kayit.txt} günlük, \texttt{NN\_sonuclar.json} sonuçlar, \texttt{.png} grafik.
+
+\begin{longtable}{lp{0.42\linewidth}p{0.36\linewidth}}\toprule
+Deney & Kod & Not\\\midrule\endhead
+01-02 & \texttt{01\_paylasim\_unutma.py}, \texttt{02\_zor\_dunya.py} & oyuncak dünyalar\\
+03-07 & \texttt{03\_yeni\_bilgi\_birlestirme.py} \dots\ \texttt{07b\_pahali\_ezber\_uyku.py} & küçük transformer, seyrek bellek, uyku\\
+08 & \texttt{08\_gercek\_model.py}, \texttt{08\_teshis.py} & Qwen2.5-0.5B, tek tohum\\
+09-10 & \texttt{09\_ozneye\_yaz.py}, \texttt{10\_uc\_tohum.py} & isme yazım\\
+11 & \texttt{11\_bolge.py}, \texttt{11\_teshis.py} & bölge testi\\
+12 & \texttt{12\_yama.py}, \texttt{12\_teshis.py} & aktivasyon yaması\\
+13-14 & \texttt{13\_cift\_yazim.py}, \texttt{14\_iki\_yer.py}, \texttt{14\_teshis.py} & temsil yazımı, zorunlu seçim, kimlik\\
+15 & \texttt{15\_baglam\_yamasi.py} & bağlam yaması\\
+16 & \texttt{16\_dikkat\_bellegi.py}, \texttt{16\_teshis.py} & KV belleği, sıra işareti\\
+17 & \texttt{17\_baglama\_kodu.py} & yazma anında sıra kodu\\
+18 & \texttt{18\_kopru\_karisimi.py} (\texttt{--yeniden}, \texttt{--teshis}) & köprü okuması, dikkat maskesi\\
+19 & \texttt{19\_keskin\_okuma.py} (\texttt{--teshis}) & keskinleştirme, olgu seçimi, baş teşhisi\\
+20 & \texttt{20\_yeniden\_okuma.py} (\texttt{--yeniden}) & 16. katmanın dikkatiyle seçim, tek geçiş ve yeniden okuma\\
+21 & \texttt{21\_cok\_olgu.py} (\texttt{--yeniden}) & 50 olguya kadar kapı, tekrar testi\\
+22 & \texttt{22\_buyuk\_model.py} (\texttt{--teshis}, \texttt{--yeniden}) & Qwen3-4B-Base: teşhis ve ana koşu\\
+23 & \texttt{23\_agirlik\_4b.py} (\texttt{--deneme}, \texttt{--grafik}) & Qwen3-4B-Base: LoRA ile ağırlığa yazım ve ölçümler\\
+24 & \texttt{24\_yazim\_bicimi.py} (\texttt{--deneme}, \texttt{--grafik}), \texttt{24\_teshis.py}, \texttt{24\_lora\_hizi.py} & Qwen3-4B-Base: dolaylı ve yavaş yazım; bağlamda renk görevi; LoRA hızının küçük hesabı\\
+25 & \texttt{25\_karma\_yazim.py} (\texttt{--deneme}, \texttt{--grafik}) & Qwen3-4B-Base: açık ve dolaylı yazım aynı LoRA'da birlikte; Deney 24'ün tek yazımlarıyla karşılaştırma\\
+26 & \texttt{26\_aktarim\_testi.py} (\texttt{--deneme}, \texttt{--korumasiz}, \texttt{--grafik}), \texttt{26\_teshis.py} & Qwen3-4B-Base: renk görevi kişilerin yarısına öğretiliyor, öbür yarıya aktarım; koruma terimsiz koşul; kişi düzeyi teşhis\\
+27 & \texttt{27\_cesitlemeli\_aktarim.py} (\texttt{--deneme}, \texttt{--grafik}) & Qwen3-4B-Base: Deney 26'nın korumalı koşulu, açık yazım her adımda şablonlardan yeni çeşitli cümlelerle; ana ölçü B'ye özgü aktarım\\
+28 & \texttt{28\_doz.py} (\texttt{--deneme}, \texttt{--grafik}) & Qwen3-4B-Base: açık yazım 4'e 1 dozla (karma adım başına üç ek açık adım, ayrı Adam), dar ve çeşitli yazım; Deney 26-27'yle 2 $\times$ 2\\
+29 & \texttt{29\_sira.py} (\texttt{--deneme}, \texttt{--grafik}) & Qwen3-4B-Base: önce yalnızca açık yazım eşiğe kadar (ayrı Adam), sonra Deney 26-27'nin karma eğitimi; dar ve çeşitli yazım; Deney 26-28'le 2 $\times$ 3\\\bottomrule
+\end{longtable}
+
+\section{Ek grafikler}
+
+\sekil{07_pahali_ezber}{0.92}{Deney 07 pilotu (tek tohum). $K=1$ ve $K=8$ dünyalarında paylaşılan bellek ve iç konuşma mimarileri.}
+\sekil{09_ozneye_yaz}{0.92}{Deney 09 (tek tohum). Belleğin her token'a, isim token'larına ya da ismin son token'ına yazılması; gerçekçi ve kâhin değerlendirme.}
+\sekil{13_cift_yazim}{0.92}{Deney 13 (3 tohum). Kelime kaybı ve temsil kaybıyla yazılan bellekler.}
+\sekil{14_iki_yer}{0.92}{Deney 14 (3 tohum). Bağlantı belleği (B) ve farklı yerlerdeki çıktı bellekleri (Ç).}

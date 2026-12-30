@@ -1,0 +1,84 @@
+\section{Deney 23: Ağırlık 4B'de}\label{sec:deney23}
+
+\neden Deney 22'de bağlamdaki birleştirme sorununun büyük ölçüde ölçekle kapandığını gördük. Ölçekle kapanmayan bir eksiklik için kalan aday ilk adayımızdı: öğrenilen bilginin kullanılabilir bir ilişki olarak ağırlığa geçmemesi. 0.5B'de ağırlığa yazılan olgu ya bir refleks oldu ya bir yerine koyma (Deney 11-14). Refleksin içinden bölge zorunlu seçimi +30-32'ydi; bu, modelsiz gömme benzerliği kadar. Bu deney aynı soruyu büyük modelde sordu: Qwen3-4B-Base'e ağırlık yoluyla öğretilen yeni bir olgu, modelin eski bilgisiyle içinden birleşiyor mu?
+
+\nasil \paragraph{Yazım} Temel model (Qwen3-4B-Base, bf16) donuk tutuldu. Bütün katmanlarda q, k, v, o, gate, up ve down izdüşümlerinin yanına düşük ranklı eklentiler (LoRA \citep{hu2022lora}; rank 16, toplam 33 milyon parametre) kondu ve yalnızca bunlar öğretildi. Kişiler Deney 14'ünkiler (tohum başına 150). Kayıp yalnızca cevapta (`` Calgary.''). İki yazım denendi:
+\begin{itemize}
+  \item \textbf{dar yazım}: 0.5B'deki gibi 2 kalıp (``X lives in'', ``X's home city is'') $\times$ 4 nötr önek; kişi başına 8 örnek.
+  \item \textbf{zengin yazım}: 6 kalıp (dar yazımınkiler ve ``X resides in'', ``X has a home in'', ``The city where X lives is'', ``Q: Where does X live? A:'') $\times$ 4 önek; kişi başına 24 örnek. Bu koşul, birleştirmeye en iyi şansı vermek için. Bölge hiçbir eğitim örneğinde yok.
+\end{itemize}
+Eğitim, öğretilen örneklerde ilk token doğruluğu \%99'a ulaşınca duruyor (20 adımda bir ölçülüyor). Her yazım, yazımdan önceki modelden başlıyor. Denemeden sonra bir \emph{koruma terimi} eklendi (aşağıda). Her adımda öğretilmeyen 16 isim alınıyor; aynı kalıp ve öneklerde, cevabın geleceği yerdeki dağılımın yazımdan önceki modelinkinden KL uzaklığı kayba ekleniyor. Bu, bilgi düzenlemedeki yerellik şartı: yazım yalnızca öğretilen isimleri değiştirsin. Koruma isimleri tohum başına 300; öğretilenlerle aynı ad ve soyadı havuzundan. Başkentler, şehir $\to$ bölge ve bağlamdaki olgular bu terimde yok; bu yüzden eski bilgi ölçümü bağımsız kalıyor.
+
+\paragraph{Ölçümler} Her koşulda, ``yazımdan önce'' dahil:
+\begin{itemize}
+  \item hatırlama: öğretilen kalıpta ve iki örnekli soru-cevapta;
+  \item içinden bölge: Deney 14-22'deki iki kalıpla zorunlu seçim; ayrıca şehrin en iyi bölgeyi geçme oranı, yani cevabın şehre kayması;
+  \item bağlamda bölge: aynı modelde olgu ``Notes:'' bağlamında verilince; öğretilen kişilerle ve teşhis için öğretilmeyen 48 kişiyle (öğretilenlerin şehirlerinde; koruma isimlerinden ayrı);
+  \item ikinci adımın bilgisi: şehir soruda verilince şehir $\to$ bölge;
+  \item eski bilgi: yazımdan önce bilinen başkentlerin korunması;
+  \item kimlik: ``Is X a person or a city?'' sorusunda ``a city'' seçimi (Deney 14);
+  \item modelsiz gömme benzerliği: yüzeysel benzerliğin tabanı.
+\end{itemize}
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yazım çalışıyor}: iki yazımda da öğretilen kalıpta şehir en az \%95; zengin yazımda soru-cevap en az \%80.
+  \item[1.] \emph{Ağırlıktaki olgu birleşmiyor} (ana ölçüt): zengin yazımda içinden bölge seçim fazlası, yazımdan önceki modelde olgu bağlamdayken elde edilenin en fazla yarısı.
+  \item[2.] \emph{Birleştirme ve ikinci adımın bilgisi sağlam}: zengin yazımdan sonra bağlamda bölge fazlası ve şehir $\to$ bölge doğruluğu, yazımdan öncekilerin en az \%90'ı.
+  \item[3.] \emph{Yazım yerine koyma değil}: zengin yazımdan sonra kimlik yoklamasında şehir seçimi en fazla \%10.
+\end{enumerate}
+
+\paragraph{Denemede çıkan sorun ve tasarım değişikliği} İlk deneme (tohum 0, 24 kişi) koruma terimi olmadan yapıldı ve yazım modeli ele geçirdi. Eğitim ilk durdurma ölçümünde (100. adım) kayıpta 0,000'a inmişti. Yazımdan sonra bilinen başkentlerin yalnızca \%5'i (dar) ve \%17'si (zengin) korundu. Bağlamda bölge fazlası +83'ten +49 ve +40'a indi; ölçüt 2 tutmadı. Bu, 0.5B'de tam ince ayarda gördüğümüz ele geçirmenin aynısı (Deney 08-10). İçinden bölge +42 ve +35 çıktı; ama hasarlı bir modelde bu sayı yorumlanamaz. Bu yüzden koruma terimini ekledik, durdurma ölçümünü sıklaştırdık ve bağlamda bölgeyi öğretilmeyen kişilerle de ölçmeye başladık (teşhis). Ölçütler değişmedi.
+
+Koruma terimiyle bellek 24 GB'lık makinede takasa taştı (adım 24 sn). İki geri yayılımı ayırıp gradyan checkpointing açınca adım 3,5 sn'ye indi; kayıplar birebir aynı kaldı. İlk denemede zengin yazımın 10 kat yavaş koşması da büyük olasılıkla bundandı.
+
+Yeni tasarımla ikinci deneme: koruma terimi ele geçirmeyi önledi. Başkentler \%98, şehir $\to$ bölge \%98, bağlamda bölge +77 ve +73. İçinden bölge dar yazımda +18, zengin yazımda +24 çıktı. Ölçüt 2 sınırda tutmadı (+73, eşik +75); öbürleri tuttu.
+
+\bulgu Üç tohum, tohum başına 150 kişi; bağlam teşhisi için tohum başına 48 öğretilmeyen kişi (Tablo~\ref{tab:d23}, Şekil~\ref{fig:d23}). Eğitim dar yazımda 160-240, zengin yazımda 180-300 adımda durdu.
+
+\begin{table}[H]\centering\small
+\caption{Deney 23, üç tohumun ortalaması. Soru-cevap, ``şehir öne'', şehir $\to$ bölge ve başkent yüzde; bölge sütunları ülke içi şansın üstündeki puan. ``Şehir öne'': içinden bölge sorusunda şehrin en olası bölgeyi geçme oranı. Başkent: yazımdan önce bilinen 42 başkentten korunanlar. Modelsiz gömme benzerliği +28.}\label{tab:d23}
+\begin{tabular}{lccccccc}\toprule
+ & soru- & içinden & şehir & \multicolumn{2}{c}{bağlamda bölge} & şehir & başkent\\\cmidrule(lr){5-6}
+ & cevap & bölge & öne & öğretilen & öğretilmeyen & $\to$ bölge & \\\midrule
+yazımdan önce & 0 & $-1$ & 6 & +70 & +68 & 100 & 100\\
+dar yazım & 86 & +12 & 78 & +60 & +56 & 99 & 98\\
+zengin yazım & 99 & +18 & 94 & +54 & +54 & 99 & 94\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Yazım tuttu, eski bilgi korundu} Öğretilen kalıpta hatırlama iki yazımda da \%99. Soru-cevap dar yazımda \%86, zengin yazımda \%99. Yazımdan önce bilinen başkentlerin \%98'i ve \%94'ü, şehir $\to$ bölge doğruluğunun \%99'u korundu. Kimlik yoklamasında şehir seçimi \%0. Yani yazım bir yerine koyma değil ve modeli ele geçirmedi.
+
+\paragraph{Ağırlıktaki olgu birleşmiyor} İçinden bölge dar yazımda +12, zengin yazımda +18 (tohumlarda +17, +16, +19). Bu, yüzeysel benzerlik tabanının (+28) altında; her tohum kendi tabanının altında kaldı. Aynı model aynı olguyu bağlamda görünce +70 alıyordu; zengin yazımdaki değer bunun dörtte biri. Bölge sorusunda şehir en olası bölgeyi dar yazımda \%78, zengin yazımda \%94 geçiyor: model bölge sorusuna şehri söylüyor. Bu, 0.5B'deki refleksin aynısı. Yazımı zenginleştirmek soru-cevabı \%86'dan \%99'a çıkardı, ama içinden bölgeyi yalnızca +12'den +18'e taşıdı.
+
+\paragraph{Yazım bağlamdaki birleştirmeyi de zayıflatıyor} Yazımdan sonra, olgu bağlamda verilince bölge fazlası +70'ten +60'a (dar) ve +54'e (zengin) indi. Öğretilmeyen kişilerde de aynı: +68'den +56 ve +54'e. Yani düşüş, öğretilen isimlerde refleksin araya girmesinden değil, yazımın genel bir etkisinden geliyor. Bağlamda şehri söyleme her koşulda \%100; zarar okumada değil, birleştirmede. Ölçüt 2 bu yüzden tutmadı. Yine de ağırlıktaki olgu (+18), aynı yazımdan sonraki bağlam değerinin (+54) üçte biri.
+
+\paragraph{Koruma terimi olmadan} İlk denemede (koruma yok, tek tohum, 24 kişi) içinden bölge +42 ve +35 çıkmıştı; korumalı yazımın iki katı. Ama o model ele geçirilmişti: başkentlerin yalnızca \%5-17'si korunuyordu. Bu sayı ilişkiden değil, modelin geniş çapta değişmesinden gelebilir. Ana sonuçlara katılmadı.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yazım çalışıyor): öğretilen kalıpta \%99 ve \%99; zengin yazımda soru-cevap \%99.
+  \item[\checkmark] \textbf{1} (ağırlıktaki olgu birleşmiyor): zengin yazımda +18; eşik +35 (bağlamdaki +70'in yarısı).
+  \item[$\times$] \textbf{2} (birleştirme ve ikinci adımın bilgisi sağlam): bağlamda +54 (eşik +63). Şehir $\to$ bölge \%99 ile tuttu.
+  \item[\checkmark] \textbf{3} (yerine koyma değil): kimlik yoklamasında şehir \%0.
+\end{itemize}
+
+\sekil{23_agirlik_4b}{0.98}{Deney 23 (Qwen3-4B-Base, LoRA ile yazım, 3 tohum $\times$ 150 kişi). A: hatırlama. B: içinden bölge (olgu ağırlıkta) ve bağlamda bölge (öğretilen ve öğretilmeyen kişiler); kesikli çizgi modelsiz gömme benzerliği. C: eski bilgi, kimlik ve bölge sorusunda şehrin öne geçmesi. D: iki ölçekte ağırlıktaki ve bağlamdaki olgu; 0.5B değerleri Deney 13-14 ve 21'den; kesikli çizgiler her ölçeğin gömme benzerliği tabanı.\label{fig:d23}}
+
+\paragraph{Yorum}
+\begin{itemize}
+  \item Büyük modelde de ağırlığa yazılan olgu bir refleks: hatırlanıyor, ama ikinci adıma köprü olmuyor. İçinden bölge yüzeysel benzerlik tabanının altında.
+  \item Aynı model olguyu bağlamda görünce +70 birleştiriyor. Bağlam ile ağırlık arasındaki fark ölçekle büyüdü: 0.5B'de bağlamda +47, ağırlıkta +32; 4B'de +70 ve +18. İki ölçekte yazım yöntemleri farklı (0.5B'de seyrek bellek, 4B'de LoRA).
+  \item Yazım eski bilgiyi korusa da bağlamdaki birleştirmeyi \%15-23 zayıflatıyor. Ağırlığa yazmak, bağlamdaki kullanımı da etkiliyor.
+\end{itemize}
+Saklama tarafındaki adayımız bu kurulumda ölçek sınavını geçti: ölçekle kapanmadı, tersine bağlamla arası açıldı. Bir uyarı: tek bir yazım biçimi denendi (LoRA, rank 16, öğrenme hızı 2e-4, koruma terimiyle). Aşağıdaki en yakın çalışma, düşük öğrenme hızıyla tam ince ayarda birleştirme buluyor. Olumsuz sonucumuz ölçekten değil, yazım biçiminden geliyor olabilir.
+
+\baskalari \paragraph{Bize en yakın çalışma} Feng ve arkadaşları \citep{feng2025extractive} OLMo-7B'ye uydurma kişilerin şehirlerini (``John Doe lives in'' $\to$ ``Tokyo'') tam ince ayarla öğretti ve ikinci adımı ön eğitim bilgisine bıraktı (``People in the city John Doe is from speak'' $\to$ ``Japanese''). Doğru cevabın seçenekler arasındaki ortalama sırası (0'dan sayılıyor) ince ayarsız 9,25'ti; ince ayarla 0,00 oldu. İlk 24 katmanı dondurarak ince ayar yapınca olgu yine öğreniliyor (0,00), ama çıkarım bozuluyor (6,50). Llama-3-8B, Gemma-2-9B ve Qwen-2-7B'de etkiler aynı yönde ama daha zayıf ve hiperparametrelere duyarlı. OLMo'da öğrenme hızı 1e-5 olunca çıkarım 3e-6'dakinden belirgin kötü. Bizim kurulumla iki fark var. Onların ikinci adımı (konuşulan dil) ülkeden çıkarılabiliyor; bizim bölge ölçümümüz ülke içi şansı çıkarıyor. Onlar düşük öğrenme hızıyla tam ince ayar yaptı; biz LoRA ile ve 2e-4'le yazdık. Yani bizim olumsuz sonucumuz yazım biçimine bağlı olabilir.
+
+\paragraph{Eş zamanlı geçme ilişki değil} Zhang, Li ve Wu \citep{zhang2024cooccurrence} düz olgu cümleleriyle ince ayarın büyük ölçüde bir eş zamanlı geçme (co-occurrence) istatistiği öğrettiğini buldu; bu, akıl yürütmeye genellemiyor. LLaMA-3-8B'de sentetik olgularla soru-cevap 100 iken iki adımlı sorularda doğruluk 38,8. Olguyu dolaylı kullanan metinlerle eğitince 92,5. Modelin üst üçte ikisini önceden eğitilmiş değerlerine döndürüp yeniden eğitmek (``etkin unutma'') 38,8'i 51,2'ye çıkarıyor. Soru-cevap orta katmanlardaki değişikliğe, iki adımlı ve dolaylı sorular alt üçte birdekine dayanıyor. Onların iki adımı iki yeni olguyu zincirliyor; bizimki bir yeni olguyu ön eğitim bilgisiyle. Bizim ``refleks'' dediğimiz şey onların ``eş zamanlı geçme''sine çok benziyor.
+
+\paragraph{LoRA da unutuyor} Biderman ve arkadaşları \citep{biderman2024lora} Llama-2-7B'de LoRA'nın tam ince ayardan daha az öğrendiğini ve daha az unuttuğunu gösterdi. Ama unutma eğitim uzadıkça artıyor: kod talimat ayarında, rank 64'te kaynak becerilerin ortalaması 1. epokta 0,652, 16. epokta 0,510. İlk denememizdeki ele geçirme bununla uyumlu.
+
+\paragraph{Yerellik terimi} ROME \citep{meng2022rome} yeni değeri hesaplarken ``\{özne\} is a'' istemlerinde düzenlenmemiş modelle KL uzaklığını küçültüyor; amaç öznenin özünün kaymaması. Bizim koruma terimimiz aynı araç, ama aynı öznenin başka istemine değil, öğretilmeyen isimlerin aynı istemlerine uygulanıyor.
+
+\paragraph{Bağlam dışı akıl yürütme} Treutlein ve arkadaşları \citep{treutlein2024dots} GPT-3.5 ve GPT-4'ü OpenAI'nin ince ayar arayüzüyle, yalnızca bilinmeyen bir şehrin bilinen şehirlere uzaklıklarıyla eğitti. Model şehri ortalama \%56 doğru adlandırıyor. Şehrin yemeğini soran iki adımlı bir testte, komşu ülkelerin yemeklerine karşı doğru yemeğe ortalama \%57 olasılık veriyor. GPT-4 her ölçümde GPT-3.5'ten iyi; yazarlara göre etki, özellikle karmaşık yapıları öğrenen küçük modellerde güvenilmez. Yani ince ayardan gelen bilginin içinden kullanımı ölçekle güçlenebilir; 4B bu eğrinin alt ucunda olabilir.

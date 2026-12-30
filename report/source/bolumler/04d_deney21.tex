@@ -1,0 +1,119 @@
+\section{Deney 21: Çok olgu}\label{sec:deney21}
+
+\neden Deney 16-17'de birlikte okunan olgu sayısı arttıkça birleştirme hızla söndü: 1, 5, 10, 25 ve 50 olguda +47, +16, +11, +6, +5. Bunu bir kapasite sınırı olarak yorumlamıştık. Deney 18-20 ise 5 olguda kaybın köprünün karışmasından geldiğini ve doğru olguyu seçen bir kapının birleştirmeyi geri getirdiğini gösterdi. Bu deney iki soruyu sınadı:
+\begin{itemize}
+  \item 10-50 olguda da birleştirme kapıyla geri geliyor mu? Geliyorsa sınır bellekte değil, okumada.
+  \item Modelin 16. katmandaki seçimi çok olguda da isabetli kalıyor mu?
+\end{itemize}
+
+\nasil İlk tasarım Deney 17'nin gruplarını birebir kullanıyordu: aynı kişiler, aynı rastgele sayı üreteci ve çekim sırası. Her grubun olguları birlikte kodlanıyor, grubun her üyesi bir kez hedef oluyordu. Koşullar:
+\begin{itemize}
+  \item \textbf{birlikte}: müdahale yok.
+  \item \textbf{tek geçiş}: modelin kendi seçimi (16. katman); seçilmeyen olgular 16-23. katmanlarda gizli.
+  \item \textbf{yeniden okuma}: aynı seçim; seçilmeyen olgular 12-23. katmanlarda gizli.
+  \item \textbf{kâhin}: hedef dışındaki olgular 12-23. katmanlarda gizli.
+  \item \textbf{kâhin, her katmanda}: hedef dışındaki olgular 0-23. katmanlarda gizli. Hedef olgu yine çok olgu arasında, yerinde kodlanmış. Bu koşul, çok olgunun erken katmanlarda okunmasının etkisini ayırmak için.
+\end{itemize}
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: birlikte, $N$ = 5, 10, 25, 50'de Deney 17'yi 2 puan içinde tutturuyor.
+  \item[1.] \emph{Kapıyla kapasite sınırı kalkıyor}: kâhinin seçim fazlası $N$ = 10, 25 ve 50'nin her birinde tek olgununkinin en az \%75'i; $N=50$'de kâhinle soru-cevap en az \%90.
+  \item[2.] \emph{Modelin kendi seçimi çok olguda da yetiyor}: yeniden okuma $N$ = 10, 25 ve 50'nin her birinde birlikte okumanın en az 15 puan üstünde.
+  \item[3.] \emph{İç karar sesli hatırlamadan kötü değil}: $N=50$'de 16. katman seçiminin doğruluğu, birlikte okumadaki soru-cevabın en fazla 5 puan altında.
+\end{enumerate}
+
+\paragraph{Denemede çıkan sorun ve tasarım değişikliği} Deneme koşusu (tohum 0, her $N$ için ilk 50 hedef) beklenmedik bir şey gösterdi: kâhin kapısı hatırlamayı düşürüyordu (5 olguda \%96'dan \%74'e). Başarısız olan hedeflerin şehri, gruptaki daha önceki bir olguda da geçiyordu. Deney 17'nin grupları ülkeye göre kurulu ve aynı şehirden birçok kişi var; bu hedeflerin oranı 5, 10, 25 ve 50 olguda \%34, \%54, \%64, \%74'tü. Bu hedeflerde kâhinle soru-cevap 5 olguda \%24, 10 olguda \%22'ye indi; birlikte okumada \%94 ve \%81'di. Cevap çoğu zaman istemdeki örneğin şehriydi (``Rome''), yani model hedefin olgusunda şehri bulamıyordu. Şehri bağlamda ilk kez kendi olgusunda geçen hedeflerde ise kâhinle soru-cevap her $N$'de \%100'dü.
+
+Yani birlikte kodlanan bir bağlamda, tekrar eden bir şehrin sonraki anılışı öncekine dayanıyor. Önceki olguyu gizleyen kapı sonrakini de bozuyor. Bu yüzden Deney 17'nin bağlamlarında ``kâhin'' gerçek bir kâhin değildi. Tam koşudan önce şunlar değişti; hepsi betiğin başında da yazılı:
+\begin{itemize}
+  \item \textbf{Bağlamlar.} Ana test, hedefin şehrinin bağlamda tek olduğu bağlamlarda yapıldı: Deney 18'in bağlamları 10, 25 ve 50 olguya uzatıldı. İlk 4 çeldirici Deney 18'inkiler; bu yüzden 1 ve 5 olgulu bağlamlar Deney 18-20 ile birebir aynı. Ek çeldiriciler ayrı bir üreteçle ve aynı kuralla seçildi: hedefle aynı ülkede, başka bölgede bir şehir. Çeldiricilerin şehirleri kendi aralarında tekrar ediyor. Çeldiricilerin hiçbiri hedefle ad ya da soyad paylaşmıyor. 40 ad ve 40 soyad 49 çeldiriciye yetmediği için çeldiriciler birbirleriyle paylaşabiliyor.
+  \item \textbf{Ölçüt 0 yeniden yazıldı}: 1 olguda birlikte, 5 olguda birlikte ve kâhin Deney 20'yi 1 puan içinde tutturuyor. Ölçüt 1-3 aynı kaldı.
+  \item \textbf{Tekrar testi eklendi.} Her kişi için iki olgulu üç bağlam kuruldu; öteki kişi Deney 18'deki ilk çeldiricinin ismiyle:
+  \begin{itemize}
+    \item önce aynı şehirde yaşayan öteki kişi, sonra hedef;
+    \item önce başka bölgede yaşayan öteki kişi, sonra hedef;
+    \item önce hedef, sonra aynı şehirde yaşayan öteki kişi.
+  \end{itemize}
+  Koşullar: birlikte; öteki olgu 12-23. katmanlarda gizli; öteki olgu her katmanda gizli. Ölçüt 4 denemeden sonra yazıldı ve ayrıca işaretlendi: öteki olgu 12-23. katmanlarda gizliyken soru-cevap, ``önce aynı şehir'' düzeninde öbür iki düzenin her birinden en az 30 puan düşük.
+\end{itemize}
+Yeni tasarımla ikinci bir deneme (24 kişi) yapıldı ve hiçbir şey değişmedi. Bu denemede ölçüt 1 sınırda tutmadı (kâhin 25 olguda +36, eşik +37); öbür ölçütler tuttu.
+
+\bulgu Üç tohum, tohum başına 150 kişi (Tablo~\ref{tab:d21}, Şekil~\ref{fig:d21}).
+
+\begin{table}[H]\centering\small
+\caption{Deney 21: içinden bölge (zorunlu seçim, ülke içi şansın üstünde puan) ve parantez içinde soru-cevapta şehir (\%). Deney 18'in bağlamları 50 olguya uzatılmış; hedefin şehri bağlamda tek. Üç tohumun ortalaması.}\label{tab:d21}
+\begin{tabular}{lccccc}\toprule
+koşul & $N=1$ & $N=5$ & $N=10$ & $N=25$ & $N=50$\\\midrule
+birlikte & +47 (100) & +16 (97) & +10 (89) & +5 (80) & +3 (75)\\
+tek geçiş (16-23) & & +33 (96) & +29 (92) & +28 (90) & +24 (91)\\
+yeniden okuma (12-23) & & +40 (97) & +36 (94) & +33 (90) & +31 (92)\\
+kâhin (12-23) & & +40 (98) & +38 (96) & +35 (93) & +32 (94)\\
+kâhin, her katmanda & & +35 (99) & +33 (97) & +32 (95) & +29 (95)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Yeniden üretim} 1 ve 5 olgulu bağlamlar Deney 20'yi ondalığına kadar tutturdu (+47,2; +16,3; kâhin +40,2).
+
+\paragraph{Birlikte okuma çöküyor, kapı çoğunu geri getiriyor} Birlikte okumada birleştirme 50 olguda +3'e, soru-cevap \%75'e iniyor. Kâhin kapısıyla birleştirme 10, 25 ve 50 olguda +38, +35 ve +32; soru-cevap \%93-96. Yani 50 olguda kapı, tek olguya göre kaybın üçte ikisini geri getiriyor. Ama tamamını değil: kâhin 5 olguda +40'tan 50 olguda +32'ye iniyor. Tek olgunun yüzdesi olarak bu 10, 25 ve 50 olguda \%80, \%74 ve \%68. Ön kayıtlı ölçüt 1 (en az \%75) 10 olguda tuttu, 25'te sınırda kaldı, 50'de tutmadı.
+
+\paragraph{Modelin kendi seçimi ölçekleniyor} 16. katmanın dikkati 50 olguda da doğru olguyu seçiyor: şehir sorusunda \%97, bölge sorusunun iki kalıbında \%91 ve \%97. Öteki katmanlar en fazla \%82'de kalıyor. Yeniden okuma her $N$'de kâhinin en fazla 2 puan altında; 50 olguda +31, birlikte okumanın on katı. Aynı bağlamlarda modelin sesli cevabı ise \%75 doğru. İç karar sesli hatırlamadan çok daha sağlam.
+
+\paragraph{Tek geçiş her $N$'de geride} Kararı yalnızca 16. katmandan itibaren uygulamak her olgu sayısında yeniden okumanın 5-8 puan altında kalıyor (5, 10, 25, 50 olguda 7,6; 6,4; 5,1; 6,7). Karar katmanından önceki katmanların payı olgu sayısıyla küçülmüyor.
+
+\paragraph{Kalan düşüş} Kâhinin 5 olgudan 50 olguya 8 puan kaybetmesini kapı açıklamıyor. İki gözlem:
+\begin{itemize}
+  \item Olguları bütün katmanlarda gizlemek bunu düzeltmiyor (+29). Yani sebep, erken katmanların çok olgu okuması değil.
+  \item Hedefin bağlamdaki sırasına bakınca, kâhinle soru-cevap son üçte birdeki hedeflerde her $N$'de daha düşük: 5, 10, 25 ve 50 olguda \%93, \%88, \%84 ve \%87; ilk üçte birde \%96-100. İlk üçte birde bölge isabeti de olgu sayısıyla düşüyor (\%74'ten \%59'a).
+\end{itemize}
+Akla yatkın açıklama şu: hedeften önce ne kadar çok benzer olgu varsa, hedefin saklanan temsili o kadar zayıf ya da onlara o kadar bağımlı. Kapı saklanmış temsili onaramaz. Bu açıklama burada sınanmadı.
+
+\paragraph{Tekrar testi} İki olgulu bağlamlarda sonuç çok net (Tablo~\ref{tab:d21tekrar}). Hedefin şehri daha önceki bir olguda da geçiyorsa, o olguyu 12-23. katmanlarda gizlemek hatırlamayı \%88'den \%20'ye, her katmanda gizlemek \%3'e indiriyor. Öteki olgu farklı bir şehirdeyse ya da hedeften sonra geliyorsa gizlemek zarar vermiyor (\%94-100). Birlikte okumada bile ``önce aynı şehir'' düzeni hatırlamayı \%88'e düşürüyor. Deney 17'nin gruplarında birlikte okumadaki hatırlama hatalarının da neredeyse hepsi böyle hedeflerdeydi: denemede (tohum 0) 10, 25 ve 50 olguda 5 hatanın 5'i, 10'un 10'u ve 17'nin 15'i.
+
+\begin{table}[H]\centering\small
+\caption{Deney 21, tekrar testi: soru-cevapta hedefin şehri (\%) ve parantez içinde bölge seçim fazlası. Öteki kişi hep aynı isim. Üç tohum $\times$ 150 kişi.}\label{tab:d21tekrar}
+\begin{tabular}{lccc}\toprule
+düzen & birlikte & öteki 12-23'te gizli & öteki her katmanda gizli\\\midrule
+önce aynı şehirden öteki, sonra hedef & 88 (+35) & 20 (+17) & 3 (+12)\\
+önce başka bölgeden öteki, sonra hedef & 100 (+36) & 99 (+41) & 94 (+35)\\
+önce hedef, sonra aynı şehirden öteki & 100 (+48) & 100 (+46) & 100 (+49)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim; denemeden sonra yeniden yazıldı): Deney 20 ile aynı.
+  \item[$\times$] \textbf{1} (kapıyla kapasite sınırı kalkıyor): kâhin +38 / +35 / +32 (10, 25, 50 olgu); eşik +35. 10 olguda tuttu, 25'te sınırda kaldı (+34,7), 50'de tutmadı. Soru-cevap koşulu (\%94, eşik \%90) tuttu.
+  \item[\checkmark] \textbf{2} (kendi seçimi yetiyor): yeniden okuma birlikte okumanın +26 / +28 / +27 puan üstünde (eşik +15).
+  \item[\checkmark] \textbf{3} (iç karar sesli hatırlamadan kötü değil): 50 olguda seçim \%94, sesli hatırlama \%75.
+  \item[\checkmark] \textbf{4} (tekrar testi; denemeden sonra eklendi): \%20'ye karşı \%99 ve \%100.
+\end{itemize}
+
+\sekil{21_cok_olgu}{0.98}{Deney 21 (3 tohum $\times$ 150 kişi). A-B: olgu sayısıyla birleştirme ve hatırlama; kâhin ve yeniden okuma 50 olguda da birlikte okumanın çok üstünde. C: 16. katmanın seçimi, en iyi öteki katman ve birlikte okumada sesli hatırlama. D: tekrar testi, iki olgu.\label{fig:d21}}
+
+\paragraph{Yorum} Üç şey öğrendik:
+\begin{itemize}
+  \item \emph{Kapasite sınırının büyük kısmı okumada.} Birlikte okumada 50 olguda +3 olan birleştirme, modelin kendi seçimiyle yeniden okununca +31. Doğru olguyu seçen bilgi 50 olguda da modelde var (\%94-97); sesli cevap ise \%75'te kalıyor.
+  \item \emph{Kapıdan bağımsız küçük bir düşüş de var.} Kâhin 5 olgudan 50 olguya 8 puan kaybediyor. Büyük olasılıkla bu, çok benzer olgu arasında saklanan temsilin bedeli.
+  \item \emph{Birlikte kodlanan olgular bağımsız değil.} Tekrar eden bir şehrin sonraki anılışı öncekine dayanıyor. Bu yüzden ``öteki olguları gizle'' biçimindeki bir kapı, bu bağımlılıkları gözetmezse zarar veriyor. Deney 17'deki hatırlama düşüşünün büyük kısmı da bu tekrarlardan geliyordu.
+\end{itemize}
+
+\baskalari \paragraph{Uzun bağlamda akıl yürütmenin bozulması} Görevi sabit tutup bağlamı büyütmek başka çalışmalarda da aynı sonucu veriyor:
+\begin{itemize}
+  \item \textbf{Same Task, More Tokens} \citep{levy2024sametask}: iki olgu gerektiren doğru/yanlış soruları 250 token'dan 3000 token'a dolgulanınca beş modelin ortalama doğruluğu 0,92'den 0,68'e iniyor. Dolgu yalnızca anahtar paragrafların kopyalarından oluşsa bile bütün modeller kaybediyor.
+  \item \textbf{BABILong} \citep{kuratov2024babilong}: modeller bağlamlarının yalnızca \%10-20'sini etkili kullanıyor. Dış bir erişim sistemi (RAG) iki adımlı görevlerde şansın altına düşüyor, çünkü ikinci adımın olgusunu bulamıyor. Bizde ise modelin kendi dikkati 50 olguda da doğru olguyu buluyor.
+  \item \textbf{RULER} \citep{hsieh2024ruler}: değişken izleme görevinde başarı adım ve zincir sayısıyla düşüyor; hatalar çoğunlukla başka zincirlerin değişkenleri. Bizim bağlama hatalarımıza benziyor.
+\end{itemize}
+Bizim katkımız, bu kaybın büyük kısmının okumada olduğunu ve modelin kendi seçimiyle kurulan bir kapıyla geri geldiğini aynı kurulumda göstermek.
+
+\paragraph{Sıfır ağırlık} Softmax dikkatin öğe sayısı arttıkça dağılmak zorunda olduğu gösterilmişti \citep{velickovic2025softmax}. ASEntmax \citep{vasylenko2026sparse} dikkate tam sıfırlar verebilen seyrek bir dönüşümle eğitilince, çok sorgulu ilişkisel hatırlamada 256 kat uzun dizilerde softmax \%80,2 ve 1024 katta \%3,0 alırken ASEntmax \%99,0 ve \%95,3 alıyor. Bizim kapımız da aynı şeyi yapıyor, seçilmeyen olgulara tam sıfır; ama eğitimsiz ve sonradan.
+
+\paragraph{Seçerek saklamak} SnapKV \citep{li2024snapkv} istemin sonundaki token'ların baktığı KV girdilerini tutup gerisini atıyor; 16 bin token'da 3,6 kat hız ve 8,2 kat bellek kazancıyla benzer başarı bildiriyor. Bu, bizim seçimimize çok yakın bir fikir. Bizim tekrar testimiz bir öngörü veriyor: böyle bir atma, sonradan anılan bir varlığın önceki anılışını atarsa sonrakini bozabilir. Bunu sınayan bir çalışma bulamadık.
+
+\paragraph{Tekrar eden anmalar} Tekrar testinin mekanizması literatürde tanımlı parçalarla uyumlu:
+\begin{itemize}
+  \item \textbf{IOI devresi} \citep{wang2023ioi}: GPT-2 small'da ``tekrar başları'' bir ismin ikinci anılışından birinci anılışına bakıyor ve onun konumunu taşıyor. Cümleye dolaylı nesnenin bir anılışı daha eklenince yanlış ismi seçme oranı \%0,7'den \%23,4'e çıkıyor.
+  \item \textbf{Geriye bakışlar} \citep{prakash2026lookbacks}: model bir göndermeyi iki kez kopyalıyor. Önceki token'da yükün yanında bir adres, sonraki token'da bir işaretçi duruyor; işaretçinin dikkati adresi bulup yükü çekiyor. Tekrar testimiz buna uyuyor: ikinci ``Vancouver'' daha çok bir işaretçi taşıyorsa, yük ilk anılıştaysa ve ilk anılış gizlenirse yük kaybolur.
+  \item \textbf{İndüksiyon başları} \citep{olsson2022induction} bir token'ın önceki anılışlarına bakıyor. Crosbie ve Shutova \citep{crosbie2025induction} Llama-3-8B'de indüksiyon başlarının \%1'ini kapatınca bir tekrar görevinde doğruluğun \%91,3'ten \%59,7'ye düştüğünü buldu; aynı sayıda rastgele baş kapatılınca \%85,9.
+\end{itemize}
+CacheBlend \citep{yao2025cacheblend} ayrı ayrı hesaplanmış KV'lerin yeniden kullanılmasında parçalar arası dikkatin kaybolduğunu gösteriyor; token'ların yaklaşık \%15'ini yeniden hesaplamak kaliteyi geri getiriyor. Bizim tekrar testimiz bunun tersinin kontrollü bir örneği: birlikte kodlanmış bir bağlamda sonraki parça öncekine dayanıyor.

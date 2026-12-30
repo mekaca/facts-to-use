@@ -1,0 +1,240 @@
+\section{Bütün tablo}\label{sec:sentez}
+
+\subsection{Şu anki en iyi cevap}
+Yirmi dokuz deneyin vardığı yer şu. Küçük modelde (Qwen2.5-0.5B) eksik olan, yeni bir olguyu ilişki olarak saklayıp gerektiğinde yalnızca onu temiz bir köprü olarak kullanıma getiren \emph{seçici bir erişim} gibi görünüyordu. Daha somut olarak: seçimin kendisi modelde var, eksik olan bu kararı hesabın daha önceki katmanlarına geri taşıyan bir yol. Deney 22 bunun büyük ölçüde küçük ölçeğe özgü olduğunu gösterdi. 8 kat büyük ve daha yeni bir modelde (Qwen3-4B-Base) bağlamdaki birleştirme 50 olguda bile çoğunlukla korunuyor ve geri beslemeye gerek kalmıyor. Deney 23 ise öbür tarafın ölçekle kapanmadığını gösterdi: aynı büyük modelde ağırlığa yazılan olgu yine bir refleks; hatırlanıyor ama birleşmiyor. Deney 24 bunun denediğimiz üç yazım biçiminde de sürdüğünü gösterdi: ağırlığa yazılan olgu ancak yazıldığı biçimde kullanılabiliyor. Deney 25'te olgu iki kullanımla birlikte yazılınca da öğretilmeyen üçüncü kullanım gelmedi. Deney 26'da kişilerin yarısına öğretilen bir kullanım öbür yarıya çok az geçti. Deney 27'de olgu çok daha çeşitli cümlelerle yazılınca bu geçiş iki katına çıktı, ama öğretilen yarının dörtte birinde kaldı. Deney 28'de açık yazımın dozu artınca geçiş dar ve çeşitli yazımda aynı kadar arttı. İki etki toplandı, ama en iyi durumda bile öğretilen yarının beşte ikisinde kaldı. Deney 29'da olgular renk eğitiminden önce yazılınca geçiş, cümle sayısı aynı kalırken dozdaki kadar arttı. Yani artış daha çok cümleden değil, olguların kullanım öğrenilmeden önce yazılmış olmasından geliyor. Bunu on dört adımda topluyoruz.
+
+\paragraph{1. Ağırlığa yazılan olgu ilişki kurmuyor} Gerçek modelde (Qwen2.5-0.5B) yeni bir olguyu ağırlıklara yazmanın iki türü iki farklı şey üretiyor (Deney 11-14):
+\begin{itemize}
+  \item kelime kaybı bir refleks yazıyor (kişi $\to$ şehri söyle);
+  \item temsil kaybı bir yerine koyma yazıyor (kişi şehre dönüşüyor).
+\end{itemize}
+İkisi de ``Calgary'de yaşayan bir kişi'' gibi bir ilişki kurmuyor. Literatür aynı tabloyu çiziyor. Düzenlenen olgular hatırlanıyor ama birleşmiyor \citep{zhong2023mquake,cohen2024ripple,onoe2023entities}. Temsil düzenlemeleri varlığın kimliğini bozabiliyor \citep{hernandez2024remedi}. Daha büyük modellerde, uydurma bir olgu ile doğal bir olgunun içinden birleşmesi kısmen mümkün (yaklaşık \%20) \citep{balesni2025}. En başarılı ağırlık yöntemi, yeni olguyu ara adım olarak kullanmaya zorlayan veriyle eğitmek \citep{yao2025cake}. Bu, birinci aşamanın ``birleştirme baskısı'' sonucuyla aynı yönde: baskı varsa birleştirme öğreniliyor. Refleks büyük modelde de sürüyor (Adım 8).
+
+\paragraph{2. Bağlam ilişki kuruyor, ama sıra kodu ve küçük bir kapasiteyle} Olgu bağlamdayken model ilişkiyi soru anında, dikkatle şehir token'ına giderek kuruyor; ismin temsili ilişkiyi taşımıyor (Deney 15). Olgular içerikten bağımsız bir sıra koduyla ayrılıyor. Bu kod birlikte okurken kazanılıyor, ama yazma anında da verilebiliyor (Deney 16-17); literatürdeki bağlama kimlikleri ve sıra kimlikleriyle uyumlu \citep{feng2024binding,dai2024binding,prakash2026lookbacks}. Hatırlama yavaş sönüyor (50 olguda \%61; bu düşüşün büyük kısmı, Deney 21'de görüldüğü gibi, tekrar eden şehirlerden). Birleştirme ise 2-5 benzer olguda sönüyor.
+
+\paragraph{3. Birleştirme, köprü karıştığı için sönüyor} Deney 18 bunun sebebini gösterdi:
+\begin{itemize}
+  \item Soru, ikinci adımın kullanacağı şehri son token'a 24 katmanın 16.'sında, dikkatle getiriyor.
+  \item Bağlamda benzer olgular varsa bu okuma yumuşak; köprü dışbükey bir karışım: 5 olguda dörtte üçü hedef, dörtte biri çeldirici şehirler.
+  \item İkinci adım bu karışımı miras alıyor ve bölge cevabı çeldiricilerin bölgelerine kayıyor.
+  \item Çeldiricileri yalnızca ikinci yarıda gizlemek birleştirmeyi tek olgu düzeyine yakın geri getiriyor; aynı uzunlukta nötr cümleler zarar vermiyor.
+  \item Aynı model, şehri sesli söylerken doğru şehri seçiyor; şehir sorusunun köprüsü temiz.
+\end{itemize}
+
+\paragraph{4. Seçim modelin içinde var, ama hesaba kapı olarak uygulanmıyor} Deney 19 bunu gösterdi:
+\begin{itemize}
+  \item Dikkati baş başına keskinleştirmek karışımı yarıdan fazla azalttı, ama 5 olguda birleştirmenin ancak üçte birini geri getirdi.
+  \item Önce doğru olguyu seçip ikinci yarıda yalnızca onu görünür bırakmak birleştirmeyi tamamen geri getirdi.
+  \item Doğru olguyu seçecek bilgi modelde zaten var: sesli cevap \%98 isabetli, 16. katmanın dikkati bölge sorusunda bile \%99 isabetli.
+  \item Kopyalama katmanının çevresindeki başlar ise içerikle (ülke) adreslenip çeldiricilere bakıyor.
+\end{itemize}
+
+\paragraph{5. Karar var, ama geriye dönemiyor} Deney 20 bunu gösterdi:
+\begin{itemize}
+  \item Sorunun 16. katmandaki dikkati, hedefin kim olduğunu bilmeden, doğru olguyu \%98 seçiyor; teşhise girmemiş tohumlarda da.
+  \item Bu kararı 12-23. katmanlarda kapı olarak kullanıp soruyu yeniden okumak, dışarıdan bilgi ya da sesli cevap olmadan kâhinle aynı sonucu veriyor (5 olguda +40).
+  \item Aynı kararı aynı okumada, karar katmanından itibaren uygulamak farkın ancak üçte ikisini kapatıyor (+33). Zarar 12-15. katmanlarda, karardan önce başlıyor; tek bir ileri geçişte kararı oraya taşıyan bir yol yok.
+\end{itemize}
+
+\paragraph{6. Kapasite sınırının büyük kısmı da okumada} Deney 21 bunu gösterdi:
+\begin{itemize}
+  \item Hedefin şehri bağlamda tekken, birlikte okumada birleştirme 50 olguda +3'e, hatırlama \%75'e iniyor.
+  \item Modelin kendi 16. katman seçimiyle yeniden okumak 50 olguda +31 veriyor; seçim \%94 isabetli. Kâhinle +32, ama 5 olgudaki +40'ın altında: kapıdan bağımsız küçük bir düşüş kalıyor.
+  \item Birlikte kodlanan olgular bağımsız değil: tekrar eden bir şehrin sonraki anılışı öncekine dayanıyor ve öncekini gizlemek sonrakini bozuyor. Deney 17'deki hatırlama düşüşünün büyük kısmı da bu tekrarlardan geliyordu.
+\end{itemize}
+
+\paragraph{7. Ölçek bunun çoğunu gideriyor} Deney 22 bunu gösterdi:
+\begin{itemize}
+  \item Qwen3-4B-Base'de birleştirme 1, 5, 25 ve 50 olguda +70, +60, +57 ve +55; hatırlama hep \%100. 0.5B'de +47, +16, +5 ve +3'tü.
+  \item Seçim aynı göreli derinlikte bir katmanda (36 katmanın 23.'sünde) yine \%99 isabetli.
+  \item Bu karar zarardan önce geldiği için tek bir ileri geçiş yetiyor; ikinci okumaya gerek yok.
+  \item Tekrar bağımlılığı hatırlamada kalkıyor, birleştirmede kısmen sürüyor.
+  \item Küçük bir kayıp kalıyor: 50 olguda 15 puan; yarısını kapı kapatıyor.
+\end{itemize}
+
+\paragraph{8. Ağırlık tarafı ölçekle kapanmıyor} Deney 23 bunu gösterdi:
+\begin{itemize}
+  \item Qwen3-4B-Base'e LoRA ile yazılan olgu \%99 hatırlanıyor; eski bilgi büyük ölçüde korunuyor (başkentler \%94-98, şehir $\to$ bölge \%99).
+  \item İçinden bölge ise +12-18; yüzeysel benzerlik tabanının (+28) altında. Model bölge sorusuna şehri söylüyor (\%78-94): 0.5B'deki refleksin aynısı.
+  \item Aynı olgu bağlamdayken aynı model +70 alıyor. Bağlam ile ağırlık arasındaki fark ölçekle büyüdü.
+  \item Yazım, bağlamdaki birleştirmeyi de \%15-23 zayıflatıyor; öğretilmeyen kişilerde de.
+  \item Koruma terimi olmadan yazım modeli ele geçiriyor (başkentlerin \%5-17'si kalıyor).
+\end{itemize}
+
+\paragraph{9. Ağırlıktaki olgu yazıldığı kullanıma bağlı} Deney 24 bunu gösterdi:
+\begin{itemize}
+  \item Olguyu dolaylı kullanan veriyle yazılan olgu (kişinin şehrinin rengini, bağlamdaki dört şehir arasından bulmak) o görevde taze çekimlerde \%96 doğru. Ama şehir söylenemiyor: soru-cevap \%5.
+  \item Açık yazım tersini yapıyor: şehri söyletiyor (\%97 ve \%92), ama renk görevinde yazımdan önceki düzeyde kalıyor (\%12 ve \%11; yazımdan önce \%9). Bağlamdaki olgu ise her kullanıma açık: hatırlama \%100, bölge +68, renk görevi \%94.
+  \item Hiçbir yazım birleşmiyor: içinden bölge +19 (açık yazımlar) ve +25 (dolaylı); gömme tabanı +29, bağlamda +68. Dolaylı yazımda refleks yok (şehir öne \%14), ama değer gömme tabanı düzeyinde.
+  \item Yazımlar bağlamdaki birleştirmeyi az zayıflatıyor (2-7 puan); eski bilgi her yazımda korunuyor.
+  \item Daha geniş ve yavaş bir yazım (rank 64, 4 kat düşük öğrenme hızı) zengin yazımla aynı sonucu verdi. Ama bir tasarım hatası yüzünden gerçekte belirgin biçimde yavaş değildi.
+  \item Zhang ve arkadaşlarının dolaylı metinle bulduğu soru-cevap başarısı \citep{zhang2024cooccurrence} bizde çıkmadı. Büyük olasılıkla kaybı yalnızca cevaba koyduğumuz için; bu sınanmadı.
+\end{itemize}
+
+\paragraph{10. İki kullanımla birlikte yazmak da yetmiyor} Deney 25 bunu gösterdi:
+\begin{itemize}
+  \item Açık ve dolaylı yazım aynı LoRA'da birlikte yapılınca iki kullanım da tutuyor: soru-cevap \%97, renk görevi \%99. Eski bilgi korunuyor (başkentler \%99, şehir $\to$ bölge \%100).
+  \item Öğretilmeyen üçüncü kullanım gelmiyor: içinden bölge +30; gömme tabanı +29, bağlamda +68. Bölge sorusunda şehir yine öne geçiyor (\%84).
+  \item Karma yazım, iki tek yazımın bağımsız birleşiminden (+39) bile düşük; her tohumda altında. Yazımların bölgeye katkıları toplanmıyor.
+  \item Açık parça, renk görevinin öğrenilmesini hızlandırdı: 100. adımda \%79, tek başına \%59 (ölçütsüz gözlem). Öğretilen kullanımlar birbirine dokunuyor, ama bu öğretilmeyen kullanıma ulaşmıyor.
+  \item Tek tohumlu denemede ölçüt 2 tutmuştu (+47); tam koşuda tekrarlanmadı.
+\end{itemize}
+
+\paragraph{11. Dar yazımda okuma da olgu başına öğreniliyor} Deney 26 bunu gösterdi:
+\begin{itemize}
+  \item Açık yazım bütün kişilere, renk görevi yalnızca yarısına (A) öğretilince A'da renk görevi \%99. Öbür yarıda (B) \%28; seçenek içi şansın 12 puan üstünde, önceden yazılan eşik +20. Hiç yazılmayan kişilerde +1.
+  \item Koruma terimi olmadan renk eğitimi isimden bağımsız bir kestirme öğrendi: A'nın şehirlerinden birini seç. Hiç yazılmayan kişilerde de +24.
+  \item Bu şehir önceliği ayıklanınca B'ye özgü aktarım iki koşulda da +13 civarında (teşhis); A'da +98. Koruma terimi aktarımı değil, kestirmeyi engelliyordu.
+  \item Zayıf aktarım ne açık yazımın kalıbından geçiyor ne de belli şehirlere bağlı. İçinden bölge yine gömme tabanı düzeyinde (+28 ve +24); eski bilgi korunuyor.
+\end{itemize}
+
+\paragraph{12. Çeşitli yazım okumayı kısmen genelleştiriyor} Deney 27 bunu gösterdi:
+\begin{itemize}
+  \item Açık yazım aynı miktarda (kişi başına yaklaşık 50 cümle) ama her adımda şablonlardan yeni ve çeşitli cümlelerle yapılınca B'ye özgü aktarım +13'ten +26'ya çıktı. Fark +13 [+5, +21]; her tohumda 12-14 puan. Önceden yazdığımız beklenti (10 puandan az) yanlış çıktı.
+  \item Artış dört renk kalıbında da var ve daha çok kişiye yayıldı: +50 ya da üstü 72 B kişisinin 20'sinde (dar yazımda 11). Hiç yazılmayan kişilerde +1.
+  \item Yine de B'deki aktarım A'dakinin (+98) dörtte biri. İçinden bölge yine gömme tabanı düzeyinde (+29); eski bilgi korunuyor.
+\end{itemize}
+
+\paragraph{13. Doz da yardım ediyor, çeşitlilikten bağımsız} Deney 28 bunu gösterdi:
+\begin{itemize}
+  \item Açık yazım her renk adımı başına üç ek adımla (4'e 1) verilince B'ye özgü aktarım dar yazımda +13'ten +27'ye, çeşitli yazımda +26'dan +38'e çıktı. Doz etkisi +14 ve +12; etkileşim $-2$ [$-13$, +10]. Önceden yazdığımız beklenti tuttu.
+  \item Kişi başına cümle ancak iki katına çıktı, çünkü renk görevi daha hızlı öğrenildi ve eğitim erken durdu. Olgular renk eğitiminin başında yazılmış oldu ve aynı sayıda renk güncellemesinde B çok daha iyiydi. Artış daha çok cümleden değil, daha erken yazımdan gelmiş olabilir; bu deney ikisini ayırmıyor.
+  \item En iyi koşulda B'deki aktarım A'dakinin (+95) beşte ikisi. İçinden bölge yine gömme tabanı düzeyinde. Çeşitli yazım, dozu artınca bağlamdaki birleştirmeyi zayıflattı (+68'den +53'e).
+\end{itemize}
+
+\paragraph{14. Doz değil sıra: olgu, kullanımdan önce yazılmalı} Deney 29 bunu gösterdi:
+\begin{itemize}
+  \item Önce yalnızca açık yazım eşiğe kadar, sonra Deney 26-27'nin karma eğitimi yapılınca B'ye özgü aktarım dar yazımda +13'ten +25'e, çeşitli yazımda +26'dan +38'e çıktı; kişi başına cümle 1,1 kat. Sıra etkisi iki yazımda da +12 [yaklaşık +4, +21]; etkileşim 0. Önceden yazdığımız beklenti (sıra etkisi sıfıra yakın) yanlış çıktı.
+  \item Önce yazım, Deney 28'in 4 kat dozuyla aynı yere vardı (fark $-1{,}7$ ve $-0{,}1$; aralıklar yaklaşık $\pm$9), kişi başına yarı ile üçte iki kadar cümleyle. Dozun etkisi büyük ölçüde zamanlamadan.
+  \item Ön yazım tek başına renk görevini getirmedi; ama olgular yazılmışken renk görevi çok daha hızlı öğrenildi ve B'ye ilk 20 güncellemede geçti. Bedel görülmedi; öğretilmeyen bölge yine gömme tabanı düzeyinde.
+\end{itemize}
+
+\paragraph{Aday eksik parça} Yalnızca ilgili olguyu, ikinci adımdan önce, temiz bir köprü olarak getiren seçici bir erişim. Bugünkü dikkat bunu yumuşak bir ağırlıklı ortalamayla yapıyor; benzer olgular arttıkça karışım kaçınılmaz \citep{velickovic2025softmax}. Deney 19'dan sonra eksik olanın daha keskin bir dikkat değil, modelin kendi erişim kararını (hangi olgu) hesaba uygulayan bir \emph{kapı} olduğunu söyleyebiliyorduk. Deney 20 bunu daralttı: kapı kararın verildiği yerden itibaren kurulunca yetmiyor; kararın, hesabın o karardan önceki katmanlarına geri dönmesi gerekiyor. Deney 21 bunun 50 olguda da geçerli olduğunu ve kapasite sınırının büyük kısmını açıkladığını gösterdi. Yani eksik parça, bir erişim kararını önceki katmanlara taşıyan bir \emph{yukarıdan aşağı geri besleme}. Önce getir, sonra kapıyı kapat, sonra yeniden oku ve akıl yürüt.
+
+Bugünkü transformer'da bir token'ın hesabı aşağıdan yukarı tek yönlü akıyor. Geri beslemenin tek yolu üretilen metin: sesli cevap ya da düşünce zinciri. Bu, deneylerimizin çoğunda sesli iki adımın içinden iki adımdan çok daha iyi çalışmasıyla da uyumlu: sesli cevap, köprüyü girdinin başına geri taşıyan bir döngü. Ama sesli cevabın netleşmesi içinden ikinci adım için geç kalıyor \citep{biran2024hopping}. Geç katmandaki temsili erken katmana geri yamamak \citep{biran2024hopping} ve alt katmanların üst katmanlara bakmasını sağlayan eğitilmiş bir modül \citep{yu2025backattention} de içinden iki adımı düzeltiyor. Beyinde dikkat, göreve bağlı yukarıdan aşağı sinyallerin uyarıcılar arasındaki yarışı çözmesiyle işliyor \citep{desimone1995neural}; dikkatle gruplama ileri taramadan sonra gelen yinelemeli işlem gerektiriyor \citep{lamme2000distinct}. Bu aday, girişte koyduğumuz üç sınavın birincisine ve üçüncüsüne uyuyordu: birçok belirtiyle uyumlu ve doğada bir karşılığı var. İkincisini, yani ölçekle kendiliğinden düzelmemeyi, Deney 22'de büyük ölçüde geçemedi. Daha büyük ve daha yeni bir model kararını zamanında veriyor ve çöküş çoğunlukla kayboluyor. Yani bu, küçük modellerin bir eksikliği; ölçekle ya da daha iyi eğitimle büyük ölçüde kapanıyor. Hangisiyle kapandığını bu deney ayıramıyor.
+
+Bu parçanın iki yüzü var:
+\begin{itemize}
+  \item \emph{saklama tarafı}: yeni olguları ilişki olarak, ayırt edici kodlarla ve birbirinden bağımsız saklayan bir bellek. Hipokampusun dizinleme kuramındaki karşılığı \citep{teyler1986index,teyler2007index,mcclelland1995}. Deney 21 bağımsızlığın neden önemli olduğunu gösterdi: birlikte kodlanan olgularda tekrar eden bir varlığın sonraki anılışı öncekine dayanıyor ve öncekini gizleyen bir kapı sonrakini de bozuyor. Deney 24 bir özellik daha ekledi: saklanan içerik, hangi görevle yazıldıysa yazılsın, sonraki her hesapta kullanılabilmeli. Hipokampüs araştırmasında bunun adı ``temsil esnekliği'' \citep{eichenbaum1990place,bunsey1996conservation}. Deney 25'e göre bu esneklik, aynı olguyu iki kullanımla birlikte yazmakla da gelmiyor. Deney 26'ya göre bir kullanımı bazı olgular için öğrenmek de onu öbür olgulara pek taşımıyor. Deney 27'ye göre bu taşıma, olgunun ne kadar çeşitli yazıldığına bağlı: aynı miktarda ama çeşitli cümlelerle yazılan olgular iki kat daha iyi okunuyor. Deney 28'e göre taşıma dozla da artıyor, çeşitlilikten bağımsız olarak. Deney 29 bunun büyük ölçüde zamanlamadan geldiğini gösterdi: aynı miktarda yazımla, olgular okuma öğrenilmeden önce yazılınca taşıma dozdaki kadar artıyor.
+  \item \emph{kullanım tarafı}: o bellekten yalnızca gereken olguyu birkaç öğelik bir çalışma bağlamına getiren ve bu seçimi okumanın önceki katmanlarına geri taşıyan bir kapı.
+\end{itemize}
+Mimari tarafta seçiciliği artıran yöntemler var: Differential Transformer \citep{ye2025diff}, Selective Attention \citep{leviathan2025selective} ve tam sıfır verebilen seyrek dikkat \citep{vasylenko2026sparse}. Ama bunlar eğitim gerektiriyor ve birleştirmeye etkileri ölçülmemiş.
+
+Deney 22'den sonra kullanım tarafının büyük ölçüde ölçekle çözüldüğünü söyleyebiliyoruz. Saklama tarafı ise, yani ağırlığa yazılan olgunun ilişki kurmaması (Adım 1), ölçekle çözülmedi (Adım 8). 4B'de ağırlığa yazılan olgu, aynı modelin bağlamda yaptığının dörtte biri kadar birleşiyor. Literatür karışık. Llama 3 8B'de ince ayarla yazılan olgular içinden ancak kısmen birleşiyor (yaklaşık \%20) \citep{balesni2025}. OLMo-7B'de ise düşük öğrenme hızıyla tam ince ayar, ülkeden çıkarılabilen bir ikinci adımda tam genelleme veriyor; başka modellerde etki daha zayıf \citep{feng2025extractive}. Düz olgu cümleleri bir ilişki yerine bir eş zamanlı geçme istatistiği öğretiyor olabilir \citep{zhang2024cooccurrence}; bizim refleksimiz buna benziyor. Deney 24 bu son ihtimali sınadı. Olguyu dolaylı kullanan veriyle yazmak refleksi kaldırdı, ama birleştirmeyi getirmedi; yazılan şey yine yalnızca kendi görevinde kullanılabilen bir bağ oldu (Adım 9). Deney 25'te aynı olguyu iki kullanımla birlikte yazmak iki kullanımı da verdi, ama öğretilmeyen bölgeyi getirmedi (Adım 10). Allen-Zhu ve Li'nin karma eğitiminde \citep{allenzhu2024phys31} sınanan şey, öğretilen bir kullanım biçiminin yeni olgulara geçmesiydi. Deney 26 bunu bizim kurulumumuzda sınadı: renk görevi, öğretilmediği kişilerin açık yazılmış olgularına çok az geçti (Adım 11). Açık yazım çeşitlenince bu geçiş iki katına çıktı, ama öğretilen düzeyin dörtte birinde kaldı (Adım 12). Onlarda bilgi ve soru-cevap sıfırdan, ön eğitimde birlikte öğretilmişti; bizde olgu ön eğitimden sonra LoRA ile yazıldı. Onlarda ve Jiang ve arkadaşlarında \citep{jiang2024pit} bilgiyi önce, kullanımı sonra öğretmek kötüydü. Deney 29'da ise olguları kullanımdan önce yazmak, birlikte yazmaktan iyi çıktı (Adım 14). Bizde ikinci evrede yazım sürüyor ve olgular her sırayla soru-cevapla çıkarılabiliyor. Yani darboğaz saklamada değil, kullanımın olguyu okumayı öğrenip öğrenmemesinde. Bu tablo iki bulguyla örtüşüyor: ince ayarla öğrenilen bilgi bağlamdan öğrenilenden daha dar genelliyor \citep{lampinen2025generalization}; hipokampüsü hasarlı sıçanlarda da öğrenilen bilgi esnek kullanılamıyor \citep{eichenbaum1990place,bunsey1996conservation}. Bilgi var, ama yalnızca öğrenildiği biçimde.
+
+\paragraph{Başlangıç sorusuna dönersek} ``Öğrenme ile kullanmanın ayrı olması'' kısmen doğru çıktı. Model yeni bilgiyi ağırlığa dokunmadan, bağlamda hemen kullanabiliyor; büyük modelde 50 benzer olguyla bile. Küçük modelde bu kullanım bir kapı olmadan birkaç olgunun ötesine ölçeklenmiyordu; büyük model bunu çoğunlukla kendisi çözüyor. Ağırlığa geçme tarafı ise iki ölçekte de başarısız: 4B'de de yazılan olgu bir refleks olarak kalıyor (Deney 23). Ölçekle kapanmayan bir eksiklik için en güçlü aday bu: öğrenilenin kullanılabilir bir ilişki olarak ağırlığa geçmemesi. Aday ikinci sınavı (ölçek) 4B'ye kadar geçti. Deney 24'te üç yazım biçiminde, Deney 25'te iki kullanımla birlikte yazımda da sürdü. Eksikliği şimdi daha somut söyleyebiliyoruz: ağırlığa geçen bilgi yazıldığı kullanıma bağlı kalıyor, bağlamdaki bilgi ise her kullanıma açık. Deney 26'ya göre bu bağlılık okuma tarafında da var: bir kullanımı okumayı öğrenmek, başka olgulara çok az geçiyor. Deney 27'ye göre bunun bir kısmı yazımın darlığından: olgu çeşitli cümlelerle yazılınca geçiş iki katına çıkıyor, ama dörtte birde kalıyor. Deney 28-29'a göre bir kısmı da yazımın geç kalmasından. Olgular kullanım öğrenilmeden önce yazılınca geçiş, aynı miktarda yazımla, dozdaki kadar artıyor; çeşitlilikle birlikte beşte ikiye çıkıyor. Beyinde bu esnekliği hipokampüse bağlı bellek sağlıyor. Tam ince ayar ve gerçekten düşük bir öğrenme hızı henüz denenmedi; çeşitli yazım kişi başına en fazla yaklaşık 100 cümleyle denendi.
+
+``İnsan da sınırlı'' gözlemi de yeni bir anlam kazandı. İnsan çalışma belleği de birkaç öğe tutuyor; asıl fark, insanın neyi o belleğe alacağını seçebilmesi olabilir. Eksik olan kapasite değil, seçim olabilir. Deney 20-21 bunu sınadı: seçim modelde var, 50 olguda da; eksik olan, seçimin okumaya geri dönebilmesi. Deney 16-17'de kapasite sınırı sandığımız şeyin büyük kısmı da bu. Deney 22'de büyük model seçimi zamanında uyguladı; yani bu sınır ölçekle büyük ölçüde kalkıyor.
+
+\paragraph{Literatürdeki yeri} Parçaların çoğu tek tek biliniyor:
+\begin{itemize}
+  \item düzenlenen olguların birleşmemesi \citep{zhong2023mquake,cohen2024ripple};
+  \item köprünün geç kalması \citep{biran2024hopping};
+  \item bağlama kimlikleri \citep{feng2024binding};
+  \item bağlamda benzer öğelerin girişimi \citep{guo2025twohop,xiong2026superposition,wang2025unable};
+  \item modelin kendi dikkatiyle bağlamı seçip yeniden okumak \citep{weston2023s2a,peysakhovich2023sorting,zhang2025qrhead};
+  \item yukarıdan aşağı geri beslemenin ya da döngünün çok adımlı akıl yürütmeye yardımı \citep{yu2025backattention,saunshi2025looped};
+  \item uzun bağlamda akıl yürütmenin bozulması ve büyük modellerde daha az bozulması \citep{levy2024sametask,kuratov2024babilong,hsieh2024ruler};
+  \item tekrar eden anmaların önceki anılışa işaret etmesi \citep{wang2023ioi,prakash2026lookbacks};
+  \item ince ayarla öğretilen olguların ilişki yerine eş zamanlı geçme olarak öğrenilmesi ve genellemenin yazım biçimine duyarlı olması \citep{zhang2024cooccurrence,feng2025extractive};
+  \item ince ayarın bağlamdan öğrenmeden daha dar genellemesi \citep{lampinen2025generalization} ve hipokampüs olmadan öğrenilen bilginin esnek kullanılamaması \citep{eichenbaum1990place,bunsey1996conservation};
+  \item bilgi kullanımlarıyla birlikte öğretilince öğretilen kullanım biçiminin yeni olgulara daha iyi geçmesi \citep{allenzhu2024phys31,jiang2024pit,zhang2025selftuning};
+  \item ince ayarla öğretilen açıklamadan davranışa geçişin, açıklama başına çok sayıda farklı yazılış olmadan tabanı aşmaması \citep{berglund2023taken};
+  \item bilginin çeşitli yazılınca daha iyi öğrenilmesi ve sonradan çıkarılabilmesi \citep{allenzhu2024phys31,ovadia2024finetuning,yang2024synthetic}.
+\end{itemize}
+Bulabildiğimiz kadarıyla yeni olan, bunların aynı kurulumda birlikte ölçülmesi. Özellikle:
+\begin{itemize}
+  \item ağırlık yazımının refleks ya da yerine koyma ürettiğinin kimlik yoklamasıyla gösterilmesi;
+  \item sıra kodunun yazma anında verilebilmesi;
+  \item birleştirme kaybının köprüdeki dışbükey karışıma ve ağın ikinci yarısındaki okumaya bağlanması;
+  \item seçimin etiketsiz ve sözsüz olarak tek bir katmanın dikkatinden okunabilmesi ve kapının o katmandan önce başlaması gerektiği;
+  \item çok olguda birleştirme kaybının büyük kısmının bu kapıyla geri gelmesi ve tekrar eden varlıklar yüzünden birlikte kodlanan olguların bağımsız olmaması;
+  \item aynı ölçümlerin iki ölçekte karşılaştırılması: küçük modelde gereken geri beslemenin büyük modelde gereksiz olması, ağırlığa yazılan olgunun ise büyük modelde de bağlamdakinin çok gerisinde kalması;
+  \item aynı olgu iki farklı biçimde ağırlığa yazılınca her yazımın yalnızca kendi kullanımında işe yaraması (çift ayrışma), bağlamdaki olgunun ise üç kullanımı da desteklemesi;
+  \item iki kullanımla birlikte yazılan olgunun da öğretilmeyen bir kullanıma geçmemesi ve iki tek yazımın bağımsız birleşiminin bile altında kalması;
+  \item bir kullanımın, öğretilmediği kişilerin ağırlığa yazılmış olgularına çok az geçmesi; koruma terimi olmadan bunun yerine isimden bağımsız bir şehir önceliğinin öğrenilmesi;
+  \item ön eğitimden sonra LoRA ile yazılan olgularda, yazımın miktarı aynı kalırken yalnızca cümlelerin çeşitliliğini artırmanın bu aktarımı iki katına çıkarması, ama öğretilen düzeyin dörtte birinde bırakması;
+  \item aynı miktarda yazımla, olguları kullanım öğrenilmeden önce yazmanın bu aktarımı dozu artırmak kadar artırması ve bu etkinin çeşitlilikle toplanması.
+\end{itemize}
+Tarama birkaç yüz aramayla sınırlı; ``bulamadık'' ``yok'' demek değil.
+
+\subsection{Düzeltilen iddialar}\label{sec:duzeltmeler}
+Sonraki deneyler ya da sağlamalar yüzünden aşağıdaki yorumları geri aldık veya düzelttik. Birinci aşamada en önemlisi, Deney 03-05'teki içinden birleştirme sonuçlarının modelin hiç birleştirmediği bir dünyada alınmış olması. İkinci aşamada en önemlisi, içinden ülke başarısının büyük olasılıkla şehirden geçmeyen bir kestirme olması.
+
+\begin{longtable}{p{0.31\linewidth}p{0.18\linewidth}p{0.43\linewidth}}\toprule
+İddia & Nerede & Ne oldu\\\midrule\endhead
+Seyrek saklama yeni bilginin birleştirilmesini bozar & Deney 03 öncesi hipotez & Yanlış: sesli iki adımda \%100, içinden birleştirmede karışık eğitim kadar (Deney 03)\\
+Uyku eskiyi korur ama yeniyi bütünleştirmez & Deney 03 & Büyük ölçüde uykuyu erken kesmekten kaynaklandı (Deney 04)\\
+Uzun uyku karışık eğitim düzeyine ulaşır & Deney 04, tek tohum & Üç tohumda tutmadı; karışık eğitimin gerisinde kaldı\\
+Sorun, bilginin ağın tek bir derinliğinde saklanması & Deney 04-05 & Bilgi iki derinlikte okunabildiği halde birleşmedi (Deney 05)\\
+Sorun, ara sonucun token biçimine çevrilememesi & Deney 05-06 & Gerekli değil: $K=8$'de model şehri hiçbir blokta göstermeden \%69-73 birleştiriyor (Deney 07 pilotu)\\
+Deney 03-05'in içinden birleştirme sonuçları genel geçerli & Deney 03-05 & O dünyada model birleştirmiyor, ezberliyordu (Deney 06)\\
+Bellek içinden ülkeyi şehirden geçerek buluyor & Deney 09-10 & Büyük olasılıkla şehre uğramayan bir kestirme; şehre özgü bölgede başarı yok (Deney 11)\\
+Seyrek bellek eski bilgiyi hiç bozmuyor & Deney 08-10 & Yalnızca yuva seçiminde kullanılan cümlelerde ölçülmüştü; yeni kalıpla \%83-92 (Deney 11)\\
+Kelime belleğinde içinden bölge bilgisi hiç yok & Deney 11-13 & Üretimde doğru; zorunlu seçimde +30-32 var, ama bu modelsiz gömme benzerliği kadar (Deney 14 teşhisi)\\
+Temsil belleği öğretilen kalıpta şehri söyleyemiyor (\%0) & Deney 13-14 & Puanlayıcı ``the city of Calgary'' cevabını yanlış sayıyordu; doğrusu \%41-59. Soru-cevap ölçütleri etkilenmedi\\
+Şehir yaması 8. katmanda kişiyi yere dönüştürür & Deney 15, ön kayıtlı sağlama & Tutmadı: 8. katmanda \%16, en yüksek 4. katmanda \%50\\
+Art arda konumlu ayrı bloklarda soru-cevap \%0 & Deney 16 & Puanlayıcı ``In Barcelona'' cevabını saymıyordu; düzeltilince \%4, sonuç değişmedi\\
+Qwen3-4B önbellekte, indirme gerekmez & Deney 09 sonrası öneri & Yanlış: yalnızca tokenizer vardı; büyük model indirme ve izin gerektiriyor\\
+Bağlamdan okunan köprü orta katmanlarda kurulur; okuma penceresi orada olur & Deney 18 ön kaydı & Köprü bölge sorusunun son token'ında ancak 16. katmanda beliriyor. ``Pencereden sonra gizle'' ölçütü neredeyse her katmanda gizlemeye denk geldi; yerine yarı yarıya karşılaştırma kondu\\
+Çeldirici şehirler ile bağlamda olmayan karşılaştırma şehirleri eşdeğer & Deney 18 ön kaydı & Denemede değillerdi (maskeliyken çekim $-0{,}075$); karar kişi içi farkla verildi. Tam koşuda ilk yazılış da tuttu\\
+Çeldiricileri her katmanda maskelemek temiz bir kontrol & Deney 18 & Değil: yalnız ikinci yarıda maskelemek daha iyi (+40'a +35); erken katmanları maskelemek soruyu da bozuyor\\
+Bölge sorusunun okuması baştan sona seçici değil & Deney 18 yorumu & 16. katmanda bölge sorusu da hedef olguyu \%99 seçiyor; karışım çevredeki katmanlarda çeldiricilere bakan başlardan (Deney 19 teşhisi)\\
+Dikkat keskinleşince karışım azalır, birleştirme de o ölçüde döner & Deney 19 beklentisi & Karışım yarıdan fazla azaldı, ama 5 olguda birleştirmenin yalnızca üçte biri döndü; olgu düzeyinde seçim gerekiyor (Deney 19)\\
+Eksik olan, modelin kararını hesabın geri kalanına uygulayan bir kapı & Deney 19 yorumu & Kısmen: karar katmanından itibaren aynı okumada kurulan kapı farkın ancak üçte ikisini kapatıyor; kapının karardan önceki katmanlara ulaşması, yani ikinci bir okuma gerekiyor (Deney 20)\\
+Yeniden okuma yaklaşık üçte iki ek geçiş istiyor & Deney 20 yorumu & 0-11. katmanlar iki okumada aynı; ikinci okuma 12. katmandan başlayabiliyor. Ek maliyet 5 katman, yaklaşık \%21 (Deney 21 sırasında düzeltildi)\\
+Birleştirmenin 2-50 olguda sönmesi bir kapasite sınırı & Deney 16-17 yorumu & Büyük ölçüde değil: modelin kendi seçimiyle yeniden okuma 50 olguda +31 veriyor (birlikte +3). Kapıdan bağımsız küçük bir düşüş kalıyor: kâhin 5 olguda +40, 50 olguda +32 (Deney 21)\\
+Hatırlamanın olgu sayısıyla sönmesi bir kapasite sınırı & Deney 16-17 & Deney 17'nin gruplarında hatırlama hatalarının neredeyse hepsi, şehri gruptaki daha önceki bir olguda da geçen hedeflerdeydi (Deney 21 denemesi, tohum 0). Şehri tek olan bağlamlarda birlikte okumada 50 olguda \%75, kapıyla \%92-94 (Deney 21)\\
+Öteki olguları gizlemek her bağlamda temiz bir kâhin & Deney 18-20 kurulumu & Değil: hedefin şehri daha önceki bir olguda da geçiyorsa o olguyu gizlemek hedefi de bozuyor (tekrar testinde \%20). Deney 18-20'de hedefin şehri hep tekti; sonuçları etkilenmedi (Deney 21)\\
+Çok olguda birleştirmenin çökmesi ve geri besleme ihtiyacı dil modellerinin genel bir eksikliği & Deney 18-21 yorumu & Büyük ölçüde küçük modele özgü: Qwen3-4B-Base'de birleştirme 50 olguda tek olgunun \%78'i, tek geçiş yetiyor, tekrar bağımlılığı hatırlamada yok (Deney 22)\\
+Olguyu dolaylı kullanan veri ağırlıkta birleşen bir ilişki yazar & Deney 23 sonrası hipotez & Tutmadı: dolaylı yazım kendi görevini öğrendi, ama içinden bölge gömme tabanında kaldı ve şehir söylenemedi (Deney 24)\\
+Rank 64 ve 4 kat düşük öğrenme hızı, zengin yazımdan 4 kat yavaş bir yazım & Deney 24 tasarımı & Yanlış: Adam'da ilk adımların etkisi $\alpha$ ile öğrenme hızının çarpımıyla orantılı ve iki yazımda aynı. Durdurma eşiğine 1,25-1,5 kat adımda ulaştı; küçük bir hesapta zengin ile gerçekten yavaş yazımın arasında kaldı (Deney 24 sırasında bulundu)\\
+Ölçüt 2 ve 3 tutarsa iki kullanım ortak bir bağ paylaşıyor & Deney 25 ön kaydı & Yetmez: iki tek yazım bağımsız birleşseydi de yaklaşık +39 beklenirdi. Denemeden sonra fark edildi; tahmin tam koşudan önce sabitlendi, ölçütler değişmedi\\
+Karma yazım içinden bölgede ölçüt 2'yi geçiyor (+47) & Deney 25 denemesi, tek tohum & Tam koşuda tekrarlanmadı: +30, eşik +39. Denemenin 24 kişisi daha kolay bir kümeydi (bağlamda +83; 48 kişinin hepsinde +68)\\
+Renk görevi öğretilmediği yarıya geçer (ölçüt 2); ön eki açık yazımla ortak kalıplarda daha güçlü & Deney 26 beklentisi & Tutmadı: B'de fazla +12, eşik +20. Ortak kalıplarda daha zayıf (+9 ve +8; öbür kalıplarda +15 ve +18)\\
+Dolaylı parçanın koruma terimi aktarımı bastırıyor olabilir & Deney 26 denemesi & Doğrulanmadı: korumasız koşulda denetim tutmadı (yazılmayan kişilerde +24). Koruma terimi isimden bağımsız bir şehir önceliğini engelliyordu; öncelik ayıklanınca aktarım iki koşulda aynı (+13 ve +14; teşhis)\\
+Okuma olgu başına öğreniliyor & Deney 26 yorumu & Kısmen: bir kısmı açık yazımın darlığındandı. Aynı miktarda ama çeşitli yazımla aktarım iki katına çıktı (+13'ten +26'ya), ama öğretilen yarının dörtte birinde kaldı (Deney 27)\\
+Çeşitli yazım B'ye özgü aktarımı 10 puandan az artırır (ölçüt 2 tutmaz) & Deney 27 beklentisi & Yanlış: fark +12,9 [+5,0, +20,6], her tohumda 12-14 puan. Ölçüt 3 ise beklendiği gibi tutmadı\\
+4'e 1 dozla kişi başına açık cümle yaklaşık dört katına çıkar & Deney 28 tasarımı & Yanlış: aynı durdurma kuralıyla renk görevi daha hızlı öğrenildi ve eğitim erken durdu. Doz 2,2 kat (dar) ve 1,7 kat (çeşitli) oldu. Denemede bulundu; kural değişmedi\\
+Doz etkisi çeşitliliğe bağlı (etkileşim +14,5) & Deney 28 denemesi, tek tohum & Tam koşuda tekrarlanmadı: etkileşim $-1{,}6$ [$-12{,}6$, +9,5]. Doz etkisi dar yazımda +13,8, çeşitli yazımda +12,2\\
+Olguları önce yazmak aktarımı artırmaz (ölçüt 2 ve 3 tutmaz), dozun yerini tutmaz (ölçüt 4 tutar) & Deney 29 beklentisi & Yanlış: sıra etkisi iki yazımda da +12,1 ([+3,6, +20,6] ve [+3,5, +20,9]); önce eksi 4 kat $-1{,}7$ ve $-0{,}1$, aralıklar sıfırı içeriyor\\
+Sıra etkisi dar yazımda büyük, çeşitli yazımda küçük (etkileşim $-15{,}9$) & Deney 29 denemesi, tek tohum & Tam koşuda tekrarlanmadı: iki yazımda da +12,1; etkileşim 0,0 [$-11{,}3$, +11,5]\\
+\bottomrule
+\end{longtable}
+
+\subsection{Sınırlar}
+\begin{itemize}
+  \item \textbf{Ölçek.} Birinci aşama 4 bloklu küçük bir transformer'a ve sentetik bir dünyaya, ikinci aşamanın çoğu tek bir küçük dil modeline (Qwen2.5-0.5B) ait. Deney 22-23 iki tarafı da tek bir büyük modelde (Qwen3-4B-Base) sınadı: bağlam tarafındaki bulguların çoğu ölçekle kayboldu, ağırlık tarafındaki kaybolmadı. Daha büyük modellerde bir uydurma ile bir doğal olgunun ince ayarla içinden kısmen ya da tam birleşebildiği bildiriliyor \citep{balesni2025,feng2025extractive}. Ağırlık yazımıyla ilgili olumsuz sonuçlarımız yönteme ya da daha büyük ölçeklere bağlı olabilir.
+  \item \textbf{Tek ilişki.} Yalnızca ``kişi $\to$ şehir $\to$ özellik'' zinciri sınandı. Daha uzun zincirler, karşılaştırma ve ters yön sınanmadı.
+  \item \textbf{Ölçüm kalıpları.} İki örnekli İngilizce kalıplar ve açgözlü üretim kullanıldı; bölge sorusu ülkeyi veriyor. Zorunlu seçimdeki başarının bir kısmı sığ benzerlikle açıklanabiliyor (modelsiz gömme benzerliği +30).
+  \item \textbf{Birinci aşamanın açıkları.} Uykudan sonra birleştirme tavanın yaklaşık beşte dördünde kaldı. Birleştirmenin ezber maliyetiyle nasıl değiştiği yalnızca $K=1$ ve $K=8$ ile ölçüldü. $K=1$'deki ani sıçramalar daha uzun eğitimin sonucu değiştirebileceğini düşündürüyor.
+  \item \textbf{Tam koşudan önceki değişiklikler.} Deney 16, 17, 18, 19 ve 21'de deneme koşusundan sonra koşul ya da ölçüt değişti; Deney 20'de değişmedi. Deney 23'te yazım yöntemi değişti (koruma terimi eklendi); ölçütler değişmedi. Deney 24'te dolaylı yazımın verisi (her adımda taze çekim) ve kişi sayısı (48) değişti; ölçütler değişmedi. Deney 25'te ölçütsüz bir tahmin (bağımsız birleşim) ve bellek boşaltma eklendi; ölçütler değişmedi. Deney 26'da denemeden sonra bir koşul (korumasız aktarım yazımı) eklendi; ölçütleri o koşul koşulmadan önce yazıldı, ön kayıtlı koşul değişmedi. Deney 27'de denemeden sonra yalnızca grafik değişti (F paneli ana ölçüyü gösteriyor); koşul ve ölçütler değişmedi. Deney 28'de denemeden sonra ölçütsüz bir rapor eklendi (aynı sayıda renk güncellemesinde B), grafik düzenlendi ve kurulumdaki ``yaklaşık dört kat'' sözü düzeltildi; koşul ve ölçütler değişmedi. Deney 29'da denemeden sonra yalnızca grafik düzenlendi (B panelinin sağ kenarı); koşul ve ölçütler değişmedi. Deney 21'de değişiklik, denemede bulunan tekrar etkisi yüzünden bağlamların kendisini de kapsadı. Gerekçeleri betiklerin başında ve bu raporda yazılı. Deney 15'in sonuç dosyası, kaydetme hatası yüzünden günlükten yuvarlanmış olarak yeniden kuruldu.
+  \item \textbf{Deney 18'in okuması.} Okuma, tek olgulu bağlamlardan çıkarılan şehir yönlerine doğrusal izdüşüme dayanıyor; 16. katmandan önce geçerli değil. Karışım payları maskeli koşula göre ölçüldü. Erken maskeleme soruyu biraz bozduğu için ikinci bir kontrol (yalnız ikinci yarı maskesi) kullanıldı; iki kontrol aynı sonucu verdi. Çeldiriciler aynı ülkeden ve bölge listesindeki şehirlerden seçildi; küçük ülkelerde şehirler tekrar etti (kişilerin \%23-35'inde). $N$ en fazla 5. Bölge sorusundaki karışımın ülke adından kaynaklandığı fikri sınanmadı.
+  \item \textbf{Deney 20'nin kapısı.} Kapı dışarıdan uygulanan bir dikkat maskesi; modelin bir parçası değil. Seçim katmanı (16) tohum 0'ın teşhisinden seçildi; tohum 1-2'de de tuttu. Tek geçiş kararı sorunun bütün token'larına uyguluyor; nedensel bir kapı için bulunan değer (+33) büyük olasılıkla bir üst sınır. Olgular kısa ve aynı kalıpta.
+  \item \textbf{Deney 21'in bağlamları.} Kâhin kapısı yalnızca hedefin şehri bağlamda tekken temiz; ana test bu yüzden böyle bağlamlarda yapıldı. Her ülkede birkaç başka bölge şehri olduğu için çeldiricilerin şehirleri kendi aralarında çok tekrar ediyor; ek çeldiriciler birbirleriyle ad paylaşabiliyor. 50 olgu yaklaşık 500 token; daha uzun bağlamlar sınanmadı. Kapıdan bağımsız kalan düşüşün sebebi sınanmadı.
+  \item \textbf{Deney 22'nin modeli.} Tek bir büyük model; ölçek ile eğitim tarifi (yeni nesil) ayrılamıyor. Model bf16 ile çalıştı (0.5B fp32 ile çalışmıştı). Karar katmanı ve kapının başı tohum 0'ın 48 kişisinde, önceden yazılan kurallarla seçildi; tohum 1-2'de de tuttu. Tekrar testi yalnızca tohum 0'da yapıldı.
+  \item \textbf{Deney 23'ün yazımı.} Tek bir yazım biçimi denendi: LoRA (rank 16, bütün katmanlarda), öğrenme hızı 2e-4, koruma terimiyle. Dolaylı cümleler ve daha geniş bir LoRA Deney 24'te denendi; tam ince ayar ve gerçekten düşük bir öğrenme hızı denenmedi. Koruma terimi denemeden sonra eklendi; onsuz yazım modeli ele geçiriyordu. Yazım bağlamdaki birleştirmeyi \%15-23 zayıflattı ve ölçüt 2 tutmadı; sebebi sınanmadı. 0.5B ile karşılaştırma farklı yazım yöntemleri arasında (0.5B'de seyrek bellek).
+  \item \textbf{Deney 24'ün yazımları.} Hesap yüzünden tohum başına 48 kişi (Deney 23'te 150); ölçüt 0 bu yüzden tam koşuda sınanamadı. Yavaş yazım bir tasarım hatası yüzünden gerçekte belirgin biçimde yavaş değildi; ölçüt 2b düşük öğrenme hızını temiz sınamıyor. Dolaylı yazımda kayıp yalnızca cevapta; Zhang ve arkadaşları metnin tamamında eğitti ve onların soru-cevap başarısı bizde çıkmadı. Bunun sebebi sınanmadı. Renk görevinin bağlamdaki sınaması (teşhis) tam koşudan sonra eklendi.
+  \item \textbf{Deney 25'in karşılaştırması.} Karma yazım her adımda iki parti görüyor ve açık parça kendi eşiğinden sonra da eğitiliyor (160-260 adım; zengin yazım tek başına 80-100). Bağımsız birleşim tahmini, her kişinin ya olgu sayesinde ya da şansla cevaplandığı basit bir modele dayanıyor. Kişi düzeyindeki seçimler kaydedilmediği için iki yazımın aynı kişilerde mi başarılı olduğu sınanamadı. Öğrenme eğrilerindeki hızlanma tam koşudan sonra görüldü ve yanlış şehirli bir kontrolü yok.
+  \item \textbf{Deney 26'nın ölçüsü.} Aktarım tohumdan tohuma çok değişti (korumalı koşulda B'de +2, +11 ve +24); kişileri yeniden örnekleyen aralıklar bu değişkenliği içermiyor. Korumasız koşul denemeden sonra eklendi ve denetimi tutmadı. Şehir önceliğinin ayıklanması tam koşudan sonra eklendi ve önceliği yalnızca A'nın şehirleri üzerinden tanımlıyor. Açık yazım tek biçimde, kişi başına 24 örnekle yapıldı; çeşitli yazım Deney 27'de denendi.
+  \item \textbf{Deney 27'nin çeşitlemesi.} Cümleler şablonlardan üretildi (40 kalıp, 31 giriş, meslek ve hobi); bir dil modeliyle yeniden yazma ya da çeviri denenmedi. Kişi başına yaklaşık 50 cümle; doz Deney 28'de sınandı. Çeşitlemenin hangi parçasının işe yaradığı ayrılmadı. Açık parçanın koruma terimi de çeşitli dağılımdan, yani iki koşul koruma teriminin verisinde de farklı. Ana ölçünün aralığı tohumları sabit tutuyor; ama fark üç tohumda da 12-14 puan.
+  \item \textbf{Deney 28'in dozu.} Doz tur başına 4'e 1 verildi. Aynı durdurma kuralı yüzünden kişi başına cümle ancak 1,7-2,2 katına çıktı ve renk görevi yaklaşık yarı sayıda güncellendi. Bu yüzden daha çok yazım ile daha erken yazım ayrılmıyor; Deney 29 bunları ayırdı. Aynı sayıda renk güncellemesindeki karşılaştırma denemeden sonra eklendi; ana ölçüyle değil, B'nin izlenen renk görevinin düz doğruluğuyla yapılıyor. Etkileşimin aralığı geniş (yaklaşık $\pm$11 puan) ve küçük bir etkileşimi dışlamıyor.
+  \item \textbf{Deney 29'un sırası.} Ön yazımdan sonra Adam durumu sıfırlanıyor; birlikte koşulunda böyle bir sıfırlama yok. Önce yazımda renk görevi daha az güncellendi (ortalama 53 ve 73; birlikte koşulunda 153 ve 147). Önce eksi 4 kat aralıkları yaklaşık $\pm$9 puan; eşitlik sınanmadı ve miktarın 10 puana kadar bir payı dışlanamıyor. Ön yazım hep tam eşiğe kadar sürdü; olguların ne kadar yazılmış olması gerektiği sınanmadı. Kullanımın olguyu okuyup okumadığı doğrudan ölçülmedi.
+\end{itemize}
+
+\subsection{Sonraki adımlar}
+Önerdiğimiz sıra:
+\begin{enumerate}
+  \item \textbf{Okuma mı ezber mi.} Deney 28-29'daki zamanlama açıklamasını doğrudan sınamak. Eğitimden sonra bazı A ve B kişilerinin şehrini açık yazımla değiştirip renk görevinin yeni şehri izleyip izlemediğine bakmak. Renk görevi olguyu okuyorsa yeni şehrin rengine geçer; kişiden renge ezberse eski renkte kalır. Birlikte ve önce yazımda karşılaştırılırsa, önce yazımın kullanımı okumaya mı yönelttiğini gösterir.
+  \item \textbf{Önce yazım ve doz.} Ön yazımdan sonra ikinci evreyi 4'e 1 dozla yapmak: miktar zamanlamanın üstüne bir şey ekliyor mu? Deney 29'un $\pm$9 puanlık aralığını daraltır ve aktarımı daha yukarı çıkarabilir. Kısmi ön yazım (örneğin açık parça \%50'deyken renk eğitimine geçmek) olguların ne kadar yazılmış olması gerektiğini gösterir.
+  \item \textbf{Hangi çeşitlilik.} Çeşitlemenin parçalarını tek tek açmak: ilgisiz giriş cümleleri (ismi bağlamın içine taşıyor; renk görevinde de isim uzun bir bağlamın sonunda), kalıpların sayısı, isimle şehir arasına giren bilgi. Artışın hangi parçadan geldiğini gösterir.
+  \item \textbf{Renk tarafı.} Renk görevini daha çok kişiye öğretmek (A'yı büyütmek): kalan açık, okumanın az sayıda kişide öğretilmesinden mi geliyor?
+  \item \textbf{Bölge aktarımı.} Aktarım testinin bölge sürümü: içinden bölgeyi A'ya öğretip B'de ölçmek. Renk görevindeki sonucun başka bir kullanımda da tutup tutmadığını gösterir. Deney 25'teki öğrenme hızlanmasının kişiye özgü olup olmadığını ise yanlış şehirli bir kontrol gösterir.
+  \item \textbf{Gerçekten yavaş yazım.} Deney 24'ün tasarım hatasını düzeltmek: rank 16, öğrenme hızı 5e-5 ya da daha düşük. Feng ve arkadaşlarının düşük öğrenme hızı bulgusunu \citep{feng2025extractive} temiz sınar.
+  \item \textbf{Zhang farkı.} Dolaylı yazımı metnin tamamında kayıpla tekrarlamak: onların soru-cevap başarısı bu farktan mı geliyor?
+  \item \textbf{Bağlamdan çıkarımla zenginleştirme.} Olgu bağlamdayken modelin kendi ürettiği kullanımları ince ayar verisine eklemek \citep{lampinen2025generalization}; bağlamdaki esnekliği ağırlığa taşımanın bir yolu, beyindeki pekiştirmeye de benziyor \citep{mcclelland1995}. Sınanacak kullanım (bölge) bu verinin dışında tutulmalı.
+  \item \textbf{Zor bağlam.} 4B'nin bağlamda bozulduğu yeri bulmak: yüzlerce olgu, aynı bölgeden çeldiriciler, üç adımlı zincirler. Orada seçim ve kapı ne yapıyor?
+  \item \textbf{Bir ölçek daha.} Aynı aileden ara bir boy (örneğin 1.5B) ile bir eğri: geri besleme ihtiyacı hangi ölçekte kayboluyor? İndirme ve ayrıca izin gerekiyor.
+  \item \textbf{Kodlama hasarı.} 0.5B'de kapıdan bağımsız kalan düşüş ve tekrar bağımlılığı: nötr dolgu ve yazma anında kodla ayrı saklama.
+  \item \textbf{Öteki açık sorular.} Ağırlığa yazmanın bağlamdaki birleştirmeyi neden zayıflattığı; içerikle adreslenen başlar; erken karar; kod aralığı; birinci aşamanın açıkları (ezber maliyeti taraması, şemaya bağlı pekiştirme, uykudan sonraki birleştirme ile tavan arasındaki fark, katmanları bağlayarak paylaşılan bellek \citep{zhang2026bothhops}).
+\end{enumerate}

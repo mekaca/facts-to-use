@@ -1,0 +1,62 @@
+\section{Giriş}
+
+\subsection{Başlangıç sorusu}
+Arayış bir gözlemle başladı: bugünkü sinir ağı mimarileri, transformer'lar ve büyük dil modelleri dahil, aynı tarife doğru yakınsıyor; çok eski parçalardan kurulu ve insanı taklit ediyor. İnsan da sınırlı bir sistem. Bu mimarilerde temelde eksik olan bir parça var mı, varsa ne?
+
+Bu soruyu sınanabilir kılmak için önce eksikliğin hangi katmanda olabileceğini ayırdık: birim, mimari, öğrenme kuralı, amaç, veri ve deneyim, donanım. Bir ihtimal de katmanlar arasındaki ayrımların kendisiydi: eğitim ile kullanım, bellek ile hesap. Gerçek bir eksiklik için üç sınav koyduk:
+\begin{enumerate}
+  \item birçok belirtiyi birlikte açıklamalı;
+  \item ölçekle kendiliğinden düzelmemeli;
+  \item doğada, yani beyinde, bir çözümü bulunmalı.
+\end{enumerate}
+
+İlk adayımız ``öğrenme ile kullanmanın ayrı olması''ydı. Bugünkü bir dil modelinin ağırlıkları kullanım sırasında donuk. Yeni bir şey öğretmek için ince ayar gerekiyor; bu da eskiyi bozabiliyor (kararlılık-esneklik ikilemi). Bağlamda öğrenilen bilgi ise ağırlığa geçmiyor.
+
+Bu aday zamanla somut bir soruya indi. Bir model yeni bir olgu öğrendiğinde (\emph{``Xiomara Varga Calgary'de yaşıyor''}):
+\begin{enumerate}
+  \item eski bilgisini koruyabiliyor mu?
+  \item yeni olguyu eski bilgisiyle sessizce, ara adımı söylemeden birleştirebiliyor mu? Örneğin Calgary'nin Kanada'da ve Alberta eyaletinde olduğunu bilerek ``Xiomara Varga hangi eyalette yaşıyor?'' sorusunu cevaplayabiliyor mu?
+\end{enumerate}
+İnsanlar bunu zahmetsizce yapar. Raporun geri kalanı bu iki sorunun peşinden gidiyor.
+
+\subsection{Çalışma biçimi}
+Her adımda bir adayı küçük bir deneyle sınadık; sonuç adayı çürüttüğünde adayı değiştirdik. Her deneyde aynı kurallara uyduk:
+\begin{itemize}
+  \item \textbf{Ön kayıt.} Başarı ölçütleri tam koşudan önce deney betiğinin başına yazıldı (``koşudan önce yazılan ölçütler'').
+  \item \textbf{Deneme koşusu.} Önce küçük bir deneme yapıldı. Denemeden sonra yapılan her değişiklik gerekçesiyle betiğe eklendi ve bu raporda da belirtildi.
+  \item \textbf{Tekrar.} Transformer deneyleri çoğunlukla üç tohumla (rastgele başlangıç) tekrarlandı; tek tohumlu sonuçlar ayrıca işaretlendi.
+  \item \textbf{Düzeltmeler.} Sonradan yanlış çıkan her yorum açıkça geri alındı. Hepsi Bölüm~\ref{sec:duzeltmeler}'deki tabloda.
+\end{itemize}
+
+Çalışma iki aşamada ilerledi:
+\begin{itemize}
+  \item \textbf{Birinci aşama (Deney 01-07):} sentetik dünyalarda küçük modeller, sonra 4 bloklu küçük bir transformer.
+  \item \textbf{İkinci aşama (Deney 08-29):} gerçek bir dil modeli, Qwen2.5-0.5B \citep{qwen2025}; Deney 22-29'da ayrıca Qwen3-4B-Base \citep{qwen3}. Modele uydurma kişilerin yaşadığı şehirler öğretildi ya da bu olgular bağlamda verildi. Ölçülen şey, bu yeni bilginin modelin eski bilgisiyle (şehrin ülkesi, bölgesi) içinden birleşip birleşmediğiydi.
+\end{itemize}
+
+\paragraph{Temel ölçümler} Raporda sürekli üç ölçüm geçiyor:
+\begin{itemize}
+  \item \emph{hatırlama}: kişi $\to$ şehir;
+  \item \emph{sesli iki adım}: model önce şehri söylüyor, sonra o şehrin ülkesini ya da bölgesini;
+  \item \emph{içinden iki adım}: şehri söylemeden doğrudan ülke ya da bölge.
+\end{itemize}
+İçinden iki adım, köprü (burada şehir) söylenmeden yapılan bir birleştirme. Literatürde ``latent multi-hop reasoning'' diye geçiyor.
+
+İkinci aşamada iki ek ölçü var:
+\begin{itemize}
+  \item \emph{ülke içi şans}: cevabın aynı ülkedeki başka kişilerin bölgesine uyma oranı. Yalnızca ülkeyi bilen bir model bu düzeyi geçemez.
+  \item \emph{zorunlu seçim}: kişinin ülkesindeki bölgeler arasında modelin en yüksek olasılığı verdiği bölge; şehir aday değil.
+\end{itemize}
+İki ölçünün ayrıntısı Ek~\ref{ek:olcum}'te.
+
+\subsection{Raporun düzeni}
+Her deney dört başlıkla anlatılıyor:
+\begin{itemize}
+  \item \textbf{Neden}: o deneyi niye yaptık;
+  \item \textbf{Nasıl}: kurulum;
+  \item \textbf{Ne bulduk}: sonuçlar;
+  \item \textbf{Başkaları denedi mi}: aynı ya da yakın bir şeyi deneyen çalışmalar, nasıl denedikleri ve ne buldukları.
+\end{itemize}
+Literatürdeki çalışmalar 2-10 Kasım 2026'da birincil kaynaklarından (arXiv, OpenReview, ACL Anthology, yayıncı sayfaları) açılıp doğrulandı. Doğrulanamayan ayrıntılar metinde belirtildi.
+
+Bölüm~\ref{sec:sentez} bütün tabloyu, düzeltilen iddiaları, sınırları ve sonraki adımları topluyor.

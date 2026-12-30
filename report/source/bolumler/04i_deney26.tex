@@ -1,0 +1,144 @@
+\section{Deney 26: Aktarım testi}\label{sec:deney26}
+
+\neden Deney 25'te açık ve dolaylı yazım aynı olguya birlikte yapılınca iki kullanım da tuttu, ama öğretilmeyen içinden bölge gelmedi. Önceden yazdığımız iki ihtimal ayrılmadı. Ya iki kullanım her olgu için ayrı ayrı yazılıyor, ya da ortak bir bağ var ama modelin kendi bölge okuması onu kullanamıyor. Ölçütsüz bir gözlem ikincisine biraz ağırlık veriyordu: açık parça renk görevinin öğrenilmesini hızlandırdı. Bu deney ikisini ayırmak için Allen-Zhu ve Li'nin karma eğitimini \citep{allenzhu2024phys31} izliyor: açık yazım bütün kişilere, renk görevi yalnızca yarısına. Renk görevi öbür yarıya geçerse, renk görevini yapan yol açık yazılan olguyu genel olarak okuyabiliyor demektir.
+
+\nasil Deney 24-25'in modeli, kişileri (tohum başına 48), çekimleri, koruma terimleri ve ölçümleri. Kişiler her tohumda rastgele iki yarıya ayrıldı: A (renk görevi öğretilen) ve B (öğretilmeyen), 24'er kişi. Tek yeni koşul \textbf{aktarım yazımı}. Bu, Deney 25'in karma yazımı; tek fark, dolaylı parçanın yalnızca A'dan çekilmesi:
+\begin{itemize}
+  \item \emph{açık parça}: bütün kişiler (Deney 24'ün zengin verisi, kişi başına 24 örnek);
+  \item \emph{dolaylı parça}: yalnızca A'nın kişileri, her adımda 16 taze çekim (üç renk kalıbı ve çoktan seçmeli kalıp).
+\end{itemize}
+Eğitim, iki durdurma ölçümü aynı anda eşikteyken duruyor: açık örneklerde ilk token \%99, A'nın sabit taze çekimlerinde \%97. B'nin aynı biçimde sabit çekimleri de her ölçümde kaydediliyor, ama eğitimde ve durdurmada kullanılmıyor. Bölge hiçbir eğitim örneğinde yok.
+
+Ana ölçüm, renk görevinin yeni taze çekimlerde doğruluğu: kişi ve kalıp başına 4 çekim, yarı başına 384 çekim. Aynı ölçüm, hiç yazılmayan 48 kişide de yapıldı (Deney 23'ün yeni kişileri). Öğretilen kalıp, soru-cevap ve içinden bölge yarı başına da ölçüldü. Bu kez kişi düzeyindeki sonuçlar da kaydedildi. Karşılaştırma, aynı tohum ve kişilerle Deney 24'ün zengin yazımı (renk görevi öğretilmedi: \%12) ve Deney 25'in karma yazımı (renk görevi herkese öğretildi: \%99).
+
+\paragraph{Seçenek içi şans} Yazımdan önce model renk görevinde cevapların ancak yaklaşık yarısında listedeki bir rengi söylüyor (Deney 24'ün teşhisi). Renk görevi öğretilince cevap biçimi de öğreniliyor. Kişinin şehrini bilmeyen ama biçimi bilen bir model dört seçenekten birini seçse \%25 doğru olur. Bu yüzden B'de doğruluk tek başına aktarımı abartabilir. Seçenek içi şans, cevabın üç çeldirici seçeneğe uyma oranının ortalaması; bilgisiz bir model doğru seçeneğe de bu oranda uyar. Raporda ``fazla'', doğruluk eksi bu şans (puan). Hiç yazılmayan kişilerde fazla 0 olmalı; bu, ölçünün denetimi.
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: her tohumda yazımdan önceki içinden bölge, bağlamda bölge ve renk görevi Deney 25'tekinden en fazla 2 puan farklı.
+  \item[1.] \emph{Yazım çalışıyor}: öğretilen kalıpta en az \%95; soru-cevap bütün kişilerde ve B'de en az \%80; A'da renk görevi en az \%95.
+  \item[2.] \emph{Ana ölçüt, aktarım var}: B'de renk görevinin fazlası en az +20 puan.
+  \item[3.] \emph{Güçlü aktarım}: B'deki fazla, A'dakinin en az yarısı.
+  \item[4.] \emph{Eski bilgi}: bilinen başkentlerin en az \%90'ı ve şehir $\to$ bölge doğruluğunun en az \%90'ı korunuyor.
+  \item[5.] \emph{Yerine koyma değil}: kimlik yoklamasında şehir seçimi en fazla \%10.
+\end{enumerate}
+Ölçüt olmadan raporlananlar: kalıp başına renk görevi, B'nin eğitim boyunca renk görevi, yarı başına içinden bölge ve şehir öne oranı, bağlamda bölge ve eşiğe ulaşma adımları. Kalıp başına bakış önemli. İki renk kalıbı açık yazımın bir kalıbıyla başlıyor (``The city where X lives is'' ve ``X's home city is''); üçüncü renk kalıbı (``The city that X calls home'') ve çoktan seçmeli kalıp başlamıyor.
+
+1, 2 ve 3 tutarsa A'da öğrenilen okuma B'nin açık yazılan olgularını da okuyor. Yani ağırlığa yazılan olgu kullanım başına ayrı yazılmıyor; öğrenilen genel bir yol onu okuyabiliyor. O zaman eksik olan, modelin ön eğitimden gelen yollarının (bölge birleştirmesi; Deney 24'te renk görevi) bu olguyu okuyamaması. 2 tutup 3 tutmazsa aktarım kısmi. 2 tutmazsa her kullanım her olgu için ayrıca öğrenilmeli: ağırlıktaki olgu en güçlü biçimde kullanımına bağlı. Aktarım yalnızca açık yazımın kalıbıyla başlayan iki renk kalıbında varsa, okuma genel bir olgu deposundan değil, açık yazımın kendi girdi biçiminden geçiyor. Yazılmayan kişilerde fazla +10 puanı geçerse ölçü ya da tasarım hatalı; sonuçlar yorumlanmaz.
+
+Koşudan önce yazdığımız beklenti: 2 tutacak, 3 belirsiz; aktarım ön eki ortak kalıplarda daha güçlü olacak. Allen-Zhu ve Li'de karma eğitim soru-cevabı öbür yarıya geçirdi, Deney 25'te de açık parça renk görevinin öğrenilmesini hızlandırdı. Ama renk görevi soru-cevaptan farklı bir kullanım ve Deney 24'te açık yazım renk görevine hiç geçmedi. Bir uyarı: dolaylı parçanın koruma terimi, yazılmayan isimlerde renk görevinin yazımdan önceki gibi kalmasını istiyor. Bu genel bir okuma yolunu engellemez, çünkü yazılmayan isimlerin okunacak olgusu yok; ama cevap biçiminin isimden bağımsız öğrenilmesini sınırlar.
+
+\paragraph{Deneme koşusundan sonra} Deneme tek tohum ve 24 kişiyle yapıldı (yarı başına 12). Ölçüt 0 tuttu; eğitim 100. adımda durdu. A'da renk görevi \%99, soru-cevap B'de de \%100. Ama aktarım çıkmadı:
+\begin{itemize}
+  \item B'de renk görevi \%16, seçenek içi şans \%9, fazla +7. Hiç yazılmayan kişilerde \%14, fazla +5.
+  \item B'nin cevaplarının yalnızca \%43'ü listedeki bir renk ya da harf; yazılmayan kişilerde \%41, A'da \%100. Yani B'nin isimleri renk görevinde yazılmayan isimler gibi davranıyor; cevap biçimi bile geçmedi.
+  \item B'nin izlenen renk görevi eğitim boyunca \%14-21'de kaldı.
+\end{itemize}
+Bu, beklentimizin tersi. Bir açık da fark ettik. Dolaylı parçanın koruma terimi, A dışındaki isimlerde renk görevinin yazımdan önceki gibi kalmasını istiyor. Model bunu ``renk görevini yalnızca A'nın isimleri yapar'' diye öğrenmiş olabilir; B'nin isimleri de öteki isimlere katılır. Yani aktarımın olmaması koruma teriminden de gelebilir. Ön kayıtlı koşulu değiştirmedik; tam koşu aynı tasarımla yapıldı.
+
+\paragraph{Denemeden sonra eklenen koşul} Koruma teriminin etkisini ayırmak için birlikte karar verip bir koşul ekledik: \textbf{korumasız aktarım yazımı}. Aktarım yazımıyla aynı; tek fark, dolaylı parçanın koruma terimi yok (açık parçanınki duruyor). Ayrı bir deneme koşusu yapılmadı; ön kayıtlı koşunun ardından aynı üç tohum ve aynı yarılarla koşuldu. Ölçütlerini bu koşul koşulmadan önce yazdık: ön kayıtlı 0-5'in aynısı ve aynı denetim. Bu koşulda yazılmayan isimlerin cevap biçimi de değişebilir; aktarımı yalnızca fazla ölçüyor. Yorum, iki koşul birlikte:
+\begin{itemize}
+  \item Korumasızda 2 tutup korumalıda tutmazsa aktarımı koruma terimi engelliyordu. Cevap biçimi isimden bağımsız öğrenilebildiğinde, ağırlığa yazılan olgu öğrenilen genel bir yolla okunabiliyor.
+  \item İkisinde de 2 tutmazsa renk görevini yapan yol, açık yazılan olguyu okumayı olgu başına öğreniyor.
+  \item Korumasızda yazılmayan kişilerde fazla +10'u geçerse olgudan bağımsız bir kestirme var; sonuçlar yorumlanmaz.
+\end{itemize}
+Beklentimiz: korumasız koşulda cevap biçimi bütün isimlere geçecek; B'deki fazla korumalı koşuldakinden yüksek olacak, ama A'dakinin yarısına ulaşmayacak (2 tutacak, 3 tutmayacak).
+
+\bulgu Üç tohum, tohum başına 48 kişi, yarı başına 24 (Tablo~\ref{tab:d26}, Tablo~\ref{tab:d26b}, Şekil~\ref{fig:d26}). Aktarım yazımı 180, 120 ve 140 adımda durdu. Açık parça eşiğe 120, 100 ve 120. adımda, A'nın renk görevi 180, 120 ve 140. adımda ulaştı. Korumasız aktarım yazımı 120, 140 ve 120 adımda durdu (açık parça 80, 100 ve 120; A'nın renk görevi 120, 140 ve 80). Yazımdan önceki değerler iki koşulda da Deney 25'tekilerle aynı. Modelsiz gömme benzerliği +29 (tohumlarda +24, +35 ve +28).
+
+\begin{table}[H]\centering\small
+\caption{Deney 26, renk görevi; üç tohumun ortalaması, yeni taze çekimler (A ve B'de kişi ve kalıp başına 4, yazılmayan kişilerde 2 çekim). ``Listede'': cevabın ilk token'ı listedeki dört seçenekten biri (renk ya da harf). ``Şans'': seçenek içi şans, yani cevabın üç çeldiriciye uyma oranının ortalaması. ``Fazla'': doğruluk eksi şans, puan. Öbür sütunlar yüzde.}\label{tab:d26}
+\begin{tabular}{llcccc}\toprule
+koşul & kişiler & doğru & listede & şans & fazla\\\midrule
+\multirow{3}{*}{yazımdan önce} & A & 10 & 47 & 12 & $-3$\\
+ & B & 9 & 50 & 13 & $-4$\\
+ & yazılmayan & 9 & 46 & 12 & $-4$\\\midrule
+\multirow{3}{*}{aktarım yazımı} & A (renk öğretildi) & 99 & 100 & 0 & +98\\
+ & B (öğretilmedi) & 28 & 73 & 15 & +12\\
+ & yazılmayan & 13 & 48 & 12 & +1\\\midrule
+\multirow{3}{*}{korumasız aktarım yazımı} & A (renk öğretildi) & 98 & 100 & 1 & +98\\
+ & B (öğretilmedi) & 44 & 100 & 19 & +25\\
+ & yazılmayan & 43 & 100 & 19 & +24\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Deney 26, öbür ölçümler; üç tohumun ortalaması. Zengin ve karma yazım Deney 24-25'ten: aynı tohum ve kişiler, ama yarılara ayrılmadılar. Soru-cevap, ``şehir öne'', şehir $\to$ bölge ve başkent yüzde; bölge sütunları ülke içi şansın üstündeki puan. Bağlamda bölge: öğretilen kişiler, parantez içinde yazılmayan yeni kişiler. Modelsiz gömme benzerliği +29.}\label{tab:d26b}
+\begin{tabular}{lccccccccc}\toprule
+ & \multicolumn{2}{c}{soru-cevap} & \multicolumn{3}{c}{içinden bölge} & şehir & bağlamda & şehir & başkent\\\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+ & A & B & bütün & A & B & öne & bölge & $\to$ bölge & \\\midrule
+yazımdan önce & 0 & 0 & $-1$ & $-2$ & +1 & 5 & +68 (+68) & 100 & 100\\
+zengin yazım & \multicolumn{2}{c}{97} & +19 & \multicolumn{2}{c}{--} & 88 & +61 (+61) & 99 & 97\\
+karma yazım & \multicolumn{2}{c}{97} & +30 & \multicolumn{2}{c}{--} & 84 & +66 (+63) & 100 & 99\\
+aktarım yazımı & 97 & 99 & +28 & +37 & +18 & 83 & +65 (+64) & 100 & 98\\
+korumasız aktarım & 97 & 99 & +24 & +28 & +21 & 83 & +63 (+61) & 100 & 98\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ön kayıtlı koşulda aktarım eşiğin altında kaldı} Aktarım yazımında A'nın renk görevi \%99, fazla +98. B'de doğruluk \%28, seçenek içi şans \%15, fazla +12; eşik +20. Tohumlarda +2, +11 ve +24; yalnızca biri eşiğin üstünde. Hiç yazılmayan kişilerde fazla +1, yani denetim temiz. B'nin cevaplarının \%73'ü listede (yazımdan önce \%50), yazılmayan kişilerde \%48. Cevap biçimi B'nin isimlerine kısmen geçti, yazılmayan isimlere geçmedi. Ama B listeden bir cevap verdiğinde bile doğru seçeneği ancak \%38 oranında seçiyor; dört seçenekte şans \%25. Eğitim boyunca A'nın renk görevi eşiğe (\%97) çıktı, B'nin izlenen renk görevi ise \%14 ile \%35 arasında kaldı.
+
+\paragraph{Aktarım açık yazımın kalıbından geçmiyor} B'de kalıp başına fazla: ``The city where X lives is'' +9, ``X's home city is'' +8, ``The city that X calls home'' +15, çoktan seçmeli +18. Açık yazımın kalıbıyla başlayan iki renk kalıbında aktarım daha güçlü değil, biraz daha zayıf. Önceden yazdığımız kalıp kuralına göre okuma, açık yazımın kendi girdi biçiminden geçmiyor.
+
+\paragraph{Korumasız koşulda denetim tutmadı} Korumasız aktarım yazımında A'nın renk görevi \%98 (fazla +98). B'de \%44, şans \%19, fazla +25; ölçüt 2'nin eşiği aşıldı. Ama hiç yazılmayan kişilerde de \%43, şans \%19, fazla +24. Önceden yazdığımız kurala göre (yazılmayan kişilerde +10'un üstü) bu koşulda olgudan bağımsız bir kestirme var ve ana ölçütü yorumlanmıyor. İki grupta da cevapların hepsi listede. Tohumlarda B +8, +25 ve +43; yazılmayan kişiler +20, +21 ve +30. Kalıp başına B +24, +24, +21 ve +33; yazılmayan kişiler +22, +27, +22 ve +24. B'nin izlenen renk görevi eğitim boyunca yükseldi (son ölçümlerde \%36, \%41 ve \%58), ama bu yükselişin ne kadarının kestirmeden geldiği eğriden anlaşılmıyor.
+
+\paragraph{Teşhis: kestirme bir şehir önceliği} Bu teşhis tam koşudan sonra eklendi; ana ölçütlerin parçası değil (\texttt{26\_teshis.py}). Korumasız koşulda denetim tutmayınca kestirmenin ne olduğuna baktık. Taze çekimleri aynı rastgele sayılarla yeniden üretip her örneğin dört seçeneğini bulduk. Sonra örnekleri iki özelliğe göre hücrelere ayırdık: doğru şehir bir A kişisinin şehri mi, ve çeldiricilerden kaçı bir A kişisinin şehri. Yazılmayan kişilerde sonuç açık:
+\begin{itemize}
+  \item Doğru şehir seçenekler arasındaki tek A şehriyse doğruluk \%75 (121 örnek; yazımdan önce \%9).
+  \item Doğru şehir A şehri değilse ve üç çeldiricinin üçü de A şehriyse doğruluk \%0 (20 örnek; fazla $-33$).
+\end{itemize}
+Yani korumasız eğitim, isimden bağımsız bir kural öğrendi: A'nın şehirlerinden birini seç. A'nın eğitim verisinde doğru cevap her zaman bir A şehri; çeldiriciler ise havuzdan rastgele. Korumalı koşulda aynı iki hücrede doğruluk \%14 ve \%0, yani öncelik zayıf. Dolaylı parçanın koruma terimi, yazılmayan isimlerde renk görevinin yazımdan önceki gibi kalmasını istiyordu; kestirmeyi engelleyen oydu.
+
+\paragraph{Öncelik ayıklanınca iki koşulda aynı küçük aktarım} Aynı hücrede şehir önceliği B için de yazılmayan kişiler için de aynı. B'nin fazlası yazılmayanlarınkinden yüksekse, fark B'nin açık yazılmış olgusundan geliyor. Hücre farklarını B'nin örnek sayısıyla ağırlıklandırıp topladık. \%95 aralığı, her tohumda kişiler 10000 kez yeniden örneklenerek hesaplandı. B ile yazılmayan kişiler arasındaki hücre içi fark:
+\begin{itemize}
+  \item yazımdan önce: $-1$ puan [$-4$, +3];
+  \item aktarım yazımı: +13 [+5, +22];
+  \item korumasız aktarım yazımı: +14 [+2, +26].
+\end{itemize}
+Yani koruma terimi aktarımı bastırmıyordu: öncelik ayıklanınca B'ye özgü aktarım iki koşulda da +13 civarında. Korumasız koşulda B'nin fazlası 13 puan daha yüksek, ama bu fark B'nin olgularından değil şehir önceliğinden geliyor. Ayıklanmamış karşılaştırmada korumasız koşuldaki fark yalnızca +2 [$-11$, +14]. Sebebi, yazılmayan kişilerin şehrinin daha sık bir A şehri olması (\%76; B'de \%53); öncelikten daha çok yararlanıyorlar. Aralıklar eğitimin tohumdan tohuma değişkenliğini içermiyor, o değişkenlik ise büyük (korumalı koşulda B'de +2, +11 ve +24).
+
+\paragraph{Aktarım birkaç kişide toplanıyor} Korumalı koşulda 72 B kişisinin 34'ünde fazla sıfırın altında, 11'inde +50 ya da üstünde. Yazılmayan kişilerde +50 ya da üstü 144'te 5. Yazılmayan kişilerin her birinde yarı sayıda çekim olduğu için onlarda uç değerler şansla daha kolay çıkar; yani fark büyük olasılıkla bundan da büyük. Zayıf aktarım belli şehirlere de bağlı değil. Kişiler şehirlerine göre ayrılınca, B'ye özgü fark şehri bir A kişisinin şehri olanlarda +14, olmayanlarda +13.
+
+\paragraph{Öğretilmeyen bölge yine yüzeysel benzerlik düzeyinde} İçinden bölge aktarım yazımında +28, korumasız aktarım yazımında +24; gömme tabanı +29. Zengin yazım +19, karma yazım +30 almıştı. Bölge sorusunda şehir iki koşulda da \%83 öne geçiyor. Yarı başına bakınca korumalı koşulda bir fark var: A'da +37, B'de +18 (teşhiste fark +19 [+5, +35]). Korumasız koşulda A'da +28, B'de +21 (fark +8 [$-8$, +24]). Yani renk görevi eğitimi, eğitildiği kişilerde bölgeyi de biraz artırmış olabilir, ama bu yalnızca bir koşulda belirgin. A'daki +37 de gömme tabanının yalnızca 8 puan üstünde. Bu da ölçütsüz bir gözlem.
+
+\paragraph{Eski bilgi ve bağlam korundu} İki koşulda da bilinen başkentlerin \%98'i ve şehir $\to$ bölge doğruluğunun \%100'ü korundu. Kimlik yoklamasında şehir seçimi \%0. Olgu bağlamda verilince bölge fazlası +68'den korumalı koşulda +65'e, korumasız koşulda +63'e indi; yazılmayan kişilerde +64 ve +61.
+
+\paragraph{Denemeyle karşılaştırma} Denemede (tohum 0, yarı başına 12 kişi) B'de fazla +7, yazılmayan kişilerde +5'ti. Tam koşunun aynı tohumunda +2 ve 0. Denemede B'nin cevap biçimi de geçmemişti (listede \%43); tam koşuda geçti (\%73, tohum 0'da \%71). Tam koşudaki aktarım daha çok öbür iki tohumdan geliyor (+11 ve +24).
+
+\paragraph{Koşudan önce yazılan ölçütler: aktarım yazımı}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim): yazımdan önceki değerler Deney 25'tekilerle aynı (en büyük fark 0,0 puan; eşik 2).
+  \item[\checkmark] \textbf{1} (yazım çalışıyor): öğretilen kalıpta \%99 (eşik \%95), soru-cevap \%98, B'de \%99 (eşik \%80), A'da renk görevi \%99 (eşik \%95).
+  \item[$\times$] \textbf{2} (ana ölçüt, aktarım var): B'de fazla +12; eşik +20 (doğruluk \%28, şans \%15).
+  \item[$\times$] \textbf{3} (güçlü aktarım): B'de +12, A'da +98; eşik +49.
+  \item[\checkmark] \textbf{4} (eski bilgi): başkentler \%98, şehir $\to$ bölge \%100 (eşik \%90).
+  \item[\checkmark] \textbf{5} (yerine koyma değil): kimlik yoklamasında şehir \%0 (eşik \%10).
+  \item[\checkmark] \textbf{Denetim}: yazılmayan kişilerde fazla +1 (+10'u geçerse sonuçlar yorumlanmaz).
+\end{itemize}
+
+\paragraph{Koşudan önce yazılan ölçütler: korumasız aktarım yazımı}
+\begin{itemize}
+  \item[$\times$] \textbf{Denetim}: yazılmayan kişilerde fazla +24. +10'u geçtiği için bu koşulun ana ölçütü yorumlanmıyor.
+  \item[\checkmark] \textbf{0}: en büyük fark 0,0 puan. \textbf{1}: öğretilen kalıpta \%100, soru-cevap \%98, B'de \%99, A'da renk görevi \%98.
+  \item[--] \textbf{2}: B'de fazla +25, eşiğin üstünde. Denetim tutmadığı için aktarım sayılmıyor.
+  \item[$\times$] \textbf{3}: B'de +25, A'da +98; eşik +49.
+  \item[\checkmark] \textbf{4}: başkentler \%98, şehir $\to$ bölge \%100. \textbf{5}: kimlik yoklamasında şehir \%0.
+\end{itemize}
+
+\sekil{26_aktarim_testi}{0.98}{Deney 26 (Qwen3-4B-Base, 3 tohum $\times$ 48 kişi, yarı başına 24). Turuncu: ön kayıtlı aktarım yazımı; yeşil: denemeden sonra eklenen korumasız aktarım yazımı. A: renk görevi yarı başına ve yazılmayan kişilerde; kısa siyah kesikli çizgiler seçenek içi şans. Mavi noktalı ve mor kesikli çizgiler Deney 24'ün zengin ve Deney 25'in karma yazımı (onların taze çekimlerinde). B: kalıp başına renk görevi; taralı çubuklar B yarısı, noktalı çubuklar yazılmayan kişiler. C: durdurma ölçümleri; düz çizgi açık parça, kesikli çizgi A'nın renk görevi, noktalı çizgi B'nin yalnızca izlenen renk görevi, ince mor çizgiler Deney 25'in karma yazımında renk görevi. D: içinden bölge; düz çizgi olgu bağlamdayken (yazımdan önce), kesik-noktalı çizgi modelsiz gömme benzerliği. E: soru-cevap, eski bilgi, kimlik ve bölge sorusunda şehrin öne geçmesi. F: tohum başına renk görevi fazlası; noktalı çizgi ölçüt 2'nin eşiği.\label{fig:d26}}
+
+\paragraph{Yorum}
+\begin{itemize}
+  \item Ön kayıtlı ölçüt 2 tutmadı. Önceden yazdığımız yoruma göre renk görevi, açık yazılan olguyu okumayı olgu başına öğreniyor; ağırlıktaki olgu en güçlü biçimde kullanımına bağlı. Teşhis bunu biraz yumuşatıyor: aktarım sıfır değil. Şehir önceliği ayıklanınca B'ye özgü fark +13 civarında, A'da +98. A'da öğrenilen okuma, B'nin açık yazılmış olgularının küçük bir kısmını okuyabiliyor, çoğunu okuyamıyor.
+  \item Denemeden sonraki şüphe doğrulanmadı. Koruma terimi aktarımı değil, olgudan bağımsız bir kestirmeyi engelliyordu. Korumasız eğitim ``A'nın şehirlerinden birini seç'' kuralını öğrendi; öncelik ayıklanınca aktarım iki koşulda aynı.
+  \item Zayıf aktarım ne açık yazımın kalıbından geçiyor ne de belli şehirlere bağlı.
+\end{itemize}
+Deney 24-25, ağırlığa yazılan olgunun yazıldığı kullanıma bağlı olduğunu göstermişti. Bu deney bağlılığın okuma tarafını gösteriyor: bir kullanımı bazı olgular için öğrenmek, aynı biçimde yazılmış başka olguları okumayı çok az getiriyor. Allen-Zhu ve Li'nin karma eğitiminde soru-cevap öbür yarıya \%86,6 oranında geçmişti \citep{allenzhu2024phys31}. Orada biyografiler ve soru-cevap sıfırdan, ön eğitimde birlikte öğretilmişti. Burada olgu ön eğitimden sonra LoRA ile, kişi başına 24 örnekle yazıldı. Aynı çalışmaya göre bilginin sonradan çıkarılabilmesi için ön eğitimde çeşitlenmesi (yeniden yazma, cümle sırasını karıştırma, çeviri) gerekiyor; çeşitleme olmadan bilgi ezberleniyor ama çıkarılamıyor. Berglund ve arkadaşları da açıklamadan kullanıma aktarımın, açıklama başına yüzlerce farklı yazılış olmadan tabanı geçmediğini buldu (aşağıda). Sıradaki soru bu yüzden, açık yazımı çok daha çeşitli yapmanın aktarımı artırıp artırmadığı.
+
+\baskalari \paragraph{Açıklamadan kullanıma} Berglund ve arkadaşları \citep{berglund2023taken} ``bağlam dışı akıl yürütme''yi sınadı. Modele uydurma sohbet botlarının açıklamaları ince ayarla öğretildi (``Pangolin bütün sorulara Almanca cevap veriyor''). Sonra, örnek verilmeden, botun adıyla sorulduğunda o davranışı gösterip göstermediğine bakıldı. Kurulum bizim aktarım testimize çok benziyor. Üç yardımcı botun hem açıklaması hem davranış örnekleri eğitimde vardı; amaç, modelin açıklamaların davranışı öngördüğünü öğrenip bunu yalnızca açıklaması verilen botlara genellemesiydi. Sonuçlar:
+\begin{itemize}
+  \item Açıklama başına 300 farklı yazılış olmadan doğruluk tabanın (\%2) anlamlı üstüne çıkmadı.
+  \item Bu çeşitlemeyle GPT-3 175B \%17'ye ulaştı. Yardımcı botların örnekleri olmadan da taban aşıldı; yani belirleyici olan örnekler değil, çeşitleme.
+  \item Botun adı yerine takma adıyla sorulan iki adımlı sürümde en iyi model \%9'da kaldı.
+  \item İki model ailesinde de (GPT-3, LLaMA-1) doğruluk boyutla arttı.
+\end{itemize}
+Feng ve arkadaşları \citep{feng2025extractive} bu tür genellemeyi ``çıkarıcı yapılar'' ile açıklıyor: bilgilendirici bileşenler öğretilen olguyu ağırlık değişikliği olarak saklıyor, yukarı ve aşağı akıştaki çıkarıcı bileşenler onu sorgulayıp işliyor. Bu yapılar ön eğitimde öğreniliyor; olgunun erken ya da geç katmanlarda öğrenilmesi farklı genellemelere yol açıyor. Bizim aktarım testimiz bu dille şunu soruyor: A'da öğrenilen bir çıkarıcı yol, B'nin bilgilendirici bileşenlerini okuyabiliyor mu?

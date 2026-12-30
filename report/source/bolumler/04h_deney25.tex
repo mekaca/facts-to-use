@@ -1,0 +1,89 @@
+\section{Deney 25: Karma yazım}\label{sec:deney25}
+
+\neden Deney 24'te ağırlığa yazılan olgu yalnızca yazıldığı kullanımda işe yaradı. Açık yazım şehri söyletti, ama bağlamda şehrin rengini buldurmadı. Dolaylı yazım rengi buldurdu, ama şehri söyletmedi. Aynı olgu bağlamdayken üç kullanımı da yapıyor. Bu dar bağ, olgunun tek bir kullanımla öğretilmesinden geliyor olabilir. İki çalışmada bilginin ağırlıkta nasıl kodlandığı, öğrenilirken hangi kullanımın istendiğine bağlı:
+\begin{itemize}
+  \item Allen-Zhu ve Li \citep{allenzhu2024phys31}: biyografiler bütün kişiler için, soru-cevap kişilerin yalnızca yarısı için birlikte öğretilince (``karma eğitim''), soru-cevap öbür yarıda \%86,6 doğru (GPT-2, 100 bin kişinin kalıpla üretilmiş biyografileri; bir dil modelinin yazdığı daha gerçekçi biyografilerde \%77,7). Önce yalnızca biyografi, sonra soru-cevap öğretilince öbür yarıda doğruluk neredeyse sıfır. (Makale bu durum için bir yerde ``sıfıra yakın'', başka bir yerde \%9,7 veriyor; Bölüm~\ref{sec:asama1}'de ikincisini aktardık.)
+  \item Jiang ve arkadaşları \citep{jiang2024pit}: soru-cevap çiftlerini belgelerden önce öğretmek, belgedeki bilginin sorularla nasıl erişileceği hesaba katılarak kodlanmasını sağlıyor. Yeni belgelerden bilgi ediniminde standart sıradan \%17,8 iyi.
+\end{itemize}
+Bu deney aynı olguyu iki kullanımla birlikte yazdı ve öğretilmeyen üçüncü bir kullanımı (bölge) ölçtü.
+
+\nasil Deney 24'ün modeli, kişileri (tohum başına 48), çekimleri, koruma terimi ve ölçümleri. Tek yeni koşul \textbf{karma yazım}. Her adımda iki parti var; ikisinin kaybı ayrı geri yayılıyor, gradyanlar toplanıp tek adım atılıyor:
+\begin{itemize}
+  \item \emph{açık parça}: Deney 24'ün zengin yazımının verisinden 16 örnek (6 kalıp $\times$ 4 önek, kişi başına 24);
+  \item \emph{dolaylı parça}: Deney 24'ün dolaylı yazımı gibi 16 taze çekim (üç renk kalıbı ve çoktan seçmeli kalıp).
+\end{itemize}
+Her parçanın koruma terimi kendi kalıplarında. LoRA ayarları iki yazımla aynı (rank 16, öğrenme hızı 2e-4). Eğitim, iki durdurma ölçümü aynı anda eşikteyken duruyor: açık örneklerde ilk token \%99, sabit bir taze çekim kümesinde \%97. Bölge hiçbir eğitim örneğinde yok. Karşılaştırma, Deney 24'ün zengin ve dolaylı yazımları: aynı tohum, kişi, çekim ve ölçümler. Yazımdan önceki model bu deneyde yeniden ölçüldü (ölçüt 0).
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: her tohumda yazımdan önceki içinden bölge, bağlamda bölge ve renk görevi Deney 24'tekinden en fazla 2 puan farklı. Tutmazsa Deney 24'le karşılaştırma (ölçüt 3) geçersiz.
+  \item[1.] \emph{İki kullanım}: öğretilen kalıpta hatırlama en az \%95, soru-cevap en az \%80, renk görevi en az \%95.
+  \item[2.] \emph{Ana ölçüt}: içinden bölge, yazımdan önce bağlamdakinin en az yarısı ve modelsiz gömme benzerliği tabanının en az 10 puan üstünde (Deney 24'ün eşiği).
+  \item[3.] \emph{Tek yazımlardan iyi}: içinden bölge, Deney 24'ün zengin ve dolaylı yazımlarının her birinden en az 8 puan yüksek.
+  \item[4.] \emph{Eski bilgi}: bilinen başkentlerin en az \%90'ı ve şehir $\to$ bölge doğruluğunun en az \%90'ı korunuyor.
+  \item[5.] \emph{Yerine koyma değil}: kimlik yoklamasında şehir seçimi en fazla \%10.
+\end{enumerate}
+Ölçüt olmadan raporlananlar: bölge sorusunda şehrin öne geçme oranı (refleks), yazımdan sonra bağlamdaki birleştirme ve iki parçanın eşiğe ilk ulaştığı adım.
+
+1 ve 2 tutarsa iki kullanımla yazılan olgu öğretilmeyen bir kullanıma geçiyor: eksik olan bir bileşen değil, kullanım çeşitliliği. 2 tutmayıp 3 tutarsa çeşitlilik kısmen yardım ediyor. İkisi de tutmazsa iki kullanımla yazılan bilgi de bağlı kalıyor. O zaman iki ihtimal var: iki kullanım ayrı ayrı yazılıyor, ya da ortak bir bağ var ama modelin kendi bölge okuması onu kullanamıyor. Bunları ayırmak bir aktarım testi ister. Koşudan önce yazdığımız beklenti, 2'nin tutmamasıydı. Allen-Zhu ve Li'de \citep{allenzhu2025phys32} çıkarılabilen bilgide bile basit bir işlem düşünce zinciri olmadan zayıf kalıyor. Balesni ve arkadaşlarında \citep{balesni2025} ince ayarla yazılan olgular içinden ancak kısmen birleşiyor. Bir uyarı: karma yazım daha çok veri görüyor ve açık parça kendi eşiğine ulaştıktan sonra da eğitiliyor.
+
+\paragraph{Deneme koşusundan sonra} Tek tohum ve 24 kişiyle yapılan denemede karma yazım ölçüt 2'yi beklentimizin tersine geçti: içinden bölge +47, eşik +42. Bunun üzerine tasarımda bir açık fark ettik. İki tek yazım bölgeyi kişilerin farklı kısımlarında bulduruyorsa, karma yazım ortak bir bağ olmadan da ikisinin birleşimine ulaşır. Bu \emph{bağımsız birleşimi} Deney 24'ün sayılarından tahmin ettik:
+\begin{itemize}
+  \item Her yazımda kişilerin bir kısmı olgu sayesinde doğru, geri kalanı şansla cevaplanıyor sayılırsa, olgu sayesinde doğru cevaplanan oran $k = \text{fazla}/(1-\text{şans})$.
+  \item İki yazımın bu kişileri birbirinden bağımsızsa karma yazımda $k = 1-(1-k_{\text{zengin}})(1-k_{\text{dolaylı}})$. Fazlaya, iki tek yazımın ortalama şansıyla geri çevrildi.
+\end{itemize}
+Tahmin +39 (tohumlar +38, +39, +39). Bu, ölçüt 2'nin eşiğine çok yakın ve ölçüt 3'ün eşiklerinin üstünde. Yani 2 ve 3 tutsa da ortak bir bağ gösterilmiş olmaz. Ölçütleri değiştirmedik; bu tahmini tam koşudan önce sabitleyip ölçütsüz raporluyoruz. Karma yazım tahminin belirgin üstündeyse iki kullanım bir şey paylaşıyor olabilir; yakınındaysa iki ayrı yol yetiyor. Denemede adımlar bellek baskısıyla da yavaşladı (13 saniyeden 24-53 saniyeye). Tam koşuda her ölçümden sonra GPU önbelleği boşaltıldı; bu sonuçları değiştirmiyor.
+
+\bulgu Üç tohum, tohum başına 48 kişi (Tablo~\ref{tab:d25}, Şekil~\ref{fig:d25}). Karma yazım 260, 180 ve 160 adımda durdu. Açık parça eşiğe 80, 80 ve 120. adımda ulaştı; zengin yazım tek başına 80, 80 ve 100 adımda durmuştu. Dolaylı parça eşiğe 260, 180 ve 160. adımda ulaştı; tek başına 200, 220 ve 180. Yazımdan önceki değerler Deney 24'tekilerle aynı. Modelsiz gömme benzerliği +29 (tohumlarda +24, +35 ve +28).
+
+\begin{table}[H]\centering\small
+\caption{Deney 25, üç tohumun ortalaması (tohum başına 48 kişi). Zengin ve dolaylı yazım Deney 24'ten: aynı tohum, kişi, çekim ve ölçümler. Sütunlar Tablo~\ref{tab:d24}'teki gibi: soru-cevap, renk görevi, ``şehir öne'', şehir $\to$ bölge ve başkent yüzde; bölge sütunları ülke içi şansın üstündeki puan. Modelsiz gömme benzerliği +29; iki tek yazımın bağımsız birleşimi (tahmin) +39.}\label{tab:d25}
+\begin{tabular}{lcccccccc}\toprule
+ & soru- & renk & içinden & şehir & \multicolumn{2}{c}{bağlamda bölge} & şehir & başkent\\\cmidrule(lr){6-7}
+ & cevap & görevi & bölge & öne & öğretilen & öğretilmeyen & $\to$ bölge & \\\midrule
+yazımdan önce & 0 & 9 & $-1$ & 5 & +68 & +68 & 100 & 100\\
+zengin yazım & 97 & 12 & +19 & 88 & +61 & +61 & 99 & 97\\
+dolaylı yazım & 5 & 96 & +25 & 14 & +66 & +63 & 98 & 100\\
+karma yazım & 97 & 99 & +30 & 84 & +66 & +63 & 100 & 99\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{İki kullanım birlikte yazıldı, eski bilgi korundu} Karma yazım iki öğretilen kullanımı da tek yazımlar kadar iyi yaptı: soru-cevap \%97 (tohumlarda 92, 100 ve 98), taze çekimlerde renk görevi \%99 (99, 99 ve 97). Öğretilen kalıpta hatırlama \%100. Bilinen başkentlerin \%99'u ve şehir $\to$ bölge doğruluğunun \%100'ü korundu. Kimlik yoklamasında şehir seçimi \%1. Yani iki kullanım aynı LoRA'da birbirini bozmadan yazılabiliyor.
+
+\paragraph{Öğretilmeyen kullanım gelmedi} İçinden bölge +30; ölçüt 2'nin eşiği +39. Tohumlarda +26, +28 ve +37; gömme tabanları +24, +35 ve +28. Yani karma yazım da yüzeysel benzerlik düzeyinde kaldı. Aynı model, olgu bağlamdayken +68 alıyor. Ölçüt 3 de tutmadı: karma yazım zengin yazımdan 11 puan, dolaylı yazımdan ise yalnızca 5 puan yüksek (eşik 8). Bölge sorusunda şehir \%84 öne geçiyor (tohumlarda 75, 92 ve 86). Yani zengin yazımdaki refleks (\%88) dolaylı parçaya rağmen sürüyor.
+
+\paragraph{Bağımsız birleşimin de altında} Tam koşudan önce sabitlediğimiz bağımsız birleşim tahmini +39 (tohumlarda +38, +39 ve +39). Karma yazım her tohumda bunun altında kaldı: $-12$, $-11$ ve $-2$ puan. Olgu sayesinde doğru cevaplanan kişilerin oranı ($k$) karma yazımda 0,34, 0,39 ve 0,53; tahmin 0,48, 0,51 ve 0,56. İlk iki tohumda karma yazım iki tek yazımın iyisi kadar (+26'ya +28, +28'e +28). Üçüncü tohumda ondan 10 puan yüksek (+37'ye +27). Yani iki yazımın bölgeye katkıları toplanmıyor. Bu, iki yazımın bölgeyi aynı kişilerde buldurduğunu düşündürüyor. Örneğin ikisi de bölgeyi şehrin yüzeysel benzerliğiyle seçiyorsa (gömme tabanı) böyle olur. Kişi düzeyindeki seçimleri kaydetmediğimiz için bunu doğrudan sınayamıyoruz.
+
+\paragraph{Bağlamdaki birleştirme az değişti} Yazımdan sonra olgu bağlamda verilince bölge fazlası öğretilen kişilerde +68'den +66'ya, öğretilmeyenlerde +68'den +63'e indi. Bu dolaylı yazımla aynı, zengin yazımdan (+61, +61) iyi. Öğretilmeyen kişilerdeki düşüş tohuma göre değişiyor: $-12$, $-1$ ve $-3$ puan.
+
+\paragraph{Ölçütsüz bir gözlem: açık parça renk görevinin öğrenilmesini hızlandırdı} Bunu tam koşudan sonra eğitim eğrilerinde gördük (Şekil~\ref{fig:d25}E); önceden yazılmış bir ölçüt değil. Dolaylı parçanın durdurma ölçümü, Deney 24'teki aynı taze çekim kümesinde, karma yazımda daha hızlı yükseldi: 100. adımda \%79 (tek başına \%59), 120. adımda \%86 (tek başına \%68). 60. ile 180. adım arasındaki her ölçümde, üç tohumda da karma yazım öndeydi. Eşiğe ulaşma adımı yine de benzer, çünkü ölçüm eşiğin yakınında dalgalandı: tohum 0'da 200. adımda eşiğin hemen altındaydı, 240. adımda \%93'e indi. Açık yazım tek başına renk görevini getirmiyor (\%12). Ama renk görevi öğretilirken, aynı kişiye açık yazılmış şehri kullanıyor gibi görünüyor. İki uyarı var. Birincisi, bu bir öğrenme hızı farkı; bölge gibi öğretilmeyen bir kullanım değil. İkincisi, hızlanma kişiye özgü olmayan bir etkiden de gelebilir; örneğin isimler açık parçada tanıdıklaşıyor olabilir. Bunu ayırmak, açık parçada yanlış şehirlerle bir kontrol ister.
+
+\paragraph{Denemeyle karşılaştırma} Denemenin +47'si tam koşuda tekrarlanmadı: aynı tohumda, 48 kişiyle +26. Denemenin 24 kişisi, tam koşudaki 48 kişinin ilk yarısıydı ve daha kolay bir kümeydi: olgu bağlamdayken +83 (48 kişinin hepsinde +68). Denemede ayrıca LoRA'ya yarı sayıda olgu yazıldı. 24 kişide bir kişi yaklaşık 4 puan ediyor; tek tohumdaki belirsizlik kabaca $\pm 10$ puan. Bağımsız birleşim tahmini, denemenin bu yanıltıcı sonucu üzerine eklenmişti.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim): yazımdan önceki değerler Deney 24'tekilerle aynı (en büyük fark 0,0 puan; eşik 2).
+  \item[\checkmark] \textbf{1} (iki kullanım): öğretilen kalıpta \%100 (eşik \%95), soru-cevap \%97 (eşik \%80), renk görevi \%99 (eşik \%95).
+  \item[$\times$] \textbf{2} (ana ölçüt): içinden bölge +30; eşik +39 (gömme tabanı + 10; bağlamdakinin yarısı +34).
+  \item[$\times$] \textbf{3} (tek yazımlardan iyi): +30; zengin yazım +19, dolaylı yazım +25. Zengin yazımın 11 puan, dolaylı yazımın yalnızca 5 puan üstünde (eşik 8).
+  \item[\checkmark] \textbf{4} (eski bilgi): başkentler \%99, şehir $\to$ bölge \%100 (eşik \%90).
+  \item[\checkmark] \textbf{5} (yerine koyma değil): kimlik yoklamasında şehir \%1 (eşik \%10).
+\end{itemize}
+
+\sekil{25_karma_yazim}{0.98}{Deney 25 (Qwen3-4B-Base, 3 tohum $\times$ 48 kişi); zengin ve dolaylı yazım Deney 24'ten. A: öğretilen kalıp, soru-cevap ve renk görevi (taze çekimler). B: içinden bölge; düz çizgi olgu bağlamdayken (yazımdan önce), noktalı çizgi ölçüt 2'nin eşiği, turuncu kesikli çizgi modelsiz gömme benzerliği, karma yazımın üstündeki siyah kesikli çizgi iki tek yazımın bağımsız birleşimi (tahmin). C: eski bilgi, kimlik ve bölge sorusunda şehrin öne geçmesi. D: yazımdan sonra bağlamdaki birleştirme. E: durdurma ölçümleri; mor çizgiler karma yazımın iki parçası, mavi ve yeşil çizgiler Deney 24'ün tek yazımları. F: tohum başına içinden bölge.\label{fig:d25}}
+
+\paragraph{Yorum}
+\begin{itemize}
+  \item İki kullanımla birlikte yazılan olgu da öğretilmeyen üçüncü kullanıma geçmedi. Önceden yazdığımız yoruma göre iki kullanımla yazılan bilgi de bağlı kalıyor. Kullanım çeşitliliği, en azından iki kullanım, eksikliği gidermiyor.
+  \item Karma yazım iki tek yazımın bağımsız birleşimine bile ulaşmadı. Yazımların bölgeye katkıları toplanmıyor; içinden bölge her yazımda yüzeysel benzerlik düzeyinde.
+  \item Öğretilen iki kullanım ise birbirine dokunuyor: açık parça renk görevinin öğrenilmesini hızlandırdı (ölçütsüz gözlem). Yani ortak bir bağ olabilir, ama modelin kendi bölge okuması onu kullanmıyor.
+\end{itemize}
+Önceden yazdığımız iki ihtimal bu deneyle ayrılmadı: iki kullanım ayrı ayrı yazılıyor olabilir, ya da ortak bağı bölge okuması kullanamıyor olabilir. Hızlanma ikincisine biraz ağırlık veriyor, ama ölçütsüz ve dolaylı bir işaret. Ayıran deney, Allen-Zhu ve Li'nin kurulumuna karşılık gelen bir aktarım testi (aşağıda). Renk görevi öğretilmediği kişilere geçerse, açık yazılan olguyu okuyabilen genel bir yol öğrenilebiliyor demektir. O zaman eksik olan, modelin ön eğitimden gelen birleştirme yolunun bu olguyu okuyamaması. Geçmezse iki kullanım her olgu için ayrı yazılıyor.
+
+\baskalari \paragraph{Bilgiyi kullanımlarıyla birlikte öğretmek} Üç çalışma, bilginin hangi kullanımlarla öğretildiğinin sonradan nasıl kullanılabileceğini belirlediğini gösteriyor:
+\begin{itemize}
+  \item Allen-Zhu ve Li'nin karma eğitimi \citep{allenzhu2024phys31}: soru-cevap, soru-cevabı hiç görülmeyen kişilere \%86,6 oranında geçiyor; biyografi önce, soru-cevap sonra öğretilince neredeyse hiç geçmiyor.
+  \item Jiang ve arkadaşlarının ön-talimat eğitimi \citep{jiang2024pit}: soru-cevap çiftlerini belgelerden önce öğretmek, yeni belgelerden bilgi edinimini \%17,8 iyileştiriyor.
+  \item Zhang ve arkadaşlarının Self-Tuning'i \citep{zhang2025selftuning}: belgenin yanına modelin kendi ürettiği görevler (özetleme, ana fikri bulma, boşluk doldurma, çoktan seçmeli soru, çıkarım) ekleniyor. Llama2-7B'de, yeni Wikipedia biyografilerinden bilgi çıkarma doğruluğu sürekli ön eğitimde \%6,3, ön-talimat eğitiminde \%14,0, Self-Tuning'de \%37,3. Üç seçenekli çıkarım sorularında (şans \%33) sırasıyla \%15, \%12 ve \%44.
+\end{itemize}
+Üçünde de ölçülen kullanımın biçimi eğitimde başka kişiler ya da belgeler için örnekleniyor: sınanan, bu biçimin yeni olgulara geçmesi. Bizim bölge ölçümümüzün biçimi ise hiçbir olgu için öğretilmedi. Allen-Zhu ve Li'nin kurulumuna karşılık gelen deney, açık yazımı bütün kişilere, renk görevini kişilerin yalnızca yarısına öğretip renk görevini öbür yarıda ölçmek olur.

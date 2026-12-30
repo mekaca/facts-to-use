@@ -1,0 +1,808 @@
+% Kaynaklar 2-3 Kasım 2026'da birincil kaynaklarından (arXiv, ACL Anthology, OpenReview/konferans sayfaları,
+% yayıncı sayfaları, PubMed) doğrulandı.
+
+% ---------------------------------------------------------------- model
+@misc{qwen2025,
+  author = {{Qwen} and Yang, An and others},
+  title = {Qwen2.5 Technical Report},
+  year = {2024},
+  eprint = {2412.15115},
+  archivePrefix = {arXiv},
+  howpublished = {arXiv:2412.15115}
+}
+
+% ---------------------------------------------------------------- ikinci aşama: ağırlığa yazma ve birleştirme
+@inproceedings{gekhman2024finetuning,
+  author = {Gekhman, Zorik and Yona, Gal and Aharoni, Roee and Eyal, Matan and Feder, Amir and Reichart, Roi and Herzig, Jonathan},
+  title = {Does Fine-Tuning {LLMs} on New Knowledge Encourage Hallucinations?},
+  booktitle = {Proceedings of EMNLP},
+  pages = {7765--7784},
+  year = {2024},
+  doi = {10.18653/v1/2024.emnlp-main.444}
+}
+@inproceedings{ovadia2024finetuning,
+  author = {Ovadia, Oded and Brief, Menachem and Mishaeli, Moshik and Elisha, Oren},
+  title = {Fine-Tuning or Retrieval? Comparing Knowledge Injection in {LLMs}},
+  booktitle = {Proceedings of EMNLP},
+  pages = {237--250},
+  year = {2024},
+  doi = {10.18653/v1/2024.emnlp-main.15}
+}
+@inproceedings{meng2022rome,
+  author = {Meng, Kevin and Bau, David and Andonian, Alex and Belinkov, Yonatan},
+  title = {Locating and Editing Factual Associations in {GPT}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume = {35},
+  year = {2022},
+  note = {arXiv:2202.05262}
+}
+@inproceedings{meng2023memit,
+  author = {Meng, Kevin and Sen Sharma, Arnab and Andonian, Alex and Belinkov, Yonatan and Bau, David},
+  title = {Mass-Editing Memory in a Transformer},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2023},
+  note = {arXiv:2210.07229}
+}
+@inproceedings{zhong2023mquake,
+  author = {Zhong, Zexuan and Wu, Zhengxuan and Manning, Christopher D. and Potts, Christopher and Chen, Danqi},
+  title = {{MQuAKE}: Assessing Knowledge Editing in Language Models via Multi-Hop Questions},
+  booktitle = {Proceedings of EMNLP},
+  pages = {15686--15702},
+  year = {2023},
+  doi = {10.18653/v1/2023.emnlp-main.971}
+}
+@article{cohen2024ripple,
+  author = {Cohen, Roi and Biran, Eden and Yoran, Ori and Globerson, Amir and Geva, Mor},
+  title = {Evaluating the Ripple Effects of Knowledge Editing in Language Models},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume = {12},
+  pages = {283--298},
+  year = {2024},
+  doi = {10.1162/tacl_a_00644}
+}
+@inproceedings{onoe2023entities,
+  author = {Onoe, Yasumasa and Zhang, Michael J. Q. and Padmanabhan, Shankar and Durrett, Greg and Choi, Eunsol},
+  title = {Can {LMs} Learn New Entities from Descriptions? Challenges in Propagating Injected Knowledge},
+  booktitle = {Proceedings of ACL},
+  pages = {5469--5485},
+  year = {2023},
+  doi = {10.18653/v1/2023.acl-long.300}
+}
+@inproceedings{wang2024wise,
+  author = {Wang, Peng and Li, Zexi and Zhang, Ningyu and Xu, Ziwen and Yao, Yunzhi and Jiang, Yong and Xie, Pengjun and Huang, Fei and Chen, Huajun},
+  title = {{WISE}: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  note = {arXiv:2405.14768}
+}
+@inproceedings{zhang2025ifmet,
+  author = {Zhang, Zhuoran and Li, Yongxiang and Kan, Zijian and Cheng, Keyuan and Hu, Lijie and Wang, Di},
+  title = {Locate-then-edit for Multi-hop Factual Recall under Knowledge Editing},
+  booktitle = {International Conference on Machine Learning (ICML), PMLR 267},
+  pages = {75369--75391},
+  year = {2025},
+  note = {arXiv:2410.06331}
+}
+@inproceedings{yao2025cake,
+  author = {Yao, Yunzhi and Fang, Jizhan and Gu, Jia-Chen and Zhang, Ningyu and Deng, Shumin and Chen, Huajun and Peng, Nanyun},
+  title = {{CaKE}: Circuit-aware Editing Enables Generalizable Knowledge Learners},
+  booktitle = {Proceedings of EMNLP},
+  pages = {11366--11382},
+  year = {2025},
+  doi = {10.18653/v1/2025.emnlp-main.572}
+}
+@inproceedings{zhang2025kele,
+  author = {Zhang, Mengqi and Fang, Bowen and Liu, Qiang and Ye, Xiaotian and Wu, Shu and Ren, Pengjie and Chen, Zhumin and Wang, Liang},
+  title = {{KELE}: Residual Knowledge Erasure for Enhanced Multi-hop Reasoning in Knowledge Editing},
+  booktitle = {Findings of EMNLP},
+  pages = {24537--24552},
+  year = {2025},
+  doi = {10.18653/v1/2025.findings-emnlp.1334}
+}
+@inproceedings{lee2025stepke,
+  author = {Lee, Jaewook and Jung, Dahyun and Lim, Heuiseok},
+  title = {{StepKE}: Stepwise Knowledge Editing for Multi-Hop Question Answering},
+  booktitle = {Findings of EMNLP},
+  pages = {7752--7765},
+  year = {2025},
+  doi = {10.18653/v1/2025.findings-emnlp.409}
+}
+@inproceedings{biran2024hopping,
+  author = {Biran, Eden and Gottesman, Daniela and Yang, Sohee and Geva, Mor and Globerson, Amir},
+  title = {Hopping Too Late: Exploring the Limitations of Large Language Models on Multi-Hop Queries},
+  booktitle = {Proceedings of EMNLP},
+  pages = {14113--14130},
+  year = {2024},
+  doi = {10.18653/v1/2024.emnlp-main.781}
+}
+@inproceedings{ghandeharioun2024patchscopes,
+  author = {Ghandeharioun, Asma and Caciularu, Avi and Pearce, Adam and Dixon, Lucas and Geva, Mor},
+  title = {Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models},
+  booktitle = {International Conference on Machine Learning (ICML), PMLR 235},
+  pages = {15466--15490},
+  year = {2024},
+  note = {arXiv:2401.06102}
+}
+@inproceedings{yang2024latent,
+  author = {Yang, Sohee and Gribovskaya, Elena and Kassner, Nora and Geva, Mor and Riedel, Sebastian},
+  title = {Do Large Language Models Latently Perform Multi-Hop Reasoning?},
+  booktitle = {Proceedings of ACL},
+  pages = {10210--10229},
+  year = {2024},
+  doi = {10.18653/v1/2024.acl-long.550}
+}
+@inproceedings{yang2025shortcuts,
+  author = {Yang, Sohee and Kassner, Nora and Gribovskaya, Elena and Riedel, Sebastian and Geva, Mor},
+  title = {Do Large Language Models Perform Latent Multi-Hop Reasoning without Exploiting Shortcuts?},
+  booktitle = {Findings of ACL},
+  pages = {3971--3992},
+  year = {2025},
+  doi = {10.18653/v1/2025.findings-acl.205}
+}
+@inproceedings{geva2023,
+  author = {Geva, Mor and Bastings, Jasmijn and Filippova, Katja and Globerson, Amir},
+  title = {Dissecting Recall of Factual Associations in Auto-Regressive Language Models},
+  booktitle = {Proceedings of EMNLP},
+  pages = {12216--12235},
+  year = {2023},
+  doi = {10.18653/v1/2023.emnlp-main.751}
+}
+@inproceedings{hernandez2024remedi,
+  author = {Hernandez, Evan and Li, Belinda Z. and Andreas, Jacob},
+  title = {Inspecting and Editing Knowledge Representations in Language Models},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year = {2024},
+  note = {arXiv:2304.00740}
+}
+@inproceedings{hernandez2024linearity,
+  author = {Hernandez, Evan and Sen Sharma, Arnab and Haklay, Tal and Meng, Kevin and Wattenberg, Martin and Andreas, Jacob and Belinkov, Yonatan and Bau, David},
+  title = {Linearity of Relation Decoding in Transformer Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  note = {arXiv:2308.09124}
+}
+@misc{balesni2025,
+  author = {Balesni, Mikita and Korbak, Tomek and Evans, Owain},
+  title = {Lessons from Studying Two-Hop Latent Reasoning},
+  year = {2025},
+  howpublished = {arXiv:2411.16353, v4 (Kasım 2025); v1--v2 başlığı ``The Two-Hop Curse: LLMs trained on A$\to$B, B$\to$C fail to learn A$\to$C''}
+}
+@misc{berglund2023taken,
+  author = {Berglund, Lukas and Cooper Stickland, Asa and Balesni, Mikita and Kaufmann, Max and Tong, Meg and Korbak, Tomasz and Kokotajlo, Daniel and Evans, Owain},
+  title = {Taken out of context: On measuring situational awareness in {LLMs}},
+  year = {2023},
+  note = {arXiv:2309.00667}
+}
+@inproceedings{berglund2024reversal,
+  author = {Berglund, Lukas and Tong, Meg and Kaufmann, Max and Balesni, Mikita and Cooper Stickland, Asa and Korbak, Tomasz and Evans, Owain},
+  title = {The Reversal Curse: {LLMs} trained on ``{A} is {B}'' fail to learn ``{B} is {A}''},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  note = {arXiv:2309.12288}
+}
+@misc{lin2025sparse,
+  author = {Lin, Jessy and Zettlemoyer, Luke and Ghosh, Gargi and Yih, Wen-Tau and Markosyan, Aram and Berges, Vincent-Pierre and O{\u{g}}uz, Barlas},
+  title = {Continual Learning via Sparse Memory Finetuning},
+  year = {2025},
+  howpublished = {arXiv:2510.15103}
+}
+@misc{lindsey2025biology,
+  author = {Lindsey, Jack and Gurnee, Wes and Ameisen, Emmanuel and Chen, Brian and Pearce, Adam and others},
+  title = {On the Biology of a Large Language Model},
+  year = {2025},
+  howpublished = {Transformer Circuits Thread, \url{https://transformer-circuits.pub/2025/attribution-graphs/biology.html}}
+}
+
+% ---------------------------------------------------------------- ikinci aşama: bağlam, bağlama, KV bellekleri, girişim
+@inproceedings{feng2024binding,
+  author = {Feng, Jiahai and Steinhardt, Jacob},
+  title = {How do Language Models Bind Entities in Context?},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  note = {arXiv:2310.17191}
+}
+@inproceedings{gurarieh2026mixing,
+  author = {Gur-Arieh, Yoav and Geva, Mor and Geiger, Atticus},
+  title = {Mixing Mechanisms: How Language Models Retrieve Bound Entities In-Context},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2026},
+  note = {arXiv:2510.06182}
+}
+@inproceedings{dai2024binding,
+  author = {Dai, Qin and Heinzerling, Benjamin and Inui, Kentaro},
+  title = {Representational Analysis of Binding in Language Models},
+  booktitle = {Proceedings of EMNLP},
+  pages = {17468--17493},
+  year = {2024},
+  doi = {10.18653/v1/2024.emnlp-main.967}
+}
+@inproceedings{prakash2026lookbacks,
+  author = {Prakash, Nikhil and Shapira, Natalie and Sen Sharma, Arnab and Riedl, Christoph and Belinkov, Yonatan and Rott Shaham, Tamar and Bau, David and Geiger, Atticus},
+  title = {Language Models use Lookbacks to Track Beliefs},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2026},
+  note = {arXiv:2505.14685}
+}
+@inproceedings{ratner2023,
+  author = {Ratner, Nir and Levine, Yoav and Belinkov, Yonatan and Ram, Ori and Magar, Inbal and Abend, Omri and Karpas, Ehud and Shashua, Amnon and Leyton-Brown, Kevin and Shoham, Yoav},
+  title = {Parallel Context Windows for Large Language Models},
+  booktitle = {Proceedings of ACL},
+  pages = {6383--6402},
+  year = {2023},
+  doi = {10.18653/v1/2023.acl-long.352}
+}
+@inproceedings{wu2022memorizing,
+  author = {Wu, Yuhuai and Rabe, Markus N. and Hutchins, DeLesley and Szegedy, Christian},
+  title = {Memorizing Transformers},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2022},
+  note = {arXiv:2203.08913}
+}
+@inproceedings{yao2025cacheblend,
+  author = {Yao, Jiayi and Li, Hanchen and Liu, Yuhan and Ray, Siddhant and Cheng, Yihua and Zhang, Qizheng and Du, Kuntai and Lu, Shan and Jiang, Junchen},
+  title = {{CacheBlend}: Fast Large Language Model Serving for {RAG} with Cached Knowledge Fusion},
+  booktitle = {Proceedings of EuroSys},
+  pages = {94--109},
+  year = {2025},
+  doi = {10.1145/3689031.3696098}
+}
+@inproceedings{gim2024promptcache,
+  author = {Gim, In and Chen, Guojun and Lee, Seung-seob and Sarda, Nikhil and Khandelwal, Anurag and Zhong, Lin},
+  title = {Prompt Cache: Modular Attention Reuse for Low-Latency Inference},
+  booktitle = {Proceedings of MLSys},
+  year = {2024},
+  note = {arXiv:2311.04934}
+}
+@inproceedings{ma2025blockattention,
+  author = {Ma, Dongyang and Wang, Yan and Tian, Lan},
+  title = {Block-Attention for Efficient Prefilling},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2409.15355; arXiv v1--v4 farklı başlık ve yazarlarla}
+}
+@inproceedings{yang2025ape,
+  author = {Yang, Xinyu and Chen, Tianqi and Chen, Beidi},
+  title = {{APE}: Faster and Longer Context-Augmented Generation via Adaptive Parallel Encoding},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2502.05431}
+}
+@inproceedings{zhang2025entropy,
+  author = {Zhang, Zhisong and Wang, Yan and Huang, Xinting and Fang, Tianqing and Zhang, Hongming and Deng, Chenlong and Li, Shuaiyi and Yu, Dong},
+  title = {Attention Entropy is a Key Factor: An Analysis of Parallel Context Encoding with Full-attention-based Pre-trained Language Models},
+  booktitle = {Proceedings of ACL},
+  pages = {9840--9855},
+  year = {2025},
+  doi = {10.18653/v1/2025.acl-long.485}
+}
+@article{liu2024lost,
+  author = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume = {12},
+  pages = {157--173},
+  year = {2024},
+  doi = {10.1162/tacl_a_00638}
+}
+@inproceedings{shi2023distracted,
+  author = {Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed H. and Sch{\"a}rli, Nathanael and Zhou, Denny},
+  title = {Large Language Models Can Be Easily Distracted by Irrelevant Context},
+  booktitle = {International Conference on Machine Learning (ICML), PMLR 202},
+  pages = {31210--31227},
+  year = {2023}
+}
+@inproceedings{wu2025retrieval,
+  author = {Wu, Wenhao and Wang, Yizhong and Xiao, Guangxuan and Peng, Hao and Fu, Yao},
+  title = {Retrieval Head Mechanistically Explains Long-Context Factuality},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2404.15574}
+}
+@inproceedings{ye2025diff,
+  author = {Ye, Tianzhu and Dong, Li and Xia, Yuqing and Sun, Yutao and Zhu, Yi and Huang, Gao and Wei, Furu},
+  title = {Differential Transformer},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2410.05258}
+}
+@inproceedings{leviathan2025selective,
+  author = {Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
+  title = {Selective Attention Improves Transformer},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2410.02703}
+}
+@misc{guo2025twohop,
+  author = {Guo, Tianyu and Zhu, Hanlin and Zhang, Ruiqi and Jiao, Jiantao and Mei, Song and Jordan, Michael I. and Russell, Stuart},
+  title = {How Do {LLMs} Perform Two-Hop Reasoning in Context?},
+  year = {2025},
+  howpublished = {arXiv:2502.13913}
+}
+@inproceedings{wang2025unable,
+  author = {Wang, Chupei and Sun, Jiaqiu Vince},
+  title = {Unable to Forget: Proactive Interference Reveals Working Memory Limits in {LLMs} Beyond Context Length},
+  booktitle = {ICML 2025 Workshop on Long Context Foundation Models},
+  year = {2025},
+  note = {arXiv:2506.08184}
+}
+@inproceedings{xiong2026superposition,
+  author = {Xiong, Hua-Dong and Li, Ji-An and Huang, Jiaqi and Wilson, Robert C. and Lee, Kwonjoon and Wei, Xue-Xin},
+  title = {In-context superposition: human-like working memory interference in large language models},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year = {2026},
+  note = {arXiv:2604.09670}
+}
+@inproceedings{velickovic2025softmax,
+  author = {Veli{\v{c}}kovi{\'c}, Petar and Perivolaropoulos, Christos and Barbero, Federico and Pascanu, Razvan},
+  title = {Softmax is not Enough (for Sharp Size Generalisation)},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year = {2025},
+  note = {arXiv:2410.01104}
+}
+@article{olsson2022induction,
+  author = {Olsson, Catherine and Elhage, Nelson and Nanda, Neel and Joseph, Nicholas and others},
+  title = {In-context Learning and Induction Heads},
+  journal = {Transformer Circuits Thread},
+  year = {2022},
+  note = {arXiv:2209.11895}
+}
+@article{teyler1986index,
+  author = {Teyler, Timothy J. and DiScenna, Pascal},
+  title = {The hippocampal memory indexing theory},
+  journal = {Behavioral Neuroscience},
+  volume = {100},
+  number = {2},
+  pages = {147--154},
+  year = {1986},
+  doi = {10.1037//0735-7044.100.2.147}
+}
+@article{teyler2007index,
+  author = {Teyler, Timothy J. and Rudy, Jerry W.},
+  title = {The hippocampal indexing theory and episodic memory: updating the index},
+  journal = {Hippocampus},
+  volume = {17},
+  number = {12},
+  pages = {1158--1169},
+  year = {2007},
+  doi = {10.1002/hipo.20350}
+}
+
+% ---------------------------------------------------------------- birinci aşama
+@incollection{mccloskey1989,
+  author = {McCloskey, Michael and Cohen, Neal J.},
+  title = {Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem},
+  booktitle = {Psychology of Learning and Motivation},
+  volume = {24},
+  pages = {109--165},
+  publisher = {Academic Press},
+  year = {1989},
+  doi = {10.1016/S0079-7421(08)60536-8}
+}
+@article{french1999,
+  author = {French, Robert M.},
+  title = {Catastrophic forgetting in connectionist networks},
+  journal = {Trends in Cognitive Sciences},
+  volume = {3},
+  number = {4},
+  pages = {128--135},
+  year = {1999},
+  doi = {10.1016/S1364-6613(99)01294-2}
+}
+@article{mcclelland1995,
+  author = {McClelland, James L. and McNaughton, Bruce L. and O'Reilly, Randall C.},
+  title = {Why there are complementary learning systems in the hippocampus and neocortex: insights from the successes and failures of connectionist models of learning and memory},
+  journal = {Psychological Review},
+  volume = {102},
+  number = {3},
+  pages = {419--457},
+  year = {1995},
+  doi = {10.1037/0033-295X.102.3.419}
+}
+@article{kumaran2016,
+  author = {Kumaran, Dharshan and Hassabis, Demis and McClelland, James L.},
+  title = {What Learning Systems do Intelligent Agents Need? Complementary Learning Systems Theory Updated},
+  journal = {Trends in Cognitive Sciences},
+  volume = {20},
+  number = {7},
+  pages = {512--534},
+  year = {2016},
+  doi = {10.1016/j.tics.2016.05.004}
+}
+@book{kanerva1988,
+  author = {Kanerva, Pentti},
+  title = {Sparse Distributed Memory},
+  publisher = {MIT Press},
+  year = {1988}
+}
+@inproceedings{bricken2023,
+  author = {Bricken, Trenton and Davies, Xander and Singh, Deepak and Krotov, Dmitry and Kreiman, Gabriel},
+  title = {Sparse Distributed Memory is a Continual Learner},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2023},
+  note = {arXiv:2303.11934}
+}
+@inproceedings{lample2019,
+  author = {Lample, Guillaume and Sablayrolles, Alexandre and Ranzato, Marc'Aurelio and Denoyer, Ludovic and J{\'e}gou, Herv{\'e}},
+  title = {Large Memory Layers with Product Keys},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2019},
+  note = {arXiv:1907.05242}
+}
+@misc{berges2024,
+  author = {Berges, Vincent-Pierre and O{\u{g}}uz, Barlas and Haziza, Daniel and Yih, Wen-tau and Zettlemoyer, Luke and Ghosh, Gargi},
+  title = {Memory Layers at Scale},
+  year = {2024},
+  howpublished = {arXiv:2412.09764}
+}
+@misc{goyal2026,
+  author = {Goyal, Satyam and Kanchi, Anirudh and Shah, Garv and Gupta, Prakhar},
+  title = {Improving Sparse Memory Finetuning},
+  year = {2026},
+  howpublished = {arXiv:2604.05248}
+}
+@misc{behrouz2026sleep,
+  author = {Behrouz, Ali and Hashemi, Farnoosh and Javanmard, Adel and Mirrokni, Vahab},
+  title = {Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories},
+  year = {2026},
+  howpublished = {arXiv:2606.03979}
+}
+@misc{lee2026,
+  author = {Lee, Sangyun and McLeish, Sean and Goldstein, Tom and Fanti, Giulia},
+  title = {Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference},
+  year = {2026},
+  howpublished = {arXiv:2605.26099}
+}
+@inproceedings{wang2024grokked,
+  author = {Wang, Boshi and Yue, Xiang and Su, Yu and Sun, Huan},
+  title = {Grokked Transformers are Implicit Reasoners: A Mechanistic Journey to the Edge of Generalization},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  note = {arXiv:2405.15071}
+}
+@misc{johnston2025,
+  author = {Johnston, David and Belrose, Nora},
+  title = {Examining Two Hop Reasoning Through Information Content Scaling},
+  year = {2025},
+  howpublished = {arXiv:2502.03490}
+}
+@misc{fu2026discoloop,
+  author = {Fu, Hengyu and Guo, Tianyu and Wang, Zixuan and Zhu, Hanlin and Lee, Jason D. and Jiao, Jiantao and Russell, Stuart and Mei, Song},
+  title = {{DiscoLoop}: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning},
+  year = {2026},
+  howpublished = {arXiv:2607.00341}
+}
+@inproceedings{zhang2026bothhops,
+  author = {Zhang, Zili and Wang, Yilin and Wang, Heng and Wan, Herun and Luo, Minnan},
+  title = {Why Knowing Both Hops Is Not Enough: Understanding Two-Hop Generalization in Language Models},
+  booktitle = {Findings of EMNLP},
+  year = {2026},
+  note = {arXiv:2608.07261}
+}
+@inproceedings{frey2026,
+  author = {Frey, Markus and Shomali, Behzad and Bashir, Ali Hamza and Berghaus, David and Koehler, Joachim and Ali, Mehdi},
+  title = {Adaptive Loops and Memory in Transformers: Think Harder or Know More?},
+  booktitle = {ICLR 2026 Workshop on Latent and Implicit Thinking},
+  year = {2026},
+  note = {arXiv:2603.08391}
+}
+@inproceedings{allenzhu2024phys31,
+  author = {Allen-Zhu, Zeyuan and Li, Yuanzhi},
+  title = {Physics of Language Models: Part 3.1, Knowledge Storage and Extraction},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year = {2024},
+  note = {arXiv:2309.14316}
+}
+@inproceedings{allenzhu2025phys32,
+  author = {Allen-Zhu, Zeyuan and Li, Yuanzhi},
+  title = {Physics of Language Models: Part 3.2, Knowledge Manipulation},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2309.14402}
+}
+@article{tadros2022,
+  author = {Tadros, Timothy and Krishnan, Giri P. and Ramyaa, Ramyaa and Bazhenov, Maxim},
+  title = {Sleep-like unsupervised replay reduces catastrophic forgetting in artificial neural networks},
+  journal = {Nature Communications},
+  volume = {13},
+  pages = {7742},
+  year = {2022},
+  doi = {10.1038/s41467-022-34938-7}
+}
+@article{vandeven2020,
+  author = {van de Ven, Gido M. and Siegelmann, Hava T. and Tolias, Andreas S.},
+  title = {Brain-inspired replay for continual learning with artificial neural networks},
+  journal = {Nature Communications},
+  volume = {11},
+  pages = {4069},
+  year = {2020},
+  doi = {10.1038/s41467-020-17866-2}
+}
+@inproceedings{shin2017,
+  author = {Shin, Hanul and Lee, Jung Kwon and Kim, Jaehong and Kim, Jiwon},
+  title = {Continual Learning with Deep Generative Replay},
+  booktitle = {Advances in Neural Information Processing Systems (NIPS)},
+  year = {2017},
+  note = {arXiv:1705.08690}
+}
+@inproceedings{karmim2026,
+  author = {Karmim, Yannis and Marti, Luis and Seddah, Djam{\'e} and Barri{\`e}re, Valentin},
+  title = {Multi-Hop Knowledge Composition is Bound by Pretraining Exposure},
+  booktitle = {Proceedings of EMNLP},
+  year = {2026},
+  note = {arXiv:2606.09338}
+}
+
+% ---------------------------------------------------------------- Deney 19
+@misc{nakanishi2025ssmax,
+  author = {Nakanishi, Ken M.},
+  title = {Scalable-Softmax Is Superior for Attention},
+  year = {2025},
+  howpublished = {arXiv:2501.19399}
+}
+@misc{weston2023s2a,
+  author = {Weston, Jason and Sukhbaatar, Sainbayar},
+  title = {System 2 Attention (is something you might need too)},
+  year = {2023},
+  howpublished = {arXiv:2311.11829}
+}
+@misc{peysakhovich2023sorting,
+  author = {Peysakhovich, Alexander and Lerer, Adam},
+  title = {Attention Sorting Combats Recency Bias In Long Context Language Models},
+  year = {2023},
+  howpublished = {arXiv:2310.01427}
+}
+@inproceedings{zhang2024pasta,
+  author = {Zhang, Qingru and Singh, Chandan and Liu, Liyuan and Liu, Xiaodong and Yu, Bin and Gao, Jianfeng and Zhao, Tuo},
+  title = {Tell Your Model Where to Attend: Post-hoc Attention Steering for {LLMs}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  note = {arXiv:2311.02262}
+}
+@misc{zhang2025attrieval,
+  author = {Zhang, Yuwei and Srinivasa, Jayanth and Liu, Gaowen and Shang, Jingbo},
+  title = {Attention Reveals More Than Tokens: Training-Free Long-Context Reasoning with Attention-guided Retrieval},
+  year = {2025},
+  howpublished = {arXiv:2503.09819}
+}
+@inproceedings{zhang2025qrhead,
+  author = {Zhang, Wuwei and Yin, Fangcong and Yen, Howard and Chen, Danqi and Ye, Xi},
+  title = {Query-Focused Retrieval Heads Improve Long-Context Reasoning and Re-ranking},
+  booktitle = {Proceedings of EMNLP},
+  pages = {23791--23805},
+  year = {2025},
+  doi = {10.18653/v1/2025.emnlp-main.1214}
+}
+@inproceedings{hsieh2024found,
+  author = {Hsieh, Cheng-Yu and Chuang, Yung-Sung and Li, Chun-Liang and Wang, Zifeng and Le, Long and Kumar, Abhishek and Glass, James and Ratner, Alexander and Lee, Chen-Yu and Krishna, Ranjay and Pfister, Tomas},
+  title = {Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  pages = {14982--14995},
+  year = {2024},
+  doi = {10.18653/v1/2024.findings-acl.890}
+}
+@inproceedings{yu2025backattention,
+  author = {Yu, Zeping and Belinkov, Yonatan and Ananiadou, Sophia},
+  title = {Back Attention: Understanding and Enhancing Multi-Hop Reasoning in Large Language Models},
+  booktitle = {Proceedings of EMNLP},
+  pages = {11257--11272},
+  year = {2025},
+  doi = {10.18653/v1/2025.emnlp-main.567}
+}
+@inproceedings{saunshi2025looped,
+  author = {Saunshi, Nikunj and Dikkala, Nishanth and Li, Zhiyuan and Kumar, Sanjiv and Reddi, Sashank J.},
+  title = {Reasoning with Latent Thoughts: On the Power of Looped Transformers},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  note = {arXiv:2502.17416}
+}
+@misc{fan2020feedback,
+  author = {Fan, Angela and Lavril, Thibaut and Grave, Edouard and Joulin, Armand and Sukhbaatar, Sainbayar},
+  title = {Addressing Some Limitations of Transformers with Feedback Memory},
+  year = {2020},
+  howpublished = {arXiv:2002.09402}
+}
+@inproceedings{xu2024re2,
+  author = {Xu, Xiaohan and Tao, Chongyang and Shen, Tao and Xu, Can and Xu, Hongbo and Long, Guodong and Lou, Jian-Guang and Ma, Shuai},
+  title = {Re-Reading Improves Reasoning in Large Language Models},
+  booktitle = {Proceedings of EMNLP},
+  pages = {15549--15575},
+  year = {2024},
+  doi = {10.18653/v1/2024.emnlp-main.871}
+}
+@article{desimone1995neural,
+  author = {Desimone, Robert and Duncan, John},
+  title = {Neural Mechanisms of Selective Visual Attention},
+  journal = {Annual Review of Neuroscience},
+  volume = {18},
+  number = {1},
+  pages = {193--222},
+  year = {1995},
+  doi = {10.1146/annurev.ne.18.030195.001205}
+}
+@article{lamme2000distinct,
+  author = {Lamme, Victor A. F. and Roelfsema, Pieter R.},
+  title = {The distinct modes of vision offered by feedforward and recurrent processing},
+  journal = {Trends in Neurosciences},
+  volume = {23},
+  number = {11},
+  pages = {571--579},
+  year = {2000},
+  doi = {10.1016/S0166-2236(00)01657-X}
+}
+@inproceedings{levy2024sametask,
+  author = {Levy, Mosh and Jacoby, Alon and Goldberg, Yoav},
+  title = {Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models},
+  booktitle = {Proceedings of ACL (Volume 1: Long Papers)},
+  pages = {15339--15353},
+  year = {2024},
+  doi = {10.18653/v1/2024.acl-long.818}
+}
+@inproceedings{kuratov2024babilong,
+  author = {Kuratov, Yuri and Bulatov, Aydar and Anokhin, Petr and Rodkin, Ivan and Sorokin, Dmitry and Sorokin, Artyom and Burtsev, Mikhail},
+  title = {{BABILong}: Testing the Limits of {LLMs} with Long Context Reasoning-in-a-Haystack},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  volume = {37},
+  pages = {106519--106554},
+  year = {2024},
+  doi = {10.52202/079017-3381}
+}
+@inproceedings{hsieh2024ruler,
+  author = {Hsieh, Cheng-Ping and Sun, Simeng and Kriman, Samuel and Acharya, Shantanu and Rekesh, Dima and Jia, Fei and Zhang, Yang and Ginsburg, Boris},
+  title = {{RULER}: What's the Real Context Size of Your Long-Context Language Models?},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year = {2024},
+  note = {arXiv:2404.06654}
+}
+@inproceedings{vasylenko2026sparse,
+  author = {Vasylenko, Pavlo and Pitorro, Hugo and Martins, Andr{\'e} F. T. and Treviso, Marcos},
+  title = {Long-Context Generalization with Sparse Attention},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2026},
+  note = {arXiv:2506.16640}
+}
+@inproceedings{wang2023ioi,
+  author = {Wang, Kevin and Variengien, Alexandre and Conmy, Arthur and Shlegeris, Buck and Steinhardt, Jacob},
+  title = {Interpretability in the Wild: a Circuit for Indirect Object Identification in {GPT-2} Small},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2023},
+  note = {arXiv:2211.00593}
+}
+@inproceedings{crosbie2025induction,
+  author = {Crosbie, Joy and Shutova, Ekaterina},
+  title = {Induction Heads as an Essential Mechanism for Pattern Matching in In-context Learning},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  pages = {5049--5111},
+  year = {2025},
+  doi = {10.18653/v1/2025.findings-naacl.283}
+}
+@inproceedings{li2024snapkv,
+  author = {Li, Yuhong and Huang, Yingbing and Yang, Bowen and Venkitesh, Bharat and Locatelli, Acyr and Ye, Hanchen and Cai, Tianle and Lewis, Patrick and Chen, Deming},
+  title = {{SnapKV}: {LLM} Knows What You are Looking for Before Generation},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume = {37},
+  pages = {22947--22970},
+  year = {2024},
+  doi = {10.52202/079017-0722}
+}
+@misc{qwen3,
+  author = {{Qwen} and Yang, An and Li, Anfeng and Yang, Baosong and others},
+  title = {Qwen3 Technical Report},
+  year = {2025},
+  eprint = {2505.09388},
+  archivePrefix = {arXiv},
+  howpublished = {arXiv:2505.09388}
+}
+@misc{hu2022lora,
+  author = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  year = {2021},
+  howpublished = {arXiv:2106.09685}
+}
+@inproceedings{feng2025extractive,
+  author = {Feng, Jiahai and Russell, Stuart and Steinhardt, Jacob},
+  title = {Extractive Structures Learned in Pretraining Enable Generalization on Finetuned Facts},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  series = {PMLR},
+  volume = {267},
+  pages = {16853--16883},
+  year = {2025},
+  note = {arXiv:2412.04614}
+}
+@article{biderman2024lora,
+  author = {Biderman, Dan and Portes, Jacob and Gonzalez Ortiz, Jose Javier and Paul, Mansheej and Greengard, Philip and Jennings, Connor and King, Daniel and Havens, Sam and Chiley, Vitaliy and Frankle, Jonathan and Blakeney, Cody and Cunningham, John Patrick},
+  title = {{LoRA} Learns Less and Forgets Less},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year = {2024},
+  note = {arXiv:2405.09673}
+}
+@inproceedings{treutlein2024dots,
+  author = {Treutlein, Johannes and Choi, Dami and Betley, Jan and Marks, Samuel and Anil, Cem and Grosse, Roger and Evans, Owain},
+  title = {Connecting the Dots: {LLMs} can Infer and Verbalize Latent Structure from Disparate Training Data},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  note = {arXiv:2406.14546}
+}
+@inproceedings{zhang2024cooccurrence,
+  author = {Zhang, Xiao and Li, Miao and Wu, Ji},
+  title = {Co-occurrence is not Factual Association in Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  note = {arXiv:2409.14057}
+}
+@inproceedings{lampinen2025generalization,
+  author = {Lampinen, Andrew K. and Chaudhry, Arslan and Chan, Stephanie C. Y. and Wild, Cody and Wan, Diane and Ku, Alex and Bornschein, J{\"o}rg and Pascanu, Razvan and Shanahan, Murray and McClelland, James L.},
+  title = {On the generalization of language models from in-context learning and finetuning: a controlled study},
+  booktitle = {FoRLM Workshop, Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2025},
+  note = {arXiv:2505.00661}
+}
+@misc{kalajdzievski2023rslora,
+  author = {Kalajdzievski, Damjan},
+  title = {A Rank Stabilization Scaling Factor for Fine-Tuning with {LoRA}},
+  year = {2023},
+  howpublished = {arXiv:2312.03732}
+}
+@article{eichenbaum1990place,
+  author = {Eichenbaum, H. and Stewart, C. and Morris, R. G.},
+  title = {Hippocampal representation in place learning},
+  journal = {Journal of Neuroscience},
+  volume = {10},
+  number = {11},
+  pages = {3531--3542},
+  year = {1990},
+  doi = {10.1523/JNEUROSCI.10-11-03531.1990}
+}
+@article{bunsey1996conservation,
+  author = {Bunsey, M. and Eichenbaum, H.},
+  title = {Conservation of hippocampal memory function in rats and humans},
+  journal = {Nature},
+  volume = {379},
+  pages = {255--257},
+  year = {1996},
+  doi = {10.1038/379255a0}
+}
+@article{eichenbaum2017memory,
+  author = {Eichenbaum, H.},
+  title = {Memory: Organization and Control},
+  journal = {Annual Review of Psychology},
+  volume = {68},
+  pages = {19--45},
+  year = {2017},
+  doi = {10.1146/annurev-psych-010416-044131}
+}
+
+@inproceedings{jiang2024pit,
+  author = {Jiang, Zhengbao and Sun, Zhiqing and Shi, Weijia and Rodriguez, Pedro and Zhou, Chunting and Neubig, Graham and Lin, Xi Victoria and Yih, Wen-tau and Iyer, Srinivasan},
+  title = {Instruction-tuned Language Models are Better Knowledge Learners},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year = {2024},
+  note = {arXiv:2402.12847}
+}
+@inproceedings{zhang2025selftuning,
+  author = {Zhang, Xiaoying and Peng, Baolin and Tian, Ye and Zhou, Jingyan and Zhang, Yipeng and Mi, Haitao and Meng, Helen},
+  title = {Self-Tuning: Instructing {LLMs} to Effectively Acquire New Knowledge through Self-Teaching},
+  booktitle = {Findings of the Association for Computational Linguistics (ACL)},
+  year = {2025},
+  note = {arXiv:2406.06326}
+}
+@misc{yang2024synthetic,
+  author = {Yang, Zitong and Band, Neil and Li, Shuangping and Cand{\`e}s, Emmanuel and Hashimoto, Tatsunori},
+  title = {Synthetic continued pretraining},
+  year = {2024},
+  note = {arXiv:2409.07431}
+}
+
+% ---------------------------------------------------------------- Deney 28
+@inproceedings{chang2024acquire,
+  author = {Chang, Hoyeon and Park, Jinho and Ye, Seonghyeon and Yang, Sohee and Seo, Youngkyung and Chang, Du-Seong and Seo, Minjoon},
+  title = {How Do Large Language Models Acquire Factual Knowledge During Pretraining?},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  note = {arXiv:2406.11813}
+}
+@misc{allenzhu2024phys33,
+  author = {Allen-Zhu, Zeyuan and Li, Yuanzhi},
+  title = {Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws},
+  year = {2024},
+  note = {arXiv:2404.05405}
+}

@@ -1,0 +1,107 @@
+\section{Deney 22: Büyük model}\label{sec:deney22}
+
+\neden Girişte gerçek bir eksiklik için üç sınav koymuştuk: birçok belirtiyi açıklamalı, ölçekle kendiliğinden düzelmemeli ve doğada bir çözümü bulunmalı. Deney 18-21'in adayı (bir erişim kararını önceki katmanlara geri taşıyan yukarıdan aşağı geri besleme) ilk ve üçüncü sınava uyuyor gibiydi. Bütün bulgular ise tek bir küçük modele, Qwen2.5-0.5B'ye aitti. Bu deney ikinci sınavı yaptı: aynı ölçümler 8 kat büyük ve daha yeni bir modelde tekrarlandı.
+
+\nasil \paragraph{Model} Qwen3-4B-Base \citep{qwen3}:
+\begin{itemize}
+  \item 4,0 milyar parametre ve 36 katman (Qwen2.5-0.5B'de 0,5 milyar ve 24 katman);
+  \item yeni bir nesil, yine temel (talimatla eğitilmemiş) model, Apache 2.0 lisanslı;
+  \item Hugging Face'ten indirildi (8,06 GB);
+  \item bellekte bf16 olarak çalıştırıldı.
+\end{itemize}
+Tokenizer'ı bizim bütün olgularımızı ve sorularımızı Qwen2.5 ile aynı bölüyor (2704 metinde fark yok). Bu yüzden bağlamlar Deney 18-21'dekilerle birebir aynı. 50 olgulu bağlamda 64 soruluk partiler belleği taşırdı; parti boyu 16'ya indirildi.
+
+\paragraph{Teşhis} 36 katmanlı bir modelde karar katmanı ve kapının başladığı katman 0.5B'dekilerle aynı olmayabilir. Bu yüzden önce kısa bir teşhis yapıldı (tohum 0, 48 kişi). Teşhisten önce iki seçim kuralı yazıldı:
+\begin{itemize}
+  \item \textbf{karar katmanı} $L^*$: 5 olguda bölge sorusunun tek katmanla seçim doğruluğu en yüksek olan katman;
+  \item \textbf{kapının başı} $G$: kâhin kapısının katman eğrisinde, en yüksek değerin en fazla 3 puan altında kalan en erken katman.
+\end{itemize}
+
+Teşhisin sonuçları:
+\begin{itemize}
+  \item Tek olguda birleştirme +68; 0.5B'de +47'ydi.
+  \item 5 olguda birlikte okuma +56, 25 olguda +51. 0.5B'de +16 ve +5'ti.
+  \item Kâhin kapısının katman eğrisi 15-27. katmanlar arasında düz (+60 ile +62 arası). 0 ya da 6. katmandan başlayan kapı birlikte okumadan bile kötü (+50-51).
+  \item Tek katmanla seçim 5 olguda 21-29. katmanlarda \%96-100; 25 olguda en iyisi 23. katman (\%99).
+  \item Tekrar testinde öteki olguyu ikinci yarıda gizlemek hatırlamayı bozmadı (\%100).
+\end{itemize}
+Kurallar $L^*=23$ ve $G=15$ verdi. İki katman da ağın derinliğine göre 0.5B'deki karşılıklarına yakın: 0.5B'de karar katmanı 16/24, kapının başı 12/24'tü.
+
+\paragraph{Ana koşu} Üç tohum, tohum başına 150 kişi, Deney 21'in bağlamları ($N$ = 1, 5, 25, 50). Seçim 23. katmanın dikkatiyle yapıldı; her soru kendi seçimini yaptı. Koşullar:
+\begin{itemize}
+  \item \textbf{birlikte}: müdahale yok.
+  \item \textbf{tek geçiş}: seçilmeyen olgular 23-35. katmanlarda gizli.
+  \item \textbf{yeniden okuma}: seçilmeyen olgular 15-35. katmanlarda gizli.
+  \item \textbf{kâhin}: hedef dışındaki olgular 15-35. katmanlarda gizli.
+\end{itemize}
+Tekrar testi Deney 21'deki üç düzenle yapıldı. 6 kişilik bir duman testi kişi başına yaklaşık 38 saniye gösterdi. Bu yüzden, ana koşudan önce, tekrar testi yalnızca tohum 0'a (150 kişi) sınırlandı.
+
+\paragraph{Ana koşudan önce yazılan ölçütler} Ölçütler teşhisten sonra ama ana koşudan önce yazıldı. Hepsi 0.5B'nin bir bulgusunun bu modelde sürüp sürmediğini soruyor; eşikler teşhise göre değil, 0.5B'nin bulgularına göre konuldu:
+\begin{enumerate}
+  \item[0.] \emph{Sağlama}: tek olguda birlikte okuma en az +30.
+  \item[1.] \emph{Çöküş sürüyor}: birlikte okumanın seçim fazlası 25 ve 50 olguda tek olgununkinin en fazla \%50'si. 0.5B'de bu oranlar \%11 ve \%7'ydi.
+  \item[2.] \emph{Kapı kaybı geri getiriyor}: 5, 25 ve 50 olguda kâhin, birlikte okuma ile tek olgu arasındaki farkın en az yarısını kapatıyor.
+  \item[3.] \emph{Seçim modelde var}: 23. katmanın seçimi 5, 25 ve 50 olguda en az \%90 (tohum 1-2'de de); yeniden okuma her $N$'de kâhinin en fazla 3 puan altında.
+  \item[4.] \emph{Karar geç geliyor}: 25 ve 50 olguda tek geçiş yeniden okumanın en az 3 puan altında.
+  \item[5.] \emph{Tekrar bağımlılığı}: öteki olgu 15-35. katmanlarda gizliyken ``önce aynı şehir'' düzeninde soru-cevap, öbür iki düzenin her birinden en az 30 puan düşük.
+\end{enumerate}
+Teşhis, bunların bir kısmının tutmayacağını düşündürüyordu.
+
+\bulgu Üç tohum, tohum başına 150 kişi; tekrar testi tohum 0'da (Tablo~\ref{tab:d22}, Şekil~\ref{fig:d22}). Koşu, makinede aynı anda çalışan başka bir iş belleği taşırdığı için bir süre duraklatıldı. Sonra kaldığı yerden sürdü; sonuçları etkilemedi.
+
+\begin{table}[H]\centering\small
+\caption{Deney 22: içinden bölge (zorunlu seçim, ülke içi şansın üstünde puan). Qwen3-4B-Base'de soru-cevap her koşulda ve her $N$'de \%100. Karşılaştırma için Qwen2.5-0.5B'nin değerleri (Deney 21) altta. Üç tohumun ortalaması.}\label{tab:d22}
+\begin{tabular}{lcccc}\toprule
+koşul & $N=1$ & $N=5$ & $N=25$ & $N=50$\\\midrule
+4B, birlikte & +70 & +60 & +57 & +55\\
+4B, tek geçiş (23-35) & & +67 & +65 & +63\\
+4B, yeniden okuma (15-35) & & +65 & +64 & +62\\
+4B, kâhin (15-35) & & +66 & +64 & +63\\\midrule
+0.5B, birlikte & +47 & +16 & +5 & +3\\
+0.5B, kâhin (12-23) & & +40 & +35 & +32\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Çöküş büyük ölçüde kayboluyor} 4B modelde birleştirme 1, 5, 25 ve 50 olguda +70, +60, +57 ve +55; hatırlama her yerde \%100. 50 olguda tek olgu düzeyinin \%78'i korunuyor; 0.5B'de bu oran \%7'ydi. Ön kayıtlı ölçüt 1 (çöküş sürüyor) tutmadı.
+
+\paragraph{Kalan kaybın yarısını kapı kapatıyor} Kâhin kapısıyla birleştirme +66, +64 ve +63. Bu, birlikte okuma ile tek olgu arasındaki farkın \%51-56'sı. Kapıyla bile 50 olguda tek olgunun 7 puan altında kalıyor; 0.5B'de bu fark 15 puandı.
+
+\paragraph{Seçim yine var, aynı göreli derinlikte} 23. katmanın dikkati 5, 25 ve 50 olguda doğru olguyu \%99 seçiyor; teşhise girmemiş tohum 1-2'de de \%99-100. Öteki katmanlardan en iyileri 50 olguda 21. katman (\%93) ve 18. katman (\%87). Yeniden okuma kâhinin en fazla 0,8 puan altında. 23. katman ağın derinliğinin 0,64'ünde; 0.5B'deki 16. katman 0,67'sindeydi.
+
+\paragraph{Tek geçiş yetiyor} Kararı yalnızca 23. katmandan itibaren uygulamak, 25 ve 50 olguda yeniden okumadan 1,1 puan daha iyi. Teşhisteki katman eğrisi de bunu söylüyordu: kapıyı 24. katmandan başlatmak 15. katmandan başlatmak kadar iyi. Yani 4B'de karar zarardan önce geliyor; ikinci okumaya gerek yok. Ölçüt 4 tutmadı.
+
+\paragraph{Tekrar testi} Hatırlama her düzende ve her koşulda \%100; 0.5B'de ``önce aynı şehir'' düzeninde \%20 ve \%3'tü. Ama aynı düzende bölge fazlası, öteki olgu gizlenince +65'ten +50'ye, her katmanda gizlenince +37'ye iniyor; öbür iki düzende düşmüyor (Şekil~\ref{fig:d22}D). Yani 4B'de şehir sonraki anılışta duruyor, ama ikinci adımın bilgisinin bir kısmı hâlâ önceki anılışa dayanıyor. Ölçüt 5 (soru-cevap üstünden) tutmadı.
+
+\paragraph{Ana koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (sağlama): tek olguda +70.
+  \item[$\times$] \textbf{1} (çöküş sürüyor): 25 ve 50 olguda tek olgunun \%81'i ve \%78'i (eşik en fazla \%50).
+  \item[\checkmark] \textbf{2} (kapı kaybı geri getiriyor): kaybın \%56'sı, \%53'ü ve \%51'i (eşik \%50; sınırda).
+  \item[\checkmark] \textbf{3} (seçim modelde var): 23. katman her $N$'de \%99; yeniden okuma kâhinin en fazla 0,8 puan altında.
+  \item[$\times$] \textbf{4} (karar geç geliyor): yeniden okuma tek geçişten 1,1 puan geride (eşik en az 3 puan önde).
+  \item[$\times$] \textbf{5} (tekrar bağımlılığı): her düzende \%100.
+\end{itemize}
+
+\sekil{22_buyuk_model}{0.98}{Deney 22 (Qwen3-4B-Base, 3 tohum $\times$ 150 kişi; gri ve siyah: Qwen2.5-0.5B, Deney 21). A-B: olgu sayısıyla birleştirme ve hatırlama. C: tek bir katmanın dikkatiyle seçimin isabeti; kesikli çizgiler karar katmanı (23) ve kapının başı (15). D: tekrar testi; çubuklar 4B'de soru-cevap, içlerindeki sayılar bölge fazlası, siyah çizgiler 0.5B'de soru-cevap.\label{fig:d22}}
+
+\paragraph{Yorum} Ölçek tabloyu değiştiriyor:
+\begin{itemize}
+  \item 0.5B'deki çöküş büyük ölçüde küçük modele özgü. 4B, 50 benzer olguda bile birleştirmenin çoğunu koruyor ve hiç hatırlama kaybı yok.
+  \item Seçim mekanizması iki modelde de var: aynı göreli derinlikte bir katman doğru olguyu neredeyse kusursuz seçiyor.
+  \item 0.5B'de karar zarardan sonra geldiği için geri besleme gerekiyordu. 4B'de karar zamanında geliyor ve tek bir ileri geçiş yetiyor.
+  \item Küçük bir kayıp kalıyor: 50 olguda 15 puan, yarısı okumadan geliyor ve kapıyla kapanıyor.
+\end{itemize}
+Adayımız, yani yukarıdan aşağı geri besleme, bu kurulumda ``ölçekle kendiliğinden düzelmez'' sınavını geçemedi. Bir uyarı: Qwen3 hem daha büyük hem daha yeni bir nesil. Düzelmenin ne kadarının ölçekten, ne kadarının eğitim tarifinden geldiğini bu deney ayıramıyor.
+
+\baskalari \paragraph{Ölçek ve uzun bağlam} RULER \citep{hsieh2024ruler} aynı veriyle ve aynı bağlam uzunluğuna kadar eğitilmiş Yi-6B, 9B ve 34B'yi karşılaştırdı. 34B hem 4 bin token'da daha başarılı hem de bağlam uzadıkça daha az kaybediyor. Yazarlara göre model boyu uzun bağlam becerisiyle olumlu ilişkili. Bizim sonucumuz bununla uyumlu; üstelik bu iyileşmenin mekanizmasını da gösteriyor: seçim iki ölçekte de var, büyük modelde zamanında uygulanıyor.
+
+\paragraph{Ölçek ve iki adım} Yang ve arkadaşları \citep{yang2024latent} doğal olgularla içinden çok adımlı akıl yürütmede ilk adımın ölçekle güçlendiğini, ikinci adımın güçlenmediğini buldu. Bizim kurulumda ilk adım bağlamda; ikinci adım (şehir $\to$ bölge) ise ölçekle belirgin güçlendi, tek olguda +47'den +70'e. Kurulumlar farklı olduğu için bu bir çelişki değil.
+
+\paragraph{Büyük modellerde de çöküş} Guo ve arkadaşları \citep{guo2025twohop} bağlamdaki iki adımlı zincirlere çeldirici zincirler eklediklerinde, önceden eğitilmiş Llama2-7B'nin doğru sona yaklaşık $1/K$ olasılık verdiğini buldu. Yani 7B bir model de çökebiliyor. Onların görevinde iki adım da bağlamda ve uydurma varlıklarla; bizimkinden zor. Bu, bizim 4B sonucumuzun yalnızca ölçeğe değil, göreve ve eğitim tarifine de bağlı olabileceğini hatırlatıyor.
+
+Bulabildiğimiz kadarıyla yeni olan, aynı ölçümlerin iki ölçekte yan yana yapılması. Bu karşılaştırma üç şey gösteriyor:
+\begin{itemize}
+  \item seçim katmanı iki modelde de aynı göreli derinlikte;
+  \item küçük modelde gereken geri besleme büyük modelde gereksiz;
+  \item tekrar bağımlılığı büyük modelde hatırlamada kalkıyor, birleştirmede kısmen sürüyor.
+\end{itemize}

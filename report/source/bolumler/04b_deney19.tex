@@ -1,0 +1,113 @@
+\section{Deney 19: Keskin okuma}\label{sec:deney19}
+
+\neden Deney 18'deki maske bir kâhindi: hangi olgunun ilgili olduğunu biz söylüyorduk. Eksik parça adayı ``seçici erişim'' ise, modelin kendi okumasını seçici yapmak kâhin olmadan da birleştirmeyi geri getirmeli. Bu deney bunu iki yoldan sınadı:
+\begin{itemize}
+  \item dikkati yumuşakça keskinleştirmek;
+  \item önce ilgili olguyu seçip sonra yalnızca onunla okumak.
+\end{itemize}
+
+\nasil Deney 18'in bağlamları birebir kullanıldı: aynı kişiler, çeldiriciler ve sıralar; $N$ = 1, 2, 3, 5. Müdahaleler yalnızca soru token'larında ve 12-23. katmanlarda:
+\begin{itemize}
+  \item \textbf{birlikte}: müdahale yok. Deney 18'i yeniden üretmeli.
+  \item \textbf{keskin $\beta$}: soru token'larının olgu token'larına verdiği dikkat, olgulara giden toplam pay korunarak olgular arasında keskinleştiriliyor: $p_k \propto p_k^{\beta}$, $\beta$ = 2 ya da 4. $\beta=\infty$'da her baş, her sorgu için yalnızca en çok baktığı olgu token'ını tutuyor. Başlık ve sorunun kendi token'ları olduğu gibi kalıyor. Müdahale hangi olgunun ilgili olduğunu bilmiyor.
+  \item \textbf{seçim: şehir sorusu}: model aynı bağlamda ``Q: Where does X live? A:'' sorusunu okuyor. Son token'ın 12-15. katmanlardaki dikkati (başlar ve katmanlar üstünden toplam) en çok hangi olguya gidiyorsa o seçiliyor. Bölge sorusunda öteki olgular 12-23. katmanlarda gizleniyor.
+  \item \textbf{seçim: bölge sorusu}: aynısı, ama seçim bölge sorusunun kendi dikkatinden.
+  \item \textbf{seçim: sesli cevap}: modelin birlikte okumada sesli söylediği şehrin geçtiği olgu seçiliyor; sonra bölge sorusu öteki olgular gizliyken okunuyor. Yani açık bir erişim adımı, ardından içinden akıl yürütme. Bu koşul deneme koşusundan sonra eklendi.
+  \item \textbf{kâhin}: çeldiriciler 12-23. katmanlarda gizli (Deney 18'deki geç engelleme).
+\end{itemize}
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: birlikte ve kâhin, $N=5$'te Deney 18'i 2 puan içinde tutturuyor.
+  \item[1.] \emph{Keskinleştirme işe yarıyor}: birincil $\beta$ ile $N=5$ seçim fazlası birlikte ile kâhinin ortasına ulaşıyor; tek olgu en fazla 5 puan bozuluyor; $N=5$'te soru-cevap en az \%90. Birincil $\beta$ deneme koşusunda bir kuralla seçildi: tek olguyu bozmayanlar arasında $N=5$'te en iyisi; $\beta=2$ çıktı.
+  \item[2.] \emph{Dikkatle seçim işe yarıyor}: şehir sorusunun dikkatiyle seçimin doğruluğu $N=5$'te en az \%90; seçim fazlası kâhinin en fazla 5 puan altında.
+  \item[3.] \emph{Bölge sorusunun okuması daha az seçici}: bölge sorusuyla seçimin doğruluğu, şehir sorusununkinden düşük.
+  \item[4.] \emph{Mekanizma}: birincil $\beta$ ile köprüdeki çeldirici payı, birlikte koşulundakinin en fazla yarısı.
+\end{enumerate}
+Denemede (24 kişi) şehir sorusunun toplam dikkati hedef olguyu ancak \%75 seçti, oysa model sesli cevapta \%96 doğruydu. Ölçüt 2 olduğu gibi bırakıldı. ``Sesli cevap'' koşulu ve onun ölçütü (2': doğruluk en az \%90, seçim fazlası kâhinin en fazla 5 puan altında) bundan sonra eklendi ve ayrıca işaretlendi.
+
+\bulgu Üç tohum, tohum başına 150 kişi (Tablo~\ref{tab:d19}, Şekil~\ref{fig:d19}).
+
+\begin{table}[H]\centering\small
+\caption{Deney 19: içinden bölge (zorunlu seçim, ülke içi şansın üstünde puan) ve parantez içinde soru-cevapta şehir (\%). Üç tohumun ortalaması.}\label{tab:d19}
+\begin{tabular}{lcccc}\toprule
+koşul & $N=1$ & $N=2$ & $N=3$ & $N=5$\\\midrule
+birlikte & +47 (100) & +37 (100) & +26 (99) & +16 (97)\\
+keskin $\beta=2$ (birincil) & +52 (100) & +44 (99) & +36 (99) & +23 (97)\\
+keskin $\beta=4$ & +54 (100) & +46 (98) & +38 (96) & +24 (92)\\
+keskin $\beta=\infty$ & +53 (100) & +46 (96) & +35 (92) & +21 (83)\\
+seçim: şehir sorusunun dikkati & & +45 (99) & +40 (92) & +33 (83)\\
+seçim: bölge sorusunun dikkati & & +35 (95) & +22 (67) & +19 (62)\\
+seçim: sesli cevap & & +45 (100) & +43 (98) & +40 (96)\\
+kâhin & & +45 (100) & +43 (98) & +40 (98)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Yeniden üretim} Birlikte ve kâhin koşulları Deney 18'i ondalığına kadar tutturdu: $N=5$'te +16,3 ve +40,2.
+
+\paragraph{Keskinleştirme yardım ediyor, ama 5 olguda yetmiyor} Olgular arasında dikkati keskinleştirmek:
+\begin{itemize}
+  \item tek olguyu bozmuyor, hatta iyileştiriyor: +47'den +52-54'e;
+  \item 2 olguda birleştirmeyi kâhin düzeyine getiriyor: +44-46, kâhin +45;
+  \item 3 olguda açığın çoğunu kapatıyor: +35-38, kâhin +43;
+  \item 5 olguda açığın ancak üçte birini kapatıyor: +21-24, kâhin +40.
+\end{itemize}
+Köprüdeki çeldirici payı 5 olguda yarıdan fazla düşüyor (0,26'dan 0,09-0,12'ye). Yani görünen karışım azalıyor, ama birleştirme o ölçüde dönmüyor. En sert biçim ($\beta=\infty$) sesli cevabı da bozuyor: 5 olguda \%83.
+
+\paragraph{Doğru olguyu seçmek yetiyor} Olgu düzeyinde seçimin sonucu, seçimin doğruluğuna bağlı:
+\begin{itemize}
+  \item \emph{sesli cevapla}: seçim \%98-100 doğru; birleştirme her $N$'de kâhinle aynı (+45, +43, +40);
+  \item \emph{şehir sorusunun 12-15. katman dikkatiyle}: \%99, \%94, \%84 doğru; +45, +40, +33;
+  \item \emph{bölge sorusunun kendi dikkatiyle}: \%76, \%58, \%59 doğru; +35, +22, +19, yani birlikte okumadan iyi değil.
+\end{itemize}
+
+\paragraph{Teşhis: doğru olguyu bilen katman var} Tohum 0'da, birlikte koşulunda, sorunun son token'ında her katman ve baş için en çok bakılan olgu token'ının kime ait olduğuna baktık (Tablo~\ref{tab:d19baslar}). 16. katmanın toplam dikkati 5 olguda hedef olguyu iki soruda da \%99 seçiyor, bölge sorusunun kendisinde de. Çevredeki katmanlar ise çok daha az isabetli; bölge sorusunda 14-15. katmanlar şansın biraz üstünde.
+
+\begin{table}[H]\centering\small
+\caption{Deney 19 teşhisi, tohum 0, $N=5$ (şans \%20). ``Tek katmanla seçim'': o katmanın başlar üstünden toplam dikkati en çok hedef olguya mı gidiyor. ``Başların payı'': olgulara giden dikkatle ağırlıklanmış, en çok baktığı token hedef olguda olan başların oranı.}\label{tab:d19baslar}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{tek katmanla seçim (\%)} & \multicolumn{2}{c}{başların payı (\%)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+katman & şehir sorusu & bölge sorusu & şehir sorusu & bölge sorusu\\\midrule
+13 & 59 & 54 & 55 & 48\\
+14 & 73 & 47 & 57 & 38\\
+15 & 75 & 53 & 68 & 40\\
+\textbf{16} & \textbf{99} & \textbf{99} & \textbf{97} & \textbf{94}\\
+17 & 79 & 44 & 54 & 45\\
+18-21 & 81-90 & 70-87 & 63-68 & 54-65\\
+22-23 & 73-82 & 49-52 & 40-48 & 35-43\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim): +16,3 ve +40,2, Deney 18 ile aynı.
+  \item[$\times$] \textbf{1} (keskinleştirme): $\beta=2$ ile 5 olguda +23, eşik +28. Tek olgu bozulmadı (+52), sesli cevap \%97.
+  \item[$\times$] \textbf{2} (dikkatle seçim): şehir sorusunun dikkatiyle seçim \%84 doğru (eşik \%90); +33 (eşik +35).
+  \item[\checkmark] \textbf{2'} (denemeden sonra eklendi; sesli cevapla seçim): \%98 doğru, +40.
+  \item[\checkmark] \textbf{3} (bölge sorusunun okuması daha az seçici): \%59'a karşı \%84.
+  \item[\checkmark] \textbf{4} (karışım): çeldirici payı 0,26'dan 0,12'ye (eşik 0,13; sınırda).
+\end{itemize}
+
+\sekil{19_keskin_okuma}{0.98}{Deney 19 (3 tohum $\times$ 150 kişi). A: olgular arasında dikkati keskinleştirmek. B: önce bir olgu seçip ikinci yarıda yalnızca onu görünür bırakmak; seçim şehir sorusunun dikkatiyle, bölge sorusunun kendi dikkatiyle ya da modelin sesli cevabıyla. C: seçilen olgunun hedef olma oranı (dikkatle seçimde 12-15. katmanlar). D: 5 olguda köprünün bileşimi, kâhine göre.\label{fig:d19}}
+
+\paragraph{Yorum} Hipotezin ``seçici erişim'' kısmı destekleniyor, ``daha keskin dikkat'' kısmı desteklenmiyor.
+\begin{itemize}
+  \item Baş başına keskinleştirme her başın kendi tercihini sertleştiriyor. Kopyalama katmanının (16) çevresindeki birçok baş çeldiricilere bakıyor; bölge sorusunda bu daha belirgin. Keskinleştirme dağınık karışımı azaltıyor, ama bu başların yanlış olguya bağlanmasını düzeltmiyor.
+  \item Bütün başlar ikinci yarıda doğru bir olguyla sınırlanınca birleştirme kâhin düzeyine dönüyor.
+  \item Doğru olguyu seçecek bilgi modelde zaten var: sesli cevap \%98, 16. katmanın dikkati \%99 isabetli.
+\end{itemize}
+Eksik olan, bu seçimi hesabın geri kalanına bir kapı olarak uygulayan bir mekanizma: önce getir, sonra kapıyı kapat, sonra akıl yürüt.
+
+\baskalari Dikkati çıkarım anında keskinleştirmek yeni değil:
+\begin{itemize}
+  \item APE \citep{yang2025ape} paralel kodlanmış bağlamlarda dağılan dikkati 1'den küçük bir sıcaklıkla yeniden keskinleştiriyor ve eğitimsiz olarak ardışık kodlamanın başarısının \%93-98'ini koruyor.
+  \item Veličković ve arkadaşları \citep{velickovic2025softmax} uyarlamalı bir sıcaklıkla yalnızca birkaç puan kazandı (1.024 öğede +3,9). Softmax'in dağılmak zorunda olduğunu da kanıtladılar.
+  \item Scalable-Softmax \citep{nakanishi2025ssmax} sorguyu bağlam uzunluğunun logaritmasıyla (öğrenilen bir katsayıyla, $s\log n$) ölçekliyor ve uzun bağlamda anahtar bilgiyi daha iyi buluyor. Önceden eğitilmiş bir modele sonradan takılınca kazanç, baştan eğitilen modelinkinden açıkça düşük.
+\end{itemize}
+Bizim sonucumuz bunlarla uyumlu: keskinleştirme yardım ediyor ama tek başına yetmiyor.
+
+Olgu düzeyinde ``önce getir, sonra cevapla'' yaklaşımları da var. MeLLo \citep{zhong2023mquake} ve StepKE \citep{lee2025stepke} soruyu açıkça alt sorulara bölüp her birini ayrı cevaplıyor. Bizim sesli cevapla seçim bunun bir melezi: ilk adım açık (model şehri söylüyor), ikinci adım içinden ve temizlenmiş bir bağlamda.
+
+Eğitimle seçicilik kazanan mimariler de var: Differential Transformer \citep{ye2025diff} ve Selective Attention \citep{leviathan2025selective}. Guo ve arkadaşları \citep{guo2025twohop} çeldiricili iki adımlı görevde ince ayarın modelde sıralı bir sorgu mekanizması ortaya çıkardığını gösterdi. Xiong ve arkadaşları \citep{xiong2026superposition} girişimi bastırmanın doğruluğu artırdığını buldu.
+
+Tek bir katmanın doğru olguyu bilirken çevresindeki başların içerikle adreslenip çeldiricilere bakmasının en yakın karşılığı, bağlı varlıkların birden çok mekanizmanın karışımıyla bulunması \citep{gurarieh2026mixing}. Erişim başlarının modelin başlarının küçük bir kısmı olması da \citep{wu2025retrieval} bununla uyumlu.

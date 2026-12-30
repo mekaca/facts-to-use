@@ -1,0 +1,260 @@
+\section{Birinci aşama: oyuncak modeller (Deney 01-07)}\label{sec:asama1}
+
+Birinci aşamada yedi deney ve bir literatür taraması boyunca aday dört kez değişti:
+\begin{enumerate}
+  \item kullanırken öğrenememe;
+  \item yeni bilgiyi nereye yazacağını seçememe;
+  \item bütünleştirememe;
+  \item ara sonucu biçime çevirememe;
+  \item birleştirmeyi ödüllendiren bir baskının yokluğu.
+\end{enumerate}
+Bu bölümdeki modeller küçük ve dünyalar sentetik. Amaç, bir fikri tek bir değişkeni oynatarak hızlıca sınamaktı.
+
+%----------------------------------------------------------------------
+\subsection{Deney 01: Paylaşım ve unutma}
+
+\neden İlk adayın en bilinen belirtisi felaketle sonuçlanan unutma (catastrophic forgetting). Ağ A'yı öğrendikten sonra B'yi öğrenince A'yı unutuyor. Hipotezimiz şuydu: unutma da genelleme de aynı kaynaktan, birimlerin anılar arasında paylaşılmasından geliyor. Öyleyse ikisi arasında kaçınılmaz bir ödünleşim vardır.
+
+\nasil Tek boyutlu bir dünya: $[0,1]$ aralığında bir sinüs eğrisi. Model önce sol yarıyı (A bölgesi), sonra sağ yarıyı (B bölgesi) öğreniyor. Model bir katman Gauss biriminden ve doğrusal bir okumadan oluşuyor. Tek ayar, bir anıyı taşıyan birimlerin oranı (seyreklik). Ölçülenler, A bölgesindeki hata:
+\begin{itemize}
+  \item A öğrenilir öğrenilmez (genelleme, görülmemiş noktalarda);
+  \item B de öğrenildikten sonra (unutma);
+  \item iki yarı karışık sırayla öğretildiğinde.
+\end{itemize}
+
+\bulgu Seyrek kod (\%3 aktif) unutmuyor ama yalnızca ezberliyor: eğri eğitim noktalarında sivri tepelerden ibaret. Yoğun kod (\%87 aktif) genelliyor ama unutuyor; B'den sonra A'daki hata 0,23'e çıkıyor (hiçbir şey bilmeme düzeyi 0,5). Aradaki geniş bir bant (yaklaşık \%17-35 aktiflik) ikisini birden yapıyor. Karışık eğitim yoğun kodu da kurtarıyor (Şekil~\ref{fig:d01}). Sonuç: sorun paylaşımın kendisi değil, \emph{alakasız} şeylerin aynı birimleri paylaşması.
+
+\sekil{01_paylasim_unutma}{0.86}{Deney 01. (a-c) Seyrek, orta ve yoğun kodda A'yı öğrendikten sonraki (mavi) ve B'yi de öğrendikten sonraki (kırmızı) eğri; gri çizgi gerçek dünya. (d) Tek ayar, iki sonuç: aktif birim oranına göre A'daki genelleme hatası (mavi), B'den sonra A'daki hata (kırmızı) ve karışık eğitimle hata (yeşil, kesikli).\label{fig:d01}}
+
+\baskalari Felaketle sonuçlanan unutma ilk kez McCloskey ve Cohen'ın çalışmasında \citep{mccloskey1989} sistematik olarak gösterildi. Geri yayılımla eğitilen bir ağ önce ``birler'' toplama olgularını, sonra ``ikiler''i öğreniyor ve ilkini birkaç denemede kaybediyor: doğruluk 1-5 denemede \%100'den \%20'ye, 15 denemede \%0'a iniyor. (Özgün metne erişemedik; sayılar French \citep{french1999} ile McClelland ve arkadaşlarının \citep{mcclelland1995} aktarımından.)
+
+French \citep{french1999} derlemesinde unutmanın kökünü temsillerin örtüşmesine bağlıyor: dağıtık ağların genellemesini sağlayan örtüşme, unutmanın da sebebi. Daha seyrek kodlar girişimi azaltıyor ama genellemeden ödün veriyor.
+
+McClelland ve arkadaşları \citep{mcclelland1995} aynı ikilemi yeni ve tutarsız bir olguyla gösterdi: penguen yüzer, uçamaz.
+\begin{itemize}
+  \item Yalnız yeni olguyla odaklı öğrenme hızlı, ama öteki kavramları bozuyor.
+  \item Eski bilgiyle karışık öğrenme yavaş, ama neredeyse hiç girişim yaratmıyor.
+\end{itemize}
+Bunu tamamlayıcı öğrenme sistemleri kuramına bağladılar: hızlı ve seyrek bir hipokampus, yeni anıları tekrar yoluyla yavaş bir neokortekse karıştırarak öğretiyor.
+
+Deney 01 bu klasik sonucun küçük bir yeniden üretimi: aynı ayar hem genellemeyi hem unutmayı belirliyor, karışık eğitim yoğun kodu kurtarıyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 02: Dünya zorlaşınca}
+
+\neden Deney 01'in dünyası basitti. Dünya birbiriyle ilgisiz çok sayıda konu içerdiğinde ortadaki iyi bant kalıyor mu?
+
+\nasil 50 boyutlu girdiler, her biri kendi rastgele cevaplarına sahip $C$ konu (konular arasında ortak yapı yok). Kodlar rastgele izdüşüm ve en büyük $k$ birimin seçilmesiyle elde edilen ikili kodlar; $N$ nöron. Konuların yarısı önce, yarısı sonra öğretiliyor (sıralı) ya da hepsi karışık. Hata, ``hiçbir şey bilmeme'' düzeyine (1) göre ölçülüyor.
+
+\bulgu 200 nöronda konu sayısı arttıkça orta bant kayboluyor. En iyi seyreklik ayarıyla sıralı öğrenmenin hatası 4 konuda 0,13, 32 konuda 0,88, 128 konuda 1,51. Yani hiçbir şey bilmemekten kötü, çünkü model eski konulara yeni konuların cevaplarını veriyor. 20.000 nöron ve \%0,5 aktiflikle sıralı öğrenme 128 konuda karışık eğitime yaklaşıyor (0,16'ya karşı 0,10). Nöron sayısı arttıkça en iyi aktiflik daha da seyrekleşiyor; seyrek kodlar biraz daha kötü genelliyor (Şekil~\ref{fig:d02}).
+
+\sekil{02_zor_dunya}{0.86}{Deney 02. (a-c) 200 nöronda 4, 32 ve 128 konu için seyrekliğe göre hata. (d) En iyi seyreklik ayarıyla A'daki hata; sıralı öğrenme (kırmızı) ve karışık eğitim (yeşil), 200, 2.000 ve 20.000 nöron.\label{fig:d02}}
+
+\paragraph{Ara tarama} Deney 02'den sonra literatürü taradık. İki şey zaten yapılmıştı:
+\begin{itemize}
+  \item seyrek bellekle büyük dil modellerinde unutmayı azaltmak \citep{lin2025sparse};
+  \item dil modellerinde uyku benzeri pekiştirme \citep{behrouz2026sleep}.
+\end{itemize}
+Açık görünen soru şuydu: seyrek bellekte tutulan ya da uykuda pekiştirilen yeni bilgi, eski bilgiyle birleşip akıl yürütmede kullanılabiliyor mu? Ayrıntılar bir sonraki bölümde.
+
+\baskalari Seyrek ve dağıtık kod fikri Kanerva'nın seyrek dağıtık belleğine (SDM) dayanıyor \citep{kanerva1988}. Uzun ikili adresler Hamming benzerliğiyle okunuyor; bir yazım, bir yarıçap içindeki bütün rastgele ``sabit konumlara'' ekleniyor. (Kitaba erişemedik; temel fikir Kanerva'nın 1988 tarihli ortak prototip raporundan doğrulandı.) Deney 02'deki rastgele izdüşüm ve en büyük-$k$ kodları bu türden.
+
+French'e göre \citep{french1999} böyle kodlar hem seyrek hem dağıtık oldukları için kademeli unutuyor ve genelliyor, ama yalnızca bir depolama sınırının altında; sınır aşılınca erişim birden çöküyor. 200 nöronda orta bandın kaybolup 20.000 nöronda kalması bu sınırla uyumlu.
+
+Bricken ve arkadaşları \citep{bricken2023} bir MLP'yi SDM'ye çevirdi: en büyük-$k$ etkinleşme, eğilimsiz ve normalize ağırlıklar. Sınıf-artımlı Split CIFAR-10'da, tekrar ve görev etiketi olmadan, son doğruluklar:
+\begin{itemize}
+  \item SDM'li MLP: \%71;
+  \item EWC: \%65;
+  \item sıradan ReLU MLP: \%21;
+  \item her şeyi birlikte gören üst sınır: \%93.
+\end{itemize}
+Daha küçük $k$ daha az unutma verdi. Ama nöronların girdi uzayını kaplaması için ön eğitim gerekti.
+
+Büyük dil modellerinde aynı fikri Lin ve arkadaşları \citep{lin2025sparse} sınadı (ayrıntı Deney 03'te).
+
+%----------------------------------------------------------------------
+\subsection{Deney 03: Yeni bilgi eski bilgiyle birleşiyor mu?}
+
+\neden Taramadan sonra açık kalan soruyu doğrudan sınamak istedik. Önceden beklentimiz, seyrek saklamanın yeni bilginin birleştirilmesini bozacağıydı.
+
+\nasil Sentetik bir dünya kurduk: kişiler, şehirler, ülkeler. Modelin ön eğitimi ve iki adımlı soruları:
+\begin{itemize}
+  \item Model 4 bloklu küçük bir transformer. 2. blokta 8.192 yuvalı bir seyrek bellek katmanı var; her token 32 yuva okuyor.
+  \item Ön eğitimde eski kişiler hem hatırlama hem iki adımlı sorularla öğretiliyor.
+  \item İki adımlı soru: kişi $\to$ şehir $\to$ ülke.
+  \item 200 kontrol kişisi ön eğitimde yalnızca ``nerede yaşıyor'' biçiminde görülüyor. Bilgi karışık eğitimle öğrenildiğinde içinden birleştirmenin tavanını bunlar gösteriyor.
+\end{itemize}
+Sonra 200 yeni kişi yalnızca hatırlama biçiminde öğretildi. Üç yöntem, üç tohumla karşılaştırıldı:
+\begin{enumerate}
+  \item[(A)] bütün ağırlıklarla ince ayar;
+  \item[(B)] yalnızca seyrek bellek yuvalarına yazma;
+  \item[(C)] B'ye ek ``uyku'': bellekteki yeni anıların hatırlama biçiminde tekrarı ve modelin eski bilgiden kendi ürettiği ``rüyalar''; ardından yuvaların sıfırlanması.
+\end{enumerate}
+
+\bulgu Yeni kişilerde içinden iki adım ve eski kişilerde hatırlama:
+\begin{itemize}
+  \item karışık eğitim tavanı: içinden iki adım \%50;
+  \item A (tam ince ayar): \%53 ve \%18;
+  \item B (seyrek bellek): \%45 ve \%73;
+  \item C (bellek ve uyku): \%29 ve \%98,5.
+\end{itemize}
+Sesli iki adım üç yöntemde de yaklaşık \%100. Bellek soru tipine göre değil kişiye göre adresleniyor: aynı kişi için hatırlama ve sesli iki adım soruları yuvaların \%95'ini ortak okuyor.
+
+Yani seyrek saklama kullanımı bozmuyor; darboğaz içinden birleştirme. Yöntemler, yeni bilgiyi bütünleştirmekle eskiyi korumak arasında bir ödünleşim üzerinde diziliyor (Şekil~\ref{fig:d03}). B'de içinden başarı, hatırlama ve içinden soruların ortak okuduğu yuva oranını izledi. Örneğin \%60 ortaklıklı tohumda \%59,5 başarı vardı; öteki tohumlarda ortaklık \%28, başarı \%38.
+
+\sekil{03_yeni_bilgi_birlestirme}{0.92}{Deney 03 (3 tohum, ortalama $\pm$ standart sapma). Yeni ve eski kişilerde hatırlama, sesli iki adım ve içinden iki adım: yeni bilgiden önce (gri), tam ince ayar (kırmızı), seyrek bellek (mavi), seyrek bellek ve uyku (yeşil). Kesikli çizgiler karışık eğitimin tavanı.\label{fig:d03}}
+
+\baskalari \paragraph{Bellek katmanı} Kullandığımız bellek katmanı Lample ve arkadaşlarının \citep{lample2019} ürün anahtarlı bellek katmanına dayanıyor. İleri besleme katmanının yerini 262 bin yuvalı bir anahtar-değer belleği alıyor; her token en iyi 32 yuvayı okuyor. 12 katman artı bellek, belleksiz 24 katmanı geçiyor. Berges ve arkadaşları \citep{berges2024} bunu 8 milyar parametreye ölçekledi. En büyük kazanç olgu sorularında (NQ 27,1'e karşı 25,2); çok adımlı HotpotQA'da kazanç küçük (26,1'e karşı 25,3) ve içinden birleştirme ölçülmüyor.
+
+\paragraph{Seyrek bellekle sürekli öğrenme} Lin ve arkadaşları \citep{lin2025sparse} 1,3 milyar parametreli bir modelde 12. katmanın ileri besleme bloğunu 1 milyon yuvalı bir bellekle değiştirdi. Her adımda yalnızca TF-IDF ile seçilen yuvaları güncelleyip TriviaQA olgularını öğretti. Aynı yeni bilgi düzeyinde NaturalQuestions F1 düşüşü:
+\begin{itemize}
+  \item tam ince ayarda \%89;
+  \item LoRA'da \%71;
+  \item seyrek bellekte \%11.
+\end{itemize}
+Goyal ve arkadaşları \citep{goyal2026} yuvaları bir KL ölçütüyle seçip yöntemi Qwen-2.5-0.5B-Instruct'a uyguladı. İkisinde de birleştirme testi yok.
+
+\paragraph{Uyku ve tekrar} Behrouz ve arkadaşları \citep{behrouz2026sleep} hızlı belleklerin bilgisini yavaş bloklara damıtan ve modelin kendi ürettiği ``rüya'' verisiyle eğiten bir pekiştirme önerdi. SQuAD'da tek pasajla 48,1-48,9 alıyor (ince ayar 33,4); çok adımlı test yok. Tekrarın unutmayı önlediği eskiden beri biliniyor:
+\begin{itemize}
+  \item üretken tekrar \citep{shin2017};
+  \item beyinden esinlenen tekrar \citep{vandeven2020};
+  \item uyku benzeri gözetimsiz tekrar \citep{tadros2022}.
+\end{itemize}
+Deney 03'teki ``rüyalar'' bu ailenin bir üyesi; tekrarın eski bilgiyi koruduğunu biz de bulduk.
+
+\paragraph{Bilinip birleştirilmeyen yeni bilgi} Bu, model düzenlemede de gösterildi. MQuAKE'te düzenlenen olgular \%90'ın üstünde hatırlanıyor, ama çok adımlı sorularda doğruluk \%8'e iniyor \citep{zhong2023mquake}. Wang ve arkadaşları \citep{wang2024grokked} birleştirmenin yalnızca eğitimde iki adımlı çıkarımları görülen varlıklar için ``grokking'' ile ortaya çıktığını gösterdi. Yalnızca tek adımlı olgularıyla görülen (dağılım dışı) varlıklarda 2 milyon adımda bile çıkmadı. Bizim yeni kişilerimiz tam olarak bu durumda.
+
+%----------------------------------------------------------------------
+\subsection{Deney 04: Uykuda sesli düşünmek}
+
+\neden Model iki adımı sesli olarak kusursuz yapıyorsa, uykuda kendi sesli cevabından içinden cevaplamayı öğrenebilir mi? Bu, kendi akıl yürütmesini sessiz biçime damıtmak demek.
+
+\nasil Uykuda, yeni kişilerin yarısı için model iki adımlı soruyu kendine sesli soruyor ve içinden biçimi kendi cevabıyla eğitiyor (D). Karşılaştırılan yöntemler:
+\begin{itemize}
+  \item B: yalnız gündüz seyrek yazım;
+  \item C: yalnız tekrar ve rüya;
+  \item D: C'ye ek sesli düşünme pratiği.
+\end{itemize}
+Test, pratik yapılmayan öbür yarıda. Üç tohum, 200 adımlık uyku.
+
+\bulgu Pratik yapılan yarıda içinden doğruluk \%99,7'ye çıkıyor. Pratik yapılmayan yarıda B \%42, C \%36, D \%37; karışık eğitim tavanı \%50. Eski bilgi C ve D'de \%100 korunuyor. Kendi kendine pratik ezberletiyor, aktarılmıyor (Şekil~\ref{fig:d04}).
+
+Daha uzun uyku unutmayı tamamen kaldırdı (\%98,5'ten \%100'e) ve içinden birleştirmeyi biraz artırdı (\%29'dan \%35'e), ama karışık eğitimin gerisinde kaldı. Tek tohumdan çıkardığımız ``uzun uyku tavana ulaşıyor'' iddiası üç tohumda tutmadı; düzelttik.
+
+\sekil{04_uykuda_icsellestirme}{0.92}{Deney 04 (3 tohum). Pratik yapılan ve yapılmayan yarıda içinden iki adım, hatırlama, eski bilgi ve kontrol grubu: önce (gri), gündüz seyrek bellek (mavi), yalnız tekrarlı uyku (yeşil), uyku ve sesli düşünme (mor).\label{fig:d04}}
+
+\baskalari Üç çalışma bizim Deney 04 sonucumuzla aynı yönde: pratik yapılan kişiler öğreniliyor, öğrenme yeni kişilere aktarılmıyor.
+\begin{itemize}
+  \item Allen-Zhu ve Li \citep{allenzhu2025phys32} bilgisi çıkarılabilir modellere sınıflandırma, karşılaştırma ve ters arama öğretti. Düşünce zinciri olmadan ay paritesi 10.000 örnekten sonra bile \%75'te kalıyor. Eğitimde düşünce zinciri verisi kullanmak düşünce zincirsiz çıkarımı iyileştirmiyor.
+  \item Karmim ve arkadaşları \citep{karmim2026} 100 bin kişilik bir biyografi dünyasında çalıştı. Ön eğitimde birleştirmeli bağlamlarda görülen kişilerde görülmemiş iki adımlı sorular \%54-76'ya çıkıyor; hiç böyle görülmemiş kişilerde her koşulda \%1-2'de kalıyor.
+  \item Johnston ve Belrose \citep{johnston2025} kapasite ölçümleriyle şu hipotezi destekledi: düşünce zinciri olmadan iki adım, her olgunun iki kez öğrenilmesini gerektiriyor; düşünce zinciriyle her olgu bir kez öğreniliyor. Yazarların kendi yoklama analizi bu hipotezi desteklemedi.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\subsection{Deney 05: Paylaşılan bellek}
+
+\neden Başka bir aday: yeni olgu ağın tek bir derinliğinde saklanıyor, ikinci adım ise başka bir derinlikte yapılıyor. Aynı bellek iki derinlikte okunursa yeni olgu iki adımı da besleyebilir mi?
+
+\nasil Aynı seyrek bellek 1. ve 3. bloklarda okunuyor; tek derinlikli bellekle karşılaştırıldı. Üç tohum.
+
+\bulgu Tek derinliğe karşı paylaşılan bellek:
+\begin{itemize}
+  \item kontrol grubunda içinden iki adım: \%50'ye karşı \%53;
+  \item seyrek yazımdan sonra yeni kişilerde içinden: \%41'e karşı \%47 (tohumlarda 38/41/43'e karşı 36,5/40,5/63,5; fark tek bir tohumdan geliyor);
+  \item eski bilgi: \%77'ye karşı \%75.
+\end{itemize}
+Yeni olgu iki derinlikte de okunabiliyor (\%79-92) ama birleştirme güvenilir şekilde gelmiyor (Şekil~\ref{fig:d05}). Saklama derinliği tek başına darboğaz değil. Bir tohumda kontrol grubunun içinden doğruluğu ön eğitimin sonunda hâlâ yükseliyordu (\%57'den \%71'e); daha uzun eğitim fark yaratabilir.
+
+\sekil{05_paylasilan_bellek}{0.92}{Deney 05 (3 tohum). Tek derinlik (mavi tonlar) ve iki derinlikte okunan paylaşılan bellek (turuncu tonlar); açık renkler ön eğitimden sonra, koyu renkler yeni bilgi seyrek yazıldıktan sonra.\label{fig:d05}}
+
+\baskalari Wang ve arkadaşları \citep{wang2024grokked} dağılım dışı birleştirmenin yokluğunu bilginin derinliğe bağlı saklanmasına bağladı. Tek adımlı olgular alt katmanlarda saklanıyor; ikinci adım için gereken kopyalar üst katmanlarda. Dağılım dışı olgular yukarı kopyalanmıyor.
+
+Önerilen çare katmanlar arası paylaşım:
+\begin{itemize}
+  \item Wang ve arkadaşlarının çalışmasında \citep{wang2024grokked} ilk dört ve son dört katmanın ağırlıklarını bağlamak dağılım dışı birleştirmeyi yavaşça açtı.
+  \item Zhang ve arkadaşları \citep{zhang2026bothhops} aynı çareyle sembolik veride dağılım dışı iki adımda 0,97 ve 0,84 doğruluk aldı.
+\end{itemize}
+
+Deney 05 bu fikrin bir benzerini, ağın tamamı yerine yalnızca belleği iki derinlikte paylaşarak denedi ve güvenilir bir kazanç görmedi. Bu kısmi bir uyuşmazlık; fark, katmanları bağlamamamızdan gelebilir.
+
+Bellek havuzunu katmanlar arasında paylaşan büyük ölçekli bir örnek Berges ve arkadaşlarının çalışması \citep{berges2024}. Frey ve arkadaşları \citep{frey2026} ise küresel paylaşılan bir bellek ve katman içi döngüler kullanıyor. İkisinde de iki adımlı birleştirme ölçülmüyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 06: İç konuşma}
+
+\neden Yeni aday: model ara sonucu, bilginin öğrenildiği biçime (şehrin token olarak girdisine) geri çeviremiyor. Sesli düşünmek tam olarak bunu yapıyor; sesli iki adımın \%100 olmasının sebebi bu olabilir. Beyindeki karşılığı olarak biçimden bağımsız kavram hücreleri ve iç konuşmayı, makine öğrenmesinde de vektör sembolik mimarilerin ``temizleme belleği''ni düşündük.
+
+\nasil İki adım arasına bir ``iç konuşma'' kanalı ekledik. Ara temsil sözlük üzerinde en olası token'a çevriliyor (argmax) ve o token'ın gömmesi geri veriliyor; kanal bir kapıyla karışıyor (başlangıç değeri 0,5). Tek tohum.
+
+\bulgu Eğitim kanalı kapattı: kapı 0,028'e indi. Kanal çoğunlukla sabit bir token söyledi, köprü şehri hiç söylemedi (Şekil~\ref{fig:d06}).
+
+Logit lens (ara katman temsilini çıktı katmanından geçirip hangi token'a karşılık geldiğine bakmak) üç mimaride de aynı sonucu verdi. İçinden sorularda köprü şehir hiçbir blokta okunmuyor, tamamen eğitilmiş grupta bile (cevap \%100); ülke yalnızca son blokta beliriyor. Yani model içinden soruları kişi $\to$ ülke ezberiyle cevaplıyor. Kontrol ve yeni kişilerdeki \%35-50 bunun zayıf bir yan etkisi.
+
+Sonuç: Deney 03-05'in içinden birleştirme sonuçları, birleştirmenin ödüllendirilmediği bir dünyada alınmıştı. Mekanizma hiç öğrenilmediği için üç tohumlu koşu yapılmadı.
+
+\sekil{06_ic_konusma}{0.92}{Deney 06 (tek tohum). Tek derinlik, paylaşılan bellek ve iç konuşma kanallı paylaşılan bellek; açık renkler ön eğitimden sonra, koyu renkler seyrek yazımdan sonra. İç konuşma kanalı sonucu değiştirmiyor.\label{fig:d06}}
+
+\baskalari Deney 06'nın fikri en açık biçimde DiscoLoop'ta \citep{fu2026discoloop} çalıştı. Döngülü bir transformer'da köprü, ilk döngüden sonra logit lens ile neredeyse kesin okunuyor; ama temsil köprünün gömmesine benzemiyor (kosinüs yaklaşık 0,3). Bu temsil çözülen token'ın gömmesiyle karıştırılınca dağılım içi ve dağılım dışı doğruluk \%100'e yaklaşıyor. DiscoLoop bunu döngüler arasında kapılı bir ``çöz ve yeniden göm'' kanalıyla yapıyor. İki kat derin ama döngüsüz bir model ise dağılım içinde \%20'nin altında kalıyor.
+
+Yani biçim fikri, ağırlık paylaşan bir döngünün içinde işe yarıyor. Bizim modelimiz döngülü değildi ve köprüyü hiç çözmedi. Bu da onların teşhisiyle uyumlu: döngü depolamayı düzeltiyor, yeniden hizalama temsili.
+
+İki ilgili sonuç daha:
+\begin{itemize}
+  \item Balesni ve arkadaşları \citep{balesni2025} köprünün belirmesini zorlayan logit lens ve gömme kayıplarıyla bir sonuç alamadı.
+  \item Lee ve arkadaşları \citep{lee2026} uyku sırasında yinelemeli hesap harcamanın çok adımlı problemlerde kazanç getirdiğini gösterdi. Bu da tek bir ek okumanın yetmediği, seri hesabın gerektiği fikrini destekliyor.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\subsection{Deney 07: Ezber pahalı olunca}
+
+\neden Wang ve arkadaşlarına göre \citep{wang2024grokked} genelleme, genelleyen devrenin ezberleyen devreye göre ne kadar verimli olduğuna bağlı. Bunu ``insan da sınırlı'' sezgisine bağladık. Her çıkarımı ayrı ayrı ezberlemek pahalıysa model birleştirmeye zorlanabilir.
+
+\nasil Her şehrin $K$ özelliği var, her özelliğin 12 değeri. Aynı ilişki kelimesi hem şehir hem kişi sorusunda kullanılıyor; sesli soru yok. Kontrol kişileri hiç içinden soru görmüyor. Kişi $\to$ özellik ezberi $K=8$'de, $K=1$'e göre sekiz kat pahalı.
+\begin{itemize}
+  \item Pilot (tek tohum): paylaşılan bellek ve iç konuşma mimarileri.
+  \item Tam koşu (3 tohum): $K=1$ ile $K=8$, seyrek yazım ve uzun uyku.
+\end{itemize}
+
+\bulgu \emph{Pilot.} Kontrol grubunda içinden doğruluk:
+\begin{itemize}
+  \item $K=1$'de \%19;
+  \item $K=8$'de \%69 (paylaşılan bellek) ve \%73 (iç konuşma). $K=8$ modeli 100. epoch'ta, $K=1$'in bütün eğitiminden daha az adımla, \%47'ye ulaşmıştı; fark adım sayısından gelmiyor.
+\end{itemize}
+Seyrek yazımdan sonra yeni kişilerde içinden doğruluk $K=1$'de \%24, $K=8$'de \%72 (paylaşılan) ve \%55 (iç konuşma). Bir yeni olgu sekiz çıkarımın çoğunu açıyor. Bedeli eski bilginin bozulması: eski hatırlama $K=8$'de \%36, $K=1$'de \%82.
+
+İç konuşma kanalı yine şehri hiç söylemedi. Logit lens, birleştirme çalışırken bile şehri hiçbir blokta göstermedi. Yani ``biçim'' hipotezi yanlış ya da en azından gereksiz.
+
+\emph{Tam koşu.} Kontrol grubunda içinden doğruluk $K=8$'de \%71 $\pm$ 3 (69/76/69), $K=1$'de \%38 $\pm$ 14 (19/53/43). $K=1$'de iki tohumda 400. epoch civarında ani, grokking'e benzeyen sıçramalar vardı. $K=8$'de:
+\begin{itemize}
+  \item seyrek yazımdan sonra yeni kişilerde içinden \%71 $\pm$ 2 (karışık eğitimin düzeyi), ama eski hatırlama \%30,5 $\pm$ 5;
+  \item uzun uykudan sonra yeni kişilerde içinden \%57,6 $\pm$ 0,6; eski hatırlama \%100, eski içinden \%99,6.
+\end{itemize}
+$K=1$'de uyku yeni bilginin içinden kullanımını \%28'den \%44 $\pm$ 14'e çıkardı (Şekil~\ref{fig:d07}).
+
+\sekil{07b_pahali_ezber_uyku}{0.95}{Deney 07 tam koşu (3 tohum). Sol: hiç içinden soru görmemiş kontrol kişilerinde birleştirme, ön eğitim boyunca; $K=8$ (düz) her tohumda düzgünce yükseliyor, $K=1$ (kesikli) ya düşük kalıyor ya ani sıçrıyor. Sağ: yeni bilgi yazıldıktan sonra; seyrek yazım (turuncu tonlar) ve uyku (yeşil tonlar).\label{fig:d07}}
+
+\baskalari Wang ve arkadaşlarının çalışmasında \citep{wang2024grokked} birleştirmenin hızı veri miktarına değil, çıkarılan olguların tek adımlı olgulara oranına ($\phi$) bağlı: $\phi=18$'de dağılım içi birleştirme eğitim doymadan \%96,7'ye ulaşıyor. Deney 07'deki $K$ bu orana benziyor: her yeni olgu ne kadar çok çıkarımı açıyorsa, ezber o kadar pahalı. Johnston ve Belrose \citep{johnston2025} de az ilişkili dünyalarda (4 ilişki) küçük modellerin ezberde takılıp kaldığını buldu.
+
+Allen-Zhu ve Li \citep{allenzhu2024phys31} bilginin çıkarılabilir olması için çeşitlendirilmiş biyografilerin gerektiğini gösterdi. Kişi başına beş farklı, karıştırılmış biyografiyle soru-cevap doğruluğu \%9,7'den \%96,6'ya çıkıyor; bilgi o zaman isim token'larında neredeyse doğrusal olarak duruyor. Bu, veri biçiminin bir baskı yarattığı yönündeki bulgumuzla aynı ailede.
+
+Kumaran ve arkadaşlarına göre \citep{kumaran2016} şemaya uyan bilgi neokortekste hızlı öğrenilebiliyor (yalnızca özetini doğrulayabildik). Bizim yeni kişilerimiz bu duruma giriyor, çünkü bilinen şehirlerde yaşıyorlar. Bizde saklama hızlıydı, ama içinden birleştirme karışık eğitim tavanının altında kaldı.
+
+%----------------------------------------------------------------------
+\subsection{Birinci aşamanın cevabı: birleştirme baskısı}
+Birinci aşamada eksik parça bir bileşen değil, birleştirmeyi ödüllendiren bir baskı gibi göründü. Ezber pahalı olduğunda model birleştirmeyi öğreniyor. Bir kez yazılan yeni bilgi de karışık eğitimin tavanına kadar birleşiyor. Denediğimiz mimari eklemeler (derinlik paylaşımı, iç konuşma) bu düzende neredeyse fark yaratmadı.
+
+O dünyadaki en iyi düzen üç parçaydı:
+\begin{itemize}
+  \item birleştirme baskısı (her şehrin birden çok özelliği);
+  \item gündüz seyrek bellek yuvalarına hızlı yazım;
+  \item gece uyku: bellekteki yeni anıların tekrarı, eski bilginin modelin kendi rüyalarıyla korunması, yuvaların sıfırlanması.
+\end{itemize}
+Bu düzende eski bilgi \%100 korundu, yeni bilgi tavanın yaklaşık beşte dördü kadar (\%58'e karşı \%71) birleşti.
+
+Başlangıçtaki iki gözleme dönersek:
+\begin{itemize}
+  \item ``Mimariler birbirine benziyor'': bu deneylerde mimari asıl darboğaz çıkmadı.
+  \item ``İnsan da sınırlı'': her çıkarımı ayrı ayrı ezberleyemeyen bir sistem birleştirmeye zorlanıyor. Sınırlılık bir kusur değil, anlamayı zorlayan şey olabilir. Bu şimdilik bir hipotez.
+\end{itemize}
+
+Bir uyarı ikinci aşamayı başlattı. Gerçek dil modelleri, ince ayarla öğrenilen olguları içinden birleştirmekte zorlanıyor \citep{balesni2025}. Oyuncak dünyanın sonucu gerçek bir modele taşınıyor mu?

@@ -1,0 +1,422 @@
+\section{İkinci aşama: gerçek bir dil modeli (Deney 08-17)}\label{sec:asama2}
+
+Deneyler ilerledikçe soru şöyle daraldı:
+\begin{enumerate}
+  \item yeni bilgi nereye yazılmalı;
+  \item hangi biçimde yazılmalı: çıktı refleksi mi, varlık bağlantısı mı;
+  \item model ilişkiyi bağlamda nasıl kuruyor;
+  \item bu bağlama kaç olgu sığıyor;
+  \item birkaç olgu varken birleştirme neden sönüyor (Deney 18, Bölüm~\ref{sec:deney18});
+  \item okumayı kâhinsiz seçici yapmak bunu düzeltiyor mu (Deney 19, Bölüm~\ref{sec:deney19});
+  \item modelin kendi seçimi bir kapı olarak yetiyor mu ve bu kapı tek okumada kurulabiliyor mu (Deney 20, Bölüm~\ref{sec:deney20});
+  \item kapı çok olguda da birleştirmeyi geri getiriyor mu (Deney 21, Bölüm~\ref{sec:deney21});
+  \item bunlar daha büyük bir modelde de geçerli mi (Deney 22, Bölüm~\ref{sec:deney22});
+  \item ağırlığa yazılan olgu büyük modelde birleşiyor mu (Deney 23, Bölüm~\ref{sec:deney23});
+  \item yazım biçimi bunu değiştiriyor mu (Deney 24, Bölüm~\ref{sec:deney24});
+  \item iki kullanımla birlikte yazmak öğretilmeyen bir kullanımı getiriyor mu (Deney 25, Bölüm~\ref{sec:deney25});
+  \item bazı kişilere öğretilen bir kullanım, öbür kişilerin ağırlığa yazılmış olgularına geçiyor mu (Deney 26, Bölüm~\ref{sec:deney26});
+  \item olguyu çok daha çeşitli cümlelerle yazmak bu geçişi artırıyor mu (Deney 27, Bölüm~\ref{sec:deney27});
+  \item olguyu daha çok yazmak bu geçişi artırıyor mu ve bu artış çeşitliliğe bağlı mı (Deney 28, Bölüm~\ref{sec:deney28});
+  \item artış, olguların kullanım öğrenilmeden önce yazılmasından mı geliyor (Deney 29, Bölüm~\ref{sec:deney29}).
+\end{enumerate}
+
+\subsection{Ortak kurulum}\label{sec:kurulum}
+\begin{itemize}
+  \item \textbf{Model.} Qwen2.5-0.5B \citep{qwen2025}: 24 katman, 896 boyut. Apple M4 Pro üzerinde 32 bit. Ağırlıklar donuk; yalnızca Deney 08 ve 10'daki karşılaştırmada tam ince ayar var.
+  \item \textbf{Kişiler.} Her tohumda 150 uydurma kişi, adları 40 uydurma ad ve 40 soyadından. Her biri, temel modelin ülkesini (Deney 11'den itibaren bölgesini de) bildiği gerçek bir şehirde yaşıyor. Öğretilen biçimler: ``X lives in C.'' ve ``X's home city is C.''.
+  \item \textbf{Sorular.} İki örnekli (few-shot) İngilizce kalıplar, açgözlü üretim:
+  \begin{itemize}
+    \item soru-cevap: ``Q: Where does X live? A:'';
+    \item içinden ülke;
+    \item içinden bölge, ülke soruda veriliyor (``Q: In which region of Canada does X live? A:'' ve cümle biçiminde ikinci bir kalıp);
+    \item sesli iki adım;
+    \item eski bilgi: şehir $\to$ ülke, başkentler, yeni bir kalıpla şehir $\to$ bölge;
+    \item kimlik: ``X is a'' cevabı bir yer mi.
+  \end{itemize}
+  \item \textbf{Seyrek bellek} (Deney 08-14). Bir katmanın MLP'sinin yanında bir anahtar-değer belleği:
+  \begin{itemize}
+    \item 16.384 yuva; her token en benzer 32 yuvayı okuyor;
+    \item yalnızca 2.048 yuva eğitiliyor; bunlar yeni veride arka plana göre en sık okunan yuvalar (TF-IDF benzeri seçim, Lin ve arkadaşlarından \citep{lin2025sparse} uyarlandı).
+  \end{itemize}
+  Anahtarlar rastgele ve donuk.
+  \item \textbf{Tohumlar.} Deney 10'dan itibaren 3 tohum. Tohum kişileri, bellek anahtarlarını ve veri sırasını değiştiriyor.
+  \item \textbf{Zorunlu seçim} (Deney 14'ten itibaren). Bölge cevabı serbest üretim yerine, kişinin ülkesindeki bölgeler arasında en yüksek toplam log-olasılığı alan bölge olarak da ölçüldü. Fazlası, ülke içi şansın üstündeki puan (Ek~\ref{ek:olcum}).
+\end{itemize}
+
+%----------------------------------------------------------------------
+\subsection{Deney 08: Gerçek modelde seyrek bellek}
+
+\neden Birinci aşamanın sonucu gerçek bir modele taşınıyor mu? Yeni olguları tam ince ayarla ve seyrek bellekle yazıp, farklı derinlikleri karşılaştırmak istedik.
+
+\nasil 150 kişi, 146 şehir; tek tohum. İki yazım yolu:
+\begin{itemize}
+  \item A: tam ince ayar (öğrenme oranı $2\cdot10^{-5}$, ilk token doğruluğu \%100 olana dek 80 adım);
+  \item B: 4., 12. ya da 20. katmanın MLP'sinin yanında seyrek bellek.
+\end{itemize}
+Bir teşhis betiği cevapları sınıflandırdı ve belleği konum konum kapattı.
+
+\bulgu Üç bulgu:
+\begin{itemize}
+  \item \textbf{Tam ince ayar cevapları ele geçiriyor.} ``Nerede'' soruları artık öğretilmiş bir şehirle cevaplanıyor. Başkent sorularında doğruluk \%33'e iniyor; ele geçirilen 26 başkent cevabının 21'i doğru ülkede öğretilmiş bir şehir (Fransa $\to$ Lyon). Soru-cevap kalıbına \%55 aktarılıyor. Model ülke sorusunda da yeni kişinin şehrini söylüyor (\%57-63); içinden iki adım \%0. Yani içinden iki adımın \%0 olması ile ``unutma'' aynı hata. 12 kişilik, 4 adımlık bir ön denemede ince ayar \%50 birleştirmiş ve eskiyi \%95 korumuştu; çöküş uzun eğitimle geliyor.
+  \item \textbf{Seyrek bellek hiç unutmuyor, ama bilgi öğretilen cümleye kilitli.} Eski bilgi her derinlikte \%100, soru-cevapta şehir en fazla \%1.
+  \item \textbf{Yalnızca 4. katmandaki bellek} ülke sorularına kişiye özgü bilgi sızdırıyor: soru-cevap kalıbında \%18, cümle kalıbında \%25; şans \%3-4. Doğru cevaplar 12-19 ülkeye yayılıyor. 4. katmanda işe yarayan yazım son token'da değil isim ve ilişki token'larında; 20. katmanda ise son token'da, bir çıktı tablosu gibi.
+\end{itemize}
+Yorumumuz: yeni olgunun nereye yazıldığı (derinlik ve token konumu), ağın geri kalanının onu kullanıp kullanamayacağını belirliyor (Şekil~\ref{fig:d08}).
+
+\sekil{08_gercek_model}{0.9}{Deney 08 (tek tohum). Önce (gri), tam ince ayar (kırmızı) ve 4., 12., 20. katmanda seyrek bellek (mavi tonlar): yeni kişilerde öğretilen kalıpta ve soru-cevapta hatırlama, sesli ve içinden iki adım; eski bilgi (şehir $\to$ ülke, başkentler).\label{fig:d08}}
+
+\baskalari \paragraph{En yakın tasarım} Lin ve arkadaşlarının çalışması \citep{lin2025sparse}. Bellekleri 1,3 milyar parametreli bir modelde 12. katmanın ileri besleme bloğunun yerinde duruyor: 1 milyon yuva, her başlıkta en iyi 32. Her adımda yalnızca TF-IDF ile seçilen yuvalar eğitiliyor. Yeni bilgi olarak TriviaQA olgularını açıklamalarla (paraphrase) çoğaltarak öğrettiler ve unutmayı çok azalttılar. Bizim belleğimiz bu tasarımdan uyarlandı ve unutma konusunda aynı sonucu verdi. Onlar birleştirmeyi ölçmüyor. Açıklamalarla çeşitlendirilmiş eğitimleri, bizim tek cümleli Deney 08'imizde soru-cevabın neden çalışmadığını açıklayabilir; bu bizim hipotezimiz, sınanmadı.
+
+\paragraph{Yan bellek} WISE \citep{wang2024wise} bir MLP katmanının değer matrisinin kopyasını yan bellek olarak kullanıyor ve düzenlemeleri yalnızca oraya yazıyor. LLaMA-2-7B'de 1.000 ardışık düzenlemede güvenilirlik 0,77, genelleme 0,72, yerellik 1,00. Yerellik bizim sıfır unutmamızla uyumlu. Kendi makalelerinde çok adımlı test yok; CaKE'nin ölçümünde WISE, MQuAKE-CF'de çok adımlı sorularda \%24'te kalıyor \citep{yao2025cake}.
+
+\paragraph{İnce ayar ve ele geçirme} Gekhman ve arkadaşları \citep{gekhman2024finetuning} PaLM 2-S'yi modelin bilmediği olgularla ince ayarladı. Bu olgular bilinenlerden çok daha yavaş öğreniliyor; öğrenildikçe test doğruluğu düşüyor. Bilinmeyen örnek oranının regresyon katsayısı $-8{,}3$, bilinenlerinki $+7{,}3$. Tam ince ayarın cevapları ele geçirmesi bununla uyumlu.
+
+\paragraph{Bilginin cümleye kilitlenmesi} Bu da bilinen bir olgu:
+\begin{itemize}
+  \item Berglund ve arkadaşlarına göre \citep{berglund2024reversal} ``A, B'dir'' diye öğretilen bir olgu ters yönde sorulunca hiç bilinmiyor: GPT-3 175B'de \%96,7'ye karşı \%0,1.
+  \item Onoe ve arkadaşları \citep{onoe2023entities} yeni bir varlığın tanımı ağırlıklara yazılınca bu bilgiden çıkarım yapılamadığını buldu; aynı tanım bağlamda verilince yapılabiliyor.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\subsection{Deney 09-10: Özneye yaz ve üç tohum}
+
+\neden Olgu hatırlamada öznenin (burada kişinin adı) temsili erken MLP katmanlarında zenginleşiyor \citep{geva2023}. Belleği yalnızca isim token'larına, erken bir katmanda yazarsak yeni olgu ağın olağan yolundan okunabilir mi?
+
+\nasil Bellek 4. katmanda. Eğitim cümlelerine dört nötr önekten biri eklendi (``Note: X lives in ...''), böylece isim cümlenin başında durmuyor; 1.200 cümle. Yazım yeri üç biçimde denendi:
+\begin{itemize}
+  \item her token;
+  \item ismin bütün token'ları;
+  \item ismin son token'ı.
+\end{itemize}
+Değerlendirmede bellek ya her yerde açık (gerçekçi) ya da yalnızca isimde (kâhin). Deney 09 tek tohum. Deney 10 aynı kurulumu üç tohumla ve tam ince ayarla karşılaştırdı.
+
+\bulgu Tablo~\ref{tab:d10} Deney 10'un üç tohumluk sonuçlarını özetliyor. İsme yazmak soru-cevabı \%9'dan \%70'e, sesli iki adımı \%11'den \%63'e çıkarıyor; eski bilgi \%100 korunuyor. Önceden yazılan yedi ölçütün hepsi her tohumda tuttu.
+
+Tam ince ayar ise her soruya öğretilmiş bir şehirle cevap veriyor: ``Sendai is a city in'' $\to$ Lyon, ``capital of France'' $\to$ Lyon. İçinden cevapların \%91-94'ü kişinin kendi şehri.
+
+\begin{table}[H]\centering\small
+\caption{Deney 10, üç tohumun ortalaması (\%). İçinden ülke iki kalıpta ayrı.}\label{tab:d10}
+\begin{tabular}{lcccccc}\toprule
+ & öğretilen & soru-cevap & sesli & içinden & eski & eski \\
+ & kalıp & & iki adım & ülke (1, 2) & şehir$\to$ülke & başkent \\\midrule
+öncesi & 0 & 0 & 0 & 3, 2 & 100 & 100\\
+tam ince ayar & 99 & 93 & 1 & 0, 0 & 13 & 10\\
+bellek, her token & 98 & 9 & 11 & 46, 32 & 100 & 100\\
+bellek, isim (gerçekçi) & 97 & 70 & 63 & 39, 53 & 100 & 100\\
+bellek, isim (kâhin) & 98 & 67 & 64 & 47, 56 & -- & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bu sonucu sonra düzelttik} İçinden ülke kazanımı küçüktü ve kalıba bağlıydı: her token yazımı birinci kalıpta, isim yazımı ikinci kalıpta önde. Ayrıca her token belleği, şehrini söyleyemediği 408 kişinin \%43'ünde ülkeyi buluyordu. Yani ``içinden iki adım''ın büyük kısmı, şehre uğramayan doğrudan bir kişi $\to$ ülke kestirmesi olabilirdi. Deney 11 bunu sınadı.
+
+\sekil{10_uc_tohum}{0.9}{Deney 10 (3 tohum). Önce, tam ince ayar, her token belleği ve isim belleği (gerçekçi ve kâhin).\label{fig:d10}}
+
+\baskalari \paragraph{Özneye yazmak standart seçim} ROME \citep{meng2022rome} nedensel izlemeyle (causal tracing) olgu hatırlamayı ara katman MLP'lerinde, öznenin son token'ına yerleştiriyor. Olguyu tek bir MLP matrisine rank-1 güncelleme olarak yazıyor. CounterFact'te etkinlik \%100, açıklamalara genelleme \%96,4. MEMIT \citep{meng2023memit} aynı fikri katmanlara yayıp 10.000 düzenlemeye ölçekliyor. İkisi de düzenlenen olgunun başka olgularla birleşip birleşmediğini ölçmüyor.
+
+\paragraph{Öznenin zenginleşmesi} Geva ve arkadaşları \citep{geva2023} öznenin temsilinin erken MLP'lerde zenginleştiğini gösterdi: bunları kaldırmak özellik oranını yaklaşık \%88 düşürüyor. Özellik de son konumda dikkatle çekiliyor. İsme erken katmanda yazmanın işe yaraması bununla uyumlu.
+
+\paragraph{Biçimi çeşitlendirmek} Ovadia ve arkadaşları \citep{ovadia2024finetuning} bilgi eklemede ince ayarı erişimle (RAG) karşılaştırdı. Güncel olaylarda Mistral-7B ile:
+\begin{itemize}
+  \item taban: 0,481;
+  \item ince ayar: 0,504;
+  \item açıklamalarla çoğaltılmış ince ayar: 0,588;
+  \item RAG: 0,875.
+\end{itemize}
+Bizim önekli cümlelerle soru-cevabın açılması bu ``biçimi çeşitlendirme'' etkisine benziyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 11: Bölge testi}
+
+\neden Gerçek birleştirmeyi kestirmeden ayırmak için ikinci adımı şehre özgü yaptık: ülke yerine bölge (eyalet, il, özerk bölge). Ülke soruda verildiği için, yalnızca ülkeyi bilen bir model ülke içi şansı geçemez.
+
+\nasil Modelin bölgesini iki kalıpta da bildiği ve en az iki farklı bölgesi olan 9 ülkede 37 şehir; kişiler yalnızca bu şehirlerde. Bölge adı şehir adıyla aynı olan şehirler (Osaka, Hamburg) dışarıda. 3 tohum. Ülke içi şans ve ülke içinde cevapların karıştırıldığı bir permütasyon testi; bir de logit lens.
+
+\bulgu İsim belleği:
+\begin{itemize}
+  \item soru-cevapta şehir \%70, içinden ülke \%58;
+  \item içinden bölge \%3; ülke içi şans \%2 ($p=0{,}0002$ ama etki yok denecek kadar küçük);
+  \item bölge sorusuna kişinin kendi şehrini söylüyor (\%59-71); logit lens son konumda en olası token olarak şehri gösteriyor;
+  \item sesli iki adımda bölge \%68.
+\end{itemize}
+Her token belleği bölgede \%10'a karşı şans \%4; farkın çoğu Kanada'dan.
+
+Önceden yazılan ölçütlerden ``isim belleği şansın üstünde'' biçimsel olarak tuttu (+1/+1/+3 puan). ``İsim belleği her token belleğini geçer'' tutmadı. ``Eski bilgi en az \%99 korunur'' de tutmadı: yeni kalıpla sorulan eski bölge bilgisi \%83-92'ye indi, oysa yuva seçiminde kullanılan cümlelerde \%100'dü. Logit lens bu modelde ara katmanlarda kör; doğru token'ın sırası 20. katmana kadar on binlerde.
+
+İki düzeltme yaptık:
+\begin{itemize}
+  \item Deney 09-10'daki içinden ülke başarısı büyük olasılıkla şehirden geçmeyen bir kestirme;
+  \item ``seyrek bellek hiç unutmuyor'' iddiası yalnızca yuva seçim cümlelerinde geçerli.
+\end{itemize}
+Bellek olguyu bir çıktı bağlantısı (isim $\to$ şehri söyle) olarak saklıyor; modelin kendi bilgi devrelerinin açabileceği bir varlık olarak değil (Şekil~\ref{fig:d11}).
+
+\sekil{11_bolge}{0.98}{Deney 11 (3 tohum, bellek 4. katmanda). Sol: yeni kişilerde soru-cevapta şehir, içinden ülke, içinden bölge (ülke soruda) ve sesli bölge; siyah çizgiler ülke içi şans, noktalar tek tohumlar. Orta: bölge sorusuna verilen cevapların türü; isim belleği çoğunlukla kişinin şehrini söylüyor. Sağ: eski bilgi; yeni kalıpla şehir $\to$ bölge \%86'ya iniyor.\label{fig:d11}}
+
+\baskalari \paragraph{Yeni olgu hatırlanıyor ama birleşmiyor} Bu, model düzenleme literatüründe iyi belgelenmiş:
+\begin{itemize}
+  \item \emph{MQuAKE} \citep{zhong2023mquake}: GPT-J'de ROME ile düzenlenen olgular \%90,8 hatırlanıyor, ama çok adımlı sorularda doğruluk \%7,6 (düzenlemeden önce \%43,4). MEMIT'te \%97,4'e karşı \%8,1. Olguları dış bir bellekte tutup soruyu açıkça adımlara bölen MeLLo \%41-85'e çıkıyor; bu bizim sesli iki adımımızın karşılığı.
+  \item \emph{RippleEdits} \citep{cohen2024ripple} ``birleşim'' ölçütünde (düzenlenen olgu ile yeni nesnenin bilinen bir özelliği) GPT-2'de MEND, ROME ve MEMIT için 17,0, 37,9 ve 35,3 buldu. Düzenlemeyi bağlamda vermek hepsinden iyi. Bizim bölge testimiz tam olarak bu birleşim, üstelik şansa göre düzeltilmiş.
+  \item \emph{Yang ve ark. 2024} \citep{yang2024latent}: doğal olgularda ilk adım (köprü varlığını hatırlamak) güçlü ve ölçekle artıyor; ikinci adım zayıf ve ölçekle artmıyor.
+\end{itemize}
+
+\paragraph{Kestirmeler} Yang ve arkadaşları \citep{yang2025shortcuts} önceki bir veri setindeki test sorularının \%85'inin kestirmeye açık olduğunu buldu. Kestirmeler temizlenince GPT-4o'nun içinden doğruluğu genel olarak \%7,6 (düşünce zinciriyle \%92,8); ama köprü bir ülke olunca \%84,5. Bu, ``içinden ülke bir kestirme olabilir'' düzeltmemizi destekliyor: ülke en kolay köprü. Lindsey ve arkadaşları \citep{lindsey2025biology} büyük bir dil modelinde ``Dallas'ın bulunduğu eyaletin başkenti'' sorusunda hem Dallas $\to$ Teksas $\to$ Austin yolunu hem de doğrudan bir Dallas $\to$ Austin kestirmesini buldu. Gerçek iki adım ve kestirme yan yana var olabiliyor.
+
+\paragraph{Bize en yakın tasarım} Balesni ve arkadaşlarının 4. deneyi \citep{balesni2025}. Llama 3 8B Instruct'a uydurma kişi $\to$ gerçek varlık olgularını ince ayarla öğretip ikinci adımı ön eğitim bilgisine bıraktılar:
+\begin{itemize}
+  \item ilk adım \%99'un üstünde;
+  \item ikinci adım tek başına yaklaşık \%65;
+  \item düşünce zinciri olmadan iki adım yaklaşık \%20.
+\end{itemize}
+Biz 0,5 milyarlık modelde ve bellek yazımıyla şans düzeyinde kaldık. Fark ölçekten ya da yazım biçiminden gelebilir; bu bir uyuşmazlık ve Bölüm~\ref{sec:sentez}'te sınır olarak duruyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 12: Yama testi}
+
+\neden Köprü, modelin şehri okurken kurduğu temsil olarak gelirse model ikinci adımı içinden atabilir mi? Atabiliyorsa belleği bu temsile doğru eğitmek bir yol olabilir.
+
+\nasil Eğitim yok. Bilgisiz sorudaki ismin son token'ında, $L$. katmanın çıktısı şehrin temsiliyle değiştirildi. İki kaynak:
+\begin{itemize}
+  \item bağlamsız: ``Note: Toronto'' metnindeki son token;
+  \item bağlamlı: aynı sorunun ismin yerine şehir konmuş hâli.
+\end{itemize}
+$L = 0, 2, \dots, 22$; 3 tohum.
+
+\bulgu Yamasız durumda içinden bölge \%11 (şans \%11), ülke \%4. Şehir soruya bağlamda yazılınca (``X lives in Toronto.'') bölge \%33, ülke \%47.
+
+Bağlamsız yamayla bölge ve ülke:
+\begin{itemize}
+  \item 0. katman: \%25 ve \%45;
+  \item 4. katman: \%44 (şans \%15) ve \%76;
+  \item 8-10. katman: \%61-63 ve \%88 (en yüksek);
+  \item 12. katman: \%40 ve \%44;
+  \item 22. katman: \%10 ve \%4.
+\end{itemize}
+Bağlamlı yama 20. katmana kadar yüksek kaldı. Önceden yazılan iki ölçüt her tohumda tuttu: 4. katmanda bölge, şansın +32/+28/+30 puan üstünde; ülke \%78/76/74. Aynı yama modele şehri söyletmiyor (soru-cevapta \%23-27).
+
+Yorumumuz: model, köprü erken katmanlarda (4-10) şehrin kendi temsili olarak gelirse ikinci adımı içinden atabiliyor; 12. katmandan sonra pencere kapanıyor (Şekil~\ref{fig:d12}). Bellek ise bir varlık bağlantısı değil, bir çıktı bağlantısı yazıyordu.
+
+\sekil{12_yama}{0.98}{Deney 12 (3 tohum). İsmin son token'ına şehrin temsili yapıştırılınca, katmana göre içinden bölge (ülke soruda), içinden ülke ve bölge sorusuna kişinin şehrini söyleme. Mavi: bağlamsız kaynak (``Note: Milan''); turuncu: aynı soruda isim yerine şehir. Yatay çizgiler şehir bağlamda yazılıyken ve yamasız düzey; elmas Deney 11'in belleği.\label{fig:d12}}
+
+\baskalari \paragraph{Hopping Too Late} Biran ve arkadaşları \citep{biran2024hopping} LLaMA 2-3 ve Pythia modellerinde köprü varlığının ilk adımın token'ında, erken katmanlarda (ortalama 5-12. katman) çözüldüğünü gösterdi. İkinci adım son token'da daha sonra yapılıyor; hatalı durumlarda köprü geç çözülüyor. Geç bir katmandaki temsili aynı konumda erken bir katmana geri yamamak (back-patching) hataların \%32-66'sını düzeltiyor. Bu oran, herhangi bir katman çiftinin işe yaramasını sayan bir üst sınır.
+
+\paragraph{Köprüyü yamamak} İki benzer sonuç:
+\begin{itemize}
+  \item Patchscopes \citep{ghandeharioun2024patchscopes} Vicuna-13B'de ilk adımın temsilini ikinci adımın istemine yamayarak çok adımlı doğruluğu \%19,6'dan \%50'ye çıkardı (46 örnek; yine üst sınır).
+  \item Lindsey ve arkadaşları \citep{lindsey2025biology} ara özellikleri (Teksas) bastırıp başkalarını (Kaliforniya) enjekte ederek ikinci adımı yönlendirebildi: cevap Sacramento oluyor.
+\end{itemize}
+
+\paragraph{Köprü nerede} CaKE \citep{yao2025cake} Qwen2.5-7B'de köprünün doğru durumlarda ilk adım token'ında ortalama 4,3. katmanda belirdiğini buldu. Bunlar bizim 4-10. katman penceremizle uyumlu: köprü erken gelirse ikinci adım içinden atılabiliyor. IFMET \citep{zhang2025ifmet} ise GPT-J'de iki adımlı sorularda köprünün son token'da, 15-17. katmanlarda biriktiğini buluyor. Bu, Deney 18'deki geç köprüye benziyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 13-14: Temsil yazımı ve iki yere yazma}
+
+\neden Deney 12'nin önerdiği yol: belleği, kelime kaybına ek olarak ismin temsilini şehrin temsiline çeken bir kayıpla eğitmek. Deney 13 bunu tek bellekte, Deney 14 iki yazımı ayrı yerlere koyarak denedi.
+
+\nasil Deney 13: isim token'larında 4. katman belleği, sabit 200 adım. Temsil kaybı $\lVert h - t\rVert^2/\lVert t\rVert^2$; $h$ ismin son token'ının temsili, $t$ şehrin ``Note: \{şehir\}'' temsili (4. ya da 8. katmanda).
+
+Deney 14 iki bellek kullandı:
+\begin{itemize}
+  \item bağlantı belleği (B): 4. katman, yalnızca son isim token'ı, yalnızca temsil kaybıyla şehrin 8. katman temsiline doğru eğitilip donduruluyor;
+  \item çıktı belleği (Ç): B açıkken kelime kaybıyla eğitiliyor; 4. katmanda öteki isim token'larında (Ç@4), ya da 12. ve 16. katmanda isim token'larında (Ç@12, Ç@16).
+\end{itemize}
+İkisi de 3 tohum.
+
+\bulgu Deney 13 bir ödünleşim gösterdi (Tablo~\ref{tab:d13}): isim şehre ne kadar benzerse model içinden o kadar şehir üstünden düşünüyor, soru-cevapta şehri o kadar az söylüyor. Önceden yazılan ölçütler ``+ temsil@8'' için bölge (şans +20) ve soru-cevap ($\ge$\%50) şartlarında tutmadı; eski bilgi şartı tuttu.
+
+\begin{table}[H]\centering\small
+\caption{Deney 13, üç tohumun ortalaması (\%). Bölge sütununda parantez ülke içi şans; ``kendi şehri'' bölge sorusuna kişinin şehrini söyleme oranı.}\label{tab:d13}
+\begin{tabular}{lccccccc}\toprule
+yazım & soru-cevap & içinden & içinden & kendi & sesli & eski & kosinüs\\
+ & & ülke & bölge & şehri & bölge & bölge & (L4, L8)\\\midrule
+yalnız kelime & 82 & 55 & 2 (1) & 71 & 72 & 85 & .32, .32\\
++ temsil@4 & 59 & 61 & 6 (3) & 48 & 62 & 89 & .62, .50\\
++ temsil@8 & 51 & 64 & 10 (4) & 41 & 59 & 89 & .42, .67\\
+yalnız temsil@8 & 19 & 74 & 38 (14) & 8 & 26 & 93 & .50, .84\\\bottomrule
+\end{tabular}
+\end{table}
+
+Deney 14'te hiçbir ayrım ön kayıtlı ölçüte (her tohumda soru-cevap $\ge$\%60 ve bölge $\ge$ şans +20) ulaşmadı (Tablo~\ref{tab:d14}). En yakını Ç@16: soru-cevap 60/55/67, bölge +21/+14/+14.
+
+Zorunlu seçimle yapılan teşhis farklı bir resim verdi. Bölge bilgisi içeride: fazla B'de +42, Ç ile +42 ile +49 arası. Ama şehir en olası bölgeyi \%54-88 oranında geçiyor, yani cevabı şehir kapıyor. Kontroller:
+\begin{itemize}
+  \item modelsiz gömme benzerliği (şehrin çıktı gömmesine en yakın bölge): +30;
+  \item bilgi bağlamda verilince: +44 (şehir \%47 kazanıyor);
+  \item kelime bellekleri: +30-32.
+\end{itemize}
+Yani kelime belleklerinin zorunlu seçim başarısı yalnızca sığ ``şehre benziyor'' sinyali kadar.
+
+Kimlik yoklaması (``Q: Is X a person or a city?'' ve ``X is a'' tamamlaması) yazımın türünü gösterdi. Bağlantı belleğiyle model kişiyi \%50 oranında şehir olarak seçiyor; ``X is a'' tamamlamalarının \%95'i bir yer (``Xiomara Varga is a city in the province of Alberta''). Önce \%0'dı; kelime belleğinde \%1. Önceden yazılan kural (B her tohumda $\ge$\%30) tuttu: temsil yazımı bir \emph{ilişki} değil, bir \emph{yerine koyma}.
+
+\begin{table}[H]\centering\small
+\caption{Deney 14, üç tohumun ortalaması. Soru-cevap ve ülke yüzde; bölge ve zorunlu seçim, ülke içi şansın üstündeki puan; ``şehir kazanıyor'', şehrin log-olasılığının en iyi bölgeyi geçme oranı.}\label{tab:d14}
+\begin{tabular}{lcccccc}\toprule
+ & soru- & içinden & içinden & zorunlu & şehir & yer \\
+ & cevap & ülke & bölge & seçim & kazanıyor & (``X is a'')\\\midrule
+öncesi & 0 & -- & 0 & 0 & \%7 & \%0\\
+B (bağlantı) & 18 & 70 & +26 & +42 & \%18 & \%95\\
+B + Ç@4 & 41 & 69 & +11 & +42 & \%56 & --\\
+B + Ç@12 & 63 & 37 & +2 & +49 & \%88 & --\\
+B + Ç@16 & 61 & 71 & +16 & +48 & \%54 & \%94\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Puanlama hatası} Puanlayıcı ``the city of Calgary'' gibi cevapları yanlış sayıyordu. Düzeltilince B'nin öğretilen kalıpta hatırlaması \%0 değil \%41-47 çıktı. Ölçüt metriği olan soru-cevapta böyle cevap yoktu; ölçütler değişmedi.
+
+\paragraph{Sentez} Ağırlığa yazmanın iki türü iki farklı şey üretiyor:
+\begin{itemize}
+  \item kelime kaybı bir refleks yazıyor: kişi kişi olarak kalıyor ama yalnızca şehrin adı saklanıyor;
+  \item temsil kaybı bir yerine koyma yazıyor: kişi şehre dönüşüyor. İçinden bölge ve ülke bu yüzden çalışıyor.
+\end{itemize}
+İkisi de ``Calgary'de yaşayan bir kişi'' gibi bir ilişki kurmuyor; bunu yalnızca istemdeki olgu yapıyor.
+
+\sekil{14_teshis}{0.9}{Deney 14 teşhisi (3 tohum). Sol: içinden bölge, modelin yazdığı cevapla (halka) ve ülkenin bölgeleri arasında zorunlu seçimle (nokta), ülke içi şansın üstünde puan. Sağ: şehrin, en olası bölgeden daha olası olduğu kişilerin yüzdesi.\label{fig:d14}}
+
+\baskalari \paragraph{Temsil düzeyinde düzenleme} REMEDI \citep{hernandez2024remedi} bir özellik metninin kodlamasını öğrenilmiş bir dönüşümle vektöre çevirip varlığın son token temsiline ekliyor. CounterFact'te etkinlik \%98,2; özelliği istemin başına yazmak \%80,2. Ama varlığın ``özünün'' korunma puanı daha düşük (24,8'e karşı 40,5); bazı başarısız örneklerde varlık kimliğini kaybediyor. Bu, bizim ``yerine koyma'' bulgumuzun başka bir modeldeki karşılığı. Hernandez ve arkadaşları \citep{hernandez2024linearity} ilişki çözmenin, ilişkilerin yaklaşık yarısında öznenin temsiline uygulanan doğrusal bir dönüşümle iyi yaklaşılabildiğini gösterdi (\%60'ın üstünde sadakat).
+
+\paragraph{Köprüyü zorlamak işe yaramadı} Balesni ve arkadaşları \citep{balesni2025} köprü temsilini zorlayan yardımcı bir kayıp denedi (10. blokta, köprü betiminin son token'ında); yardımı olmadı. Deney 13'teki ödünleşime benzer bir sonuç.
+
+\paragraph{İki aşamaya yazmak} IFMET \citep{zhang2025ifmet} önce sığ MLP'lere tek adımlı istemlerle, sonra derin MLP'lere (16-20. katman) iki adımlı istemlerle yazıyor. MQuAKE-3K'da düşünce zinciriyle çok adımlı doğruluk 31,0 (PMET 17,0).
+
+\paragraph{Eğitim verisini değiştirmek} En başarılı yol bu gibi görünüyor. CaKE \citep{yao2025cake}, yeni olguyu ara adım olarak kullanmaya zorlayan birkaç üretilmiş görevle LoRA eğitiyor. LLaMA3-8B'de MQuAKE-CF çok adımlı doğruluğu 57,3'e çıkıyor; MEMIT 11,5, WISE 24,0. Bu, birinci aşamadaki ``birleştirme baskısı'' sonucumuzla aynı yönde.
+
+%----------------------------------------------------------------------
+\subsection{Deney 15: Bağlam yaması}
+
+\neden Bağlamda ilişki kuruluyor. Peki bağlamdayken ismin temsili ilişkiyi taşıyor mu? Taşıyorsa o temsil, bir ağırlık yazımı için doğru hedef olurdu.
+
+\nasil Eğitim yok. Bilgisiz sorudaki ismin son token'ında $L$. katmanın çıktısı bir kaynak temsille değiştirildi; $L = 0, 2, \dots, 22$, 3 tohum. Kaynaklar:
+\begin{itemize}
+  \item şehir: ``Note: \{şehir\}'';
+  \item nötr bağlamda yeniden anılan isim: ``X lives in Calgary. X'';
+  \item aynı soruda, olgu başa eklenmiş isim (eşleşmiş kaynak);
+  \item kontrol: ``X likes tea. X''.
+\end{itemize}
+Ek kontrolde ismin bütün token'ları eşleşmiş kaynaklarıyla değiştirildi.
+
+\bulgu Sonuçlar (soru-cevap / zorunlu seçim / üretim / kendi şehri / yer):
+\begin{itemize}
+  \item yamasız: 0 / 0 / 0 / 0 / 0;
+  \item olgu istemde: \%100 / +44 / +20 / \%44 / \%0;
+  \item şehir kaynağı, 4. katman: \%25 / +52 / +30 / \%16 / \%50;
+  \item şehir kaynağı, 8. katman: \%27 / +59 / +44 / \%15 / \%16;
+  \item üç isim kaynağı, her katmanda: sıfır civarı.
+\end{itemize}
+Bütün isim token'larını değiştirmek de bir şey değiştirmedi: soru-cevap \%0, seçim $-1$ ile $+2$ arası. Ön kayıtlı sağlamalardan biri tutmadı: şehir yamasının 8. katmanda kişiyi yere dönüştürmesi (\%16; en yüksek 4. katmanda \%50).
+
+Yorumumuz: bağlamda model cevabı, soru anında dikkatle şehir token'ına giderek buluyor; ismin kendi temsili ilişkiyi taşımıyor (Şekil~\ref{fig:d15}). Ağırlık yazımları ismin kalıntı akışına (residual stream) ekleniyor, oysa modelin ilişkisel mekanizması orada değil. Bu yüzden ya bir refleks ya da şehrin kendisini ekleyebiliyorlar.
+
+\sekil{15_baglam_yamasi}{0.92}{Deney 15 (3 tohum). Kaynağa ve katmana göre soru-cevap, zorunlu seçim, üretim ve kimlik. Üç isim kaynağı (nötr, eşleşmiş, kontrol) sıfırda üst üste biniyor.\label{fig:d15}}
+
+\baskalari \paragraph{Bağlama kimlikleri} Feng ve Steinhardt \citep{feng2024binding} bağlamdaki varlık-özellik bağlarının ``bağlama kimliği'' (binding ID) vektörleriyle kurulduğunu buldu. Okuma sırasında $k$. çift soyut bir $k$ kimliği alıyor; bu kimlik hem varlıkta hem özellikte duruyor. Varlık ya da özellik kimliklerinden yalnız birini kaydırınca cevap tersine dönüyor (doğruluk 0,00-0,03); ikisini birden kaydırınca korunuyor (0,97-0,99). Yani isim şehri değil bir kimlik taşıyor. Bu, ismin temsilini bilgisiz bir bağlama taşımanın neden hiçbir şey aktarmadığını açıklıyor.
+
+\paragraph{Geri bakış mekanizması} Prakash ve arkadaşları \citep{prakash2026lookbacks} aynı mekanizmayı Llama-3-70B'de ayrıntılandırdı:
+\begin{itemize}
+  \item hatırlanacak token'a bir adres, sonraki bir token'a eşleşen bir işaretçi konuyor;
+  \item sorgu-anahtar eşleşmesi işaretçiyi çözüyor;
+  \item dikkat çıktısı içeriği kopyalıyor.
+\end{itemize}
+Cevabın soru anında şehir token'ından çekilmesi bununla birebir uyumlu.
+
+\paragraph{Kopyalama devreleri} Kopyalamanın temel devresi tümevarım başları \citep{olsson2022induction}. Uzun bağlamda bu işi yapan ``erişim başları'' modellerin başlarının \%5'inden azı; en güçlü 50 tanesi maskelenince model iğneyi bulamıyor \citep{wu2025retrieval}.
+
+%----------------------------------------------------------------------
+\subsection{Deney 16: Dikkat belleği}
+
+\neden Bağlamın gücü dikkatle okunmasıysa, eksik parça ``dikkatle okunabilen bir bellek'' olabilir: olgular token temsilleri (her katmanın anahtar-değer, yani KV, durumları) olarak saklanır, soru anında okunur. Bu ölçeklenir mi?
+
+\nasil Eğitim yok. Olgu cümleleri (``\{isim\} lives in \{şehir\}.'') ``Notes:'' başlığı altında modelden geçirildi; her katmanın KV temsilleri saklandı ve soru bunların üstüne açık konumlarla eklendi. Bir olgulu saklanmış bloğun düz metinle aynı cevabı verdiği doğrulandı (8/8). Koşullar:
+\begin{itemize}
+  \item 1, 10 ve 150 olgu birlikte okunmuş metin olarak;
+  \item 150 olgu, her biri tek başına kodlanmış bloklar olarak: aynı konumlarda (paralel bağlam pencereleri gibi \citep{ratner2023}) ya da art arda konumlarda;
+  \item yabancı olgulu kontroller.
+\end{itemize}
+Art arda konumlu bloklar ve 10 olgu koşulu deneme koşusundan sonra eklendi. 3 tohum.
+
+\bulgu Tablo~\ref{tab:d16}. Ayrı kodlanan bloklar çöktü: model çoğu kişiye aynı şehri söylüyor. Önceden yazılan ölçüt (ayrı bloklarda soru-cevap $\ge$\%80) tutmadı. Birlikte okunan metinde de birleştirme olgu sayısıyla hızla sönüyor.
+
+\begin{table}[H]\centering\small
+\caption{Deney 16, üç tohumun ortalaması.}\label{tab:d16}
+\begin{tabular}{lccc}\toprule
+koşul & soru-cevap (\%) & zorunlu seçim (puan) & üretim (puan)\\\midrule
+bilgi yok & 0 & 0 & 0\\
+1 olgu, metin & 100 & +47 & +22\\
+10 olgu, metin & 92 & +18 & +2\\
+150 olgu, metin & 28 & +3 & 0\\
+150 ayrı blok, aynı konum & 4 & 0 & 0\\
+150 ayrı blok, art arda & 0-4 & $\approx$0 & 0\\
+yabancı olgular & 0-2 & $\approx$0 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Teşhis: sıra işareti} İki olgulu küçük bir deneyde (X ve başka bir ülkeden Y; soru X hakkında) X'in şehrini söyleme oranı:
+\begin{itemize}
+  \item birlikte metin, X önde ya da arkada: \%100 ve \%100;
+  \item ayrı bloklar, X önde: \%92;
+  \item ayrı bloklar, X arkada: \%30 (Y'nin şehri \%70);
+  \item X arkada ama X'in bloğu önce silinen ilgisiz bir olgudan sonra kodlanmış: \%100;
+  \item paralel konumlar: \%60.
+\end{itemize}
+Önceden yazılan iki beklenti de tuttu. Ayrı kodlanan her olgu ``ilk olgu'' işaretini taşıyor ve soru ilk bloğu seçiyor. X ``ikinci olgu'' olarak kodlanınca geri geliyor. Yani model olguları içerikle değil, birlikte okunurken kazandıkları bir sıra işaretiyle ayırıyor. Bu, Feng ve Steinhardt'ın bağlama kimliği (binding ID) bulgusuna benziyor \citep{feng2024binding}.
+
+\sekil{16_dikkat_bellegi}{0.9}{Deney 16 (3 tohum). Metin olarak 1, 10, 150 olgu ve ayrı kodlanmış bloklar; siyah çentikler yabancı olgulu kontroller.\label{fig:d16}}
+
+\baskalari Ayrı kodlanmış blokların sorunu, verimlilik için KV önbelleklerini yeniden kullanan çalışmalarda da görülüyor:
+\begin{itemize}
+  \item \emph{Paralel bağlam pencereleri} \citep{ratner2023}: sınıflandırmada kazanç sağlıyor. Ama HotpotQA'da bir metnin ötekinin ışığında okunmasını gerektiren köprü sorularında sonuç kötüleşiyor (21,6'dan 16,5'e).
+  \item \emph{Prompt Cache} \citep{gim2024promptcache}: modülleri ayrı kodlayıp önbelleğe alıyor; bazı görevlerde doğruluk düşüyor. Yazarlar modülleri birlikte kodlamayı (``iskele'') öneriyor.
+  \item \emph{CacheBlend} \citep{yao2025cacheblend}: parçaların önbelleklerini düz yeniden kullanmak parçalar arası dikkati kaybettiriyor; parça sayısı arttıkça kalite düşüyor. Her katmanda token'ların \%15'inden azını yeniden hesaplamak kaliteyi neredeyse tamamen geri getiriyor.
+  \item \emph{Block-Attention} \citep{ma2025blockattention}: bağımsız kodlanan bloklarla ince ayarsız büyük düşüş (2Wiki 73,2'den 42,9'a), ince ayarla neredeyse tam geri dönüş (72,2).
+  \item \emph{APE} \citep{yang2025ape}: eğitimsiz bir düzeltme. Ortak önek, dikkat sıcaklığı ve ölçeklemeyle ardışık kodlamanın başarısının \%93-98'ini koruyor.
+\end{itemize}
+
+\paragraph{Rakip açıklama: dağılma} Zhang ve arkadaşları \citep{zhang2025entropy} paralel kodlamadaki kaybı sorgunun dikkat entropisinin artmasına bağlıyor (performansla korelasyon yaklaşık 0,95). Bizim teşhis bunun tek başına yetmediğini düşündürüyor. Yer tutuculu kontrolde blok sayısı ve dolayısıyla dağılma aynı kaldığı halde, X ``ikinci olgu'' olarak kodlanınca erişim \%30'dan \%100'e döndü. Belirleyici olan sıra kimliği. Sıra kimliğinin düşük boyutlu bir altuzayda durduğunu ve bu yönde kaydırmanın cevabı değiştirdiğini Dai ve arkadaşları \citep{dai2024binding} da gösterdi.
+
+\paragraph{Eğitilmiş bellekler} Eğitilmiş bir KV belleği konumsuz da çalışabiliyor. Memorizing Transformers \citep{wu2022memorizing} bir katmanda saklanmış 262 bine kadar anahtar-değer çiftine kNN ile bakıyor, ama bunu eğitimle öğreniyor.
+
+%----------------------------------------------------------------------
+\subsection{Deney 17: Bağlama kodu}
+
+\neden Sıra işareti içerikten bağımsızsa, yazma anında verilebilir mi? Öyleyse olgular ayrı ayrı saklanıp birlikte okunmuş gibi kullanılabilir. Kaç olguya kadar?
+
+\nasil Kişiler $N$'lik gruplara bölündü ($N$ = 1, 2, 5, 10, 25, 50); her grubun olguları tek bir bellek. Üç biçim:
+\begin{itemize}
+  \item birlikte: tek metin;
+  \item kodlu: $i$. olgu, önüne $i$ tane aynı uzunlukta yabancı olgu konarak tek başına kodlanıyor ve yer tutucular atılıyor; konumlar birlikte metinle aynı;
+  \item kodsuz: her olgu tek başına, konumlar art arda.
+\end{itemize}
+Deneme koşusundan sonra gruplar ülkeye göre kuruldu. Sebep: bölge sorusu ülkeyi veriyor, küçük rastgele gruplarda ise ülke tek başına doğru olguyu seçtiriyordu. 3 tohum.
+
+\bulgu Tablo~\ref{tab:d17}. Ön kayıtlı ölçüt N = 5 ve 10'da her tohumda tuttu: kodlu bellek birlikte metne 10 puan yakın ve kodsuzdan en az 30 puan iyi. N = 2'de bir tohumda kodlu-kodsuz farkı 30 değil 29 çıktı; kodlu orada birlikte metne eşitti. Yani sıra işareti içerikten bağımsız ve yazma anında verilebiliyor: ayrı saklanan bir olgu deposu mümkün.
+
+Sınır ise iki biçimde de aynı ve çok erken. Hatırlama yavaş sönüyor (50 olguda bile \%61), birleştirme 2-5 olguda sönüyor (+47 $\to$ +36 $\to$ +16). Gruptaki sıraya bakınca, birlikte ve kodlu biçimler ilk iki olguyu \%100'e yakın tutuyor, sonrakileri kaybediyor (Şekil~\ref{fig:d17}).
+
+\begin{table}[H]\centering\small
+\caption{Deney 17, üç tohumun ortalaması: soru-cevap (\%) ve zorunlu seçim fazlası (puan).}\label{tab:d17}
+\begin{tabular}{rcccccc}\toprule
+ & \multicolumn{3}{c}{soru-cevap} & \multicolumn{3}{c}{zorunlu seçim}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$N$ & birlikte & kodlu & kodsuz & birlikte & kodlu & kodsuz\\\midrule
+1 & 100 & 100 & 100 & +47 & +47 & +47\\
+2 & 99 & 99 & 68 & +36 & +38 & +28\\
+5 & 92 & 92 & 50 & +16 & +19 & +14\\
+10 & 84 & 88 & 40 & +11 & +14 & +6\\
+25 & 76 & 68 & 24 & +6 & +6 & +1\\
+50 & 61 & 61 & 18 & +5 & +6 & +2\\\bottomrule
+\end{tabular}
+\end{table}
+
+\sekil{17_baglama_kodu}{0.92}{Deney 17 (3 tohum). Olgu sayısına göre soru-cevap, gruptan başka birinin şehrini söyleme (bağlama hatası) ve zorunlu seçim; birlikte okunmuş metin, yazma anında kodlanmış ayrı bloklar ve kodsuz ayrı bloklar.\label{fig:d17}}
+
+\baskalari \paragraph{Üç erişim mekanizması} Bağlama kapasitesi için en yakın çalışma Gur-Arieh ve arkadaşlarınınki \citep{gurarieh2026mixing}. Dokuz modelde (Gemma-2, Qwen2.5, Llama-3.1; 2-72 milyar parametre), 20'ye kadar varlık grubuyla, modelin bağlı bir varlığı üç mekanizmanın karışımıyla bulduğunu gösterdiler:
+\begin{itemize}
+  \item konumsal: grup sırası;
+  \item sözcüksel: sorulan eşin kendisi;
+  \item yansımalı: doğrudan işaretçi.
+\end{itemize}
+Konumsal erişim ilk ve son gruplarda keskin, ortada dağınık. Gemma-2-2b'de 20 grupla, ortadaki gruplarda davranışın ancak yaklaşık \%20'sini açıklıyor; hatalar hedefin komşularında toplanıyor. Bizim kodlu ve birlikte belleklerde ilk iki olgunun korunup sonrakilerin kaybolması bununla uyumlu.
+
+\paragraph{Ortada kaybolma ve girişim} İki ilgili bulgu:
+\begin{itemize}
+  \item \emph{Lost in the Middle} \citep{liu2024lost}: uzun bağlamda doğruluk U biçimli; GPT-3.5-Turbo'da ortadaki bilgi için \%20'den fazla düşüyor.
+  \item \emph{Proaktif girişim} \citep{wang2025unable}: birbirine benzeyen anahtar-değer güncellemeleri biriktikçe doğruluk log-doğrusal düşüyor. Hataların çoğu eski değerler; girişime direnç bağlam uzunluğuyla değil model büyüklüğüyle artıyor.
+\end{itemize}
+
+\paragraph{Yazma anında sıra kodu} Bunun doğrudan bir karşılığını bulamadık. Dai ve arkadaşlarının \citep{dai2024binding} sıra kimliği yönünde kaydırma sonucu, kodların yazılabilir olduğunu ayrıca destekliyor.

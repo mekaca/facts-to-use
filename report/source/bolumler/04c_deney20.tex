@@ -1,0 +1,114 @@
+\section{Deney 20: Yeniden okuma}\label{sec:deney20}
+
+\neden Deney 19'da doğru olguyu seçmek birleştirmeyi geri getirdi. Ama kâhinsiz seçimlerden yalnızca biri işe yaradı: modelin şehri sesli söylemesi. Teşhis sözsüz bir yol da gösterdi: sorunun son token'ının 16. katmandaki dikkati, bölge sorusunda bile, 5 olguda hedef olguyu \%99 seçiyordu. Bu deney iki soruyu sınadı:
+\begin{itemize}
+  \item Modelin bu iç kararı, dışarıdan bilgi ya da sesli cevap olmadan bir kapı olarak uygulanınca kâhin düzeyini veriyor mu?
+  \item Kapı kararın verildiği okumada kurulabiliyor mu, yoksa soruyu ikinci kez okumak mı gerekiyor?
+\end{itemize}
+İkinci sorunun nedeni Deney 18'in katman eğrisi. 5 olguda çeldiricileri 12. katmandan itibaren gizlemek +40 veriyor, 16. katmandan itibaren gizlemek +32. Yani karar 16. katmanda veriliyor, ama zarar daha önce başlıyor.
+
+\nasil Deney 18-19'un bağlamları birebir kullanıldı: $N$ = 1, 2, 3, 5; üç tohum, tohum başına 150 kişi. Seçim şöyle yapıldı:
+\begin{itemize}
+  \item sorunun son token'ının 16. katmandaki dikkati, başlar ve her olgunun token'ları üstünden toplanıyor;
+  \item en çok dikkat alan olgu seçiliyor;
+  \item her soru kendi seçimini yapıyor (iki bölge kalıbı ve şehir sorusu ayrı ayrı);
+  \item hedefin hangisi olduğu seçimde hiçbir yerde kullanılmıyor.
+\end{itemize}
+Koşullar:
+\begin{itemize}
+  \item \textbf{birlikte}: müdahale yok.
+  \item \textbf{tek geçiş}: seçilmeyen olgular 16-23. katmanlarda gizli. Seçim 16. katmanın kendi dikkatinden geliyor ve 0-15. katmanlar değişmiyor. Bu yüzden bu koşul, kararın verildiği katmandan itibaren aynı okumada uygulanan bir kapıyla birebir aynı hesap.
+  \item \textbf{yeniden okuma}: aynı seçim, ama seçilmeyen olgular 12-23. katmanlarda gizli. Karar 16. katmanda verildiği için bu, soruyu ikinci kez okumayı gerektiriyor; ilk okumanın 16. katmana kadarı yeterli.
+  \item \textbf{kâhin}: hedef dışındaki olgular 12-23. katmanlarda gizli (Deney 19'daki gibi).
+\end{itemize}
+16. katman tohum 0'ın teşhisinden seçildi. Bu yüzden seçimle ilgili ölçütler tohum 1-2'de ayrıca sınandı.
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: birlikte ve kâhin, $N=5$'te Deney 19'u 1 puan içinde tutturuyor.
+  \item[1.] \emph{Seçim}: bölge sorusunun 16. katman dikkati $N=5$'te hedef olguyu en az \%95 seçiyor (iki kalıbın ortalaması). Aynı eşik tohum 1-2'de ayrıca sınanıyor.
+  \item[2.] \emph{Yeniden okuma kâhine ulaşıyor}: $N$ = 2, 3, 5'in her birinde seçim fazlası kâhinin en fazla 3 puan altında; tohum 1-2'de $N=5$'te de.
+  \item[3.] \emph{Tek geçiş yetmiyor}: $N=5$'te tek geçiş yeniden okumanın en az 5 puan altında. Deney 18'in eğrisinden beklenen fark yaklaşık 8 puan.
+  \item[4.] \emph{Köprü}: yeniden okumada $N=5$'te çeldiricilerin köprüdeki payı en fazla 0,05. Deney 19'da birlikte okumada bu pay 0,26'ydı.
+\end{enumerate}
+Deneme koşusunda (24 kişi) beş ölçüt de tuttu. Ölçütler ve koşullar değişmedi; yalnızca grafik düzeltildi.
+
+\bulgu Üç tohum, tohum başına 150 kişi (Tablo~\ref{tab:d20}, Şekil~\ref{fig:d20}).
+
+\begin{table}[H]\centering\small
+\caption{Deney 20: içinden bölge (zorunlu seçim, ülke içi şansın üstünde puan) ve parantez içinde soru-cevapta şehir (\%). Üç tohumun ortalaması. Tek geçiş ve yeniden okuma, seçimi sorunun kendi 16. katman dikkatinden yapıyor.}\label{tab:d20}
+\begin{tabular}{lcccc}\toprule
+koşul & $N=1$ & $N=2$ & $N=3$ & $N=5$\\\midrule
+birlikte & +47 (100) & +37 (100) & +26 (99) & +16 (97)\\
+tek geçiş (16-23. katmanda kapı) & & +44 (100) & +38 (98) & +33 (96)\\
+yeniden okuma (12-23. katmanda kapı) & & +45 (100) & +43 (98) & +40 (97)\\
+kâhin & & +45 (100) & +43 (98) & +40 (98)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Yeniden üretim} Birlikte ve kâhin, Deney 19'u ondalığına kadar tutturdu: $N=5$'te +16,3 ve +40,2.
+
+\paragraph{16. katman doğru olguyu seçiyor} Sorunun 16. katmandaki dikkati, hedefin kim olduğunu bilmeden, doğru olguyu neredeyse her zaman seçti:
+\begin{itemize}
+  \item $N=5$'te bölge sorusunun iki kalıbında \%99 ve \%98, şehir sorusunda \%99; $N=2$'de \%100, $N=3$'te \%98-100;
+  \item 16. katmanın seçildiği teşhise hiç girmemiş tohum 1-2'de de \%98;
+  \item öteki katmanlarda isabet $N=5$'te bölge sorusu için \%21-75, şehir sorusu için \%27-89 (Şekil~\ref{fig:d20}B).
+\end{itemize}
+16. katmanın kendi dikkati de yumuşak: seçilen olgu, olgulara giden dikkatin ortalama \%69-74'ünü alıyor (şehir sorusunda \%85). Yani bilgi bir dağılım olarak orada, ama en büyük payı hemen her zaman hedef alıyor. Kararı sert biçimde (en büyüğü seçerek) uygulamak bu yüzden işe yarıyor.
+
+\paragraph{Yeniden okuma kâhine eşit} Seçimi 12-23. katmanlarda kapı olarak uygulamak her $N$'de kâhinin en fazla 0,6 puan altında kaldı; $N=5$'te +40,1'e +40,2. Köprüdeki çeldirici payı 0,26'dan 0,01'e indi; şehir sorusu \%97 doğru. 900 seçimin 16'sı (\%1,8) yanlıştı. Bunların 7'sinde yeniden okuma seçilen yanlış olgunun bölgesini, yalnız 2'sinde doğru bölgeyi söyledi. Yani cevabı kapının seçtiği olgu belirliyor.
+
+\paragraph{Tek geçiş yetmiyor} Aynı seçim yalnızca karar katmanından itibaren (16-23) uygulanınca birleştirme +33'te kaldı. Bu, birlikte ile kâhin arasındaki farkın ancak üçte ikisi. Ayrıntılar:
+\begin{itemize}
+  \item fark olgu sayısıyla büyüyor: yeniden okumanın 1, 5 ve 7,6 puan altında ($N$ = 2, 3, 5);
+  \item değer, Deney 18'de kâhin seçimiyle 16. katmandan itibaren gizlemenin verdiğiyle aynı (+32,5); yani eksik, seçimin doğruluğundan değil kapının zamanından geliyor;
+  \item kayıp en çok ikinci kalıpta (``In \{country\}, \{name\} lives in the region of''): +24'e +35; birinci kalıpta +41'e +45;
+  \item köprü tek geçişte de büyük ölçüde temiz (çeldirici payı 0,04), ama hedefin payı düşük (0,89; yeniden okumada 0,98). Yani 12-15. katmanlardaki zarar köprüde yalnızca bir şehir karışımı olarak görünmüyor.
+\end{itemize}
+Tek geçiş kararı sorunun bütün token'larına uyguluyor. Yalnızca son token'dan itibaren işleyen nedensel bir kapı büyük olasılıkla bundan daha iyi olamaz. Bu yüzden +33'ü tek geçiş için bir üst sınır sayıyoruz.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim): +16,3 ve +40,2, Deney 19 ile aynı.
+  \item[\checkmark] \textbf{1} (seçim): $N=5$'te \%98,2; tohum 1-2'de \%98,3 (eşik \%95).
+  \item[\checkmark] \textbf{2} (yeniden okuma kâhine ulaşıyor): kâhinin 0,0 / 0,6 / 0,1 puan altında ($N$ = 2, 3, 5); tohum 1-2'de $N=5$'te 0,1 (eşik 3).
+  \item[\checkmark] \textbf{3} (tek geçiş yetmiyor): +32,5'e +40,1, fark 7,6 puan (eşik 5).
+  \item[\checkmark] \textbf{4} (köprü): çeldirici payı 0,013 (eşik 0,05).
+\end{itemize}
+
+\sekil{20_yeniden_okuma}{0.98}{Deney 20 (3 tohum $\times$ 150 kişi). A: seçim sorunun kendi 16. katman dikkatinden; tek geçiş (kapı 16-23) ve yeniden okuma (kapı 12-23); gri üçgenler Deney 19'da aynı sorunun 12-15. katman dikkatiyle seçim. B: tek bir katmanın dikkatiyle seçimin isabeti; gri bant Deney 19'un seçim katmanları. C: $N=5$'te seçimin isabeti ve birleştirme; gri üçgenler Deney 19'un seçim koşulları. D: Deney 18'in kâhin kapısı, $L$'den itibaren; renkli noktalar bu deneyin kendi seçimiyle kurulan kapıları.\label{fig:d20}}
+
+\paragraph{Yorum} İki şey birlikte görünüyor.
+\begin{itemize}
+  \item \emph{Seçim modelin içinde var.} 16. katmanın dikkati doğru olguyu \%98 seçiyor. Bu kararı kapı olarak uygulamak, dışarıdan bilgi ya da sesli cevap olmadan, kâhinle aynı sonucu veriyor.
+  \item \emph{Ama karar geç geliyor.} 12-15. katmanlar çeldiricileri karardan önce okuyor. Tek bir ileri geçişte sonraki bir katmanın kararını önceki katmanlara taşıyan bir yol yok. Karar aynı okumada uygulanınca birleştirmenin üçte ikisi dönüyor; kalan üçte biri için soruyu ikinci kez okumak gerekti.
+\end{itemize}
+Aday eksik parça bununla daralıyor: bir erişim kararını, hesabın o karardan önceki katmanlarına geri taşıyan bir yukarıdan aşağı geri besleme. Yeniden okuma bunun en kaba biçimi, ama pahalı değil: 0-11. katmanlar iki okumada aynı olduğu için ikinci okuma 12. katmandan başlayabiliyor. Yani 12-16. katmanları bir kez daha çalıştıran kısa bir döngü yetiyor; ek maliyet 5 katman (yaklaşık \%21).
+
+\baskalari \paragraph{Önce seç, sonra yeniden oku} Bu fikir yeni değil:
+\begin{itemize}
+  \item \textbf{System 2 Attention} \citep{weston2023s2a}: LLaMA-2-70B-chat önce bağlamı yalnızca ilgili kısımlar kalacak biçimde yeniden yazıyor, sonra yalnızca bu metinden cevaplıyor. Görüş içeren TriviaQA sorularında doğruluk \%62,8'den \%80,3'e çıkıyor (temiz istemle \%82,0). İlgisiz cümleler eklenmiş matematik problemlerinde (GSM-IC) \%51,7'den \%61,3'e. İkinci okuma özgün bağlamı da görünce \%74,5'e iniyor: çeldiriciyi vurgulamak yerine gizlemek gerekiyor, bizde olduğu gibi. Seçim üretilen metinle yapılıyor; Deney 19'daki sesli cevapla seçimin karşılığı.
+  \item \textbf{Attention Sorting} \citep{peysakhovich2023sorting}: belgeler modelin onlara verdiği ortalama dikkate göre sıralanıp yeniden okunuyor; 30 bin token'da bazı modellerin doğruluğu iki katından fazla artıyor. Doğru belgeyi çeldiricilerden ayırt etmek çoğunlukla orta katmanlarda oluyor. Dikkat dağılımını doğrudan kırpmak (top-k ya da nucleus) ise ince ayar olmadan modeli ciddi biçimde bozmuş; Deney 19'daki baş başına keskinleştirmenin sınırına benziyor. Fark: tek adımlı bulma; belgeler gizlenmiyor, yeniden sıralanıyor.
+  \item \textbf{QRHead} \citep{zhang2025qrhead}: 70 etiketli örnekle seçilen 16 başın dikkati bağlamın parçalarını sıralıyor; seçilen parçalarla ikinci bir geçişte cevaplanıyor. Llama-3.1-8B'de LongMemEval \%46,5'ten \%60,2'ye, CLIPPER \%31,3'ten \%47,6'ya çıkıyor. LongMemEval'de Llama-3.2-3B ilgili parçaları neredeyse 70B kadar iyi buluyor (Recall@10: 86,6'ya 88,5), ama çok daha kötü cevaplıyor (47,7'ye 67,7). Bu, ``seçim modelde var ama cevaba uygulanmıyor'' bulgumuza çok yakın. Fark: başlar etiketle seçiliyor ve seçilmeyen parçalar bütün katmanlardan siliniyor.
+  \item \textbf{Attrieval} \citep{zhang2025attrieval}: düşünce zinciri token'larının son çeyrek katmanlardaki dikkati bağlamdaki olguları puanlıyor; en iyi 10 olgu yeniden eklenip tekrar cevaplanıyor. Uzun bağlamlı örtük bir çıkarım görevinde (Llama-3.2-3B, 32 bin token) başarı en iyi ayarda \%14'ten \%61'e çıkıyor. Yazarlara göre asıl darboğaz, ikinci adımın olgusunu getirmek. Fark: seçim için açık akıl yürütme metni gerekiyor; olgular gizlenmiyor, yeniden ekleniyor.
+  \item \textbf{PASTA} \citep{zhang2024pasta}: kullanıcının işaretlediği metin dışındaki token'lara giden dikkati, etiketli verilerle seçilmiş başlarda azaltıyor; yani kâhinli bir kapı. Bütün başlara uygulanınca sonuç sıfır örnekli düzeyin bile altına düşüyor. Bizim kapımız bütün başlarda çalışıyor, ama yalnızca çeldirici olguları kapatıyor; işaretli metin dışındaki her şeyi değil.
+\end{itemize}
+
+\paragraph{Kapının katmanı} Found in the Middle \citep{hsieh2024found} modelin kalibre edilmiş dikkatiyle yalnızca son 16 katmana (32'den) müdahale ediyor; erken katmanlara müdahalenin üretimi kararsızlaştırdığını bildiriyor. Bizde ise kapının karar katmanından önce, 12. katmanda başlaması gerekti. İki bulgu çelişmiyor: o çalışma tek adımlı bulmaya bakıyor, biz içinden iki adıma. Biz de en erken katmanlara dokunmuyoruz; Deney 18'de onları maskelemek soruyu bozuyordu.
+
+\paragraph{Yukarıdan aşağı geri besleme} Tek geçişte geç gelen bilginin önceki katmanlara dönememesi başka çalışmalarda da görülüyor:
+\begin{itemize}
+  \item Hopping Too Late \citep{biran2024hopping}: geç bir katmandaki temsili erken bir katmana geri yamamak iki adımlı hataların \%32-66'sını düzeltiyor (bir üst sınır; Bölüm~\ref{sec:asama2}).
+  \item \textbf{Back Attention} \citep{yu2025backattention}: alt bir katmanın üst katmanların temsillerine bakmasını sağlayan küçük bir modül eğitilip ileri geçiş yeniden hesaplanıyor. Llama-3.1-8B'de iki adımlı sorularda doğruluk \%8,8'den \%42,7'ye, beş veri setinin ortalaması \%46,9'dan \%77,0'a çıkıyor. Tek katmanlı küçük bir model bu modülle \%93,8'e ulaşıyor; iki katmanlı model \%92,5, modülsüz tek katman \%83,8. Fark: olgular ağırlıklarda, çeldirici yok, modül eğitiliyor.
+  \item \textbf{Döngülü transformer} \citep{saunshi2025looped}: bağlam içi 16 adımlı bir görevde tek katmanlı model \%48,9 (şans en az \%25); aynı katman 6 kez döndürülünce \%99,9.
+  \item \textbf{Feedback Transformer} \citep{fan2020feedback}: her katman geçmiş token'ların üst katman temsillerine bakabiliyor. Ama geri besleme zaman içinde işliyor; aynı token'ın hesabı içinde değil.
+  \item Yeniden okumanın en basit biçimi RE2 \citep{xu2024re2}: soru istemde iki kez yazılıyor, ikinci kopyadaki token'lar ilk kopyanın tamamını görebiliyor. GSM8K'da Llama-2-70B düşünce zinciriyle \%49,73'ten \%56,71'e çıkıyor. Seçim ya da gizleme yok.
+\end{itemize}
+
+\paragraph{Beyindeki karşılık} Görsel dikkatte ``yanlı rekabet'' \citep{desimone1995neural}: aynı anda görülen uyarıcılar sınırlı işleme kapasitesi için yarışıyor. Yarışı göreve bağlı yukarıdan aşağı sinyaller (örneğin çalışma belleğinden) ilgili uyarıcı lehine çözüyor, ilgisizler bastırılıyor. 1995 makalesinin tam metni açılamadı; bu özet, yazarın 1998 tarihli bir özet makalesinden doğrulandı. Lamme ve Roelfsema \citep{lamme2000distinct} görmede hızlı bir ileri taramayı, ardından gelen yinelemeli (geri beslemeli) işlemden ayırıyor: ileri tarama özellikleri gruplayabiliyor, ama dikkatle gruplama çoğu zaman yinelemeli işlem gerektiriyor. Bizim tek geçişimiz ileri taramaya, yeniden okuma yinelemeli işleme benziyor; bu benzetme kavramsal.
+
+Bulabildiğimiz kadarıyla bu deneyde yeni olan iki şey var:
+\begin{itemize}
+  \item seçimin etiketsiz ve sözsüz olarak tek bir katmanın dikkatinden okunması;
+  \item kapının karar katmanından önce başlaması gerektiğinin, içinden iki adımlı birleştirmede ve köprü ölçümüyle birlikte, aynı kurulumda gösterilmesi.
+\end{itemize}

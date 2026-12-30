@@ -1,0 +1,172 @@
+\section{Deney 18: Köprünün karışımı}\label{sec:deney18}
+
+\neden Deney 16-17'nin en çarpıcı sonucu bir ayrışmaydı. Bağlamda olgu sayısı arttıkça model hâlâ doğru şehri söylüyor (5 olguda \%92), ama içinden bölgeyi bulamıyor (+47 $\to$ +16). Önerdiğimiz açıklama: dikkatle okuma yumuşak. Soru köprüyü (kişinin şehrini) kurarken öteki olguların şehirlerini de katıyor ve ikinci adım (şehir $\to$ bölge) bu karışımın üstünde çalışıyor. Sesli cevapta model son katmanlara kadar tek şehre netleşebiliyor; içinden ikinci adım ise o netleşmeden önceki köprüyü kullanıyor. Bu deney bu açıklamayı doğrudan sınıyor.
+
+\nasil Eğitim yok. Deney 14'ün kişileri (her tohumda 150) sırayla hedef oluyor. Hedefin bağlamı:
+\begin{itemize}
+  \item ``Notes:'' başlığı ve hedefin kendi olgusu;
+  \item $N-1$ çeldirici olgu: uydurma isim, hedefle aynı ülkede ama başka bölgede bir şehir. Soru ülkeyi verdiği için çeldiriciler aynı ülkeden; başka ülkeden olgular ülke ipucuyla eleniyordu (Deney 17).
+\end{itemize}
+$N$ = 1, 2, 3, 5. Çeldiriciler iç içe (3 olgununkiler 5 olgununkilerin ilk ikisi), hedefin sırası rastgele. Olgular birlikte kodlanıyor; soru saklanmış KV temsillerinin üstünde. Koşullar:
+\begin{itemize}
+  \item \textbf{birlikte}: soru bütün olguları görüyor (Deney 17'deki metin);
+  \item \textbf{yalnız hedef görünür}: aynı kodlama, ama soru her katmanda çeldirici olguların token'larına bakamıyor (dikkat maskesi, konumlar aynı);
+  \item \textbf{hedef görünmez}: soru yalnız çeldiricileri görüyor;
+  \item \textbf{dolgu}: çeldirici olgular aynı token uzunluğunda nötr cümlelerle (``The red box is on the shelf.'') değiştirilmiş; hedefin sırası ve uzaklığı aynı. Bu koşul yalnızca uzunluğun ve mesafenin etkisini ölçüyor;
+  \item \textbf{katman engelleme} ($N=5$): çeldiriciler yalnız $L$'den önceki katmanlarda ya da yalnız $L$ ve sonrasında gizli; $L = 4, 6, \dots, 22$.
+\end{itemize}
+
+\paragraph{Köprü okuması} Logit lens bu modelde ara katmanlarda kör olduğu için modelin kendi temsillerinden şehir yönleri çıkardık. Her ülke için 8 aday şehir ve 16 yoklama ismi kullanıldı. Her katmanda, sorunun son token'ının ``bu şehir köprüdeyken'' aldığı yön hesaplandı (Ek~\ref{ek:olcum}). Bir temsilin şehir puanı bu yöndeki izdüşümü. İki ölçü var:
+\begin{itemize}
+  \item \emph{hedef payı}: hedef şehrin, bağlamda olmayan şehirlere göre puanı;
+  \item \emph{çeldirici çekimi}: çeldirici şehirlerin aynı karşılaştırmaya göre puanı.
+\end{itemize}
+İkisi de tek olgu koşulundaki ortalama hedef payına bölünüyor. Okuma penceresi $W$, tek olgu koşulunda okumanın ilk kez \%80 doğruluğa ulaştığı katman ve sonraki dört katman. Bu kural koşudan önce yazıldı.
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Sağlama}: okuma bir katmanda \%80'e ulaşıyor; birlikte koşulunda $N=5$ seçim fazlası tek olgununkinin \%60'ından az.
+  \item[1.] \emph{Köprü karışık}: $N=5$'te $W$ içinde çeldirici çekimi en az 0,08. Soru-cevapta şehri doğru söylediği kişilerde de çekim, bütün kişilerdekinin en az \%60'ı.
+  \item[2.] \emph{Karışım birleştirmeyi bozuyor}:
+  \begin{enumerate}
+    \item[(a)] yalnız hedef görünürken seçim fazlası tek olgununkinin en az \%80'i;
+    \item[(b)] çeldiricileri gizlemek yalnızca köprünün kurulduğu katmanlarda yetiyor;
+    \item[(c)] $N=3$'te bölge çekimi (seçimde çeldiricilerin bölgelerine düşen olasılık) birlikte koşulunda maskeliye göre en az 1,5 kat.
+  \end{enumerate}
+  \item[3.] \emph{İçeriğe özgü}: dolguyla seçim fazlası tek olgununkinin en az \%80'i.
+\end{enumerate}
+
+\paragraph{Deneme koşusundan sonra yapılan değişiklikler} Deneme 24 kişi ve tek tohumla yapıldı. Üç şey değişti; hepsi betiğin başına gerekçesiyle yazıldı:
+\begin{itemize}
+  \item \emph{Dolgu cümleleri} olgulardan kısaydı; olguların \%39'unda uzunluk tutmuyordu. Havuz genişletildi.
+  \item \emph{Ölçüt 1'in karşılaştırması eşdeğer değildi.} Çeldirici şehirler bölge listesinden geliyor, karşılaştırma şehirlerinin bir kısmı ise ek adaylardan. Çeldiriciler hiç görünmezken bile çekim sıfırın altında çıktı. İlk yazılış raporlanıyor, ama karar kişi içi farkla veriliyor: \emph{seçici çekim} = birlikte koşulunun çekimi eksi yalnız hedef görünürkenki çekim. Eşik aynı kaldı.
+  \item \emph{Ölçüt 2b boşa düştü.} Köprü beklediğimiz gibi orta katmanlarda değil, 16. katmanda okunur oldu. ``$W$'den sonraki ilk çift katmana kadar gizle'' kuralı neredeyse her katmanda gizlemeye denk geldi. Yerine şu kondu: çeldiricileri yalnız ikinci yarıda (12-23) gizlemek, yalnız ilk yarıda (0-11) gizlemekten en az 10 puan yüksek seçim fazlası veriyor.
+\end{itemize}
+Son iki değişiklik denemede görülen örüntülere dayanıyor. Bu yüzden onları kör tahmin değil, denemedeki örüntünün üç tohumda tekrar sınanması olarak okumak gerekiyor.
+
+\bulgu Üç tohum, tohum başına 150 kişi.
+
+\paragraph{Sesli cevap doğru kalıyor} Hedef görünürken soru-cevapta şehir bütün koşullarda \%97-100. Model bir çeldiricinin şehrini en fazla \%2 söylüyor. Hedef görünmezken bile çeldiricilerin şehrini söylemiyor (\%0-1); bağlamda hiç olmayan ``New York'' ya da ``Lagos'' gibi şehirler söylüyor. Yani model kişileri sesli olarak karıştırmıyor.
+
+\paragraph{Birleştirme sönüyor, ama kayıp içeriğe özgü} Tablo~\ref{tab:d18}. Aynı uzunlukta nötr cümleler neredeyse zararsız: $N=5$'te dolguyla +43, tek olguyla +47. Kayıp, benzer olguların varlığından geliyor. Çeldiriciler maskelenince +35'e çıkıyor; hedef görünmezken seçim şansın biraz altına iniyor ($-3$), çünkü çeldiricilerin bölgeleri hedefinkinden farklı.
+
+\begin{table}[H]\centering\small
+\caption{Deney 18: içinden bölge, zorunlu seçim, ülke içi şansın üstünde puan (üç tohumun ortalaması; parantezde tohumlar).}\label{tab:d18}
+\begin{tabular}{rcccc}\toprule
+$N$ & birlikte & yalnız hedef görünür & dolgu & hedef görünmez\\\midrule
+1 & \multicolumn{4}{c}{+47 (47, 45, 50)}\\
+2 & +37 & +43 & +45 & $-1$\\
+3 & +26 & +37 & +42 & $-2$\\
+5 & +16 (20, 13, 16) & +35 (36, 34, 35) & +43 (43, 41, 44) & $-3$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Köprü 16. katmanda beliriyor} Tek olgu koşulunda şehir okuması 15. katmana kadar şans düzeyinde (\%11-28). 16. katmanda birden çıkıyor:
+\begin{itemize}
+  \item soru-cevap kalıbında \%100, sonraki katmanlarda \%93-100 olarak kalıyor;
+  \item iki bölge kalıbında \%91 ve \%71; 17-19. katmanlarda düşüyor (\%27-71), 21-22. katmanlarda yeniden yükseliyor.
+\end{itemize}
+Yani soru şehri son token'a 24 katmanın 16.'sında, geç getiriyor. Bölge sorularında temsil hemen ardından dönüşmeye başlıyor; ikinci adımın kalan katmanlarda yapıldığını düşündürüyor. Okuma penceresi kurala göre $W$ = 16-20. Yönler çok güvenilir (iki yarının kosinüsü 16. katmanda 0,99-1,00). Maskeyle silmenin denkliği her tohumda doğrulandı (fark en fazla $2{,}5\cdot10^{-5}$).
+
+\paragraph{Köprü dışbükey bir karışım} Bölge sorularının köprüsünde, çeldiricilerin okunmadığı koşula göre (Tablo~\ref{tab:d18karisim}):
+\begin{itemize}
+  \item hedefin payı $N=5$'te 0,79'a iniyor;
+  \item kaybolan payı çeldirici şehirler alıyor: toplam 0,30, çeldirici başına seçici çekim 0,134;
+  \item ikisinin toplamı 1'e yakın (0,97-1,09).
+\end{itemize}
+Tohumlar tutarlı: hedef 0,80/0,78/0,79, çeldiriciler 0,26/0,31/0,32. Kontrol olarak çeldiricileri yalnızca ikinci yarıda gizleyen koşul alınınca da tablo aynı: 0,75 + 0,26 = 1,01.
+
+Şehir sorusunun (``Where does X live?'') köprüsü ise aynı katmanlarda neredeyse temiz: hedef 0,95-1,03, çeldiriciler 0,02-0,10.
+
+\begin{table}[H]\centering\small
+\caption{Deney 18: birlikte koşulunda köprünün bileşimi, $W$ (16-20. katman) ortalaması. Paylar, çeldiricilerin okunmadığı (her katmanda maskeli) koşuldaki hedef payına oran.}\label{tab:d18karisim}
+\begin{tabular}{rcccccc}\toprule
+ & \multicolumn{3}{c}{bölge soruları} & \multicolumn{3}{c}{şehir sorusu (soru-cevap)}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$N$ & hedef & çeldiriciler & toplam & hedef & çeldiriciler & toplam\\\midrule
+2 & 0,87 & 0,09 & 0,97 & 1,03 & 0,02 & 1,04\\
+3 & 0,91 & 0,16 & 1,07 & 1,02 & 0,03 & 1,05\\
+5 & 0,79 & 0,30 & 1,09 & 0,95 & 0,10 & 1,05\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Zarar ikinci yarıda} Çeldiricileri yalnızca belli katmanlarda gizledik ($N=5$, Şekil~\ref{fig:d18} D):
+\begin{itemize}
+  \item yalnızca 8., 10. ya da 12. katmandan sonra gizlemek: +40-41 (tohumlarda 12. katmandan itibaren 42/38/41); dolgu düzeyine yakın;
+  \item yalnızca 12. katmandan önce gizlemek: +13 (tohumlarda 15/10/14); hiç gizlememekten (+16) farksız.
+\end{itemize}
+Bütün katmanlarda gizlemek (+35), yalnız geç katmanlarda gizlemekten kötü. Yani erken katmanlarda bağlamın bir kısmını maskelemek sorunun kendisini de biraz bozuyor. Bu yüzden ``yalnız hedef görünür'' koşulu temiz bir tavan değil. Zararın çoğu 12-21. katmanlarda, yani köprünün kurulduğu ve kullanıldığı yerde.
+
+\paragraph{Cevap çeldiricilerin bölgesine kayıyor} Zorunlu seçimde, çeldirici şehirlerin bölgelerine düşen olasılık, öteki bölgelere göre aday başına maskeli koşuldakinin 1,64 ($N=2$), 1,54 ($N=3$) ve 1,50 ($N=5$) katı. Karışık köprü cevabı, karışımdaki şehirlerin bölgelerine doğru çekiyor.
+
+\paragraph{Kişi düzeyinde bağ} Teşhis olarak, ön kayıtlı değil, 450 kişi-tohum üzerinden şu ikisinin ilişkisine baktık:
+\begin{itemize}
+  \item köprüdeki pay değişimi (birlikte eksi maskeli);
+  \item hedef bölgenin log-olasılığındaki değişim.
+\end{itemize}
+Spearman korelasyonları:
+\begin{itemize}
+  \item köprüde hedef payı daha çok düşen kişide bölge daha çok bozuluyor: $\rho$ = +0,48 ($N=2$), +0,23 ($N=3$), +0,25 ($N=5$); hepsinde $p<0{,}0001$;
+  \item çeldirici payı ile ilişki daha zayıf: $\rho$ = $-0{,}17$ ($N=2$, $p=0{,}0008$), $+0{,}03$ ($N=3$, anlamsız), $-0{,}15$ ($N=5$, $p=0{,}001$). İkinci yarı maskesine göre bakınca $N=5$'te $-0{,}05$, anlamsız.
+\end{itemize}
+Kişi düzeyindeki bağ çoğunlukla hedefin zayıflamasından geçiyor.
+
+\paragraph{Ortada kaybolma} $N=5$'te hedefin sırasına göre seçim fazlası:
+\begin{itemize}
+  \item birlikte: ilk olgu +33; ikinci, üçüncü ve dördüncü +15, +9, +7; son olgu +18;
+  \item maskeli: 49, 34, 32, 24, 34;
+  \item dolgu: 38-48 arası, düz.
+\end{itemize}
+Birlikte okumada U biçimi var: ilk ve son olgu daha iyi, ortadakiler kayboluyor.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (sağlama): okuma 16. katmanda \%81 (en iyi katmanda \%83); birlikte $N=5$'te +16, eşik +28'in altında.
+  \item[\checkmark] \textbf{1} (köprü karışık): ilk yazılışıyla çekim 0,144 (eşik 0,08), maskeliyken 0,010 (eşik 0,03). Denemeden sonraki kişi içi biçimiyle seçici çekim 0,134. Soru-cevap doğru kişilerde 0,130 (eşik 0,081).
+  \item[$\times$] \textbf{2a}: maskeliyken $N=5$'te +35, eşik +38. Kıl payı tutmadı; sebebi yukarıda: her katmanda maskelemek soruyu da bozuyor.
+  \item[\checkmark] \textbf{2b}: ilk yazılışıyla 0-21. katmanlarda gizlemek +32 (eşik +26). Denemeden sonraki biçimiyle ikinci yarıda gizlemek +40, ilk yarıda +13; fark 27 (eşik 10).
+  \item[\checkmark] \textbf{2c}: $N=3$'te bölge çekimi 1,54 kat (eşik 1,5; sınırda).
+  \item[\checkmark] \textbf{3} (içeriğe özgü): dolgu +43 (eşik +38).
+\end{itemize}
+
+\sekil{18_kopru_karisimi}{0.98}{Deney 18 (3 tohum $\times$ 150 kişi). A: $N=5$'te bölge sorularının son token'ında hedefin payı (mavi) ve çeldiricilerin toplam payı (turuncu), çeldiricilerin okunmadığı koşula göre; gri pencere $W$. $W$'den sonra temsil şehirden çok bölge cevabını taşıyor; oradaki oranlar karışım olarak okunmamalı. B: $W$ ortalamasında köprünün bileşimi. C: olgu sayısına göre içinden bölge. D: çeldiricileri yalnızca $L$'den önce (mor) ya da yalnızca $L$ ve sonrasında (kırmızı) gizlemek; noktalı çizgiler başvuru koşulları.\label{fig:d18}}
+
+\paragraph{Yorum} Hipotez büyük ölçüde destekleniyor. Soru, ikinci adımın kullanacağı köprüyü (kişinin şehri) geç katmanlarda, dikkatle bağlamdan getiriyor. Bağlamda benzer olgular varsa bu okuma yumuşak: öteki olguların şehirleri köprüye karışıyor. $N=5$'te köprünün dörtte biri çeldiricilerden geliyor ve hedefin kaybettiği pay ile çeldiricilerin kazandığı pay birbirini tutuyor. İkinci adım bu karışımı miras alıyor: bölge cevabı çeldiricilerin bölgelerine kayıyor, birleştirme sönüyor. Çeldiricileri yalnızca köprünün kurulduğu ikinci yarıda gizlemek birleştirmeyi dolgu düzeyine yakın geri getiriyor.
+
+Sesli cevap ise doğru kalıyor ve şehir sorusunun köprüsü neredeyse temiz. Bu farkın olası bir açıklaması var (sınanmadı): bölge sorusu ülkeyi adıyla anıyor (``In which region of Canada...''), ve bu, bağlamdaki bütün aynı ülkeli şehirlerle eşleşiyor. Okuma yalnızca kişinin bağlama kimliğiyle değil, içerikle de adresleniyor olabilir. Deney 17'nin denemesinde başka ülkeden olguların ülke ipucuyla elenmesi bununla uyumlu.
+
+\baskalari İçinde birden çok benzer olgu olan bir bağlamda iki adımlı akıl yürütmeyi en doğrudan inceleyen çalışma Guo ve arkadaşlarınınki \citep{guo2025twohop}:
+\begin{itemize}
+  \item Kalıplı iki adımlı istemlere $K-1$ çeldirici zincir eklediler.
+  \item Önceden eğitilmiş Llama2-7B doğru sona yaklaşık $1/K$ olasılık veriyor: $K=1..5$ için 0,82, 0,41, 0,31, 0,25, 0,20. Benzer olasılıkları çeldiricilerin sonlarına veriyor; yani olası cevaplar arasında tahmin ediyor.
+  \item İnce ayarla sorun neredeyse kalkıyor (1,00'den 0,86'ya).
+  \item Küçük bir modelde önce son sorgunun bütün aday sonlara eşit baktığı bir tahmin evresi, sonra ani bir sıralı sorgu mekanizması ortaya çıkıyor.
+\end{itemize}
+Bizim karışım onların ``tahmin''inin içsel köprüdeki karşılığı. Bizde iki fark var:
+\begin{itemize}
+  \item model eşit tahmin etmiyor: köprünün dörtte üçü hedef;
+  \item sesli şehir cevabı doğru kalıyor; karışımı yalnızca içinden ikinci adım miras alıyor.
+\end{itemize}
+
+Xiong ve arkadaşları \citep{xiong2026superposition} N-geri görevinde on modelde öğelerin iç içe geçmiş temsillerle tutulduğunu buldu. Hedefe hizalanma yalnızca son katmanlara yakın yükseliyor; hedef seçici başlar komşu öğelere de önemli ölçüde bakıyor; girişimi bastırmak doğruluğu artırıyor. Bu, bizim geç beliren ve karışık köprümüze çok yakın bir bulgu.
+
+Benzer içeriğin özellikle zararlı olduğunu da başkaları gördü:
+\begin{itemize}
+  \item Shi ve arkadaşları \citep{shi2023distracted}: matematik problemlerine eklenen ilgisiz cümleler en çok, konuyla ilgili ve aynı rol adlarını taşıdıklarında zarar veriyor;
+  \item Wang ve Sun \citep{wang2025unable}: girişimde belirleyici olan uzunluk değil benzerlik.
+\end{itemize}
+
+Kuramsal tarafta Veličković ve arkadaşları \citep{velickovic2025softmax} sınırlı logitlerle softmax ağırlıklarının öğe sayısıyla $1/n$ mertebesine indiğini, yani dikkatin dağılmak zorunda olduğunu kanıtladı. Ortadaki olguların kaybolması da daha önce gösterildi \citep{liu2024lost,gurarieh2026mixing}.
+
+Mimari çözümler de var, ama hepsi eğitim gerektiriyor:
+\begin{itemize}
+  \item Differential Transformer \citep{ye2025diff}: iki softmax haritasının farkıyla dikkat ``gürültüsünü'' siliyor. Altı iğneli erişimde 0,85'e karşı 0,55; ilgisiz bağlama giden dikkat 0,49-0,54'ten 0,01-0,02'ye iniyor.
+  \item Selective Attention \citep{leviathan2025selective}: bir token'ın önceki token'ları sonraki bütün token'lar için bastırmasına izin veriyor; değişkene ard arda değer atanan görevde \%100'e karşı \%26.
+\end{itemize}
+Bizim geç katman maskemiz bunların ``kâhin'' bir sürümü: hangi olgunun ilgili olduğunu biz söylüyoruz.
+
+Bulabildiğimiz kadarıyla şu üçünü birlikte gösteren bir çalışma yok:
+\begin{enumerate}
+  \item karışımın modelin kendi temsilleriyle içsel köprüde ölçülmesi ve dışbükey çıkması;
+  \item sesli cevap ve şehir sorusunun köprüsü temizken bölge sorusunun köprüsünün karışık olması;
+  \item zararın katmanlara göre maskeyle ikinci yarıya yerleştirilmesi.
+\end{enumerate}

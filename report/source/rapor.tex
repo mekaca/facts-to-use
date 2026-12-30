@@ -1,0 +1,94 @@
+% Olgudan Kullanıma: yirmi dokuz deneyden rapor
+% Derleme: latexmk -lualatex rapor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=off]{babel}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+\setmonofont{Latin Modern Mono}
+\usepackage[margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{vurgu}{HTML}{1C4F96}
+\definecolor{gri}{HTML}{5A5A5A}
+\definecolor{kutu}{HTML}{F2F5FA}
+\hypersetup{colorlinks=true,linkcolor=vurgu,citecolor=vurgu,urlcolor=vurgu,
+  pdftitle={Olgudan Kullanıma: Yirmi dokuz deneyden ara rapor},pdfauthor={Kaan},pdflang={tr}}
+\titleformat{\section}{\Large\bfseries\color{vurgu}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{vurgu}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.6em}{0.5em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\graphicspath{{sekiller/}}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gri}Olgudan Kullanıma}
+\fancyhead[R]{\small\color{gri}Ara rapor, 10 Kasım 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% Deney başlıkları için kısa yardımcılar
+\newcommand{\neden}{\paragraph{Neden}}
+\newcommand{\nasil}{\paragraph{Nasıl}}
+\newcommand{\bulgu}{\paragraph{Ne bulduk}}
+\newcommand{\baskalari}{\paragraph{Başkaları denedi mi}}
+\newcommand{\sekil}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{#1}\caption{#3}\end{figure}}
+\newenvironment{ozkutu}{\par\medskip\noindent\begin{minipage}{\linewidth}\colorbox{kutu}\bgroup\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small}{\end{minipage}\egroup\end{minipage}\par\medskip}
+
+\title{\color{vurgu}\textbf{Olgudan Kullanıma}\\[0.3em]
+\Large Sinir ağları yeni bilgiyi nasıl saklıyor ve eski bilgiyle nasıl birleştiriyor?\\[0.2em]
+\large Yirmi dokuz deneyden ara rapor}
+\author{Kaan}
+\date{10 Kasım 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\input{bolumler/00_ozet}
+
+\tableofcontents
+\clearpage
+
+\input{bolumler/01_giris}
+\input{bolumler/02_asama1}
+\input{bolumler/03_asama2}
+\input{bolumler/04_deney18}
+\input{bolumler/04b_deney19}
+\input{bolumler/04c_deney20}
+\input{bolumler/04d_deney21}
+\input{bolumler/04e_deney22}
+\input{bolumler/04f_deney23}
+\input{bolumler/04g_deney24}
+\input{bolumler/04h_deney25}
+\input{bolumler/04i_deney26}
+\input{bolumler/04j_deney27}
+\input{bolumler/04k_deney28}
+\input{bolumler/04l_deney29}
+\input{bolumler/05_sentez}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{kaynaklar}
+
+\clearpage
+\appendix
+\input{bolumler/06_ekler}
+
+\end{document}

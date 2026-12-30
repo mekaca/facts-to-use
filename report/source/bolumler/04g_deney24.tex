@@ -1,0 +1,109 @@
+\section{Deney 24: Yazım biçimi}\label{sec:deney24}
+
+\neden Deney 23'te 4B modele LoRA ile yazılan olgu \%99 hatırlandı, ama içinden bölge +18'de kaldı; yüzeysel benzerlik tabanı +28, aynı model olgu bağlamdayken +70. Bu olumsuz sonuç yazım biçimine bağlı olabilir. İki çalışma bunu düşündürüyor (Bölüm~\ref{sec:deney23}):
+\begin{itemize}
+  \item Zhang, Li ve Wu \citep{zhang2024cooccurrence}: düz olgu cümleleri bir eş zamanlı geçme istatistiği öğretiyor. Hedef varlığın yalnızca cümleye özgü bir özellikle anıldığı dolaylı metin, iki adımlı doğruluğu 38,8'den 92,5'e çıkarıyor.
+  \item Feng ve arkadaşları \citep{feng2025extractive}: düşük öğrenme hızıyla tam ince ayar ikinci adıma genelliyor; öğrenme hızı yükselince kötüleşiyor.
+\end{itemize}
+Bu deney ikisini aynı modelde sınadı.
+
+\nasil Deney 23'ün modeli, kişileri, koruma terimi ve ölçümleri. Deney 23'ün zengin yazımından her biri tek bir yönde ayrılan iki yazım:
+\begin{itemize}
+  \item \textbf{dolaylı yazım}: LoRA ve öğrenme hızı aynı, veri değişiyor. Her örnekte kişinin şehri ve üç çeldirici şehir (önce aynı ülkeden en fazla iki) karışık sırayla, her birine rastgele bir renk veriliyor. Sonra kişinin şehrinin rengi soruluyor:
+  \begin{quote}\small
+  ``Toronto is colored in red. Calgary is colored in green. Montreal is colored in blue. Lyon is colored in yellow. The city where X lives is colored in'' $\to$ `` green.''
+  \end{quote}
+  Üç renk kalıbı ve bir çoktan seçmeli kalıp (``Which city is X's home? A) \dots\ D) \dots\ Answer:'' $\to$ `` B.''). Kişi ile şehri hiçbir cümlede yan yana geçmiyor; ``lives in'' ve bölge hiçbir örnekte yok. Doğru rengi bulmanın tek yolu kişinin şehrini bir varlık olarak bilmek.
+  \item \textbf{yavaş yazım}: veri Deney 23'ün zengin yazımıyla aynı, optimizasyon değişiyor: LoRA rank 64 (aynı ölçek) ve 4 kat düşük öğrenme hızı (5e-5).
+\end{itemize}
+Eğitim, durdurma ölçümünde ilk token eşiğe ulaşınca ya da 2.000 adımda duruyor. Ölçümler Deney 23'ünkiler. Bunlara bir de renk görevi eklendi: eğitimde görülmemiş çeldirici ve renklerle taze çekimler. Bu, dolaylı yazımda öğrenmenin ölçüsü, öbür koşullarda bir aktarım ölçüsü. Karşılaştırma için Deney 23'ün zengin yazımı aynı kişilerle bu deneyde yeniden koşuldu.
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: her tohumda yazımdan önceki içinden bölge ve bağlamda bölge, Deney 23'tekinden en fazla 2 puan farklı.
+  \item[1.] \emph{Yazımlar çalışıyor}: dolaylı yazımda taze çekimlerde doğruluk en az \%95; yavaş yazımda öğretilen kalıpta hatırlama en az \%95, soru-cevap en az \%80.
+  \item[2.] \emph{Ana ölçüt}, her yazım için ayrı (2a dolaylı, 2b yavaş): içinden bölge, yazımdan önce bağlamdakinin en az yarısı ve modelsiz gömme benzerliği tabanının en az 10 puan üstünde.
+  \item[3.] \emph{Eski bilgi}: her yazımda bilinen başkentlerin en az \%90'ı ve şehir $\to$ bölge doğruluğunun en az \%90'ı korunuyor.
+  \item[4.] \emph{Yerine koyma değil}: her yazımda kimlik yoklamasında şehir seçimi en fazla \%10.
+\end{enumerate}
+2a tutarsa düz olgu cümleleri bir eş zamanlı geçme yazıyor, olguyu dolaylı kullanan veri ise ağırlıkta kullanılabilir bir ilişki kuruyor. O zaman eksik olan bir bileşen değil, öğrenmenin olgudan istediği şey olur; birinci aşamadaki ``birleştirme baskısı'' gibi. 2b tutarsa hızlı LoRA bir kestirme seçiyor. İkisi de tutmazsa ağırlık tarafındaki eksiklik bu yazım biçimlerine dayanıklı. Bir uyarı: dolaylı yazımda model, cevap için şehrin bağlamdaki temsiline bakmak zorunda. Şehrin eski bilgisi (bölgesi) yazım sırasında kişiye geçebilir; yani bir başarı, birleştirmenin soru anında değil yazım anında yapıldığını da gösterebilir.
+
+\paragraph{Denemede çıkan sorun ve tasarım değişikliği} Deneme (tohum 0, 24 kişi) iki şey gösterdi. Ölçüt 0 tuttu: yazımdan önceki değerler Deney 23'ün denemesiyle aynı (+3, +83, +81). Ama dolaylı yazım sabit örneklerle (kişi başına 16) eğitilince, 180 adımda eğitimdeki örneklerde \%96-99'a ulaştı, taze çekimlerde ise \%86'da kaldı. Model örneklerin bir kısmını ezberledi; ölçüt 1 tutmadı. İki değişiklik yaptık:
+\begin{itemize}
+  \item Dolaylı yazım artık her adımda taze çekimlerle eğitiliyor; aynı örnek iki kez görülmüyor. Durdurma, sabit bir taze çekim kümesinde \%97'ye ulaşınca.
+  \item Dolaylı yazımda adım 9-10 sn sürüyor; 150 kişide bu koşul tek başına tohum başına 3-4 saat sürerdi. Tam koşu bu yüzden tohum başına 48 kişiyle yapıldı (Deney 14 listelerinin ilk 48'i). Deney 23'ün zengin yazımı aynı 48 kişiyle yeniden koşuldu; böylece karşılaştırma aynı kişilerde. Ölçüt 0 tam koşuda sınanamıyor, çünkü kişi kümesi Deney 23'ünkinden farklı.
+\end{itemize}
+Öbür ölçütler değişmedi. Denemenin sonuçları aşağıda, tam koşunun yanında.
+
+\bulgu Üç tohum, tohum başına 48 kişi (Tablo~\ref{tab:d24}, Şekil~\ref{fig:d24}). Eğitim zengin yazımda 80-100, dolaylı yazımda 180-220, yavaş yazımda 100-140 adımda durdu. Modelsiz gömme benzerliği bu kişilerde +29 (tohumlarda +24, +35 ve +28).
+
+\begin{table}[H]\centering\small
+\caption{Deney 24, üç tohumun ortalaması (tohum başına 48 kişi). Soru-cevap, renk görevi, ``şehir öne'', şehir $\to$ bölge ve başkent yüzde; bölge sütunları ülke içi şansın üstündeki puan. Renk görevi: taze çekimlerde cevabın ilk token'ı (renk ya da harf); dört seçenek arasından rastgele seçmek \%25 verirdi. Modelsiz gömme benzerliği +29.}\label{tab:d24}
+\begin{tabular}{lcccccccc}\toprule
+ & soru- & renk & içinden & şehir & \multicolumn{2}{c}{bağlamda bölge} & şehir & başkent\\\cmidrule(lr){6-7}
+ & cevap & görevi & bölge & öne & öğretilen & öğretilmeyen & $\to$ bölge & \\\midrule
+yazımdan önce & 0 & 9 & $-1$ & 5 & +68 & +68 & 100 & 100\\
+zengin yazım & 97 & 12 & +19 & 88 & +61 & +61 & 99 & 97\\
+dolaylı yazım & 5 & 96 & +25 & 14 & +66 & +63 & 98 & 100\\
+yavaş yazım & 92 & 11 & +19 & 77 & +66 & +66 & 100 & 99\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Yazımlar tuttu, eski bilgi korundu} Dolaylı yazım taze çekimlerde renk görevini \%96 yaptı (tohumlarda 97, 96 ve 95). Yavaş yazım öğretilen kalıpta \%99 hatırlandı, soru-cevapta \%92 (tohumlarda 98, 83 ve 94). Her yazımda bilinen başkentlerin en az \%97'si ve şehir $\to$ bölge doğruluğunun en az \%98'i korundu. Kimlik yoklamasında şehir seçimi açık yazımlarda \%0, dolaylı yazımda \%3 (bir tohumda \%6). Yani üç yazım da tuttu ve hiçbiri modeli ele geçirmedi.
+
+\paragraph{Çift ayrışma: her yazım yalnızca kendi kullanımında işe yarıyor} Açık yazımlar (zengin ve yavaş) şehri söyletiyor: soru-cevap \%97 ve \%92. Ama renk görevinde \%12 ve \%11'de kalıyorlar; yazımdan önce \%9'du. Renk görevi de bir iki adım: önce kişinin şehri, sonra o şehrin bağlamdaki rengi. Açık yazımla öğrenilen şehir bu ikinci adıma köprü olmuyor. Dolaylı yazım tersini yapıyor. Renk görevinde \%96 doğru, ama şehri söyleyemiyor: soru-cevap \%5, ``X lives in'' kalıbında \%1. Soru-cevapta model bir şehir adı söylüyor, ama çoğunlukla yanlış şehri. Yani dolaylı yazım kişiye bir şehir bağı yazdı, ama bu bağ yalnızca şehirler bağlamda verilince kullanılabiliyor.
+
+\paragraph{Hiçbir yazım birleşmiyor} İçinden bölge zengin ve yavaş yazımda +19, dolaylı yazımda +25. Ölçüt 2'nin eşiği +39 (gömme tabanı + 10; bağlamdakinin yarısı +34). Açık yazımlar her tohumda gömme tabanının altında kaldı ve bölge sorusunda şehri öne geçirdi (\%88 ve \%77): Deney 23'teki refleks. Dolaylı yazımda şehir öne geçmiyor (\%14); refleks yok. Ama içinden bölge gömme tabanı düzeyinde: tohumlarda +28, +28 ve +20, tabanlar +24, +35 ve +28. Gömme tabanı, modelden geçmeyen bir tahminci: kişinin şehrini bilip bölgeyi yalnızca şehrin ve bölgelerin çıktı gömmelerinin benzerliğiyle seçiyor. Yani dolaylı yazımın içinden bölgesi, şehrin bölge bilgisinin kullanıldığını göstermiyor. Aynı model olgu bağlamdayken +68 alıyor.
+
+\paragraph{Yazımlar bağlamdaki birleştirmeyi az zayıflattı} Yazımdan sonra olgu bağlamda verilince bölge fazlası zengin yazımda +68'den +61'e, dolaylı ve yavaş yazımda +66'ya indi. Öğretilmeyen kişilerde de benzer: +68'den +61, +63 ve +66'ya. Dolaylı yazımın etkisi tohuma göre değişiyor: öğretilen kişilerde 0, +1 ve $-7$ puan, öğretilmeyenlerde $-6$, $-1$ ve $-9$. Deney 23'te zengin yazım bu değeri 150 kişiyle +70'ten +54'e indirmişti; burada 48 kişiyle düşüş 7 puan. Zarar yazılan olgu sayısıyla büyüyor olabilir; bu sınanmadı.
+
+\paragraph{Denemeyle karşılaştırma} Denemede (tohum 0, 24 kişi, dolaylı yazım sabit örneklerle) sonuçlar aynı yöndeydi. Dolaylı yazımda renk görevi \%86, soru-cevap \%0, içinden bölge +22 (şehir öne \%8). Yavaş yazımda soru-cevap \%100, renk görevi \%18, içinden bölge +24 (şehir öne \%79). Gömme tabanı +28.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[--] \textbf{0} (yeniden üretim): tam koşuda sınanamadı, çünkü kişi kümesi Deney 23'ünkinden farklı. Denemede tuttu (fark 0,0 puan).
+  \item[\checkmark] \textbf{1} (yazımlar çalışıyor): dolaylı yazımda taze çekimde \%96 (eşik \%95); yavaş yazımda öğretilen kalıpta \%99 (eşik \%95), soru-cevap \%92 (eşik \%80).
+  \item[$\times$] \textbf{2a} (dolaylı yazım birleşiyor): içinden bölge +25; eşik +39.
+  \item[$\times$] \textbf{2b} (yavaş yazım birleşiyor): içinden bölge +19; eşik +39. Ama yavaş yazım gerçekte belirgin biçimde yavaş değildi (aşağıda).
+  \item[\checkmark] \textbf{3} (eski bilgi): başkentler \%100 ve \%99, şehir $\to$ bölge \%98 ve \%100 (eşik \%90).
+  \item[\checkmark] \textbf{4} (yerine koyma değil): kimlik yoklamasında şehir \%3 ve \%0 (eşik \%10).
+\end{itemize}
+
+\sekil{24_yazim_bicimi}{0.98}{Deney 24 (Qwen3-4B-Base, 3 tohum $\times$ 48 kişi). A: öğretilen kalıp, soru-cevap ve renk görevi (taze çekimler). B: içinden bölge; düz çizgi olgu bağlamdayken (yazımdan önce), noktalı çizgi ölçüt 2'nin eşiği, kesikli çizgi modelsiz gömme benzerliği. C: eski bilgi, kimlik ve bölge sorusunda şehrin öne geçmesi. D: yazımdan sonra bağlamdaki birleştirme, öğretilen ve öğretilmeyen kişilerde.\label{fig:d24}}
+
+\paragraph{Yorum}
+\begin{itemize}
+  \item Denediğimiz üç yazım biçiminin hiçbiri ağırlıktaki olguyu birleştirmedi. Dolaylı yazım refleksi kaldırdı, ama içinden bölgeyi ancak yüzeysel benzerlik düzeyine getirdi; bağlamdaki düzeyin (+68) çok altında.
+  \item Ağırlığa yazılan olgu yazıldığı kullanıma bağlı. Açık yazım şehri söyletiyor ama bağlamda şehrin rengini buldurmuyor; dolaylı yazım rengi buldurtuyor ama şehri söyletmiyor. Aynı olgu bağlamdayken üç kullanım da çalışıyor: hatırlama \%100, bölge +68, renk görevi \%94 (teşhis, aşağıda).
+  \item Yavaş yazım zengin yazımla aynı sonucu verdi; ama düşük öğrenme hızını temiz sınamıyor (aşağıda).
+\end{itemize}
+Saklama tarafındaki eksiklik bu üç yazım biçimine dayanıklı. İki uyarı: üç yazım da aynı LoRA ailesinden ve kayıp hep yalnızca cevapta. Zhang ve arkadaşlarının dolaylı metinle bulduğu soru-cevap başarısı bizde çıkmadı (aşağıda).
+
+\paragraph{Sonradan bulunan tasarım hatası: yavaş yazım yavaş değildi} Bunu tam koşu sürerken fark ettik. Yavaş yazımda rankı 4 katına çıkardık (16'dan 64'e), ölçeği ($\alpha/r = 2$) sabit tuttuk ve öğrenme hızını 4'e böldük. Ama Adam her parametreyi kabaca öğrenme hızı büyüklüğünde adımlarla güncelliyor. Ölçek sabitken rank 4 katına çıkınca aynı adım büyüklüğünün çıktıya etkisi de yaklaşık 4 kat büyüyor. İlk adımlarda kaybın düşüşü $\alpha$ ile öğrenme hızının çarpımıyla orantılı ve bu çarpım iki yazımda aynı: $32 \times 2\cdot 10^{-4} = 128 \times 5\cdot 10^{-5} = 6{,}4\cdot 10^{-3}$. Bunu küçük bir doğrusal regresyonla sınadık (\texttt{24\_lora\_hizi.py}): 512 boyutlu girdi ve çıktı, rank 8'lik bir hedef fark, Deney 23-24'ün LoRA başlatması, Adam, üç tohum. 400 adımdan sonra kalan kayıp payı şöyle:
+\begin{itemize}
+  \item zengin yazımın ayarlarıyla (rank 16, 2e-4) 0,31;
+  \item yavaş yazımın ayarlarıyla (rank 64, 5e-5) 0,73;
+  \item gerçekten 4 kat yavaş bir yazımla (rank 16, 5e-5) 0,92.
+\end{itemize}
+Yani yavaş yazım, zengin yazım ile gerçekten yavaş bir yazım arasında kaldı. Asıl koşuda da durdurma eşiğine zengin yazımın 1,25-1,5 katı adımda ulaştı, 4 katında değil. Bu yüzden ölçüt 2b, Feng ve arkadaşlarının düşük öğrenme hızı bulgusunu temiz sınamıyor. Doğru tasarım, rankı sabit tutup yalnızca öğrenme hızını düşürmekti.
+
+\paragraph{Teşhis: olgu bağlamdayken renk görevi} Tam koşudan sonra eklendi; ana ölçütlerin parçası değil (\texttt{24\_teshis.py}). Soru şuydu: açık yazımlar renk görevini yapamıyor; aynı olgu bağlamda verilince temel model yapabiliyor mu? Yazımsız temel modeli, Deney 24'ün taze çekimleriyle birebir aynı örneklerde iki koşulda ölçtük: istem olduğu gibi (``olgusuz'') ve başına ``\{isim\} lives in \{şehir\}.'' eklenmiş (``olgu önde''). Koşudan önce yazılan beklenti: olgu önde koşulunda en az \%90. Beklenti tuttu:
+\begin{itemize}
+  \item olgusuz: \%9 (renk kalıpları \%7, çoktan seçmeli \%14); yazımdan önceki değeri yeniden üretiyor. Cevapların yalnızca \%48'i listedeki seçeneklerden biri; şansın altında kalması bundan.
+  \item olgu önde: \%94 (tohumlarda 95, 92 ve 96; renk kalıpları \%93, çoktan seçmeli \%100). Cevapların \%95'i listede ve listedeki cevaplar neredeyse hep doğru.
+\end{itemize}
+Yani aynı model, olgu bağlamdayken üç kullanımı da yapıyor: hatırlama, bölge birleştirmesi ve renk görevi. Ağırlığa yazılan olgu ise yalnızca yazıldığı kullanımı yapıyor.
+
+\baskalari \paragraph{Zhang ve arkadaşlarından ayrılan sonuç} Dolaylı yazımımız Zhang, Li ve Wu'nun \citep{zhang2024cooccurrence} ``referencing'' metnini izliyor. Onlarda hedef şehir rastgele şehirlerle birlikte renklendiriliyor, sonra rengi ilişki üzerinden soruluyor (``The capital city of \{country\} is colored in green.''); aynı seçeneklerle iki çoktan seçmeli kalıp da var. LLaMA 3 8B yalnızca bu metinle eğitilince soru-cevapta 100, iki adımlı sentetik sorularda 92,5 alıyor. Bizim dolaylı yazımımızda soru-cevap \%5. Kurulumlar üç yerde ayrılıyor:
+\begin{itemize}
+  \item \emph{Kayıp.} Onlar nedensel dil modeli amacıyla eğitti; makalede maskelemeden söz edilmiyor, yani kayıp büyük olasılıkla metnin tamamında. Doğru şehir her örnekte geçiyor: renklendirilen şehirlerden ya da seçeneklerden biri olarak. Metnin tamamında eğitilen bir model, sorudaki varlık (onlarda ülke, bizde kişi) ile doğru şehrin her örnekte birlikte geçmesini de öğrenebilir. Rastgele çeldiriciler bu birlikte geçmeyi seyreltiyor ama kaldırmıyor. Biz kaybı yalnızca cevaba (renk ya da harf) koyduk; bu yol bizde yok.
+  \item \emph{Yazım.} Onlar 7-8B modellerde tam ince ayar yaptı (70B'de LoRA, rank 64). Epok sayısını (3-20) ve öğrenme hızını, çoktan seçmeli başarıya göre ızgara aramasıyla seçtiler. Biz 4B'de LoRA ile, durdurma eşiğine kadar eğittik.
+  \item \emph{İki adım.} Onların iki adımı iki yeni olguyu zincirliyor; bizimki bir yeni olguyu ön eğitim bilgisiyle.
+\end{itemize}
+Farkın hangisinden geldiğini sınamadık. Bir ipucu: onlara göre dolaylı metinde olgu ilişkileri yalnızca alt katmanlarda parametreleniyor ve çoktan seçmeli başarıyı her zaman alt katmanlar belirliyor. Düz metinde ise soru-cevabı orta katmanlar belirliyor ve bunlar akıl yürütme gerektiren görevlere katkı vermiyor.
+
+\paragraph{Bağlamdan öğrenme daha esnek genelliyor} Lampinen ve arkadaşları \citep{lampinen2025generalization} bağlamdan öğrenmeyi ve ince ayarı aynı veriyle karşılaştırdı. İnce ayar ``şaşırtıcı derecede dar'' genelliyor: öğretilen ilişkinin basit bir ters çevirmesine ya da basit mantıksal çıkarımlara bile genellemeyebiliyor. Bağlamdan öğrenme birçok çıkarım türünü daha esnek genelliyor. Bir istisna var: ters çevirme daha büyük bir bilgi yapısının içine gömülüyse ince ayar da genelliyor. Önerdikleri çare, ince ayar verisine modelin bağlamda yaptığı çıkarımları eklemek; bu, veri kümelerinin çeşitli bölümlerinde ve başka ölçütlerde genellemeyi iyileştiriyor. Bizim çift ayrışmamız bu dar genellemenin bir örneği: her yazım yalnızca öğretildiği kullanıma genelliyor, bağlamdaki olgu ise hepsine.
+
+\paragraph{LoRA'da rank ve ölçek} Kalajdzievski \citep{kalajdzievski2023rslora} LoRA'nın standart ölçeğinin adaptörü rank'a böldüğünü ve bunun yüksek ranklı adaptörlerde öğrenmeyi yavaşlattığını gösterdi; önerisi rank'ın kareköküne bölmek (rsLoRA). Biz $\alpha$'yı rankla birlikte büyüttük, yani ölçek sabit kaldı. Bu durumda rank artışı öğrenmeyi yavaşlatmıyor, hızlandırıyor: küçük hesabımızda rank 64, aynı öğrenme hızıyla (2e-4) 400 adımda kaybın \%98'ini giderdi, rank 16 \%69'unu. Yavaş yazımdaki 4 kat düşük öğrenme hızının etkisinin büyük kısmı böyle silindi.
+
+\paragraph{Beyinde karşılığı: temsil esnekliği} Eichenbaum, Stewart ve Morris \citep{eichenbaum1990place} forniks hasarlı sıçanları su labirentinde gizli bir platformu bulmaya eğitti. Hasarlı sıçanlar platformu belli bir rotayla bulmayı hızla öğrendi, ama bu temsil esnek değildi: ipuçları ya da başlangıç yeri değişince davranışa yol gösteremedi. Bunsey ve Eichenbaum \citep{bunsey1996conservation} sıçanlara uzamsal olmayan uyaran çiftleri öğretti. Normal sıçanlar ortak bir öğeyi paylaşan çiftler arasında çıkarım yaptı (geçişlilik) ve çiftin öğelerini ters sırada da eşleştirdi (simetri). Hasarı hipokampüsle sınırlı sıçanlar ikisini de göstermedi. Bunlar ince ayarla yazılan bilginin bilinen iki eksiğine denk düşüyor: iki adımlı birleştirme (Deney 23-24) ve ters yön \citep{berglund2024reversal,lampinen2025generalization}. Bağlamdaki olgu ise öğrenildiği biçimden bağımsız kullanılıyor. Bu bir benzetme; mekanizmada bir benzerlik iddia etmiyoruz.

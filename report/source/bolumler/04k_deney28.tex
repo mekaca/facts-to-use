@@ -1,0 +1,139 @@
+\section{Deney 28: Doz}\label{sec:deney28}
+
+\neden Deney 27'de açık yazım aynı miktarda (kişi başına yaklaşık 50 cümle) ama çeşitli cümlelerle yapılınca B'ye özgü aktarım +13'ten +26'ya çıktı. Yine de öğretilen yarının (+98) dörtte biri. Allen-Zhu ve Li'de bilginin çıkarılabilmesi kişi başına çeşitli yazılışlar ve uzun bir ön eğitim istiyor \citep{allenzhu2024phys31}; Berglund ve arkadaşlarında açıklama başına yüzlerce yazılış vardı \citep{berglund2023taken}. Deney 27'nin 50 cümlesi az olabilir. Bu deney iki şey soruyor. Doz artınca aktarım A'ya yaklaşıyor mu, yoksa bir tavanda mı duruyor? Bir artış varsa kaynağı daha çok farklı cümle mi, yoksa olgunun daha çok (ve renk eğitimine göre daha erken) yazılması mı? Seçtiğimiz tasarım: doz karışık eğitimde 4'e 1 veriliyor, yanında aynı dozda dar yazım var.
+
+\nasil Deney 27 birebir: model, kişiler, yarılar, çekimler, renk görevi yalnızca A'ya, koruma terimleri, durdurma kuralı ve ölçümler aynı. Tek fark açık yazımın dozu.
+\begin{itemize}
+  \item Her karma adımın önüne açık parçayla üç ek adım geliyor: 4'e 1. Karma adım, Deney 26-27'deki adım: açık parça ve A'nın renk görevi, gradyanları toplanıyor. Bu dört adıma bir \emph{tur} diyoruz. Ek adımlar Deney 26-27'nin açık parçasıyla aynı: 16 örnek ve kendi koruma terimi. Kişi başına görülen açık cümle sayısı yaklaşık dört katına çıkıyor. (Denemede böyle olmadı: eğitim erken durdu; aşağıda \emph{Deneme koşusundan sonra}.)
+  \item Ek adımlar ayrı bir Adam durumuyla yapılıyor. Böylece karma adımın iyileştiricisi, Deney 26-27'deki gibi, yalnızca karma adımın gradyanlarını görüyor. Tek bir Adam'da ek adımlar ikinci moment kestirimini seyreltir ve renk adımlarının etkin büyüklüğünü değiştirirdi. LoRA iki koşulda da aynı başlangıçla kuruluyor.
+  \item Ölçüm her 20 turda bir; Deney 26-27'de her 20 adımda. Yani renk görevi aynı sayıda güncellemede ölçülüyor. Durdurma aynı: iki parça aynı ölçümde eşikte (\%99 ve \%97). En fazla 500 tur; Deney 26-27 en geç 200. adımda durmuştu.
+  \item İki koşul var. \textbf{Çeşitli yazım, 4 kat doz}: açık parça Deney 27'nin çeşitli cümleleri. \textbf{Dar yazım, 4 kat doz}: açık parça Deney 26'nın 24 cümlesi. Açık parçanın koruma terimi her koşulda 1 katlık karşılığınınki; durdurma ölçümü ikisinde de Deney 26'nın 24 cümlesinden aynı 256 örnek.
+  \item Karşılaştırma aynı tohum, kişi, yarı ve çekimlerle: çeşitli yazım 1 kat (Deney 27) ve dar yazım 1 kat (Deney 26'nın korumalı koşulu). Böylece 2~$\times$~2 bir düzen çıkıyor: yazım (dar, çeşitli) $\times$ doz (1, 4 kat).
+\end{itemize}
+
+\paragraph{Ana ölçü} Deney 27'deki gibi B'ye özgü aktarım: hücre içinde B'nin fazlası eksi yazılmayan kişilerin fazlası (Deney 26'da +13, Deney 27'de +26). \emph{Doz etkisi}, aynı yazımda 4 kat eksi 1 kat. \emph{Etkileşim}, çeşitli yazımdaki doz etkisi eksi dar yazımdaki doz etkisi. Aralıklar için her tohumda kişiler 10000 kez yeniden örnekleniyor; dört koşulda aynı örneklemeyle, tohumlar sabit.
+
+\paragraph{Koşudan önce yazılan ölçütler} Üç tohumun ortalaması üzerinden:
+\begin{enumerate}
+  \item[0.] \emph{Yeniden üretim}: her tohumda yazımdan önceki içinden bölge, bağlamda bölge, renk görevi ve yarı başına renk görevi fazlası Deney 27'dekinden en fazla 2 puan farklı.
+  \item[1.] \emph{Yazım çalışıyor} (iki koşulda da): öğretilen kalıpta en az \%95; soru-cevap bütün kişilerde ve B'de en az \%80; A'da renk görevi en az \%95.
+  \item[2.] \emph{Ana ölçüt, doz çeşitli yazımda aktarımı artırıyor}: B'ye özgü aktarım (çeşitli, 4 kat) Deney 27'dekinden en az 10 puan yüksek ve eşleştirilmiş farkın \%95 aralığı sıfırın üstünde.
+  \item[3.] \emph{Doz etkisi çeşitliliğe bağlı}: etkileşimin \%95 aralığı sıfırın üstünde.
+  \item[4.] \emph{Güçlü aktarım}: çeşitli yazım, 4 kat dozda B'deki renk görevi fazlası A'dakinin en az yarısı.
+  \item[5.] \emph{Eski bilgi} (iki koşulda da): bilinen başkentlerin en az \%90'ı ve şehir $\to$ bölge doğruluğunun en az \%90'ı korunuyor.
+  \item[6.] \emph{Yerine koyma değil} (iki koşulda da): kimlik yoklamasında şehir seçimi en fazla \%10.
+\end{enumerate}
+Denetim (iki koşulda da): yazılmayan kişilerde renk görevi fazlası +10'u geçerse olgudan bağımsız bir kestirme var; o koşulun sonuçları yorumlanmaz. Ölçüt olmadan raporlananlar: dar yazımdaki doz etkisi; 4 kat dozda çeşitli eksi dar farkı; B'deki fazla ve kişi düzeyinde eşleştirilmiş farkları; kalıp başına ve tohum başına renk görevi; B'nin eğitim boyunca renk görevi; yarı başına içinden bölge; bağlamda bölge; durduğu tur ve kişi başına açık cümle sayısı; renk görevinin öğrenme hızı (aynı sayıda renk güncellemesinde A'nın durdurma ölçümü).
+
+2 tutarsa çeşitli yazımda doz aktarımı artırıyor; Deney 27'deki dörtte birlik aktarım dozun azlığından da geliyordu. 2 ve 4 birlikte tutarsa okuma büyük ölçüde genelleşiyor: bu kurulumda ağırlığa yazılan olgunun yazıldığı kullanıma bağlı kalması verinin, yani çeşitliliğin ve dozun bir sonucu. 3 tutarsa artış daha çok farklı cümleden geliyor. 3 tutmaz ama dar yazımda da artış varsa, artış olgunun daha çok ve daha erken yazılmasından geliyor olabilir. 2 tutmazsa bu dozda bir tavan var. Sınır o zaman renk tarafında olabilir: A'da öğrenilen okuma olgu başına kalıyor. Bir karışıklık var: doz artınca olgular renk eğitiminin daha başında yazılmış oluyor (Deney 27'de açık parça eşiğe 100-160. adımda ulaştı). Bu doz etkisinin bir parçası. Dar yazımda da aynı olduğu için etkileşim onu ayıklıyor.
+
+Koşudan önce yazdığımız beklenti: 2 tutacak. Dar yazımda da artış olacak, çünkü olgular renk eğitiminin başında yazılmış olacak; bu yüzden 3 tutmayacak. 4 de tutmayacak.
+
+\paragraph{Deneme koşusundan sonra} Deneme tek tohum ve 24 kişiyle yapıldı (yarı başına 12); karşılaştırma Deney 26 ve 27'nin denemeleriyle.
+\begin{itemize}
+  \item Ölçüt 0 tuttu (en büyük fark 0,0 puan). İki koşulda da öğretilen kalıp ve soru-cevap \%100 (B'de de); A'da renk görevi \%97 (çeşitli) ve \%100 (dar). Başkentler \%95 ve \%98, şehir $\to$ bölge \%100, kimlik \%0. Denetim tamam (+1 ve +6).
+  \item Doz beklenen kadar artmadı. Açık parça iki koşulda da 20. turda eşikteydi; 1 katta 100. adımda. A'nın renk görevi de daha hızlı öğrenildi: durdurma ölçümü 20 renk güncellemesinde \%70 (çeşitli) ve \%54 (dar), 1 katta \%25 ve \%32. Bu yüzden eğitim 40. ve 80. turda durdu; 1 katta 100. adımda. Kişi başına açık cümle 107 ve 213, 1 katta 67. Yani doz çeşitli yazımda 1,6, dar yazımda 3,2 kat oldu; ``4 kat'' tur başına oran. Durdurma kuralını değiştirmedik: birlikte seçtiğimiz kurulumun parçası ve Deney 26-27'yle aynı. Gerçek doz zaten ölçütsüz raporlananlar arasında.
+  \item Bunun bir sonucu daha var: renk görevi koşullar arasında farklı sayıda güncellendi (çeşitli 4 kat 40, dar 4 kat 80, 1 katlar 100). Bunun için ölçütsüz bir rapor ekledik: B'nin izlenen renk görevi, aynı sayıda renk güncellemesinde. Denemede 20 güncellemede dar 1 kat \%20, çeşitli 1 kat \%19, dar 4 kat \%24, çeşitli 4 kat \%53; 40 güncellemede \%21, \%18, \%22 ve \%40.
+  \item B'ye özgü aktarım: çeşitli 4 kat +26,7 (çeşitli 1 kat +9,2), dar 4 kat +10,4 (dar 1 kat +7,4). Doz etkisi çeşitli yazımda +17,5 [\%95: $-$2,3, +37,6], dar yazımda +3,0 [$-$10,2, +16,5]; etkileşim +14,5 [$-$5,0, +36,6]. Tek tohum ve 12 B kişisiyle aralıklar geniş.
+\end{itemize}
+Grafikte yalnızca düzen değişti; yazılar taşıyor ya da üst üste biniyordu. B panelinin açıklaması alttaki boş şeride taşındı. D panelinde eğriler, her koşulun son tohumunun durduğu yerde bitiyor. E panelinde çubuk çiftleri koşul adıyla etiketlendi. F panelinde açıklama iki sütuna, değerler dikine yazıldı. Eğitim, ölçümler ve ölçütler değişmedi.
+
+\bulgu Üç tohum, tohum başına 48 kişi, yarı başına 24 (Tablo~\ref{tab:d28}, Tablo~\ref{tab:d28b}, Şekil~\ref{fig:d28}). Dar yazım 4 kat dozla üç tohumda da 80. turda durdu; çeşitli yazım 80, 80 ve 40. turda. Açık parça bütün koşularda 40. turda eşikteydi; 20. turda bile \%91-97. 1 katta eşiğe 100-160. adımda ulaşmıştı. Kişi başına görülen açık cümle dar yazımda 107 (1 katta 49), çeşitli yazımda 89 (1 katta 51). Yani doz 4 kat değil, 2,2 ve 1,7 kat oldu. Renk görevi de yaklaşık yarı sayıda güncellendi: dar yazımda 80 kez (1 katta ortalama 147), çeşitli yazımda ortalama 67 kez (153). Yazımdan önceki değerler Deney 27'dekilerle aynı.
+
+\begin{table}[H]\centering\small
+\caption{Deney 28, renk görevi; üç tohumun ortalaması, yeni taze çekimler. Sütunlar, Tablo~\ref{tab:d26} ile aynı. 1 katlık koşullar Deney 26'nın korumalı koşulu ve Deney 27 (aynı tohum, kişi, yarı ve çekimler).}\label{tab:d28}
+\begin{tabular}{llcccc}\toprule
+koşul & kişiler & doğru & listede & şans & fazla\\\midrule
+\multirow{3}{*}{yazımdan önce} & A & 10 & 47 & 12 & $-3$\\
+ & B & 9 & 50 & 13 & $-4$\\
+ & yazılmayan & 9 & 46 & 12 & $-4$\\\midrule
+\multirow{3}{*}{dar yazım, 1 kat (Deney 26)} & A (renk öğretildi) & 99 & 100 & 0 & +98\\
+ & B (öğretilmedi) & 28 & 73 & 15 & +12\\
+ & yazılmayan & 13 & 48 & 12 & +1\\\midrule
+\multirow{3}{*}{dar yazım, 4 kat} & A (renk öğretildi) & 98 & 100 & 1 & +97\\
+ & B (öğretilmedi) & 42 & 89 & 16 & +27\\
+ & yazılmayan & 11 & 43 & 11 & +1\\\midrule
+\multirow{3}{*}{çeşitli yazım, 1 kat (Deney 27)} & A (renk öğretildi) & 98 & 100 & 1 & +98\\
+ & B (öğretilmedi) & 40 & 81 & 14 & +26\\
+ & yazılmayan & 13 & 51 & 13 & +1\\\midrule
+\multirow{3}{*}{çeşitli yazım, 4 kat} & A (renk öğretildi) & 96 & 100 & 1 & +95\\
+ & B (öğretilmedi) & 52 & 98 & 15 & +36\\
+ & yazılmayan & 11 & 46 & 12 & $-1$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Deney 28, öbür ölçümler; üç tohumun ortalaması. Sütunlar, Tablo~\ref{tab:d27b} ile aynı.}\label{tab:d28b}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccccccc}\toprule
+ & \multicolumn{2}{c}{soru-cevap} & \multicolumn{3}{c}{içinden bölge} & şehir & bağlamda & şehir & başkent & kimlik\\\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+ & A & B & bütün & A & B & öne & bölge & $\to$ bölge & & \\\midrule
+yazımdan önce & 0 & 0 & $-1$ & $-2$ & +1 & 5 & +68 (+68) & 100 & 100 & 0\\
+dar, 1 kat & 97 & 99 & +28 & +37 & +18 & 83 & +65 (+64) & 100 & 98 & 0\\
+dar, 4 kat & 100 & 100 & +31 & +36 & +26 & 90 & +65 (+62) & 100 & 99 & 0\\
+çeşitli, 1 kat & 100 & 99 & +29 & +31 & +28 & 94 & +61 (+62) & 97 & 98 & 1\\
+çeşitli, 4 kat & 99 & 100 & +32 & +36 & +28 & 98 & +53 (+59) & 99 & 99 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Doz ve çeşitlilik ayrı ayrı yardım ediyor ve toplanıyor} B'ye özgü aktarım:
+\begin{itemize}
+  \item yazımdan önce: $-0{,}8$ (tohumlarda $-2{,}4$, $-2{,}0$ ve +1,5);
+  \item dar yazım, 1 kat (Deney 26): +13,2 (+2,2, +13,6 ve +23,8);
+  \item dar yazım, 4 kat: +27,0 (+30,9, +18,7 ve +32,0);
+  \item çeşitli yazım, 1 kat (Deney 27): +26,0 (+13,8, +27,7 ve +36,4);
+  \item çeşitli yazım, 4 kat: +38,2 (+34,1, +36,8 ve +43,2).
+\end{itemize}
+Doz etkisi çeşitli yazımda +12,2 [\%95: +4,4, +20,6], dar yazımda +13,8 [+5,6, +21,6]. Her tohumda pozitif, ama tohumdan tohuma çok değişiyor: çeşitli yazımda +20,3, +9,1 ve +6,8; dar yazımda +28,7, +5,1 ve +8,2. Çeşitlilik etkisi 1 katta +12,9 [+5,0, +20,6], 4 katta +11,3 [+3,0, +20,0]. Etkileşim $-1{,}6$ [$-12{,}6$, +9,5]; tohumlarda $-8{,}4$, +4,0 ve $-1{,}4$. Yani iki etki birbirine bağlı değil, toplanıyor: dar yazım 4 kat dozla (+27,0) çeşitli yazımın 1 katı (+26,0) kadar; ikisi birlikte +38,2. Ölçütsüz ölçü de aynısını söylüyor (B'deki fazlanın kişi düzeyinde eşleştirilmiş farkı): doz etkisi dar yazımda +14,3, çeşitli yazımda +10,2; etkileşim $-4{,}0$ [$-14{,}1$, +5,8]. Hiç yazılmayan kişilerde fazla +1 ve $-1$; denetim temiz.
+
+\paragraph{Artış daha çok cümleden değil, olguların daha erken yazılmasından gelmiş olabilir} Bunlar ölçütsüz gözlemler. Doz, cümle sayısında ancak iki katına çıktı ve tohumlar arasında etkiyi öngörmüyor. Dar yazımda doz en çok tohum 1'de arttı (2,7 kat), ama etki orada en küçük (+5,1). Çeşitli yazımda tohum 0 ve 2'de oran aynı (1,6 kat), etki +20,3 ve +6,8. Bütün 4 katlık koşularda değişen şu: renk eğitiminin büyük kısmı, olgular yazılmışken yapıldı. 1 katta açık parça eşiğe ancak 100-160. adımda ulaşıyordu; A'nın renk görevi o sırada büyük ölçüde öğrenilmişti (100 güncellemede \%88 ve \%94). 4 katta A'nın renk görevi de çok daha hızlı öğrenildi: 40 renk güncellemesinde durdurma ölçümü dar yazımda \%72, çeşitli yazımda \%84; 1 katta \%34 ve \%38. Eğitimin daha erken durması artışı açıklamıyor. Denemeden sonra eklenen rapora göre, aynı sayıda renk güncellemesinde B'nin izlenen renk görevi 4 katta hep daha yüksek:
+\begin{itemize}
+  \item 40 güncellemede: dar yazım 1 kat \%18, 4 kat \%45; çeşitli yazım 1 kat \%25, 4 kat \%46;
+  \item 80 güncellemede: \%29 ve \%48; \%32 ve \%54.
+\end{itemize}
+Bir açıklama şu olabilir: olgu yazılmışken renk görevi olguyu okuyarak öğrenilmeye daha yatkın; olgu yazılmadan başlarsa kişiden renge ezbere kayıyor. Bu deney ``daha çok yazım'' ile ``daha erken yazım''ı ayırmıyor; önceden yazdığımız yorum da yalnızca ``olabilir'' diyordu.
+
+\paragraph{Aktarım her kalıpta ve daha çok kişide} B'de kalıp başına fazla:
+\begin{itemize}
+  \item dar yazım: 1 katta +9, +8, +15, +18; 4 katta +24, +19, +25, +38;
+  \item çeşitli yazım: 1 katta +19, +19, +28, +38; 4 katta +33, +28, +38, +47.
+\end{itemize}
+Yazılmayan kişilerde 4 katta $-2$ ile +3 arası. Tam koşudan sonra Deney 26'nın teşhis betiği bu deneyin sonuçlarında çalıştırıldı (ölçüt değil). 72 B kişisinden fazlası +50 ya da üstünde olanlar dar yazımda 11'den 21'e, çeşitli yazımda 20'den 28'e çıktı. Fazlası sıfırın altında olanlar 34'ten 19'a ve 15'ten 16'ya. Yazılmayan kişilerde +50 ya da üstü 144'te 1 ve 2. Aktarım şehir katmanlarının ikisinde de var. Şehri bir A kişisinin şehri olanlarda B'ye özgü fark dar yazımda +29, çeşitli yazımda +41. Olmayanlarda +24 ve +35.
+
+\paragraph{Öğretilmeyen bölge yine yüzeysel benzerlik düzeyinde} İçinden bölge +31 (dar) ve +32 (çeşitli); gömme tabanı +29. A ile B arasındaki fark dar yazımda +10,7 [$-4{,}2$, +25,6], çeşitli yazımda +8,9 [$-7{,}4$, +25,2]. Bölge sorusunda şehir \%90 ve \%98 öne geçiyor; 1 katta \%83 ve \%94.
+
+\paragraph{Eski bilgi korundu; çeşitli yazım bağlamdaki birleştirmeyi zayıflattı} Bilinen başkentlerin \%99'u ve şehir $\to$ bölge doğruluğunun \%99-100'ü korundu. Kimlik yoklamasında şehir seçimi \%0. Olgu bağlamda verilince bölge fazlası yazımdan önce +68. Dar yazımda 4 katta da +65 (1 katta +65). Çeşitli yazımda 4 katta +53 (1 katta +61). Düşüş her tohumda var: +47, +53 ve +57 (yazımdan önce +68, +71 ve +65). Hiç yazılmayan kişilerde de +59. Çeşitli yazım, dozu artınca bağlamdaki kullanımı bozuyor; dar yazım bozmuyor. Sebebi sınanmadı.
+
+\paragraph{Denemeyle karşılaştırma} Denemede (tek tohum, 24 kişi) doz etkisi çeşitli yazımda +17,5, dar yazımda +3,0'dı; etkileşim +14,5 [$-5{,}0$, +36,6]. Tam koşuda etkileşim $-1{,}6$; tam koşunun tohum 0'ında $-8{,}4$. Denemede çeşitli yazımın 4 katında B'nin izlenen renk görevi 20. turdan 40. tura \%53'ten \%40'a düşmüştü. Tam koşuda düşmedi: \%32, \%46, \%53 ve \%54. Küçük deneme bu kez etkileşimi olduğundan büyük gösterdi.
+
+\paragraph{Koşudan önce yazılan ölçütler}
+\begin{itemize}
+  \item[\checkmark] \textbf{0} (yeniden üretim): yazımdan önceki değerler Deney 27'dekilerle aynı (en büyük fark 0,0 puan; eşik 2).
+  \item[\checkmark] \textbf{1} (yazım çalışıyor): çeşitli yazımda öğretilen kalıp \%99, soru-cevap \%99 (B'de \%100), A'da renk görevi \%96; dar yazımda \%100, \%100 (B'de \%100) ve \%98. Eşikler \%95, \%80 ve \%95.
+  \item[\checkmark] \textbf{2} (ana ölçüt, doz çeşitli yazımda aktarımı artırıyor): B'ye özgü aktarım +38,2, Deney 27'de +26,0. Fark +12,2 (eşik +10); \%95 aralığı [+4,4, +20,6], sıfırın üstünde.
+  \item[$\times$] \textbf{3} (doz etkisi çeşitliliğe bağlı): etkileşim $-1{,}6$ [$-12{,}6$, +9,5]. Doz etkisi dar yazımda da aynı büyüklükte (+13,8).
+  \item[$\times$] \textbf{4} (güçlü aktarım): çeşitli yazımın 4 katında B'de fazla +36, A'da +95; eşik +48.
+  \item[\checkmark] \textbf{5} (eski bilgi): çeşitli yazımda başkentler \%99, şehir $\to$ bölge \%99; dar yazımda \%99 ve \%100 (eşik \%90).
+  \item[\checkmark] \textbf{6} (yerine koyma değil): kimlik yoklamasında şehir \%0 ve \%0 (eşik \%10).
+  \item[\checkmark] \textbf{Denetim}: yazılmayan kişilerde fazla $-1$ (çeşitli) ve +1 (dar); +10'u geçerse sonuçlar yorumlanmazdı.
+\end{itemize}
+
+\sekil{28_doz}{0.98}{Deney 28 (Qwen3-4B-Base, 3 tohum $\times$ 48 kişi, yarı başına 24). Gri: yazımdan önce; turuncu: dar yazım, 1 kat (Deney 26); kahverengi: dar yazım, 4 kat; yeşil: çeşitli yazım, 1 kat (Deney 27); mavi: çeşitli yazım, 4 kat. A: ana ölçü, B'ye özgü aktarım (şehir önceliği ayıklanmış); çubuk üç tohumun birleşik değeri, işaretler tohumlar, noktalı çizgi ölçüt 2'nin eşiği (Deney 27 + 10). B: doz ve çeşitlilik etkileri ve etkileşim; büyük nokta birleşik değer, yatay çizgi \%95 aralığı, küçük işaretler tohumlar, dikey çentik ölçüt 2'nin eşiği. C: renk görevi yarı başına ve yazılmayan kişilerde; kısa siyah kesikli çizgiler seçenek içi şans. D: durdurma ölçümleri, renk görevinin güncelleme sayısına göre (Deney 26-27'de adım, Deney 28'de tur); düz çizgi açık parça, kesikli çizgi A'nın renk görevi, noktalı çizgi B'nin yalnızca izlenen renk görevi. E: içinden bölge, dolu çubuk A, taralı B; düz çizgi olgu bağlamdayken (yazımdan önce), kesik-noktalı çizgi modelsiz gömme benzerliği. F: soru-cevap, eski bilgi, kimlik ve bölge sorusunda şehrin öne geçmesi.\label{fig:d28}}
+
+\paragraph{Yorum}
+\begin{itemize}
+  \item Önceden yazdığımız beklenti tuttu: 2 tuttu, 3 ve 4 tutmadı. Doz çeşitli yazımda aktarımı artırıyor, ama dar yazımda da aynı kadar.
+  \item Aktarımı artıran iki ayrı şey var ve etkileri toplanıyor: olgunun çeşitli cümlelerle yazılması (+12-13) ve dozu (+12-14). İkisi birlikte aktarımı +13'ten +38'e çıkardı. Bu, A'daki düzeyin (+95) beşte ikisi; Deney 27'de dörtte biriydi. Açık daralıyor ama büyük kısmı duruyor.
+  \item Önceden yazdığımız yoruma göre, 3 tutmayıp dar yazımda da artış olunca artış olgunun daha çok ve daha erken yazılmasından geliyor olabilir. Ölçütsüz gözlemler ``daha erken'' tarafını destekliyor. Cümle sayısı ancak iki katına çıktı ve etkiyi tohumlar arasında öngörmüyor. Buna karşılık renk eğitimi olgular yazılmışken yapıldı ve aynı sayıda renk güncellemesinde B çok daha iyi. Yine de bu deney iki açıklamayı ayırmıyor.
+  \item Doz da çeşitlilik de öğretilmeyen bir kullanım getirmedi; içinden bölge yine gömme tabanı düzeyinde. Okunan kullanım genelleşiyor, yeni bir kullanım gelmiyor.
+  \item Bir bedeli var: çeşitli yazım, dozu artınca, olgu bağlamdayken bölgeyi bulmayı zayıflattı (+68'den +53'e). Bölge sorusunda şehrin öne geçmesi de en çok bu koşulda (\%98).
+\end{itemize}
+``Başkaları denedi mi'' kısmındaki çalışmalarla karşılaştırınca: Chang ve arkadaşlarında tekrarla yeniden yazım farklı davranıyordu, Yang ve arkadaşlarında yalnızca yeniden yazılan verinin değeri dozla çabuk düşüyordu. Bizde ise 2 kat civarındaki dozda dar yazım da çeşitli yazım kadar kazandı. Ama onların ölçtüğü, bilginin kendisinin öğrenilmesi ve akılda kalmasıydı. Bizim ölçtüğümüz, başka olgularda öğrenilmiş bir kullanımın bu olgulara geçmesi. Daha yüksek dozlarda iki yazım ayrışabilir. Sıradaki soru doğrudan şu: aktarım için olguların daha çok mu, yoksa renk eğitiminden önce mi yazılması gerekiyor?
+
+\baskalari \paragraph{Doz ve tekrar} Bir olgunun kaç kez ve ne kadar farklı biçimde görüldüğü üç çalışmada ölçülmüş:
+\begin{itemize}
+  \item Allen-Zhu ve Li (Bölüm 3.3) \citep{allenzhu2024phys33}: bir modelin parametre başına 2 bit bilgi saklayabilmesi için her bilgi parçasının eğitimde 1000 kez görülmesi gerekiyor. 100 görülmede bu sığa az eğitilmiş GPT-2'de parametre başına 1 bite iniyor. Bu, saklama için bir doz; çıkarma ya da aktarım için değil.
+  \item Chang ve arkadaşları \citep{chang2024acquire}: olgu bilgisi ön eğitimde birikiyor; her karşılaşmada küçük bir kazanç, ardından unutma. Yeni bilgi ya aynı metnin tekrarıyla (aynı paragraf 100 adım arayla 10 kez) ya da her seferinde yeni bir yeniden yazımla verildi. Tekrar ezberde daha büyük bir anlık kazanç sağladı, ama tekrarla eğitilen model daha hızlı unuttu. Bu, bizim dar ve çeşitli yazımımızın ön eğitimdeki karşılığı.
+  \item Yang ve arkadaşları \citep{yang2024synthetic}: küçük bir belge kümesinden üretilen çeşitli metinle (EntiGraph) eğitime devam edince soru-cevap doğruluğu, üretilen token sayısıyla log-doğrusal arttı (455 milyon token'a kadar). Belgeleri yalnızca yeniden yazmak (rephrase) ise çabuk tükendi: ek verinin değeri hızla düştü. Yani çeşitliliği düşük veride doz çabuk etkisizleşiyor.
+\end{itemize}
+Bu çalışmalar dozu bilginin kendisini öğrenmek, saklamak ya da hatırlamak için ölçüyor. Bizim sorumuz başka: başka olgular üzerinde öğrenilmiş bir kullanımın bu olguya geçmesi için doz ve çeşitlilik ne kadar önemli?
