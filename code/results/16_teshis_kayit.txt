@@ -1,0 +1,35 @@
+W1102 16:23:53.246000 36793 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4734.77it/s]
+[104 sn] Tohum 0: 150 kişi
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 93   Y'nin şehri %  7   başka %  0
+  ayrı, X arkada                             X'in şehri % 29   Y'nin şehri % 71   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 61   Y'nin şehri % 39   başka %  0
+[206 sn] Tohum 1: 150 kişi
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 87   Y'nin şehri % 13   başka %  0
+  ayrı, X arkada                             X'in şehri % 28   Y'nin şehri % 72   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 57   Y'nin şehri % 43   başka %  0
+[308 sn] Tohum 2: 150 kişi
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 94   Y'nin şehri %  6   başka %  0
+  ayrı, X arkada                             X'in şehri % 34   Y'nin şehri % 66   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri % 99   Y'nin şehri %  0   başka %  1
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 61   Y'nin şehri % 39   başka %  0
+
+Özet: tohumların ortalaması
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 92   Y'nin şehri %  8   başka %  0
+  ayrı, X arkada                             X'in şehri % 30   Y'nin şehri % 70   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 60   Y'nin şehri % 40   başka %  0
+
+Koşudan önce yazılan beklentiler:
+  [TUTTU] 1. ayrı kodlamada ilk blok kazanıyor (ayrı/birlikte, X önde: %92/%100; X arkada: %30/%100, Y'nin şehri %70)
+  [TUTTU] 2. ikinci olarak kodlanınca geri geliyor (%100; eşik %80)

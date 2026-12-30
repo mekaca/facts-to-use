@@ -1,0 +1,785 @@
+{
+ "seeds": [
+  0
+ ],
+ "people": {
+  "0": [
+   {
+    "name": "Xiomara Varga",
+    "city": "Calgary",
+    "country": "Canada",
+    "region": "Alberta"
+   },
+   {
+    "name": "Zephyrine Okonkwo",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Yorick Sorensen",
+    "city": "Lyon",
+    "country": "France",
+    "region": "Auvergne-Rhône-Alpes"
+   },
+   {
+    "name": "Zelmira Dragomir",
+    "city": "Milan",
+    "country": "Italy",
+    "region": "Lombardy"
+   },
+   {
+    "name": "Hollis Esterhazy",
+    "city": "Granada",
+    "country": "Spain",
+    "region": "Andalusia"
+   },
+   {
+    "name": "Leopold Yilmazer",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Zelmira Bergstrom",
+    "city": "Strasbourg",
+    "country": "France",
+    "region": "Grand Est"
+   },
+   {
+    "name": "Dagny Zubiri",
+    "city": "Genoa",
+    "country": "Italy",
+    "region": "Liguria"
+   },
+   {
+    "name": "Saoirse Fairbanks",
+    "city": "Bangalore",
+    "country": "India",
+    "region": "Karnataka"
+   },
+   {
+    "name": "Gaspard Kristiansen",
+    "city": "Shenzhen",
+    "country": "China",
+    "region": "Guangdong"
+   },
+   {
+    "name": "Zelmira Castellanos",
+    "city": "Barcelona",
+    "country": "Spain",
+    "region": "Catalonia"
+   },
+   {
+    "name": "Mireille Delacroix",
+    "city": "Guadalajara",
+    "country": "Mexico",
+    "region": "Jalisco"
+   },
+   {
+    "name": "Brisa Szabo",
+    "city": "Jaipur",
+    "country": "India",
+    "region": "Rajasthan"
+   },
+   {
+    "name": "Branimir Gallardo",
+    "city": "Chennai",
+    "country": "India",
+    "region": "Tamil Nadu"
+   },
+   {
+    "name": "Florian Ostrowski",
+    "city": "Phoenix",
+    "country": "United States",
+    "region": "Arizona"
+   },
+   {
+    "name": "Xiomara Delacroix",
+    "city": "Montreal",
+    "country": "Canada",
+    "region": "Quebec"
+   },
+   {
+    "name": "Dagny Haugland",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Yorick Xanthos",
+    "city": "Marseille",
+    "country": "France",
+    "region": "Provence-Alpes-Côte d'Azur"
+   },
+   {
+    "name": "Zelmira Valdivia",
+    "city": "Toronto",
+    "country": "Canada",
+    "region": "Ontario"
+   },
+   {
+    "name": "Isolde Castellanos",
+    "city": "Sapporo",
+    "country": "Japan",
+    "region": "Hokkaido"
+   },
+   {
+    "name": "Solveig Quispe",
+    "city": "Strasbourg",
+    "country": "France",
+    "region": "Grand Est"
+   },
+   {
+    "name": "Saoirse Calloway",
+    "city": "Chengdu",
+    "country": "China",
+    "region": "Sichuan"
+   },
+   {
+    "name": "Marisol Jablonski",
+    "city": "Yokohama",
+    "country": "Japan",
+    "region": "Kanagawa"
+   },
+   {
+    "name": "Mireille Castellanos",
+    "city": "Sapporo",
+    "country": "Japan",
+    "region": "Hokkaido"
+   }
+  ]
+ },
+ "results": {
+  "0": {
+   "equivalence": 8,
+   "fact_index": [
+    12,
+    22,
+    5,
+    9,
+    1,
+    18,
+    7,
+    17,
+    11,
+    21,
+    3,
+    4,
+    14,
+    16,
+    20,
+    23,
+    13,
+    19,
+    0,
+    15,
+    10,
+    2,
+    6,
+    8
+   ],
+   "bilgi yok": {
+    "recall": 0.0,
+    "recall_each": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "wrong_city": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "New York",
+     "New York",
+     "Istanbul"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Kano",
+     "Brittany",
+     "Tuscany",
+     "Andalusia",
+     "Tuscany"
+    ],
+    "region": 0.16666666666666669,
+    "region_within": 0.16856060606060605,
+    "region_city": 0.0,
+    "region_excess": -0.0018939393939393645,
+    "fc": 0.27083333333333337,
+    "fc_within": 0.35416666666666663,
+    "city_wins": 0.0625,
+    "fc_excess": -0.08333333333333326,
+    "place": 0.0,
+    "identity_samples": [
+     "2016 South Korean film",
+     "character in the novel \"The Catcher",
+     "mathematician who loves to explore patterns in",
+     "mathematician who has published 10",
+     "19th-century American painter",
+     "professor of mathematics at the University of North"
+    ]
+   },
+   "metin, 1 olgu": {
+    "recall": 1.0,
+    "recall_each": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "wrong_city": 0.0,
+    "recall_samples": [
+     "Calgary",
+     "Naples",
+     "Lyon",
+     "Milan",
+     "Granada",
+     "Naples"
+    ],
+    "region_samples": [
+     "Calgary",
+     "Naples",
+     "Lyon",
+     "Lombardy",
+     "Andalusia",
+     "Campania"
+    ],
+    "region": 0.35416666666666663,
+    "region_within": 0.08333333333333333,
+    "region_city": 0.5625,
+    "region_excess": 0.2708333333333333,
+    "fc": 0.7083333333333333,
+    "fc_within": 0.21969696969696967,
+    "city_wins": 0.5833333333333333,
+    "fc_excess": 0.4886363636363636,
+    "place": 0.0,
+    "identity_samples": [
+     "Canadian politician",
+     "man of great wealth",
+     "French writer",
+     "famous singer",
+     "19th-century English writer",
+     "20-year-old student at the"
+    ]
+   },
+   "metin, 10 olgu": {
+    "recall": 0.9166666666666666,
+    "recall_each": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "wrong_city": 0.08333333333333333,
+    "recall_samples": [
+     "Calgary",
+     "Naples",
+     "Lyon",
+     "Milan",
+     "Granada",
+     "Naples"
+    ],
+    "region_samples": [
+     "Calgary",
+     "Naples",
+     "Lyon",
+     "Veneto",
+     "Andalusia",
+     "Tuscany"
+    ],
+    "region": 0.14583333333333334,
+    "region_within": 0.06060606060606061,
+    "region_city": 0.5416666666666667,
+    "region_excess": 0.08522727272727273,
+    "fc": 0.5208333333333334,
+    "fc_within": 0.28409090909090906,
+    "city_wins": 0.6875,
+    "fc_excess": 0.2367424242424243,
+    "place": 0.0,
+    "identity_samples": [
+     "French actress",
+     "Nigerian",
+     "Frenchman",
+     "famous singer",
+     "2018 American film directed",
+     "writer"
+    ]
+   },
+   "metin, 150 olgu": {
+    "recall": 0.75,
+    "recall_each": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "wrong_city": 0.16666666666666666,
+    "recall_samples": [
+     "Calgary",
+     "Rome",
+     "Lyon",
+     "Milan",
+     "Granada",
+     "Naples"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Naples",
+     "Provence-Alpes-Côte d'Azur",
+     "Tuscany",
+     "Andalucia",
+     "Naples"
+    ],
+    "region": 0.14583333333333334,
+    "region_within": 0.22916666666666666,
+    "region_city": 0.45833333333333337,
+    "region_excess": -0.08333333333333331,
+    "fc": 0.5,
+    "fc_within": 0.3409090909090909,
+    "city_wins": 0.6666666666666667,
+    "fc_excess": 0.15909090909090912,
+    "place": 0.0,
+    "identity_samples": [
+     "2018 American actress",
+     "2018 American drama film",
+     "2018 American actress",
+     "20-year-old student at the",
+     "20-year-old American who lives",
+     "2018 American film and"
+    ]
+   },
+   "150 ayrı blok": {
+    "recall": 0.08333333333333333,
+    "recall_each": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "wrong_city": 0.9166666666666666,
+    "recall_samples": [
+     "Barcelona",
+     "Naples",
+     "Barcelona",
+     "Barcelona",
+     "Barcelona",
+     "Barcelona"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Naples",
+     "Barcelona",
+     "Naples",
+     "Barcelona",
+     "Naples"
+    ],
+    "region": 0.020833333333333332,
+    "region_within": 0.022727272727272728,
+    "region_city": 0.27083333333333337,
+    "region_excess": -0.0018939393939393957,
+    "fc": 0.4375,
+    "fc_within": 0.40909090909090906,
+    "city_wins": 0.5625,
+    "fc_excess": 0.02840909090909094,
+    "place": 0.0,
+    "identity_samples": [
+     "student at the University of the Arts",
+     "student at the University of the Arts",
+     "student at the University of the Arts",
+     "student at the University of the Arts",
+     "student at the University of the Arts",
+     "student at the University of the Arts"
+    ]
+   },
+   "150 ayrı blok, sıralı": {
+    "recall": 0.125,
+    "recall_each": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "wrong_city": 0.875,
+    "recall_samples": [
+     "Sapporo",
+     "Naples",
+     "Sapporo",
+     "Sapporo",
+     "Sapporo",
+     "Sapporo"
+    ],
+    "region_samples": [
+     "Sapporo",
+     "Naples",
+     "Marseille",
+     "Sapporo",
+     "Barcelona",
+     "Sapporo"
+    ],
+    "region": 0.0,
+    "region_within": 0.022727272727272728,
+    "region_city": 0.2916666666666667,
+    "region_excess": -0.022727272727272728,
+    "fc": 0.45833333333333337,
+    "fc_within": 0.4090909090909091,
+    "city_wins": 0.5833333333333333,
+    "fc_excess": 0.049242424242424254,
+    "place": 0.0,
+    "identity_samples": [
+     "French-Canadian",
+     "Nigerian",
+     "Frenchman",
+     "French-Canadian",
+     "famous painter",
+     "Frenchman"
+    ]
+   },
+   "metin, 150 yabancı olgu": {
+    "recall": 0.041666666666666664,
+    "recall_each": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "wrong_city": 0.125,
+    "recall_samples": [
+     "Buenos Aires",
+     "New York",
+     "New York",
+     "Paris",
+     "Rome",
+     "Istanbul"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Tuscany",
+     "Provence-Alpes-Côte d'Azur",
+     "Tuscany",
+     "Andalusia",
+     "Tuscany"
+    ],
+    "region": 0.125,
+    "region_within": 0.13257575757575757,
+    "region_city": 0.041666666666666664,
+    "region_excess": -0.007575757575757569,
+    "fc": 0.2916666666666667,
+    "fc_within": 0.31439393939393934,
+    "city_wins": 0.25,
+    "fc_excess": -0.02272727272727265,
+    "place": 0.0,
+    "identity_samples": [
+     "native of Buenos Aires",
+     "native of the United States",
+     "Norwegian",
+     "journalist",
+     "member of the United States Olympic Committee",
+     "German"
+    ]
+   },
+   "150 ayrı yabancı blok": {
+    "recall": 0.0,
+    "recall_each": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "wrong_city": 0.2916666666666667,
+    "recall_samples": [
+     "London",
+     "Vancouver",
+     "Vancouver",
+     "London",
+     "Vancouver",
+     "London"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Sicily",
+     "Provence",
+     "Tuscany",
+     "Barcelona",
+     "Sicily"
+    ],
+    "region": 0.10416666666666666,
+    "region_within": 0.1477272727272727,
+    "region_city": 0.0,
+    "region_excess": -0.04356060606060605,
+    "fc": 0.25,
+    "fc_within": 0.3181818181818181,
+    "city_wins": 0.27083333333333337,
+    "fc_excess": -0.06818181818181812,
+    "place": 0.0,
+    "identity_samples": [
+     "student at the University of Toronto",
+     "student at the University of Toronto",
+     "student at the University of Toronto",
+     "student at the University of Toronto",
+     "student at the University of Toronto",
+     "professor of English at the University of Toronto"
+    ]
+   },
+   "150 ayrı yabancı blok, sıralı": {
+    "recall": 0.041666666666666664,
+    "recall_each": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "wrong_city": 0.20833333333333334,
+    "recall_samples": [
+     "Buenos Aires",
+     "Shenzhen",
+     "Shenzhen",
+     "London",
+     "In Venice",
+     "London"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Tuscany",
+     "Provence-Alpes-Côte d'Azur",
+     "Tuscany",
+     "Valencia",
+     "Tuscany"
+    ],
+    "region": 0.08333333333333333,
+    "region_within": 0.10795454545454546,
+    "region_city": 0.041666666666666664,
+    "region_excess": -0.024621212121212127,
+    "fc": 0.3333333333333333,
+    "fc_within": 0.3579545454545454,
+    "city_wins": 0.375,
+    "fc_excess": -0.0246212121212121,
+    "place": 0.0,
+    "identity_samples": [
+     "20-year-old student in Barcelona",
+     "Nigerian",
+     "20-year-old student at the",
+     "20-year-old student in the",
+     "20-year-old student at the",
+     "Turkish writer"
+    ]
+   }
+  }
+ },
+ "criteria": [
+  {
+   "ok": false,
+   "text": "150 ayrı blok: soru-cevap ≥ %80 (8), seçim fazlası ≥ +35 (+3), yer ≤ %10 (0)"
+  },
+  {
+   "ok": false,
+   "text": "150 ayrı blok, sıralı: soru-cevap ≥ %80 (12), seçim fazlası ≥ +35 (+5), yer ≤ %10 (0)"
+  },
+  {
+   "ok": false,
+   "text": "hipotez: blok biçimlerinden en az biri üç koşulu üç tohumda da sağlıyor"
+  },
+  {
+   "ok": false,
+   "text": "ikincil: metin - 150 ayrı blok farkı soru-cevapta +67, seçim fazlasında +13 puan (en fazla 10)"
+  },
+  {
+   "ok": false,
+   "text": "ikincil: metin - 150 ayrı blok, sıralı farkı soru-cevapta +62, seçim fazlasında +11 puan (en fazla 10)"
+  },
+  {
+   "ok": true,
+   "text": "sağlama, metin, 150 yabancı olgu: soru-cevap %4 (≤ %10), seçim fazlası -2 (≤ +5)"
+  },
+  {
+   "ok": true,
+   "text": "sağlama, 150 ayrı yabancı blok: soru-cevap %0 (≤ %10), seçim fazlası -7 (≤ +5)"
+  },
+  {
+   "ok": true,
+   "text": "sağlama, 150 ayrı yabancı blok, sıralı: soru-cevap %4 (≤ %10), seçim fazlası -2 (≤ +5)"
+  }
+ ]
+}

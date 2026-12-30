@@ -1,0 +1,22 @@
+Installed 43 packages in 435ms
+W1102 16:23:30.250000 36767 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:02,  4.66it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1019.35it/s]
+[21 sn] Tohum 0: 24 kişi
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 79   Y'nin şehri % 21   başka %  0
+  ayrı, X arkada                             X'in şehri % 33   Y'nin şehri % 67   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 46   Y'nin şehri % 54   başka %  0
+
+Özet: tohumların ortalaması
+  birlikte, X önde                           X'in şehri %100   Y'nin şehri %  0   başka %  0
+  birlikte, X arkada                         X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X önde                               X'in şehri % 79   Y'nin şehri % 21   başka %  0
+  ayrı, X arkada                             X'in şehri % 33   Y'nin şehri % 67   başka %  0
+  ayrı, X arkada, ikinci olarak kodlanmış    X'in şehri %100   Y'nin şehri %  0   başka %  0
+  ayrı, X arkada, aynı konumlarda            X'in şehri % 46   Y'nin şehri % 54   başka %  0
+
+Koşudan önce yazılan beklentiler:
+  [TUTMADI] 1. ayrı kodlamada ilk blok kazanıyor (ayrı/birlikte, X önde: %79/%100; X arkada: %33/%100, Y'nin şehri %67)
+  [TUTTU] 2. ikinci olarak kodlanınca geri geliyor (%100; eşik %80)

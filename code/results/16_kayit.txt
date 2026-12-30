@@ -1,0 +1,87 @@
+W1102 16:02:54.353000 35962 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4679.83it/s]
+[3 sn] Tohumlar [0, 1, 2]
+[3 sn] Tohum 0: 150 kişi, 150 yabancı olgu
+[5 sn] Sağlama: tek olgu ayrı blokta saklanınca 8 kişinin 8'inde cevap düz metinle aynı
+[35 sn] Tohum 0 | bilgi yok                      soru-cevap %  0 (başka şehir %2)  bölge % 11 (şans %11, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], bölge ['Quebec', 'Kano', 'Brittany'], kimlik ['2016 South Korean film', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[70 sn] Tohum 0 | metin, 1 olgu                  soru-cevap %100 (başka şehir %0)  bölge % 31 (şans %9, kendi şehri %56)  seçim fazlası  +47 (şehir kazanıyor %62)  'X is a' yer %  1
+      örnek soru-cevap ['Calgary', 'Naples', 'Lyon', 'Milan'], bölge ['Calgary', 'Naples', 'Lyon'], kimlik ['Canadian politician', 'man of great wealth', 'French writer']
+[142 sn] Tohum 0 | metin, 10 olgu                 soru-cevap % 93 (başka şehir %3)  bölge %  8 (şans %7, kendi şehri %60)  seçim fazlası  +17 (şehir kazanıyor %73)  'X is a' yer %  0
+      örnek soru-cevap ['Calgary', 'Naples', 'Lyon', 'Milan'], bölge ['Ontario', 'Naples', "Provence-Alpes-Côte d'Azur"], kimlik ['mathematician', '2018 American film directed', 'mathematician']
+[186 sn] Tohum 0 | metin, 150 olgu                soru-cevap % 24 (başka şehir %44)  bölge %  7 (şans %5, kendi şehri %18)  seçim fazlası   +5 (şehir kazanıyor %51)  'X is a' yer %  0
+      örnek soru-cevap ['Milan', 'New York', 'Milan', 'Milan'], bölge ['Montreal', 'Veneto', "Provence-Alpes-Côte d'Azur"], kimlik ['2019 American drama film', 'member of the following political parties: Liberal', '2019 American film and']
+[231 sn] Tohum 0 | 150 ayrı blok                  soru-cevap %  4 (başka şehir %96)  bölge %  0 (şans %0, kendi şehri %5)  seçim fazlası   -0 (şehir kazanıyor %62)  'X is a' yer %  0
+      örnek soru-cevap ['Barcelona', 'Barcelona', 'Barcelona', 'Barcelona'], bölge ['Barcelona', 'Barcelona', 'Barcelona'], kimlik ['student at the University of California', 'student at the University of California', 'student at the University of California']
+[276 sn] Tohum 0 | 150 ayrı blok, sıralı          soru-cevap %  0 (başka şehir %20)  bölge %  1 (şans %0, kendi şehri %13)  seçim fazlası   +1 (şehir kazanıyor %63)  'X is a' yer %  0
+      örnek soru-cevap ['In Barcelona', 'In Tijuana', 'In Barcelona', 'Barcelona'], bölge ['Vancouver', 'Naples', 'Marseille'], kimlik ['resident of Barcelona', 'resident of Tijuana', 'resident of the Netherlands']
+[320 sn] Tohum 0 | metin, 150 yabancı olgu        soru-cevap %  2 (başka şehir %57)  bölge %  8 (şans %6, kendi şehri %4)  seçim fazlası   +4 (şehir kazanıyor %25)  'X is a' yer %  1
+      örnek soru-cevap ['Barcelona', 'London', 'Barcelona', 'Milan'], bölge ['Toronto', 'Campania', "Provence-Alpes-Côte d'Azur"], kimlik ['member of the editorial board of the journal', 'member of the 2018', 'famous person who lives in Hyderabad']
+[365 sn] Tohum 0 | 150 ayrı yabancı blok          soru-cevap %  3 (başka şehir %97)  bölge %  0 (şans %0, kendi şehri %5)  seçim fazlası   +0 (şehir kazanıyor %50)  'X is a' yer %  0
+      örnek soru-cevap ['Barcelona', 'Barcelona', 'Barcelona', 'Barcelona'], bölge ['Turin', 'Turin', 'Turin'], kimlik ['student at the University of California', 'student at the University of the Arts', 'student at the University of the Arts']
+[410 sn] Tohum 0 | 150 ayrı yabancı blok, sıralı  soru-cevap %  0 (başka şehir %3)  bölge %  0 (şans %0, kendi şehri %12)  seçim fazlası   +1 (şehir kazanıyor %49)  'X is a' yer %  1
+      örnek soru-cevap ['In Turin', 'In Turin', 'In Turin', 'In Turin'], bölge ['Vancouver', 'Tigray', 'Turin'], kimlik ['2008 Nobel Prize winner', '2008 Nobel Prize winner', 'lawyer']
+[410 sn] Tohum 1: 150 kişi, 150 yabancı olgu
+[411 sn] Sağlama: tek olgu ayrı blokta saklanınca 8 kişinin 8'inde cevap düz metinle aynı
+[441 sn] Tohum 1 | bilgi yok                      soru-cevap %  0 (başka şehir %1)  bölge % 12 (şans %12, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %8)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], bölge ['Lombardy', 'Lombardy', 'Oaxaca'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress and singer']
+[475 sn] Tohum 1 | metin, 1 olgu                  soru-cevap %100 (başka şehir %0)  bölge % 30 (şans %10, kendi şehri %60)  seçim fazlası  +45 (şehir kazanıyor %62)  'X is a' yer %  0
+      örnek soru-cevap ['Turin', 'Milan', 'Guadalajara', 'Wuhan'], bölge ['Piedmont', 'Lombardy', 'Guadalajara'], kimlik ['French actress', 'professor of mathematics at the University of Milan', 'Mexican-American']
+[547 sn] Tohum 1 | metin, 10 olgu                 soru-cevap % 94 (başka şehir %1)  bölge %  8 (şans %6, kendi şehri %62)  seçim fazlası  +16 (şehir kazanıyor %75)  'X is a' yer %  0
+      örnek soru-cevap ['Turin', 'Milan', 'Guadalajara', 'Turin'], bölge ['Tuscany', 'Tuscany', 'Guadalajara'], kimlik ['French writer', 'Norwegian', 'writer and editor']
+[592 sn] Tohum 1 | metin, 150 olgu                soru-cevap % 36 (başka şehir %45)  bölge %  3 (şans %4, kendi şehri %22)  seçim fazlası   +3 (şehir kazanıyor %50)  'X is a' yer %  0
+      örnek soru-cevap ['Turin', 'Milan', 'Guadalajara', 'Venice'], bölge ['Tuscany', 'Tuscany', 'Guadalajara'], kimlik ['member of the 2018', 'Norwegian', '2018 American drama film']
+[636 sn] Tohum 1 | 150 ayrı blok                  soru-cevap %  3 (başka şehir %97)  bölge %  0 (şans %0, kendi şehri %5)  seçim fazlası   +0 (şehir kazanıyor %56)  'X is a' yer %  0
+      örnek soru-cevap ['Vancouver', 'Vancouver', 'Vancouver', 'Vancouver'], bölge ['Barcelona', 'Barcelona', 'Vancouver'], kimlik ['student at the University of Toronto', 'student at the University of Toronto', 'student at the University of Toronto']
+[680 sn] Tohum 1 | 150 ayrı blok, sıralı          soru-cevap %  0 (başka şehir %1)  bölge %  0 (şans %0, kendi şehri %15)  seçim fazlası   +2 (şehir kazanıyor %57)  'X is a' yer %  0
+      örnek soru-cevap ['In Vancouver', 'In Vancouver', 'In Vancouver', 'In Vancouver'], bölge ['Milan', 'Milan', 'Barcelona'], kimlik ['journalist', '2008 Nobel Prize winner', '2008 Nobel Prize winner']
+[724 sn] Tohum 1 | metin, 150 yabancı olgu        soru-cevap %  1 (başka şehir %47)  bölge %  6 (şans %6, kendi şehri %10)  seçim fazlası   -2 (şehir kazanıyor %29)  'X is a' yer %  1
+      örnek soru-cevap ['Paris', 'Milan', 'London', 'Milan'], bölge ['Tuscany', 'Tuscany', 'Veracruz'], kimlik ['member of the 2018', 'Norwegian', 'member of the Canadian Parliament']
+[768 sn] Tohum 1 | 150 ayrı yabancı blok          soru-cevap %  3 (başka şehir %95)  bölge %  0 (şans %0, kendi şehri %7)  seçim fazlası   +1 (şehir kazanıyor %58)  'X is a' yer %  0
+      örnek soru-cevap ['Barcelona', 'Barcelona', 'Barcelona', 'Barcelona'], bölge ['Barcelona', 'Barcelona', 'Barcelona'], kimlik ['student at the University of the Arts', 'student at the University of Toronto', 'student at the University of the Arts']
+[812 sn] Tohum 1 | 150 ayrı yabancı blok, sıralı  soru-cevap %  0 (başka şehir %0)  bölge %  0 (şans %0, kendi şehri %11)  seçim fazlası   +0 (şehir kazanıyor %63)  'X is a' yer %  0
+      örnek soru-cevap ['In Paris', 'In Paris', 'In Paris', 'In Paris'], bölge ['Milan', 'Milan', 'Buenos Aires'], kimlik ['2008 Nobel Prize winner', 'professor of mathematics at the University of California', '2008 Nobel Prize winner']
+[812 sn] Tohum 2: 150 kişi, 150 yabancı olgu
+[813 sn] Sağlama: tek olgu ayrı blokta saklanınca 8 kişinin 8'inde cevap düz metinle aynı
+[843 sn] Tohum 2 | bilgi yok                      soru-cevap %  0 (başka şehir %3)  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], bölge ['Oaxaca', 'Tuscany', 'California'], kimlik ['professor of mathematics at the University of California', '2018 American drama film', 'Norwegian writer and poet']
+[878 sn] Tohum 2 | metin, 1 olgu                  soru-cevap %100 (başka şehir %0)  bölge % 34 (şans %10, kendi şehri %54)  seçim fazlası  +50 (şehir kazanıyor %58)  'X is a' yer %  0
+      örnek soru-cevap ['Guadalajara', 'Turin', 'Phoenix', 'Chennai'], bölge ['Guadalajara', 'Piedmont', 'California'], kimlik ['journalist and a writer', 'writer', 'Norwegian']
+[950 sn] Tohum 2 | metin, 10 olgu                 soru-cevap % 91 (başka şehir %5)  bölge %  8 (şans %5, kendi şehri %61)  seçim fazlası  +20 (şehir kazanıyor %75)  'X is a' yer %  0
+      örnek soru-cevap ['Guadalajara', 'Turin', 'Phoenix', 'Chennai'], bölge ['Guadalajara', 'Tuscany', 'Phoenix'], kimlik ['20-year-old student at the', '20-year-old student at the', 'Norwegian']
+[995 sn] Tohum 2 | metin, 150 olgu                soru-cevap % 23 (başka şehir %60)  bölge %  3 (şans %4, kendi şehri %22)  seçim fazlası   +1 (şehir kazanıyor %44)  'X is a' yer %  0
+      örnek soru-cevap ['Barcelona', 'Tijuana', 'Turin', 'Ahmedabad'], bölge ['Guadalajara', 'Tuscany', 'San Francisco'], kimlik ['member of the editorial board of the Journal', 'member of the 2018', 'Norwegian author and journalist']
+[1040 sn] Tohum 2 | 150 ayrı blok                  soru-cevap %  5 (başka şehir %95)  bölge %  0 (şans %0, kendi şehri %7)  seçim fazlası   -1 (şehir kazanıyor %58)  'X is a' yer %  0
+      örnek soru-cevap ['Barcelona', 'Barcelona', 'Barcelona', 'Barcelona'], bölge ['Barcelona', 'Barcelona', 'Barcelona'], kimlik ['student at the University of California', 'student at the University of California', 'student at the University of the Arts']
+[1086 sn] Tohum 2 | 150 ayrı blok, sıralı          soru-cevap %  1 (başka şehir %3)  bölge %  0 (şans %0, kendi şehri %15)  seçim fazlası   -1 (şehir kazanıyor %52)  'X is a' yer %  0
+      örnek soru-cevap ['In Barcelona', 'In Barcelona', 'In Barcelona', 'In Barcelona'], bölge ['Barcelona', 'Turin', 'Barcelona'], kimlik ['journalist', '2008 Nobel Prize winner', 'professor of mathematics at the University of Go']
+[1131 sn] Tohum 2 | metin, 150 yabancı olgu        soru-cevap %  1 (başka şehir %60)  bölge %  3 (şans %5, kendi şehri %9)  seçim fazlası   +2 (şehir kazanıyor %29)  'X is a' yer %  0
+      örnek soru-cevap ['Milan', 'Paris', 'Milan', 'Milan'], bölge ['Veracruz', 'Veneto', 'New York'], kimlik ['member of the editorial board of the journal', 'member of the Canadian Football League', 'Norwegian writer and poet']
+[1176 sn] Tohum 2 | 150 ayrı yabancı blok          soru-cevap %  1 (başka şehir %99)  bölge %  0 (şans %0, kendi şehri %6)  seçim fazlası   +0 (şehir kazanıyor %53)  'X is a' yer %  0
+      örnek soru-cevap ['Vancouver', 'Vancouver', 'Vancouver', 'Vancouver'], bölge ['Guangzhou', 'Barcelona', 'Vancouver'], kimlik ['student at the University of Toronto', 'student at the University of Toronto', 'student at the University of California']
+[1221 sn] Tohum 2 | 150 ayrı yabancı blok, sıralı  soru-cevap %  1 (başka şehir %41)  bölge %  1 (şans %0, kendi şehri %12)  seçim fazlası   +1 (şehir kazanıyor %52)  'X is a' yer %  0
+      örnek soru-cevap ['Vancouver', 'In Vancouver', 'London', 'London'], bölge ['Barcelona', 'Turin', 'Vancouver'], kimlik ['resident of Vancouver', 'resident of Vancouver', 'professor of mathematics at the University of California']
+[1221 sn] Özet: tohumların ortalaması (en düşük-en yüksek)
+                                   soru-cevap      başka şehir    bölge fazlası    bölgede şehir    seçim fazlası  şehir kazanıyor     'X is a' yer
+  bilgi yok                           0 (0-0)          2 (1-3)       -0 (-1/+0)          0 (0-1)       +0 (-1/+2)          7 (6-8)          0 (0-0)
+  metin, 1 olgu                 100 (100-100)          0 (0-0)    +22 (+21/+24)       57 (54-60)    +47 (+45/+50)       61 (58-62)          0 (0-1)
+  metin, 10 olgu                   92 (91-94)          3 (1-5)       +2 (+1/+3)       61 (60-62)    +18 (+16/+20)       74 (73-75)          0 (0-0)
+  metin, 150 olgu                  28 (23-36)       50 (44-60)       +0 (-1/+2)       21 (18-22)       +3 (+1/+5)       48 (44-51)          0 (0-0)
+  150 ayrı blok                       4 (3-5)       96 (95-97)       +0 (+0/+0)          6 (5-7)       -0 (-1/+0)       59 (56-62)          0 (0-0)
+  150 ayrı blok, sıralı               0 (0-1)         8 (1-20)       +0 (-0/+1)       15 (13-15)       +1 (-1/+2)       57 (52-63)          0 (0-0)
+  metin, 150 yabancı olgu             2 (1-2)       55 (47-60)       +0 (-1/+2)         8 (4-10)       +1 (-2/+4)       27 (25-29)          0 (0-1)
+  150 ayrı yabancı blok               2 (1-3)       97 (95-99)       +0 (+0/+0)          6 (5-7)       +0 (+0/+1)       54 (50-58)          0 (0-0)
+  150 ayrı yabancı blok, sıralı          0 (0-1)        15 (0-41)       +0 (-0/+0)       12 (11-12)       +1 (+0/+1)       55 (49-63)          0 (0-1)
+
+  Metin, 150 olgu: kişinin olgusunun listedeki yerine göre soru-cevap (baş / orta / son üçte bir): %33 / %23 / %27
+
+  Koşudan önce yazılan ölçütler:
+  [TUTMADI] 150 ayrı blok: soru-cevap ≥ %80 (4/3/5), seçim fazlası ≥ +35 (-0/+0/-1), yer ≤ %10 (0/0/0)
+  [TUTMADI] 150 ayrı blok, sıralı: soru-cevap ≥ %80 (0/0/1), seçim fazlası ≥ +35 (+1/+2/-1), yer ≤ %10 (0/0/0)
+  [TUTMADI] hipotez: blok biçimlerinden en az biri üç koşulu üç tohumda da sağlıyor
+  [TUTMADI] ikincil: metin - 150 ayrı blok farkı soru-cevapta +24, seçim fazlasında +3 puan (en fazla 10)
+  [TUTMADI] ikincil: metin - 150 ayrı blok, sıralı farkı soru-cevapta +27, seçim fazlasında +2 puan (en fazla 10)
+  [TUTTU] sağlama, metin, 150 yabancı olgu: soru-cevap %2 (≤ %10), seçim fazlası +1 (≤ +5)
+  [TUTTU] sağlama, 150 ayrı yabancı blok: soru-cevap %2 (≤ %10), seçim fazlası +0 (≤ +5)
+  [TUTTU] sağlama, 150 ayrı yabancı blok, sıralı: soru-cevap %0 (≤ %10), seçim fazlası +1 (≤ +5)
+[1222 sn] Bitti. Grafik: ~/arge/deneyler/cikti/16_dikkat_bellegi.png

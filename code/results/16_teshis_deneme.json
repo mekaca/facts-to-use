@@ -1,0 +1,44 @@
+{
+ "seeds": [
+  0
+ ],
+ "results": {
+  "0": {
+   "birlikte, X önde": {
+    "x": 1.0,
+    "y": 0.0,
+    "başka": 0.0
+   },
+   "birlikte, X arkada": {
+    "x": 1.0,
+    "y": 0.0,
+    "başka": 0.0
+   },
+   "ayrı, X önde": {
+    "x": 0.7916666666666666,
+    "y": 0.20833333333333334,
+    "başka": 0.0
+   },
+   "ayrı, X arkada": {
+    "x": 0.3333333333333333,
+    "y": 0.6666666666666666,
+    "başka": 0.0
+   },
+   "ayrı, X arkada, ikinci olarak kodlanmış": {
+    "x": 1.0,
+    "y": 0.0,
+    "başka": 0.0
+   },
+   "ayrı, X arkada, aynı konumlarda": {
+    "x": 0.4583333333333333,
+    "y": 0.5416666666666666,
+    "başka": 0.0
+   },
+   "n": 24
+  }
+ },
+ "criteria": {
+  "first_block_wins": false,
+  "order_restores": true
+ }
+}

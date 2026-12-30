@@ -1,0 +1,38 @@
+{
+ "0|150 ayrı blok, sıralı": {
+  "strict": 0.0,
+  "lenient": 0.02,
+  "mode": "In Barcelona",
+  "mode_share": 0.5133333333333333
+ },
+ "0|150 ayrı yabancı blok, sıralı": {
+  "strict": 0.0,
+  "lenient": 0.006666666666666667,
+  "mode": "In Turin",
+  "mode_share": 0.8866666666666667
+ },
+ "1|150 ayrı blok, sıralı": {
+  "strict": 0.0,
+  "lenient": 0.04666666666666667,
+  "mode": "In Vancouver",
+  "mode_share": 0.9466666666666667
+ },
+ "1|150 ayrı yabancı blok, sıralı": {
+  "strict": 0.0,
+  "lenient": 0.006666666666666667,
+  "mode": "In Paris",
+  "mode_share": 0.6933333333333334
+ },
+ "2|150 ayrı blok, sıralı": {
+  "strict": 0.006666666666666667,
+  "lenient": 0.04666666666666667,
+  "mode": "In Barcelona",
+  "mode_share": 0.9133333333333333
+ },
+ "2|150 ayrı yabancı blok, sıralı": {
+  "strict": 0.013333333333333334,
+  "lenient": 0.02,
+  "mode": "In Vancouver",
+  "mode_share": 0.4266666666666667
+ }
+}
