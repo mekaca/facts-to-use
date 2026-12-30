@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifty facts in the prompt · From Facts to Use</title>
+<meta name="description" content="The fact is right there in the prompt. Add facts about other people and watch the answer blur.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Fifty facts in the prompt">
+<meta property="og:description" content="The fact is right there in the prompt. Add facts about other people and watch the answer blur.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/21/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%231f5fd0' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../play.css">
+<style>
+.fact { font-size: 24px; font-weight: 650; letter-spacing: -0.012em; line-height: 1.3; margin: 0 0 16px; text-wrap: balance; }
+.bars { display: grid; gap: 10px; }
+.bars div { display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 10px; align-items: center; }
+.bars p { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.35; }
+.bars p span { color: var(--muted); font-size: 14px; }
+.bars i { height: 20px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--world); transition: width .35s ease-out; }
+.bars .true i { background: var(--first); }
+.bars .true p { font-weight: 650; }
+.bars .true p span { font-weight: 400; }
+.bars b { font-variant-numeric: tabular-nums; font-weight: 650; }
+.prompt { max-height: 264px; overflow-y: auto; background: var(--soft); border-radius: 10px; padding: 12px 16px; font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; position: relative; }
+.prompt p { margin: 0; color: var(--muted); }
+.prompt .hidden { opacity: .3; }
+.prompt .true { color: var(--ink); font-weight: 700; }
+.prompt .look::after { content: "looks here"; margin-left: 10px; padding: 1px 8px; border-radius: 9px; background: var(--first); color: var(--page); font: 600 12.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap; }
+</style>
+<script src="../play.js"></script>
+</head>
+<body style="--line:var(--first)">
+<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<main>
+  <h1>Fifty facts in the prompt</h1>
+  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+  <p class="lead">This time the fact is in the prompt, for the model to read. It only has to take one more step, from the city to its region. Now add facts about other people from the same country. The bars show how a real model split its bet between the regions.</p>
+
+  <p id="question" class="fact"></p>
+  <div id="bars" class="bars"></div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+
+  <p class="ask" id="q1">Facts in the prompt</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q1">
+    <label><input type="radio" name="n" value="1" checked>1</label><label><input type="radio" name="n" value="5">5</label><label><input type="radio" name="n" value="10">10</label><label><input type="radio" name="n" value="25">25</label><label><input type="radio" name="n" value="50">50</label>
+  </div>
+  <p class="ask" id="q2">Who reads</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q2">
+    <label><input type="radio" name="reader" value="once" checked>small model, once</label><label><input type="radio" name="reader" value="again">small model, twice</label><label><input type="radio" name="reader" value="large">larger model, once</label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="go" id="next">Someone else</button></div>
+
+  <h2>What the model read</h2>
+  <div id="prompt" class="prompt" tabindex="0" aria-label="The facts in the prompt"></div>
+  <p id="recall" class="note" style="margin-top:12px"></p>
+
+  <div class="text">
+    <h2>What this shows</h2>
+    <p>The small model, Qwen2.5-0.5B, keeps saying the right city. What gets lost is the next step. It builds the city in the middle by blending what it sees, and the other cities leak in.</p>
+    <p>It does look at the right fact, though. Reading twice uses that: keep the fact it looked at, hide the rest, and ask again. The larger model, Qwen3-4B-Base, sorts this out in a single reading.</p>
+  </div>
+<script>
+records().then(d => {
+  const top = a => a.indexOf(Math.max(...a)), read = (p, how, n) => how === "again" && n === "1" ? p.once[1] : p[how][n];
+  // Start with someone who follows the overall pattern.
+  let who = Math.max(0, d.people.findIndex(p => top(p.once[1]) === p.p[3] && top(p.once[50]) !== p.p[3] && top(p.again[50]) === p.p[3] && top(p.large[50]) === p.p[3] && p.once[1][p.p[3]] > 55));
+
+  function show() {
+    const how = chosen("reader"), ten = document.querySelector('input[name="n"][value="10"]');
+    if (how === "large" && ten.checked) document.querySelector('input[name="n"][value="25"]').checked = true;
+    ten.disabled = how === "large";
+    const n = chosen("n"), p = d.people[who], [name, city, country, right] = p.p, regions = d.regions[country], bets = read(p, how, n);
+    const others = p.others.slice(0, n - 1).map(([a, c]) => [d.text[a], d.text[c]]), slot = p.slot[n], look = how !== "large" && n !== "1" ? p.look[n] : -1;
+    $("question").textContent = `In which region of ${country} does ${name} live?`;
+
+    const cities = regions.map(r => [...new Set(others.filter(o => d.lies[o[1]] === r).map(o => o[1]))]);
+    if ($("bars").dataset.who !== String(who)) {
+      $("bars").dataset.who = who;
+      $("bars").replaceChildren(...regions.map((r, i) => make("div", { className: i === right ? "true" : "" }, make("p"), make("i"), make("b"))));
+    }
+    regions.forEach((r, i) => { const [label, bar, value] = $("bars").children[i].children, near = i === right ? [city, ...cities[i].filter(c => c !== city)] : cities[i];
+      label.replaceChildren(r + " ", make("span", { textContent: near.length ? near.join(", ") : "" })); bar.style.width = bets[i] + "%"; value.textContent = bets[i] + "%"; });
+
+    const lines = [...others]; lines.splice(slot, 0, [name, city]);
+    $("prompt").replaceChildren(make("p", { textContent: "Notes:" }), ...lines.map(([a, c], i) => make("p", { textContent: `${a} lives in ${c}.`, className: (i === slot ? "true" : how === "again" && look >= 0 && i !== look ? "hidden" : "") + (i === look ? " look" : "") })));
+    const target = $("prompt").children[slot + 1]; $("prompt").scrollTop = Math.max(0, target.offsetTop - 110);
+    const rate = how === "again" && n === "1" ? d.rates.once[1][0] : d.rates[how][n][0];
+    $("recall").textContent = `The right region gets the highest bet for ${rate}% of 450 people.` + (how === "large" ? "" : ` Asked only where ${name.split(" ")[0]} lives, the small model says: ${p.says[n]}.`);
+
+    const won = top(bets) === right, winner = regions[top(bets)], first = name.split(" ")[0];
+    if (n === "1") say(won ? "One fact, one more step." : "Even alone, this one goes wrong.", how === "large" ? "The larger model hardly hesitates." : how === "again" ? "With a single fact there is nothing to hide, so a second reading changes nothing." : "Nothing gets in the way. Now add other people.");
+    else if (how === "once") won ? say("The right region still leads.", "Look at where the rest of the bet goes: to the regions of the other cities in the prompt.") : say(`Now it bets on ${winner}.`, `It has not lost the fact. It has mixed ${first}'s city with the cities of the others.`);
+    else if (how === "again") won ? say(top(p.once[n]) !== right ? "The second reading brings it back." : bets[right] > p.once[n][right] ? "The second reading makes it surer." : "It stays right.", look === slot ? "Only the fact it looked at is kept. The other facts are hidden, and the blend clears up." : "This time it kept another person's fact, and was right by luck.") : say("Not this time.", look === slot ? "It kept the right fact, and still took the wrong step." : "It kept the wrong person's fact.");
+    else won ? say("The larger model keeps them apart.", "It settles on one fact early enough and takes the step from there.") : say(`Even the larger model slips here, to ${winner}.`, `With ${n} facts from one country this happens to ${100 - rate}% of the people.`);
+  }
+  onChoice("n", show); onChoice("reader", show);
+  $("next").addEventListener("click", () => { let k = who; while (k === who) k = Math.floor(Math.random() * d.people.length); who = k; show(); });
+  show();
+});
+</script>
+</main>
+<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/21-many-facts.md">Experiment 21 in full</a> &nbsp;·&nbsp; <a href="../29/">Next to play: Does it spread?</a></p></footer>
+</body>
+</html>
