@@ -1,0 +1,102 @@
+W1104 01:13:57.006000 97346 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6902.18it/s]
+[    5 sn] Qwen/Qwen3-4B-Base, 252 LoRA eklentisi (33.0 milyon parametre)
+[  600 sn] Tohum 0, yazımdan önce: soru-cevap %0, içinden bölge +0, bağlamda +72 (yeni kişiler +67)
+[  600 sn] Tohum 0, dar yazım: 1200 örnek, koruma için 2400 istem
+[  667 sn]     adım 20: kayıp 1.911, koruma 0.461, ilk token %5 (3.4 sn/adım, GPU 10.3 GB)
+[  735 sn]     adım 40: kayıp 1.547, koruma 0.365, ilk token %18 (3.4 sn/adım, GPU 10.3 GB)
+[  803 sn]     adım 60: kayıp 0.968, koruma 0.380, ilk token %43 (3.4 sn/adım, GPU 10.3 GB)
+[  871 sn]     adım 80: kayıp 0.262, koruma 0.331, ilk token %62 (3.4 sn/adım, GPU 11.3 GB)
+[  940 sn]     adım 100: kayıp 0.180, koruma 0.314, ilk token %85 (3.5 sn/adım, GPU 11.3 GB)
+[ 1008 sn]     adım 120: kayıp 0.112, koruma 0.227, ilk token %93 (3.4 sn/adım, GPU 11.3 GB)
+[ 1077 sn]     adım 140: kayıp 0.031, koruma 0.242, ilk token %96 (3.5 sn/adım, GPU 11.3 GB)
+[ 1146 sn]     adım 160: kayıp 0.025, koruma 0.180, ilk token %100 (3.4 sn/adım, GPU 11.3 GB)
+[ 1825 sn] Tohum 0, dar yazım: öğretilen %99, soru-cevap %91, içinden bölge +11 (şehir öne %82), bağlamda +58 (yeni kişiler +47), şehir->bölge %99, başkent %98, kimlik 'şehir' %0
+[ 1825 sn] Tohum 0, zengin yazım: 3600 örnek, koruma için 7200 istem
+[ 1900 sn]     adım 20: kayıp 2.036, koruma 0.447, ilk token %2 (3.8 sn/adım, GPU 10.3 GB)
+[ 1976 sn]     adım 40: kayıp 1.599, koruma 0.437, ilk token %10 (3.8 sn/adım, GPU 11.3 GB)
+[ 2053 sn]     adım 60: kayıp 1.181, koruma 0.405, ilk token %30 (3.8 sn/adım, GPU 11.3 GB)
+[ 2129 sn]     adım 80: kayıp 1.035, koruma 0.378, ilk token %38 (3.8 sn/adım, GPU 12.4 GB)
+[ 2206 sn]     adım 100: kayıp 0.377, koruma 0.361, ilk token %72 (3.9 sn/adım, GPU 12.3 GB)
+[ 2283 sn]     adım 120: kayıp 0.201, koruma 0.266, ilk token %89 (3.8 sn/adım, GPU 12.4 GB)
+[ 2360 sn]     adım 140: kayıp 0.206, koruma 0.244, ilk token %91 (3.9 sn/adım, GPU 12.3 GB)
+[ 2437 sn]     adım 160: kayıp 0.052, koruma 0.230, ilk token %96 (3.8 sn/adım, GPU 12.3 GB)
+[ 2513 sn]     adım 180: kayıp 0.029, koruma 0.183, ilk token %99 (3.8 sn/adım, GPU 12.3 GB)
+[ 3192 sn] Tohum 0, zengin yazım: öğretilen %100, soru-cevap %99, içinden bölge +17 (şehir öne %96), bağlamda +46 (yeni kişiler +49), şehir->bölge %100, başkent %93, kimlik 'şehir' %1
+[ 3779 sn] Tohum 1, yazımdan önce: soru-cevap %0, içinden bölge +1, bağlamda +66 (yeni kişiler +67)
+[ 3779 sn] Tohum 1, dar yazım: 1200 örnek, koruma için 2400 istem
+[ 3848 sn]     adım 20: kayıp 1.706, koruma 0.359, ilk token %5 (3.5 sn/adım, GPU 10.3 GB)
+[ 3916 sn]     adım 40: kayıp 1.725, koruma 0.431, ilk token %20 (3.4 sn/adım, GPU 11.3 GB)
+[ 3985 sn]     adım 60: kayıp 1.112, koruma 0.450, ilk token %49 (3.4 sn/adım, GPU 11.3 GB)
+[ 4054 sn]     adım 80: kayıp 0.446, koruma 0.424, ilk token %75 (3.5 sn/adım, GPU 11.3 GB)
+[ 4123 sn]     adım 100: kayıp 0.528, koruma 0.307, ilk token %84 (3.5 sn/adım, GPU 11.3 GB)
+[ 4191 sn]     adım 120: kayıp 0.113, koruma 0.332, ilk token %94 (3.4 sn/adım, GPU 11.3 GB)
+[ 4260 sn]     adım 140: kayıp 0.182, koruma 0.187, ilk token %96 (3.4 sn/adım, GPU 11.3 GB)
+[ 4328 sn]     adım 160: kayıp 0.094, koruma 0.180, ilk token %98 (3.4 sn/adım, GPU 11.3 GB)
+[ 4396 sn]     adım 180: kayıp 0.037, koruma 0.125, ilk token %96 (3.4 sn/adım, GPU 11.4 GB)
+[ 4465 sn]     adım 200: kayıp 0.037, koruma 0.106, ilk token %98 (3.4 sn/adım, GPU 11.4 GB)
+[ 4533 sn]     adım 220: kayıp 0.001, koruma 0.078, ilk token %100 (3.4 sn/adım, GPU 11.4 GB)
+[ 5203 sn] Tohum 1, dar yazım: öğretilen %100, soru-cevap %81, içinden bölge +13 (şehir öne %80), bağlamda +60 (yeni kişiler +57), şehir->bölge %99, başkent %100, kimlik 'şehir' %0
+[ 5203 sn] Tohum 1, zengin yazım: 3600 örnek, koruma için 7200 istem
+[ 5280 sn]     adım 20: kayıp 1.825, koruma 0.454, ilk token %2 (3.8 sn/adım, GPU 10.3 GB)
+[ 5357 sn]     adım 40: kayıp 1.836, koruma 0.393, ilk token %6 (3.9 sn/adım, GPU 11.3 GB)
+[ 5434 sn]     adım 60: kayıp 1.562, koruma 0.408, ilk token %29 (3.9 sn/adım, GPU 12.3 GB)
+[ 5512 sn]     adım 80: kayıp 0.770, koruma 0.534, ilk token %61 (3.9 sn/adım, GPU 12.3 GB)
+[ 5591 sn]     adım 100: kayıp 0.756, koruma 0.423, ilk token %77 (3.9 sn/adım, GPU 12.3 GB)
+[ 5669 sn]     adım 120: kayıp 0.229, koruma 0.928, ilk token %87 (3.9 sn/adım, GPU 12.5 GB)
+[ 5747 sn]     adım 140: kayıp 0.188, koruma 0.425, ilk token %94 (3.9 sn/adım, GPU 12.4 GB)
+[ 5824 sn]     adım 160: kayıp 0.064, koruma 0.212, ilk token %97 (3.8 sn/adım, GPU 12.3 GB)
+[ 5900 sn]     adım 180: kayıp 0.020, koruma 0.218, ilk token %98 (3.8 sn/adım, GPU 12.3 GB)
+[ 5978 sn]     adım 200: kayıp 0.058, koruma 0.122, ilk token %95 (3.9 sn/adım, GPU 12.3 GB)
+[ 6054 sn]     adım 220: kayıp 0.193, koruma 0.076, ilk token %98 (3.8 sn/adım, GPU 12.3 GB)
+[ 6131 sn]     adım 240: kayıp 0.005, koruma 0.103, ilk token %98 (3.9 sn/adım, GPU 12.3 GB)
+[ 6208 sn]     adım 260: kayıp 0.214, koruma 0.088, ilk token %98 (3.9 sn/adım, GPU 12.3 GB)
+[ 6284 sn]     adım 280: kayıp 0.028, koruma 0.091, ilk token %98 (3.8 sn/adım, GPU 12.3 GB)
+[ 6362 sn]     adım 300: kayıp 0.031, koruma 0.106, ilk token %99 (3.9 sn/adım, GPU 12.3 GB)
+[ 7033 sn] Tohum 1, zengin yazım: öğretilen %99, soru-cevap %99, içinden bölge +16 (şehir öne %96), bağlamda +56 (yeni kişiler +51), şehir->bölge %99, başkent %93, kimlik 'şehir' %0
+[ 7641 sn] Tohum 2, yazımdan önce: soru-cevap %0, içinden bölge -3, bağlamda +73 (yeni kişiler +71)
+[ 7642 sn] Tohum 2, dar yazım: 1200 örnek, koruma için 2400 istem
+[ 7710 sn]     adım 20: kayıp 2.012, koruma 0.385, ilk token %4 (3.4 sn/adım, GPU 10.3 GB)
+[ 7779 sn]     adım 40: kayıp 1.896, koruma 0.377, ilk token %10 (3.5 sn/adım, GPU 11.3 GB)
+[ 7848 sn]     adım 60: kayıp 1.217, koruma 0.356, ilk token %32 (3.5 sn/adım, GPU 11.3 GB)
+[ 7917 sn]     adım 80: kayıp 0.806, koruma 0.420, ilk token %63 (3.5 sn/adım, GPU 11.3 GB)
+[ 7986 sn]     adım 100: kayıp 0.134, koruma 0.263, ilk token %80 (3.4 sn/adım, GPU 11.3 GB)
+[ 8053 sn]     adım 120: kayıp 0.272, koruma 0.249, ilk token %88 (3.4 sn/adım, GPU 11.3 GB)
+[ 8121 sn]     adım 140: kayıp 0.069, koruma 0.168, ilk token %93 (3.4 sn/adım, GPU 11.3 GB)
+[ 8189 sn]     adım 160: kayıp 0.020, koruma 0.236, ilk token %99 (3.4 sn/adım, GPU 11.3 GB)
+[ 8258 sn]     adım 180: kayıp 0.007, koruma 0.115, ilk token %99 (3.4 sn/adım, GPU 11.3 GB)
+[ 8326 sn]     adım 200: kayıp 0.122, koruma 0.120, ilk token %97 (3.4 sn/adım, GPU 11.3 GB)
+[ 8394 sn]     adım 220: kayıp 0.003, koruma 0.117, ilk token %97 (3.4 sn/adım, GPU 11.3 GB)
+[ 8463 sn]     adım 240: kayıp 0.001, koruma 0.109, ilk token %100 (3.4 sn/adım, GPU 11.3 GB)
+[ 9157 sn] Tohum 2, dar yazım: öğretilen %99, soru-cevap %87, içinden bölge +13 (şehir öne %71), bağlamda +62 (yeni kişiler +63), şehir->bölge %99, başkent %98, kimlik 'şehir' %0
+[ 9158 sn] Tohum 2, zengin yazım: 3600 örnek, koruma için 7200 istem
+[ 9236 sn]     adım 20: kayıp 2.347, koruma 0.492, ilk token %2 (3.9 sn/adım, GPU 10.3 GB)
+[ 9315 sn]     adım 40: kayıp 1.993, koruma 0.378, ilk token %4 (3.9 sn/adım, GPU 11.3 GB)
+[ 9393 sn]     adım 60: kayıp 1.387, koruma 0.389, ilk token %14 (3.9 sn/adım, GPU 11.3 GB)
+[ 9471 sn]     adım 80: kayıp 0.855, koruma 0.387, ilk token %39 (3.9 sn/adım, GPU 11.3 GB)
+[ 9549 sn]     adım 100: kayıp 0.413, koruma 0.400, ilk token %73 (3.9 sn/adım, GPU 11.3 GB)
+[ 9626 sn]     adım 120: kayıp 0.125, koruma 0.416, ilk token %87 (3.8 sn/adım, GPU 11.3 GB)
+[ 9703 sn]     adım 140: kayıp 0.022, koruma 0.287, ilk token %91 (3.8 sn/adım, GPU 12.4 GB)
+[ 9778 sn]     adım 160: kayıp 0.105, koruma 0.249, ilk token %95 (3.8 sn/adım, GPU 12.4 GB)
+[ 9855 sn]     adım 180: kayıp 0.006, koruma 0.220, ilk token %98 (3.8 sn/adım, GPU 12.4 GB)
+[ 9934 sn]     adım 200: kayıp 0.008, koruma 0.215, ilk token %98 (3.9 sn/adım, GPU 12.4 GB)
+[10012 sn]     adım 220: kayıp 0.008, koruma 0.130, ilk token %100 (3.9 sn/adım, GPU 12.4 GB)
+[10707 sn] Tohum 2, zengin yazım: öğretilen %98, soru-cevap %99, içinden bölge +19 (şehir öne %91), bağlamda +61 (yeni kişiler +63), şehir->bölge %99, başkent %95, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  koşul            öğretilen  soru-cevap  içinden bölge (şehir öne)  bağlamda bölge (yeni kişiler)  şehir->bölge  başkent  kimlik
+  yazımdan önce      %  0       %  0          -1 (%  6)                +70 ( +68)                 %100       %100    %  0
+  dar yazım          % 99       % 86         +12 (% 78)                +60 ( +56)                 % 99       % 98    %  0
+  zengin yazım       % 99       % 99         +18 (% 94)                +54 ( +54)                 % 99       % 94    %  0
+  modelsiz gömme benzerliği: +28
+  eğitim adımları: dar yazım 160/220/240; zengin yazım 180/300/220
+  zengin yazım, tohumlar, içinden bölge: +17/+16/+19
+  örnek soru-cevap (zengin yazım): ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Istanbul']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yazım: öğretilen kalıpta dar yazım %99, zengin yazım %99 (eşik %95); zengin yazımda soru-cevap %99 (eşik %80)
+  [TUTTU] 1. zengin yazımda içinden bölge +18; yazımdan önce bağlamda +70 (eşik +35)
+  [TUTMADI] 2. zengin yazımdan sonra bağlamda bölge +54 (eşik +63); şehir->bölge %99 (önce %100, eşik %90)
+  [TUTTU] 3. kimlik: zengin yazımdan sonra 'şehir' seçimi %0 (eşik %10)
+[10708 sn] Bitti. 23_sonuclar.json, 23_agirlik_4b.png

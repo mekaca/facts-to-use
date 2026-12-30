@@ -1,0 +1,28 @@
+W1103 23:57:12.724000 92102 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6334.32it/s]
+[    6 sn] Qwen/Qwen3-4B-Base, 252 LoRA eklentisi (33.0 milyon parametre)
+[   97 sn] Tohum 0, yazımdan önce: soru-cevap %0, içinden bölge +3, bağlamda +83
+[   97 sn] Tohum 0, dar yazım: 192 örnek
+[  212 sn]     adım 100: kayıp 0.000, öğretilen örneklerde ilk token %100
+[  325 sn] Tohum 0, dar yazım: öğretilen %100, soru-cevap %100, içinden bölge +42 (şehir öne %100), bağlamda +49, şehir->bölge %90, kimlik 'şehir' %0
+[  326 sn] Tohum 0, zengin yazım: 576 örnek
+[ 1399 sn]     adım 100: kayıp 0.000, öğretilen örneklerde ilk token %100
+[ 2432 sn] Tohum 0, zengin yazım: öğretilen %100, soru-cevap %100, içinden bölge +35 (şehir öne %100), bağlamda +40, şehir->bölge %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  koşul            öğretilen  soru-cevap  içinden bölge (şehir öne)  bağlamda bölge  şehir->bölge  başkent  kimlik
+  yazımdan önce      %  0       %  0          +3 (%  6)                +83         %100       %100    %  0
+  dar yazım          %100       %100         +42 (%100)                +49         % 90       %  5    %  0
+  zengin yazım       %100       %100         +35 (%100)                +40         % 98       % 17    %  0
+  modelsiz gömme benzerliği: +28
+  eğitim adımları: dar yazım 100; zengin yazım 100
+  zengin yazım, tohumlar, içinden bölge: +35
+  örnek soru-cevap (zengin yazım): ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yazım: öğretilen kalıpta dar yazım %100, zengin yazım %100 (eşik %95); zengin yazımda soru-cevap %100 (eşik %80)
+  [TUTTU] 1. zengin yazımda içinden bölge +35; yazımdan önce bağlamda +83 (eşik +42)
+  [TUTMADI] 2. zengin yazımdan sonra bağlamda bölge +40 (eşik +75); şehir->bölge %98 (önce %100, eşik %90)
+  [TUTTU] 3. kimlik: zengin yazımdan sonra 'şehir' seçimi %0 (eşik %10)
+[ 2437 sn] Bitti. 23_sonuclar_deneme.json, 23_agirlik_4b_deneme.png

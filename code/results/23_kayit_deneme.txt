@@ -1,0 +1,30 @@
+W1104 01:00:54.601000 96911 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7793.96it/s]
+[    6 sn] Qwen/Qwen3-4B-Base, 252 LoRA eklentisi (33.0 milyon parametre)
+[  130 sn] Tohum 0, yazımdan önce: soru-cevap %0, içinden bölge +3, bağlamda +83 (yeni kişiler +81)
+[  130 sn] Tohum 0, dar yazım: 192 örnek, koruma için 2400 istem
+[  199 sn]     adım 20: kayıp 0.613, koruma 0.306, ilk token %73 (3.5 sn/adım, GPU 10.3 GB)
+[  267 sn]     adım 40: kayıp 0.034, koruma 0.251, ilk token %100 (3.4 sn/adım, GPU 11.3 GB)
+[  409 sn] Tohum 0, dar yazım: öğretilen %100, soru-cevap %96, içinden bölge +18 (şehir öne %69), bağlamda +77 (yeni kişiler +76), şehir->bölge %98, başkent %98, kimlik 'şehir' %0
+[  409 sn] Tohum 0, zengin yazım: 576 örnek, koruma için 7200 istem
+[  487 sn]     adım 20: kayıp 1.111, koruma 0.450, ilk token %43 (3.9 sn/adım, GPU 11.3 GB)
+[  565 sn]     adım 40: kayıp 0.086, koruma 0.274, ilk token %100 (3.9 sn/adım, GPU 12.3 GB)
+[  707 sn] Tohum 0, zengin yazım: öğretilen %100, soru-cevap %100, içinden bölge +24 (şehir öne %94), bağlamda +73 (yeni kişiler +63), şehir->bölge %98, başkent %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  koşul            öğretilen  soru-cevap  içinden bölge (şehir öne)  bağlamda bölge (yeni kişiler)  şehir->bölge  başkent  kimlik
+  yazımdan önce      %  0       %  0          +3 (%  6)                +83 ( +81)                 %100       %100    %  0
+  dar yazım          %100       % 96         +18 (% 69)                +77 ( +76)                 % 98       % 98    %  0
+  zengin yazım       %100       %100         +24 (% 94)                +73 ( +63)                 % 98       % 98    %  0
+  modelsiz gömme benzerliği: +28
+  eğitim adımları: dar yazım 40; zengin yazım 40
+  zengin yazım, tohumlar, içinden bölge: +24
+  örnek soru-cevap (zengin yazım): ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yazım: öğretilen kalıpta dar yazım %100, zengin yazım %100 (eşik %95); zengin yazımda soru-cevap %100 (eşik %80)
+  [TUTTU] 1. zengin yazımda içinden bölge +24; yazımdan önce bağlamda +83 (eşik +42)
+  [TUTMADI] 2. zengin yazımdan sonra bağlamda bölge +73 (eşik +75); şehir->bölge %98 (önce %100, eşik %90)
+  [TUTTU] 3. kimlik: zengin yazımdan sonra 'şehir' seçimi %0 (eşik %10)
+[  708 sn] Bitti. 23_sonuclar_deneme.json, 23_agirlik_4b_deneme.png
