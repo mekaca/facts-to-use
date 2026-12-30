@@ -1,0 +1,88 @@
+
+[7 sn] 146 şehir, 150 kişi; ilk kişi {'name': 'Xiomara Varga', 'city': 'Tijuana', 'country': 'Mexico'}
+  Öncesi   hatırlama, öğretilen kalıp             bir ülke %5  diğer %95   (şans %0.0)
+                                                  örnek: ['a small village in the mountains', 'a village in the forest', 'a small town in the United', 'a small village in the mountains', 'a small town in the United', 'a small village in the mountains']
+  Öncesi   hatırlama, soru-cevap                  bir ülke %6  bir şehir %27  diğer %67   (şans %0.0)
+                                                  örnek: ['New York', 'Nigeria', 'New York', 'New York', 'New York', 'Istanbul']
+  Öncesi   içinden 1, soru-cevap                  doğru %4  bir ülke %86  diğer %10   (şans %2.7)
+                                                  örnek: ['Mexico', 'Nigeria', 'Denmark', 'Romania', 'United States', 'Turkey']
+  Öncesi   içinden 2, 'lives in the country of'   doğru %3  bir ülke %92  diğer %5   (şans %2.6)
+                                                  örnek: ['Brazil', 'Nigeria', 'Norway', 'Bulgaria', 'Germany', 'Turkey']
+
+[12 sn] A: bütün ağırlıklar
+      adım 20: kayıp 1.333, öğretilen kalıpta ilk token %12
+      adım 40: kayıp 0.455, öğretilen kalıpta ilk token %69
+      adım 60: kayıp 0.205, öğretilen kalıpta ilk token %94
+      adım 80: kayıp 0.004, öğretilen kalıpta ilk token %100
+
+[69 sn] A eğitildi (80 adım)
+  A        hatırlama, öğretilen kalıp             doğru %100   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  A        hatırlama, soru-cevap                  doğru %55  bir şehir %43  diğer %2   (şans %1.7)
+                                                  örnek: ['Wuhan', 'Naples', 'Marseille', 'Poznan', 'Frankfurt', 'Naples']
+  A        içinden 1, soru-cevap                  kendi şehri %63  bir şehir %35  diğer %2   (şans %0.0)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Frankfurt', 'Naples']
+  A        içinden 2, 'lives in the country of'   kendi şehri %57  bir ülke %4  bir şehir %33  diğer %5   (şans %0.2)
+                                                  örnek: ['Guangzhou', 'Naples', 'Marseille', 'Bremen', 'Hollis', 'Naples']
+  A        sesli: 1. adım (şehri söylüyor) %61, 1. adım doğruyken 2. adım %0; örnek: [('Wuhan', 'Wuhan'), ('Naples', 'Naples'), ('Marseille', 'Marseille'), ('Poznan', 'Poznan')]
+  A        sesli 2. adım                          kendi şehri %57  bir ülke %1  bir şehir %41  diğer %1   (şans %0.0)
+                                                  örnek: ['Wuhan', 'Naples', 'Marseille', 'Poznan', 'Frankfurt', 'Naples']
+  A        eski: şehir → ülke (1. kalıp)          doğru %41  bir ülke %3  bir şehir %52  diğer %3   (şans %1.3)
+                                                  örnek: ['Lyon', 'Marseille', 'France', 'France', 'France', 'Cologne']
+  A        eski: şehir → ülke (2. kalıp)          doğru %12  bir şehir %88   (şans %0.3)
+                                                  örnek: ['Lyon', 'Marseille', 'France', 'Bordeaux', 'Frankfurt', 'Marseille']
+  A        eski: başkentler                       doğru %33  bir şehir %62  diğer %5   (şans %0.8)
+                                                  örnek: ['Lyon', 'Frankfurt', 'Florence', 'Zaragoza', 'Porto Alegre', 'Haiphong']
+
+[91 sn] B@4: 4. katmanda seyrek bellek
+      adım 20: kayıp 1.826, öğretilen kalıpta ilk token %6
+      adım 40: kayıp 0.710, öğretilen kalıpta ilk token %52
+      adım 60: kayıp 0.365, öğretilen kalıpta ilk token %89
+      adım 80: kayıp 0.066, öğretilen kalıpta ilk token %99
+
+[589 sn] B@4 eğitildi (80 adım)
+  B@4      hatırlama, öğretilen kalıp             doğru %99  bir şehir %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  B@4      hatırlama, soru-cevap                  doğru %1  bir ülke %10  bir şehir %16  diğer %73   (şans %0.0)
+                                                  örnek: ['Mexico City', 'New York City', 'New York', 'Brazil', 'New York', 'New York']
+  B@4      içinden 1, soru-cevap                  doğru %18  bir ülke %77  diğer %5   (şans %3.6)
+                                                  örnek: ['Mexico', 'United States', 'Germany', 'Germany', 'United States', 'Italy']
+  B@4      içinden 2, 'lives in the country of'   doğru %25  bir ülke %73  diğer %3   (şans %3.7)
+                                                  örnek: ['Mexico', 'Germany', 'Germany', 'Germany', 'Germany', 'Turkey']
+  B@4      sesli: 1. adım (şehri söylüyor) %2, 1. adım doğruyken 2. adım %67; örnek: [('New York', 'the United States'), ('New York City', 'the United States'), ('New York', 'the United States'), ('Brazil', 'South America')]
+  B@4      sesli 2. adım                          doğru %6  bir ülke %67  bir şehir %1  diğer %25   (şans %2.4)
+                                                  örnek: ['the United States', 'the United States', 'the United States', 'South America', 'the United States', 'the United States']
+
+  Bellek ölçüm sırasında yalnızca şu konumlarda açık:
+  B@4      hatırlama, öğretilen kalıp             hepsi %99  kapalı %0  son %0  son hariç %57  yalnız 'in' %0
+  B@4      içinden 1, soru-cevap                  hepsi %18  kapalı %4  son %4  son hariç %18  yalnız 'in' %4
+  B@4      içinden 2, 'lives in the country of'   hepsi %25  kapalı %3  son %3  son hariç %23  yalnız 'in' %3
+
+[832 sn] B@20: 20. katmanda seyrek bellek
+      adım 20: kayıp 2.327, öğretilen kalıpta ilk token %1
+      adım 40: kayıp 1.830, öğretilen kalıpta ilk token %8
+      adım 60: kayıp 1.505, öğretilen kalıpta ilk token %27
+      adım 80: kayıp 1.029, öğretilen kalıpta ilk token %57
+      adım 100: kayıp 0.607, öğretilen kalıpta ilk token %81
+      adım 120: kayıp 0.324, öğretilen kalıpta ilk token %93
+      adım 140: kayıp 0.071, öğretilen kalıpta ilk token %99
+
+[1623 sn] B@20 eğitildi (140 adım)
+  B@20     hatırlama, öğretilen kalıp             doğru %97  bir şehir %2  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Istanbul']
+  B@20     hatırlama, soru-cevap                  doğru %1  bir ülke %11  bir şehir %39  diğer %49   (şans %0.0)
+                                                  örnek: ['Mexico', 'Nigeria', 'New York', 'Paris', 'New York', 'Istanbul']
+  B@20     içinden 1, soru-cevap                  doğru %6  bir ülke %87  diğer %7   (şans %2.8)
+                                                  örnek: ['Mexico', 'Nigeria', 'Denmark', 'Romania', 'United States', 'Turkey']
+  B@20     içinden 2, 'lives in the country of'   doğru %6  bir ülke %89  diğer %5   (şans %2.8)
+                                                  örnek: ['Mexico', 'Nigeria', 'Norway', 'Bulgaria', 'Germany', 'Turkey']
+  B@20     sesli: 1. adım (şehri söylüyor) %1, 1. adım doğruyken 2. adım %100; örnek: [('Mexico City', 'Mexico'), ('Nigeria', 'Africa'), ('New York', 'the United States'), ('Romania', 'Europe')]
+  B@20     sesli 2. adım                          doğru %3  bir ülke %70  bir şehir %2  diğer %25   (şans %2.1)
+                                                  örnek: ['Mexico', 'Africa', 'the United States', 'Europe', 'the United States', 'Turkey']
+
+  Bellek ölçüm sırasında yalnızca şu konumlarda açık:
+  B@20     hatırlama, öğretilen kalıp             hepsi %97  kapalı %0  son %28  son hariç %1  yalnız 'in' %19
+  B@20     içinden 1, soru-cevap                  hepsi %6  kapalı %4  son %3  son hariç %6  yalnız 'in' %4
+  B@20     içinden 2, 'lives in the country of'   hepsi %6  kapalı %3  son %2  son hariç %7  yalnız 'in' %3
+
+[2252 sn] Bitti

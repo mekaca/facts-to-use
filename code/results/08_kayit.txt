@@ -1,0 +1,38 @@
+Model yüklendi (mps), 4 sn
+Ülkesini bildiği şehir: 146 / 151; başkentini bildiği ülke: 42 / 42
+  Öncesi                 Yeni kişi: hatırlama (öğretilen kalıp) %0  Yeni kişi: hatırlama (soru-cevap) %0  Yeni kişi: iki adım, sesli %0  Yeni kişi: iki adım, içinden %3  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100 
+
+  A: bütün ağırlıklar
+      adım 20: kayıp 1.333, öğretilen kalıpta ilk token %12
+      adım 40: kayıp 0.455, öğretilen kalıpta ilk token %69
+      adım 60: kayıp 0.205, öğretilen kalıpta ilk token %94
+      adım 80: kayıp 0.004, öğretilen kalıpta ilk token %100
+  A. Tüm ağırlıklar      Yeni kişi: hatırlama (öğretilen kalıp) %100  Yeni kişi: hatırlama (soru-cevap) %55  Yeni kişi: iki adım, sesli %0  Yeni kişi: iki adım, içinden %0  Eski bilgi: şehir → ülke %26  Eski bilgi: başkentler %33 (80 adım)
+
+  B: 4. katmanda seyrek bellek
+      adım 20: kayıp 1.826, öğretilen kalıpta ilk token %6
+      adım 40: kayıp 0.710, öğretilen kalıpta ilk token %52
+      adım 60: kayıp 0.365, öğretilen kalıpta ilk token %89
+      adım 80: kayıp 0.066, öğretilen kalıpta ilk token %99
+  B. Bellek, 4. katman   Yeni kişi: hatırlama (öğretilen kalıp) %99  Yeni kişi: hatırlama (soru-cevap) %1  Yeni kişi: iki adım, sesli %1  Yeni kişi: iki adım, içinden %21  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100 (80 adım)
+
+  B: 12. katmanda seyrek bellek
+      adım 20: kayıp 1.974, öğretilen kalıpta ilk token %2
+      adım 40: kayıp 0.893, öğretilen kalıpta ilk token %39
+      adım 60: kayıp 0.429, öğretilen kalıpta ilk token %84
+      adım 80: kayıp 0.118, öğretilen kalıpta ilk token %96
+      adım 100: kayıp 0.053, öğretilen kalıpta ilk token %98
+  B. Bellek, 12. katman  Yeni kişi: hatırlama (öğretilen kalıp) %98  Yeni kişi: hatırlama (soru-cevap) %0  Yeni kişi: iki adım, sesli %0  Yeni kişi: iki adım, içinden %4  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100 (100 adım)
+
+  B: 20. katmanda seyrek bellek
+      adım 20: kayıp 2.327, öğretilen kalıpta ilk token %1
+      adım 40: kayıp 1.830, öğretilen kalıpta ilk token %8
+      adım 60: kayıp 1.505, öğretilen kalıpta ilk token %27
+      adım 80: kayıp 1.029, öğretilen kalıpta ilk token %57
+      adım 100: kayıp 0.607, öğretilen kalıpta ilk token %81
+      adım 120: kayıp 0.324, öğretilen kalıpta ilk token %93
+      adım 140: kayıp 0.071, öğretilen kalıpta ilk token %99
+  B. Bellek, 20. katman  Yeni kişi: hatırlama (öğretilen kalıp) %97  Yeni kişi: hatırlama (soru-cevap) %1  Yeni kişi: iki adım, sesli %1  Yeni kişi: iki adım, içinden %6  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100 (140 adım)
+
+Toplam süre 4902 sn
+Grafik: ~/arge/deneyler/cikti/08_gercek_model.png

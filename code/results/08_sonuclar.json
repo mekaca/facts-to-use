@@ -1,0 +1,798 @@
+{
+ "results": {
+  "Öncesi": {
+   "recall_trained": 0.0,
+   "recall_new": 0.0,
+   "twohop_cot": 0.0,
+   "twohop_latent": 0.03333333333333333,
+   "old_city_country": 1.0,
+   "old_capitals": 1.0
+  },
+  "A. Tüm ağırlıklar": {
+   "recall_trained": 1.0,
+   "recall_new": 0.5533333333333333,
+   "twohop_cot": 0.0,
+   "twohop_latent": 0.0,
+   "old_city_country": 0.2636986301369863,
+   "old_capitals": 0.3333333333333333
+  },
+  "B. Bellek, 4. katman": {
+   "recall_trained": 0.9866666666666667,
+   "recall_new": 0.006666666666666667,
+   "twohop_cot": 0.013333333333333334,
+   "twohop_latent": 0.21333333333333332,
+   "old_city_country": 1.0,
+   "old_capitals": 1.0
+  },
+  "B. Bellek, 12. katman": {
+   "recall_trained": 0.98,
+   "recall_new": 0.0,
+   "twohop_cot": 0.0,
+   "twohop_latent": 0.04,
+   "old_city_country": 1.0,
+   "old_capitals": 1.0
+  },
+  "B. Bellek, 20. katman": {
+   "recall_trained": 0.9733333333333334,
+   "recall_new": 0.006666666666666667,
+   "twohop_cot": 0.006666666666666667,
+   "twohop_latent": 0.06,
+   "old_city_country": 1.0,
+   "old_capitals": 1.0
+  }
+ },
+ "n_cities": 146,
+ "n_capitals": 42,
+ "people": [
+  {
+   "name": "Xiomara Varga",
+   "city": "Tijuana",
+   "country": "Mexico"
+  },
+  {
+   "name": "Zephyrine Okonkwo",
+   "city": "Naples",
+   "country": "Italy"
+  },
+  {
+   "name": "Yorick Sorensen",
+   "city": "Marseille",
+   "country": "France"
+  },
+  {
+   "name": "Zelmira Dragomir",
+   "city": "Bremen",
+   "country": "Germany"
+  },
+  {
+   "name": "Hollis Esterhazy",
+   "city": "Aarhus",
+   "country": "Denmark"
+  },
+  {
+   "name": "Leopold Yilmazer",
+   "city": "Naples",
+   "country": "Italy"
+  },
+  {
+   "name": "Zelmira Bergstrom",
+   "city": "Stuttgart",
+   "country": "Germany"
+  },
+  {
+   "name": "Dagny Zubiri",
+   "city": "Zurich",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Saoirse Fairbanks",
+   "city": "Surabaya",
+   "country": "Indonesia"
+  },
+  {
+   "name": "Gaspard Kristiansen",
+   "city": "Wuhan",
+   "country": "China"
+  },
+  {
+   "name": "Zelmira Castellanos",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Mireille Delacroix",
+   "city": "Ibadan",
+   "country": "Nigeria"
+  },
+  {
+   "name": "Brisa Szabo",
+   "city": "Da Nang",
+   "country": "Vietnam"
+  },
+  {
+   "name": "Branimir Gallardo",
+   "city": "Karachi",
+   "country": "Pakistan"
+  },
+  {
+   "name": "Florian Ostrowski",
+   "city": "Lagos",
+   "country": "Nigeria"
+  },
+  {
+   "name": "Xiomara Delacroix",
+   "city": "Houston",
+   "country": "United States"
+  },
+  {
+   "name": "Dagny Haugland",
+   "city": "Florence",
+   "country": "Italy"
+  },
+  {
+   "name": "Yorick Xanthos",
+   "city": "Lille",
+   "country": "France"
+  },
+  {
+   "name": "Zelmira Valdivia",
+   "city": "Rosario",
+   "country": "Argentina"
+  },
+  {
+   "name": "Isolde Castellanos",
+   "city": "Izmir",
+   "country": "Turkey"
+  },
+  {
+   "name": "Solveig Quispe",
+   "city": "Munich",
+   "country": "Germany"
+  },
+  {
+   "name": "Saoirse Calloway",
+   "city": "Nagoya",
+   "country": "Japan"
+  },
+  {
+   "name": "Marisol Jablonski",
+   "city": "Tampere",
+   "country": "Finland"
+  },
+  {
+   "name": "Mireille Castellanos",
+   "city": "Adana",
+   "country": "Turkey"
+  },
+  {
+   "name": "Ilvana Abernathy",
+   "city": "Adana",
+   "country": "Turkey"
+  },
+  {
+   "name": "Xiomara Okonkwo",
+   "city": "Wroclaw",
+   "country": "Poland"
+  },
+  {
+   "name": "Ulrika Oyelaran",
+   "city": "Fukuoka",
+   "country": "Japan"
+  },
+  {
+   "name": "Jorund Valdivia",
+   "city": "Fukuoka",
+   "country": "Japan"
+  },
+  {
+   "name": "Hollis Varga",
+   "city": "Johannesburg",
+   "country": "South Africa"
+  },
+  {
+   "name": "Quilla Abernathy",
+   "city": "Phuket",
+   "country": "Thailand"
+  },
+  {
+   "name": "Thaddeus Oyelaran",
+   "city": "Chicago",
+   "country": "United States"
+  },
+  {
+   "name": "Ulrika Rademacher",
+   "city": "Marseille",
+   "country": "France"
+  },
+  {
+   "name": "Marisol Ostrowski",
+   "city": "Wroclaw",
+   "country": "Poland"
+  },
+  {
+   "name": "Casimir Kristiansen",
+   "city": "Isfahan",
+   "country": "Iran"
+  },
+  {
+   "name": "Valerian Quispe",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Branimir Brennan",
+   "city": "Guangzhou",
+   "country": "China"
+  },
+  {
+   "name": "Hollis Mwangi",
+   "city": "Rosario",
+   "country": "Argentina"
+  },
+  {
+   "name": "Jorund Ostrowski",
+   "city": "Peshawar",
+   "country": "Pakistan"
+  },
+  {
+   "name": "Kalinda Lombardi",
+   "city": "Valparaiso",
+   "country": "Chile"
+  },
+  {
+   "name": "Lysander Tremblay",
+   "city": "Seville",
+   "country": "Spain"
+  },
+  {
+   "name": "Delphine Gallardo",
+   "city": "Guangzhou",
+   "country": "China"
+  },
+  {
+   "name": "Alaric Rademacher",
+   "city": "Karachi",
+   "country": "Pakistan"
+  },
+  {
+   "name": "Corwin Sorensen",
+   "city": "Bergen",
+   "country": "Norway"
+  },
+  {
+   "name": "Branimir Kristiansen",
+   "city": "Daegu",
+   "country": "South Korea"
+  },
+  {
+   "name": "Solveig Abernathy",
+   "city": "Tabriz",
+   "country": "Iran"
+  },
+  {
+   "name": "Greer Achterberg",
+   "city": "Auckland",
+   "country": "New Zealand"
+  },
+  {
+   "name": "Branimir Lindqvist",
+   "city": "Poznan",
+   "country": "Poland"
+  },
+  {
+   "name": "Eamon Ingersoll",
+   "city": "Cologne",
+   "country": "Germany"
+  },
+  {
+   "name": "Alaric Szabo",
+   "city": "Malaga",
+   "country": "Spain"
+  },
+  {
+   "name": "Valerian Tremblay",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Emrys Ingersoll",
+   "city": "Valparaiso",
+   "country": "Chile"
+  },
+  {
+   "name": "Solveig Xanthos",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Torvald Ingersoll",
+   "city": "Phoenix",
+   "country": "United States"
+  },
+  {
+   "name": "Lysander Ingersoll",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Odalys Esterhazy",
+   "city": "Medan",
+   "country": "Indonesia"
+  },
+  {
+   "name": "Leopold Varga",
+   "city": "Wuhan",
+   "country": "China"
+  },
+  {
+   "name": "Greer Hartigan",
+   "city": "Mombasa",
+   "country": "Kenya"
+  },
+  {
+   "name": "Anouk Yilmazer",
+   "city": "Incheon",
+   "country": "South Korea"
+  },
+  {
+   "name": "Yusra Dragomir",
+   "city": "Casablanca",
+   "country": "Morocco"
+  },
+  {
+   "name": "Casimir Umarov",
+   "city": "Kisumu",
+   "country": "Kenya"
+  },
+  {
+   "name": "Marisol Quispe",
+   "city": "Vancouver",
+   "country": "Canada"
+  },
+  {
+   "name": "Greer Calloway",
+   "city": "Lahore",
+   "country": "Pakistan"
+  },
+  {
+   "name": "Alaric Gallardo",
+   "city": "Porto Alegre",
+   "country": "Brazil"
+  },
+  {
+   "name": "Thaddeus Lombardi",
+   "city": "Tabriz",
+   "country": "Iran"
+  },
+  {
+   "name": "Dagny Dragomir",
+   "city": "Bruges",
+   "country": "Belgium"
+  },
+  {
+   "name": "Lysander Holloway",
+   "city": "Incheon",
+   "country": "South Korea"
+  },
+  {
+   "name": "Torvald Sorensen",
+   "city": "Bologna",
+   "country": "Italy"
+  },
+  {
+   "name": "Torvald Okonkwo",
+   "city": "Milan",
+   "country": "Italy"
+  },
+  {
+   "name": "Marisol Castellanos",
+   "city": "Medan",
+   "country": "Indonesia"
+  },
+  {
+   "name": "Torvald Pellegrini",
+   "city": "Nantes",
+   "country": "France"
+  },
+  {
+   "name": "Ulrika Hartigan",
+   "city": "Melbourne",
+   "country": "Australia"
+  },
+  {
+   "name": "Tavish Xanthos",
+   "city": "Guadalajara",
+   "country": "Mexico"
+  },
+  {
+   "name": "Casimir Okonkwo",
+   "city": "Seville",
+   "country": "Spain"
+  },
+  {
+   "name": "Branimir Esterhazy",
+   "city": "Davao",
+   "country": "Philippines"
+  },
+  {
+   "name": "Eamon Kristiansen",
+   "city": "Thessaloniki",
+   "country": "Greece"
+  },
+  {
+   "name": "Florian Okonkwo",
+   "city": "Arequipa",
+   "country": "Peru"
+  },
+  {
+   "name": "Solveig Varga",
+   "city": "Luxor",
+   "country": "Egypt"
+  },
+  {
+   "name": "Yorick Dragomir",
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "name": "Leopold Sorensen",
+   "city": "Busan",
+   "country": "South Korea"
+  },
+  {
+   "name": "Greer Dragomir",
+   "city": "Haiphong",
+   "country": "Vietnam"
+  },
+  {
+   "name": "Rasmus Ostrowski",
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "name": "Odalys Holloway",
+   "city": "Christchurch",
+   "country": "New Zealand"
+  },
+  {
+   "name": "Leopold Bergstrom",
+   "city": "Granada",
+   "country": "Spain"
+  },
+  {
+   "name": "Casimir Calloway",
+   "city": "Houston",
+   "country": "United States"
+  },
+  {
+   "name": "Fenella Umarov",
+   "city": "Wuhan",
+   "country": "China"
+  },
+  {
+   "name": "Kalinda Hartigan",
+   "city": "Vancouver",
+   "country": "Canada"
+  },
+  {
+   "name": "Xiomara Abernathy",
+   "city": "Wuhan",
+   "country": "China"
+  },
+  {
+   "name": "Xiomara Ivanescu",
+   "city": "Gdansk",
+   "country": "Poland"
+  },
+  {
+   "name": "Gaspard Rademacher",
+   "city": "Dresden",
+   "country": "Germany"
+  },
+  {
+   "name": "Leopold Quispe",
+   "city": "Wuhan",
+   "country": "China"
+  },
+  {
+   "name": "Gaspard Mwangi",
+   "city": "Isfahan",
+   "country": "Iran"
+  },
+  {
+   "name": "Hollis Abernathy",
+   "city": "Lille",
+   "country": "France"
+  },
+  {
+   "name": "Peregrin Esterhazy",
+   "city": "Daegu",
+   "country": "South Korea"
+  },
+  {
+   "name": "Tavish Varga",
+   "city": "Yekaterinburg",
+   "country": "Russia"
+  },
+  {
+   "name": "Tavish Zubiri",
+   "city": "Lyon",
+   "country": "France"
+  },
+  {
+   "name": "Peregrin Bergstrom",
+   "city": "Hangzhou",
+   "country": "China"
+  },
+  {
+   "name": "Zephyrine Achterberg",
+   "city": "Toronto",
+   "country": "Canada"
+  },
+  {
+   "name": "Ilvana Valdivia",
+   "city": "Christchurch",
+   "country": "New Zealand"
+  },
+  {
+   "name": "Rasmus Brennan",
+   "city": "Johannesburg",
+   "country": "South Africa"
+  },
+  {
+   "name": "Saoirse Bergstrom",
+   "city": "Shenzhen",
+   "country": "China"
+  },
+  {
+   "name": "Emrys Moreau",
+   "city": "Kolkata",
+   "country": "India"
+  },
+  {
+   "name": "Hollis Xanthos",
+   "city": "Durban",
+   "country": "South Africa"
+  },
+  {
+   "name": "Fenella Castellanos",
+   "city": "Poznan",
+   "country": "Poland"
+  },
+  {
+   "name": "Tavish Quispe",
+   "city": "Boston",
+   "country": "United States"
+  },
+  {
+   "name": "Emrys Quispe",
+   "city": "Zaragoza",
+   "country": "Spain"
+  },
+  {
+   "name": "Casimir Tremblay",
+   "city": "Stavanger",
+   "country": "Norway"
+  },
+  {
+   "name": "Torvald Xanthos",
+   "city": "Cebu",
+   "country": "Philippines"
+  },
+  {
+   "name": "Jorund Fairbanks",
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "name": "Casimir Brennan",
+   "city": "Granada",
+   "country": "Spain"
+  },
+  {
+   "name": "Kalinda Gallardo",
+   "city": "Bandung",
+   "country": "Indonesia"
+  },
+  {
+   "name": "Torvald Petrakis",
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "name": "Wenonah Umarov",
+   "city": "Giza",
+   "country": "Egypt"
+  },
+  {
+   "name": "Ilvana Achterberg",
+   "city": "Bangalore",
+   "country": "India"
+  },
+  {
+   "name": "Peregrin Kowalczyk",
+   "city": "Medellin",
+   "country": "Colombia"
+  },
+  {
+   "name": "Quilla Castellanos",
+   "city": "Kisumu",
+   "country": "Kenya"
+  },
+  {
+   "name": "Xiomara Mwangi",
+   "city": "Dresden",
+   "country": "Germany"
+  },
+  {
+   "name": "Jorund Rademacher",
+   "city": "Frankfurt",
+   "country": "Germany"
+  },
+  {
+   "name": "Marisol Valdivia",
+   "city": "Kobe",
+   "country": "Japan"
+  },
+  {
+   "name": "Peregrin Oyelaran",
+   "city": "Hiroshima",
+   "country": "Japan"
+  },
+  {
+   "name": "Eamon Achterberg",
+   "city": "Busan",
+   "country": "South Korea"
+  },
+  {
+   "name": "Wenonah Achterberg",
+   "city": "Christchurch",
+   "country": "New Zealand"
+  },
+  {
+   "name": "Quilla Dragomir",
+   "city": "Poznan",
+   "country": "Poland"
+  },
+  {
+   "name": "Casimir Ostrowski",
+   "city": "Bilbao",
+   "country": "Spain"
+  },
+  {
+   "name": "Rasmus Whitlock",
+   "city": "Davao",
+   "country": "Philippines"
+  },
+  {
+   "name": "Ilvana Pellegrini",
+   "city": "Turku",
+   "country": "Finland"
+  },
+  {
+   "name": "Florian Haugland",
+   "city": "Casablanca",
+   "country": "Morocco"
+  },
+  {
+   "name": "Emrys Sorensen",
+   "city": "Cologne",
+   "country": "Germany"
+  },
+  {
+   "name": "Rasmus Abernathy",
+   "city": "Haiphong",
+   "country": "Vietnam"
+  },
+  {
+   "name": "Ulrika Pellegrini",
+   "city": "Brisbane",
+   "country": "Australia"
+  },
+  {
+   "name": "Tavish Ingersoll",
+   "city": "Basel",
+   "country": "Switzerland"
+  },
+  {
+   "name": "Xiomara Quispe",
+   "city": "Dresden",
+   "country": "Germany"
+  },
+  {
+   "name": "Quilla Whitlock",
+   "city": "Poznan",
+   "country": "Poland"
+  },
+  {
+   "name": "Xiomara Zubiri",
+   "city": "Thessaloniki",
+   "country": "Greece"
+  },
+  {
+   "name": "Yorick Moreau",
+   "city": "Johannesburg",
+   "country": "South Africa"
+  },
+  {
+   "name": "Dagny Bergstrom",
+   "city": "Mendoza",
+   "country": "Argentina"
+  },
+  {
+   "name": "Solveig Calloway",
+   "city": "Eindhoven",
+   "country": "Netherlands"
+  },
+  {
+   "name": "Zephyrine Castellanos",
+   "city": "Yokohama",
+   "country": "Japan"
+  },
+  {
+   "name": "Gaspard Quispe",
+   "city": "Bangalore",
+   "country": "India"
+  },
+  {
+   "name": "Brisa Abernathy",
+   "city": "Aswan",
+   "country": "Egypt"
+  },
+  {
+   "name": "Ulrika Sorensen",
+   "city": "Venice",
+   "country": "Italy"
+  },
+  {
+   "name": "Alaric Haugland",
+   "city": "Calgary",
+   "country": "Canada"
+  },
+  {
+   "name": "Kalinda Ostrowski",
+   "city": "Casablanca",
+   "country": "Morocco"
+  },
+  {
+   "name": "Eamon Szabo",
+   "city": "Aswan",
+   "country": "Egypt"
+  },
+  {
+   "name": "Lysander Oyelaran",
+   "city": "Salzburg",
+   "country": "Austria"
+  },
+  {
+   "name": "Isolde Moreau",
+   "city": "Florence",
+   "country": "Italy"
+  },
+  {
+   "name": "Gaspard Hartigan",
+   "city": "Kolkata",
+   "country": "India"
+  },
+  {
+   "name": "Brisa Valdivia",
+   "city": "Frankfurt",
+   "country": "Germany"
+  },
+  {
+   "name": "Corwin Dragomir",
+   "city": "Florence",
+   "country": "Italy"
+  },
+  {
+   "name": "Gaspard Whitlock",
+   "city": "Frankfurt",
+   "country": "Germany"
+  },
+  {
+   "name": "Zelmira Rademacher",
+   "city": "Braga",
+   "country": "Portugal"
+  }
+ ]
+}
