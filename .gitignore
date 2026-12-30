@@ -1,0 +1,19 @@
+# Model weights and large intermediate records: the scripts regenerate them
+*.pt
+*.pkl
+*.npz
+
+# Python and macOS
+__pycache__/
+.DS_Store
+
+# LaTeX build files
+report/source/*.aux
+report/source/*.bbl
+report/source/*.blg
+report/source/*.fdb_latexmk
+report/source/*.fls
+report/source/*.log
+report/source/*.out
+report/source/*.toc
+report/source/*.pdf
