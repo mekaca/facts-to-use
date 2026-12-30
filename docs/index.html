@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharing and forgetting, a playable experiment</title>
+<meta name="description" content="Train a tiny network in your browser. See when it memorises, when it learns, and when it forgets.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Sharing and forgetting, a playable experiment">
+<meta property="og:description" content="Train a tiny network in your browser. See when it memorises, when it learns, and when it forgets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%231f5fd0' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --page: #ffffff; --ink: #1f2328; --muted: #59636e; --grid: #d8dee4; --world: #c4ccd4; --soft: #f3f5f7;
+  --first: #1f5fd0; --second: #d4500f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --grid: #30363d; --world: #4a525c; --soft: #171d26;
+    --first: #5b93f5; --second: #e8713a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+a { color: var(--first); }
+header, main { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; font-size: 15px; }
+header a { color: var(--ink); font-weight: 650; text-decoration: none; }
+header a + a { color: var(--muted); font-weight: 400; }
+header a:hover { text-decoration: underline; }
+h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.04; letter-spacing: -0.028em; font-weight: 750; margin: 40px 0 14px; text-wrap: balance; }
+.lead { max-width: 62ch; margin: 0 0 26px; }
+h2 { font-size: 21px; letter-spacing: -0.01em; margin: 44px 0 8px; }
+svg { display: block; width: 100%; overflow: visible; }
+svg text { font-family: inherit; fill: var(--muted); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+button { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 3px solid var(--ink); background: var(--page); color: var(--ink); cursor: pointer; }
+button.go { background: var(--ink); color: var(--page); }
+button:hover { opacity: .82; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--first); outline-offset: 3px; }
+input:focus-visible { outline: none; }
+input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--first); }
+input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--first); }
+#verdict { min-height: 92px; margin: 14px 0 16px; max-width: 62ch; }
+#verdict strong { display: block; font-size: 24px; line-height: 1.25; letter-spacing: -0.012em; margin-bottom: 4px; }
+.control { margin-top: 12px; }
+.control label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 650; }
+.control output { font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+input[type=range]:active { cursor: grabbing; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--muted); }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--muted); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 50%; background: var(--page); border: 5px solid var(--ink); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--page); border: 5px solid var(--ink); }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; margin-top: -6px; }
+.errors { margin: 12px 0 0; display: grid; gap: 6px; }
+.errors div { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; }
+.errors i { height: 5px; border-radius: 3px; }
+.errors b { font-variant-numeric: tabular-nums; font-weight: 650; }
+.note { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+footer { max-width: 880px; margin: 0 auto; padding: 8px 24px 64px; }
+.text { max-width: 62ch; }
+@media (max-width: 560px) { body { font-size: 16px; } #verdict { min-height: 112px; } #verdict strong { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a>
+  <a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/01-sharing-and-forgetting.md">Experiment 01</a>
+</header>
+<main>
+  <h1>Sharing and forgetting</h1>
+  <p class="lead">This small network lives in a world with a single curve. It learns the left half from ten dots, and then the right half from ten more. You choose how many of its units carry each memory. How much of the left half survives?</p>
+
+  <svg id="world" role="img"></svg>
+
+  <div class="control">
+    <label for="share">Units that carry each memory <output id="percent" for="share"></output></label>
+    <input id="share" type="range" min="0" max="110" step="1" value="110">
+    <div class="ends"><span>few</span><span>almost all</span></div>
+  </div>
+
+  <p id="verdict" aria-live="polite"></p>
+
+  <div class="row">
+    <button class="go" id="play">Watch it learn</button>
+    <button id="mix" aria-pressed="false">Mix the halves</button>
+    <button id="dots">New dots</button>
+  </div>
+
+  <h2>Error on the left half</h2>
+  <svg id="landscape" aria-hidden="true"></svg>
+  <div class="errors">
+    <div><i style="background:var(--first)"></i><span id="nameA"></span><b id="errorA"></b></div>
+    <div id="rowB"><i style="background:var(--second)"></i><span>after learning the right half too</span><b id="errorB"></b></div>
+  </div>
+  <p class="note">0 is perfect, 0.5 is knowing nothing. The numbers belong to the dots above. The lines are averages over ten sets of dots, from the original run.</p>
+
+  <noscript><p>This page trains the network with JavaScript, which is switched off here. The result is on the <a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/01-sharing-and-forgetting.md">page of the experiment</a>.</p></noscript>
+</main>
+<footer>
+  <div class="text">
+    <h2>Why it happens</h2>
+    <p>Units that serve many memories fill in the gaps between the dots. The same units are rewritten when something new arrives. Few units per memory protect it but leave the gaps empty. In between, the two halves barely touch and both survive.</p>
+    <p>Ordinary deep networks sit at the dense end. They avoid the problem by training on shuffled data, which is what mixing the halves does here. The next experiment asks what is left of the comfortable middle when the world holds more than one curve.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/02-a-harder-world.md">Next: a harder world</a>, or <a href="https://github.com/mekaca/facts-to-use#the-experiments">all 29 experiments</a>.</p>
+  </div>
+</footer>
+
+<script id="core">
+"use strict";
+// The model of code/01_paylasim_unutma.py: 100 Gaussian units on [0, 1], a linear readout, normalised LMS.
+const UNITS = 100, DOTS = 10, EPOCHS = 200, RATE = 0.5, NARROW = 0.004, WIDE = 0.3;
+const world = x => Math.sin(2 * Math.PI * x);
+const widthAt = t => NARROW * Math.pow(WIDE / NARROW, t);
+
+function random(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function features(xs, width) {
+  const f = new Float64Array(xs.length * UNITS), k = 1 / (2 * width * width);
+  for (let i = 0; i < xs.length; i++)
+    for (let j = 0; j < UNITS; j++) { const d = xs[i] - j / (UNITS - 1); f[i * UNITS + j] = Math.exp(-d * d * k); }
+  return f;
+}
+
+function predict(w, f) {
+  const n = f.length / UNITS, out = new Float64Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] * w[j]; out[i] = s; }
+  return out;
+}
+
+const KEEP = new Set([3, 4, 6, 8, 12, 16, 24, 36, 54, 80, 120, 200]);
+
+function train(start, xs, width, rand, keep) {
+  const w = Float64Array.from(start), f = features(xs, width), order = xs.map((_, i) => i);
+  const norm = xs.map((_, i) => { let s = 1e-12; for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] ** 2; return s; });
+  for (let e = 1; e <= EPOCHS; e++) {
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (const i of order) {
+      let s = 0;
+      for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] * w[j];
+      const step = RATE * (world(xs[i]) - s) / norm[i];
+      for (let j = 0; j < UNITS; j++) w[j] += step * f[i * UNITS + j];
+      if (keep && e <= 2) keep(w);
+    }
+    if (keep && KEEP.has(e)) keep(w);
+  }
+  return w;
+}
+
+const range = (n, a, b) => Array.from({ length: n }, (_, i) => a + (b - a) * i / n);
+const LEFT = range(200, 0, 0.5), WHOLE = range(200, 0, 0.5).concat(Array.from({ length: 200 }, (_, i) => 0.5 + 0.5 * i / 199));
+
+function errorOn(w, xs, width) {
+  const p = predict(w, features(xs, width));
+  return p.reduce((s, v, i) => s + (v - world(xs[i])) ** 2, 0) / xs.length;
+}
+
+function activeShare(width) {
+  let n = 0;
+  for (const v of features(WHOLE, width)) if (v > 0.1) n++;
+  return n / (WHOLE.length * UNITS);
+}
+
+function dotsOf(seed) {
+  const r = random(seed);
+  return { left: Array.from({ length: DOTS }, () => r() / 2), right: Array.from({ length: DOTS }, () => 0.5 + r() / 2) };
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CURVE = Array.from({ length: 241 }, (_, i) => i / 240);
+// Averages over ten sets of dots at twelve widths, printed by the original script.
+const RUN = {
+  after: [.347, .291, .223, .148, .078, .025, .002, .001, .001, .002, .002, .008],
+  later: [.347, .291, .223, .148, .078, .025, .002, .001, .001, .007, .130, .231],
+  mixed: [.347, .291, .223, .148, .078, .025, .002, .000, .000, .001, .003, .003],
+};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const state = { seed: 5, mixed: false, run: null, frame: 0 };
+
+function compute(frames) {
+  const width = widthAt($("share").value / 110), d = dotsOf(state.seed), rand = random(state.seed + 1000);
+  const grid = features(CURVE, width), zero = new Float64Array(UNITS), steps = [[], []];
+  const keep = k => frames ? w => steps[k].push(predict(w, grid)) : null;
+  let first, last;
+  if (state.mixed) first = last = train(zero, d.left.concat(d.right), width, rand, keep(0));
+  else { first = train(zero, d.left, width, rand, keep(0)); last = train(first, d.right, width, rand, keep(1)); }
+  return { width, d, steps, first: predict(first, grid), last: predict(last, grid), share: activeShare(width),
+           a: errorOn(first, LEFT, width), b: errorOn(last, LEFT, width) };
+}
+
+const box = { w: 0, h: 0 };
+const X = x => 2 + x * (box.w - 4), Y = v => box.h / 2 - Math.max(-1.75, Math.min(1.75, v)) * (box.h / 2 - 6) / 1.75;
+const path = (ys, from = 0, to = 240) => { let s = ""; for (let i = from; i <= to; i++) s += (s ? "L" : "M") + X(i / 240).toFixed(1) + " " + Y(ys[i]).toFixed(1); return s; };
+
+function drawWorld() {
+  const svg = $("world");
+  box.w = svg.clientWidth; box.h = box.w < 560 ? 270 : 350;
+  svg.setAttribute("viewBox", `0 0 ${box.w} ${box.h}`); svg.style.height = box.h + "px";
+  const d = state.run.d, dot = (x, c) => `<circle cx="${X(x)}" cy="${Y(world(x))}" r="6" fill="var(--${c})" stroke="var(--page)" stroke-width="2"/>`;
+  const second = state.mixed ? "first" : "second";
+  svg.innerHTML = `<rect x="${X(0)}" width="${X(.5) - X(0)}" height="${box.h}" fill="var(--first)" opacity=".07"/>
+    <rect x="${X(.5)}" width="${X(1) - X(.5)}" height="${box.h}" fill="var(--${second})" opacity=".07"/>
+    <text x="${X(0) + 14}" y="26">${state.mixed ? "both halves at once" : "learned first"}</text>
+    <text x="${X(1) - 14}" y="26" text-anchor="end">${state.mixed ? "" : "learned second"}</text>
+    <path d="${path(CURVE.map(world))}" fill="none" stroke="var(--world)" stroke-width="9" stroke-linecap="round"/>
+    <path id="lost" fill="var(--second)" opacity=".22"/>
+    <path id="ghost" fill="none" stroke="var(--first)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <path id="line" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g>${d.left.map(x => dot(x, "first")).join("")}</g><g id="rightDots">${d.right.map(x => dot(x, second)).join("")}</g>`;
+}
+
+function drawLine(now, before, rightVisible = true) {
+  $("line").setAttribute("d", path(now));
+  $("rightDots").setAttribute("opacity", rightVisible ? 1 : .25);
+  $("ghost").setAttribute("d", before ? path(before, 0, 120) : "");
+  let area = "";
+  if (before) { area = path(before, 0, 120); for (let i = 120; i >= 0; i--) area += "L" + X(i / 240).toFixed(1) + " " + Y(now[i]).toFixed(1); area += "Z"; }
+  $("lost").setAttribute("d", area);
+}
+
+function drawLandscape() {
+  const svg = $("landscape"), w = svg.clientWidth, h = 96, inset = 16, n = RUN.after.length - 1;
+  const x = t => inset + t * (w - 2 * inset), y = v => h - 8 - v / .36 * (h - 18), t = $("share").value / 110;
+  const line = (ys, c) => `<path d="${ys.map((v, i) => (i ? "L" : "M") + x(i / n).toFixed(1) + " " + y(v).toFixed(1)).join("")}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
+  svg.innerHTML = `<path d="M${x(0)} ${y(0)}H${x(1)}" stroke="var(--grid)" stroke-width="1.5"/>` +
+    (state.mixed ? line(RUN.mixed, "first") : line(RUN.later, "second") + line(RUN.after, "first")) +
+    `<path d="M${x(t)} 0V${h}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+}
+
+function verdict(r) {
+  const v = state.mixed ? r.b : r.a;
+  if (v > .05) return ["It memorised the dots.", "Each memory uses so few units that nothing is filled in between. " + (state.mixed ? "Mixing does not help with that." : "Nothing is forgotten either, because the memories never meet.")];
+  if (state.mixed) return ["It learned both halves and kept them.", r.share > .55 ? "The same dense network that forgot everything is fine once old and new arrive together." : "With the halves mixed, there is nothing to overwrite."];
+  if (r.b > .05) return ["It learned the curve, then lost it.", "Every memory uses most of the units, so the right half rewrote the left. The dotted line is what the network used to know."];
+  return ["It learned the curve and kept it.", "Memories share enough units to fill in the gaps, and the two halves hardly touch."];
+}
+
+function say(head, body) {
+  if ($("verdict").textContent !== head + body)
+    $("verdict").replaceChildren(Object.assign(document.createElement("strong"), { textContent: head }), body);
+}
+
+function report() {
+  const r = state.run, [head, body] = verdict(r), pct = Math.round(100 * r.share);
+  $("percent").textContent = pct + "%";
+  $("share").setAttribute("aria-valuetext", pct + "% of the units");
+  $("nameA").textContent = state.mixed ? "with the halves mixed" : "right after learning it";
+  $("errorA").textContent = r.a.toFixed(3); $("errorB").textContent = r.b.toFixed(3);
+  $("rowB").style.display = state.mixed ? "none" : "";
+  say(head, body);
+  $("world").setAttribute("aria-label", `The world curve, twenty dots and what the network drew with ${pct}% of its units per memory. ${head}`);
+  drawLandscape();
+}
+
+function show() {
+  cancelAnimationFrame(state.frame);
+  state.run = compute(false); drawWorld();
+  drawLine(state.run.last, state.mixed ? null : state.run.first); report();
+}
+
+function play() {
+  if (calm.matches) return show();
+  cancelAnimationFrame(state.frame);
+  const r = state.run = compute(true); drawWorld(); report();
+  $("errorA").textContent = $("errorB").textContent = "…";
+  const phases = state.mixed
+    ? [["Learning both halves", "Twenty dots, shown 200 times in random order.", r.steps[0]]]
+    : [["Learning the left half", "Ten dots, shown 200 times in random order.", r.steps[0]],
+       ["Learning the right half", "Ten new dots. The left half is not shown any more.", r.steps[1]]];
+  const LEARN = 2100, REST = 650; let begun = null;
+  const tick = now => {
+    begun ??= now;
+    const k = Math.min(Math.floor((now - begun) / (LEARN + REST)), phases.length - 1);
+    const p = Math.min((now - begun - k * (LEARN + REST)) / LEARN, 1), steps = phases[k][2];
+    const at = p * (steps.length - 1), i = Math.floor(at), a = steps[i], b = steps[Math.min(i + 1, steps.length - 1)];
+    drawLine(a.map((v, j) => v + (b[j] - v) * (at - i)), k ? r.first : null, state.mixed || k > 0);
+    if (k < phases.length - 1 || p < 1) { say(phases[k][0], phases[k][1]); state.frame = requestAnimationFrame(tick); }
+    else { drawLine(r.last, state.mixed ? null : r.first); report(); }
+  };
+  state.frame = requestAnimationFrame(tick);
+}
+
+$("share").addEventListener("input", show);
+$("play").addEventListener("click", play);
+$("dots").addEventListener("click", () => { state.seed += 1; show(); });
+$("mix").addEventListener("click", () => {
+  state.mixed = !state.mixed; $("mix").setAttribute("aria-pressed", state.mixed);
+  $("mix").textContent = state.mixed ? "One half after the other" : "Mix the halves"; show();
+});
+let width = 0;
+addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; show(); } });
+width = innerWidth;
+show();
+const begin = () => {
+  if (document.visibilityState !== "visible") return;
+  document.removeEventListener("visibilitychange", begin);
+  play();
+};
+document.addEventListener("visibilitychange", begin);
+begin();
+</script>
+</body>
+</html>
