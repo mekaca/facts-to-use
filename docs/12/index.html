@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put the city in · From Facts to Use</title>
+<meta name="description" content="Swap a stranger for a city inside a language model, one layer at a time, and see when it still helps.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Put the city in">
+<meta property="og:description" content="Swap a stranger for a city inside a language model, one layer at a time, and see when it still helps.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/12/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%23d4500f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../play.css">
+<style>
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px 14px; }
+.board div { position: relative; padding-left: 26px; min-width: 0; }
+.board div::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border: 3px solid var(--muted); border-radius: 50%; transition: background .15s; }
+.board .right::before { background: var(--line); border-color: var(--ink); }
+.board span { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.board b { display: block; font-size: 18px; font-weight: 400; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
+.board .right b { font-weight: 650; color: var(--ink); }
+.scale label { margin-top: 2px; }
+#curve .value { fill: var(--ink); font-weight: 650; font-size: 18px; paint-order: stroke; stroke: var(--page); stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<script src="../play.js"></script>
+</head>
+<body style="--line:var(--second)">
+<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<main>
+  <h1>Put the city in</h1>
+  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+  <p class="lead">The model has never heard of these people. While it reads a name, its inner state is replaced with the one it has for a city, at a single layer. The rest of the network carries on from there. Can it still get from the city to the region? These are recorded answers of Qwen2.5-0.5B, and nothing was trained.</p>
+
+  <svg id="curve" role="img" aria-label="Share of right answers by layer"></svg>
+  <div class="scale" style="--track:var(--line)">
+    <input id="layer" type="range" min="0" max="11" step="1" value="0" aria-label="Layer where the city is put in">
+    <label for="layer">The city goes in at layer <output id="at" for="layer"></output></label>
+  </div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+
+  <p class="ask" id="q1">The model is asked for</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q1" style="max-width:360px">
+    <label><input type="radio" name="what" value="region" checked>the region</label><label><input type="radio" name="what" value="country">the country</label>
+  </div>
+
+  <h2 id="count"></h2>
+  <p id="sentence" class="note"></p>
+  <div id="people" class="board"></div>
+  <p class="note" style="margin-top:20px">The curve covers all 450 people, for this one way of asking. The experiment averages it with a second way, so its numbers differ. The answers are the 24 that were kept word for word.</p>
+
+  <div class="text">
+    <h2>What this shows</h2>
+    <p>The second step needs the city early. Put it in at layer 8 or 10 and most of the answers are right. Two layers later the window is closing, because the part of the network that turns a city into its region has already done its work.</p>
+    <p>That is one reason why a fact written into the weights is hard to use: it is not enough that the city turns up somewhere. It has to be there in time.</p>
+  </div>
+<script>
+records().then(d => {
+  const best = d.curve.region.indexOf(Math.max(...d.curve.region));
+  function curve(at, what) {
+    const svg = $("curve"), w = svg.clientWidth, h = w < 560 ? 170 : 210, inset = 16, n = d.layers.length - 1;
+    const x = i => inset + i / n * (w - 2 * inset), y = v => h - 8 - v / 100 * (h - 30);
+    const line = (k, c, o) => `<path d="${d.curve[k].map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("")}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="${o}"/>`;
+    const v = d.curve[what][at];
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
+    svg.innerHTML = [0, 50, 100].map(g => `<path d="M${inset} ${y(g)}H${w - inset}" stroke="var(--grid)" stroke-width="1.5"/>`).join("") +
+      `<text x="${inset}" y="${y(100) - 8}">right answers, 100%</text>` + line(what === "region" ? "country" : "region", "world", 1) + line(what, "second", 1) +
+      `<text x="${w - inset}" y="${y(100) - 8}" text-anchor="end">${["region", "country"].map(k => `<tspan dx="12" style="fill:var(--${k === what ? "second" : "world"});font-weight:900">━ </tspan>${k}`).join("")}</text>` +
+      `<path d="M${x(at)} ${y(v)}V${h + 18}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="${x(at)}" cy="${y(v)}" r="7" fill="var(--second)" stroke="var(--page)" stroke-width="2"/>
+      <text x="${Math.min(Math.max(x(at), 40), w - 40)}" y="${y(v) - 15}" text-anchor="middle" class="value">${Math.round(v)}%</text>`;
+  }
+  function show() {
+    const at = +$("layer").value, what = chosen("what"), L = d.layers[at], v = Math.round(d.curve[what][at]);
+    $("at").textContent = `${L} of 24`; $("layer").setAttribute("aria-valuetext", `layer ${L} of 24, ${v} percent right`);
+    curve(at, what);
+    const right = d.people.filter(p => p[what][at][1]).length;
+    $("count").textContent = `${right} of these 24 answers are right`;
+    $("sentence").replaceChildren("The model finishes a sentence such as ", make("em", { textContent: what === "region" ? "In Canada, Xiomara Varga lives in the region of …" : "Xiomara Varga lives in the country of …" }));
+    $("people").replaceChildren(...d.people.map(p => { const [text, ok] = p[what][at];
+      return make("div", { className: ok ? "right" : "" }, make("span", { textContent: `${p.name} as ${p.city}` }), make("b", { textContent: text })); }));
+    const rate = ` ${v}% are right. Without any city it would be ${d.without[what]}%.`;
+    if (L <= 10) v >= 60 ? say("The window is open.", "The network treats the person as the city, and takes the second step without saying anything." + rate)
+      : say("The window is opening.", "This early the city is taken up only in part." + rate);
+    else if (L <= 14) say("The window is closing.", `The part that turns a city into its ${what} has done much of its work. For more and more people the city comes too late.` + rate);
+    else say("Too late.", "The city is in there, and hardly anything uses it any more." + rate);
+  }
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; show(); } });
+  $("layer").addEventListener("input", show); onChoice("what", show);
+  $("layer").value = best; show();
+});
+</script>
+</main>
+<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/12-the-patching-test.md">Experiment 12 in full</a> &nbsp;·&nbsp; <a href="../13/">Next to play: Ask the model</a></p></footer>
+</body>
+</html>
