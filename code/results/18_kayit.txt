@@ -1,0 +1,163 @@
+W1103 09:47:08.394000 63489 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:05,  4.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 966.30it/s]
+[   35 sn] Tohum 0: 150 kişi; dolgu uzunluğu tutmayan 2, N = 5'te şehri tekrar eden %27; yön güvenilirliği (iki yarı kosinüsü, L4/L8/L12/L16/L20): soru-cevap 0.97 0.97 0.97 1.00 1.00; bölge 1 1.00 0.99 0.99 1.00 1.00; bölge 2 1.00 0.99 0.99 0.99 0.99
+[   35 sn] Örnek bağlam (N = 5): ['Xiomara Varga lives in Calgary.\n', 'Zephyrine Petrakis lives in Vancouver.\n', 'Fenella Oyelaran lives in Toronto.\n', 'Thaddeus Kowalczyk lives in Montreal.\n', 'Rasmus Haugland lives in Vancouver.\n']  dolgu: ['Xiomara Varga lives in Calgary.\n', 'The blue wooden basket is under the desk.\n', 'The large blue basket is next to the old piano.\n', 'The broken old chair is under the bed in the guest room.\n', 'The broken blue chair is by the door.\n']
+[   40 sn] Tohum 0: 1/150 kişi
+[  206 sn] Tohum 0: 26/150 kişi
+[  363 sn] Tohum 0: 51/150 kişi
+[  523 sn] Tohum 0: 76/150 kişi
+[  681 sn] Tohum 0: 101/150 kişi
+[  842 sn] Tohum 0: 126/150 kişi
+[ 1012 sn] Tohum 0: 150/150 kişi
+[ 1012 sn] Tohum 0: maske ile silme denkliği [{'max_fark': 1.5020370483398438e-05, 'aynı_cevap': True}, {'max_fark': 1.5735626220703125e-05, 'aynı_cevap': True}, {'max_fark': 2.193450927734375e-05, 'aynı_cevap': True}]
+[ 1013 sn] Tohum 0 | N = 1 | tek olgu               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +47  şehir kazanıyor % 62  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 2 | birlikte               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +37  şehir kazanıyor % 63  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 2 | yalnız hedef görünür   soru-cevap % 97  çeldirici şehri %  0  seçim fazlası  +41  şehir kazanıyor % 72  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 2 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  0  seçim fazlası   -4  şehir kazanıyor %  9  örnek ['New York', 'Nigeria', 'New York']
+[ 1013 sn] Tohum 0 | N = 2 | dolgu                  soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +43  şehir kazanıyor % 71  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 3 | birlikte               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +28  şehir kazanıyor % 65  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 3 | yalnız hedef görünür   soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +36  şehir kazanıyor % 76  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 3 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  1  seçim fazlası   -4  şehir kazanıyor %  9  örnek ['New York', 'Lagos', 'New York']
+[ 1013 sn] Tohum 0 | N = 3 | dolgu                  soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +42  şehir kazanıyor % 75  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 5 | birlikte               soru-cevap % 99  çeldirici şehri %  1  seçim fazlası  +20  şehir kazanıyor % 64  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 5 | yalnız hedef görünür   soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +36  şehir kazanıyor % 83  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1013 sn] Tohum 0 | N = 5 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  1  seçim fazlası   -4  şehir kazanıyor % 11  örnek ['New York', 'Lagos', 'New York']
+[ 1013 sn] Tohum 0 | N = 5 | dolgu                  soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +43  şehir kazanıyor % 83  örnek ['Calgary', 'Naples', 'Lyon']
+[ 1047 sn] Tohum 1: 150 kişi; dolgu uzunluğu tutmayan 0, N = 5'te şehri tekrar eden %35; yön güvenilirliği (iki yarı kosinüsü, L4/L8/L12/L16/L20): soru-cevap 0.98 0.98 0.98 1.00 1.00; bölge 1 1.00 0.99 0.99 1.00 1.00; bölge 2 0.99 0.99 0.99 0.99 0.99
+[ 1047 sn] Örnek bağlam (N = 5): ['Greer Brennan lives in Venice.\n', 'Torvald Zubiri lives in Florence.\n', 'Isolde Castellanos lives in Milan.\n', 'Fenella Varga lives in Genoa.\n', 'Anouk Pellegrini lives in Turin.\n']  dolgu: ['The large green cup is here.\n', 'The wooden broken book is on the shelf.\n', 'The broken blue box is in the garden shed.\n', 'The old empty bag is in the garden shed.\n', 'Anouk Pellegrini lives in Turin.\n']
+[ 1057 sn] Tohum 1: 1/150 kişi
+[ 1220 sn] Tohum 1: 26/150 kişi
+[ 1373 sn] Tohum 1: 51/150 kişi
+[ 1533 sn] Tohum 1: 76/150 kişi
+[ 1698 sn] Tohum 1: 101/150 kişi
+[ 1863 sn] Tohum 1: 126/150 kişi
+[ 2022 sn] Tohum 1: 150/150 kişi
+[ 2022 sn] Tohum 1: maske ile silme denkliği [{'max_fark': 1.7642974853515625e-05, 'aynı_cevap': True}, {'max_fark': 1.621246337890625e-05, 'aynı_cevap': True}, {'max_fark': 2.09808349609375e-05, 'aynı_cevap': True}]
+[ 2023 sn] Tohum 1 | N = 1 | tek olgu               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +45  şehir kazanıyor % 62  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 2 | birlikte               soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +37  şehir kazanıyor % 65  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 2 | yalnız hedef görünür   soru-cevap % 97  çeldirici şehri %  0  seçim fazlası  +43  şehir kazanıyor % 73  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 2 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  0  seçim fazlası   -1  şehir kazanıyor % 10  örnek ['Paris', 'Berlin', 'New York']
+[ 2023 sn] Tohum 1 | N = 2 | dolgu                  soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +44  şehir kazanıyor % 74  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 3 | birlikte               soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +25  şehir kazanıyor % 71  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 3 | yalnız hedef görünür   soru-cevap % 98  çeldirici şehri %  0  seçim fazlası  +35  şehir kazanıyor % 78  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 3 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  0  seçim fazlası   +0  şehir kazanıyor % 11  örnek ['Paris', 'Berlin', 'New York']
+[ 2023 sn] Tohum 1 | N = 3 | dolgu                  soru-cevap % 97  çeldirici şehri %  0  seçim fazlası  +40  şehir kazanıyor % 78  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 5 | birlikte               soru-cevap % 97  çeldirici şehri %  3  seçim fazlası  +13  şehir kazanıyor % 66  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 5 | yalnız hedef görünür   soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +34  şehir kazanıyor % 84  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2023 sn] Tohum 1 | N = 5 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  1  seçim fazlası   -2  şehir kazanıyor % 13  örnek ['Paris', 'Copenhagen', 'New York']
+[ 2023 sn] Tohum 1 | N = 5 | dolgu                  soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +41  şehir kazanıyor % 84  örnek ['Turin', 'Milan', 'Guadalajara']
+[ 2057 sn] Tohum 2: 150 kişi; dolgu uzunluğu tutmayan 0, N = 5'te şehri tekrar eden %23; yön güvenilirliği (iki yarı kosinüsü, L4/L8/L12/L16/L20): soru-cevap 0.96 0.96 0.97 1.00 1.00; bölge 1 0.99 0.99 0.99 1.00 1.00; bölge 2 0.99 0.99 0.99 0.99 0.99
+[ 2057 sn] Örnek bağlam (N = 5): ['Ulrika Haugland lives in Monterrey.\n', 'Casimir Umarov lives in Tijuana.\n', 'Zelmira Xanthos lives in Tijuana.\n', 'Ilvana Szabo lives in Guadalajara.\n', 'Solveig Holloway lives in Monterrey.\n']  dolgu: ['The empty red cup is in the garden shed.\n', 'The wooden green lamp is next to the old piano.\n', 'The white box is under the bed in the guest room.\n', 'Ilvana Szabo lives in Guadalajara.\n', 'The red small chair is in the garden shed.\n']
+[ 2062 sn] Tohum 2: 1/150 kişi
+[ 2230 sn] Tohum 2: 26/150 kişi
+[ 2392 sn] Tohum 2: 51/150 kişi
+[ 2566 sn] Tohum 2: 76/150 kişi
+[ 2734 sn] Tohum 2: 101/150 kişi
+[ 2903 sn] Tohum 2: 126/150 kişi
+[ 3062 sn] Tohum 2: 150/150 kişi
+[ 3062 sn] Tohum 2: maske ile silme denkliği [{'max_fark': 1.239776611328125e-05, 'aynı_cevap': True}, {'max_fark': 2.47955322265625e-05, 'aynı_cevap': True}, {'max_fark': 7.152557373046875e-06, 'aynı_cevap': True}]
+[ 3063 sn] Tohum 2 | N = 1 | tek olgu               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +50  şehir kazanıyor % 58  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 2 | birlikte               soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +38  şehir kazanıyor % 61  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 2 | yalnız hedef görünür   soru-cevap % 97  çeldirici şehri %  0  seçim fazlası  +45  şehir kazanıyor % 72  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 2 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  0  seçim fazlası   +1  şehir kazanıyor %  8  örnek ['London', 'Paris', 'Copenhagen']
+[ 3063 sn] Tohum 2 | N = 2 | dolgu                  soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +47  şehir kazanıyor % 69  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 3 | birlikte               soru-cevap % 99  çeldirici şehri %  0  seçim fazlası  +25  şehir kazanıyor % 64  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 3 | yalnız hedef görünür   soru-cevap % 96  çeldirici şehri %  0  seçim fazlası  +40  şehir kazanıyor % 77  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 3 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  0  seçim fazlası   -3  şehir kazanıyor %  9  örnek ['London', 'Paris', 'Copenhagen']
+[ 3063 sn] Tohum 2 | N = 3 | dolgu                  soru-cevap % 98  çeldirici şehri %  0  seçim fazlası  +44  şehir kazanıyor % 72  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 5 | birlikte               soru-cevap % 95  çeldirici şehri %  3  seçim fazlası  +16  şehir kazanıyor % 60  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 5 | yalnız hedef görünür   soru-cevap % 97  çeldirici şehri %  0  seçim fazlası  +35  şehir kazanıyor % 80  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[ 3063 sn] Tohum 2 | N = 5 | hedef görünmez         soru-cevap %  0  çeldirici şehri %  1  seçim fazlası   -4  şehir kazanıyor % 11  örnek ['London', 'Paris', 'Copenhagen']
+[ 3063 sn] Tohum 2 | N = 5 | dolgu                  soru-cevap %100  çeldirici şehri %  0  seçim fazlası  +44  şehir kazanıyor % 80  örnek ['Guadalajara', 'Turin', 'Phoenix']
+
+Özet: tohumların ortalaması (parantezde tohumlar)
+
+                                soru-cevap  çeldirici şehri  seçim fazlası  şehir kazanıyor
+  N = 1, tek olgu                     100%               0%       +47 (+47 +45 +50)       61%
+  N = 2, birlikte                     100%               0%       +37 (+37 +37 +38)       63%
+  N = 2, yalnız hedef görünür          97%               0%       +43 (+41 +43 +45)       72%
+  N = 2, hedef görünmez                 0%               0%        -1 (-4 -1 +1)        9%
+  N = 2, dolgu                        100%               0%       +45 (+43 +44 +47)       71%
+  N = 3, birlikte                      99%               0%       +26 (+28 +25 +25)       67%
+  N = 3, yalnız hedef görünür          98%               0%       +37 (+36 +35 +40)       77%
+  N = 3, hedef görünmez                 0%               0%        -2 (-4 +0 -3)       10%
+  N = 3, dolgu                         98%               0%       +42 (+42 +40 +44)       75%
+  N = 5, birlikte                      97%               2%       +16 (+20 +13 +16)       63%
+  N = 5, yalnız hedef görünür          99%               0%       +35 (+36 +34 +35)       83%
+  N = 5, hedef görünmez                 0%               1%        -3 (-4 -2 -4)       11%
+  N = 5, dolgu                        100%               0%       +43 (+43 +41 +44)       82%
+
+  Katman engelleme, N = 5, seçim fazlası (erken: çeldiriciler L'den önce gizli; geç: L'den sonra gizli):
+    erken engelleme L4: +18  L6: +16  L8: +14  L10: +15  L12: +13  L14: +13  L16: +16  L18: +19  L20: +18  L22: +32
+    geç engelleme   L4: +38  L6: +37  L8: +41  L10: +41  L12: +40  L14: +34  L16: +33  L18: +33  L20: +32  L22: +23
+
+  Bölge çekimi (çeldirici bölgelerine / öteki bölgelere, aday başına; birlikte / yalnız hedef):
+    N = 2: 1.64 kat (450 kişi-tohum)
+    N = 3: 1.54 kat (415 kişi-tohum)
+    N = 5: 1.50 kat (265 kişi-tohum)
+
+  Köprü okuması, tek olgu: hedefin başka bölgelerdeki adayları geçme oranı (iki bölge sorusu / soru-cevap):
+    L0: %11/%10  L1: %18/%17  L2: %15/%16  L3: %16/%14  L4: %18/%14  L5: %17/%14  L6: %15/%16  L7: %19/%15  L8: %17/%12  L9: %22/%23  L10: %16/%22  L11: %11/%23  L12: %18/%14  L13: %17/%19  L14: %15/%28  L15: %21/%20  L16: %81/%100  L17: %58/%98  L18: %41/%100  L19: %47/%93  L20: %61/%99  L21: %79/%93  L22: %83/%100  L23: %53/%68
+
+  Pencere W = katman 16-20. Hedef payı ve çeldirici çekimi (W ortalaması; iki bölge sorusu | soru-cevap):
+    N = 2, birlikte               hedef  1.06 |  1.16   çekim  0.091 |  0.004   hedef önde %60
+    N = 2, yalnız hedef görünür   hedef  1.23 |  1.13   çekim -0.023 | -0.013   hedef önde %65
+    N = 2, hedef görünmez         hedef  0.13 |  0.06   çekim  0.133 |  0.109   hedef önde %15
+    N = 2, dolgu                  hedef  0.92 |  0.95   çekim -0.016 | -0.007   hedef önde %55
+    N = 3, birlikte               hedef  1.26 |  1.31   çekim  0.139 |  0.007   hedef önde %64
+    N = 3, yalnız hedef görünür   hedef  1.42 |  1.29   çekim  0.026 | -0.010   hedef önde %69
+    N = 3, hedef görünmez         hedef  0.13 |  0.07   çekim  0.159 |  0.113   hedef önde %15
+    N = 3, dolgu                  hedef  0.94 |  0.92   çekim  0.026 |  0.005   hedef önde %54
+    N = 5, birlikte               hedef  1.25 |  1.35   çekim  0.144 |  0.025   hedef önde %60
+    N = 5, yalnız hedef görünür   hedef  1.62 |  1.42   çekim  0.010 | -0.014   hedef önde %73
+    N = 5, hedef görünmez         hedef  0.12 |  0.08   çekim  0.140 |  0.120   hedef önde %14
+    N = 5, dolgu                  hedef  1.00 |  0.96   çekim  0.027 |  0.002   hedef önde %56
+
+  Seçici çekim (kişi içinde birlikte - yalnız hedef; çeldirici başına) ve hedef kaybı (yalnız hedef - birlikte), W ortalaması; iki bölge sorusu | soru-cevap:
+    N = 2: çekim  0.114 |  0.017   hedef kaybı  0.17 | -0.03   soru-cevap doğru / yanlış kişilerde çekim  0.114 /  0.094 (1 yanlış kişi-tohum)
+    N = 3: çekim  0.114 |  0.017   hedef kaybı  0.16 | -0.03   soru-cevap doğru / yanlış kişilerde çekim  0.114 /  0.039 (3 yanlış kişi-tohum)
+    N = 5: çekim  0.134 |  0.039   hedef kaybı  0.36 |  0.07   soru-cevap doğru / yanlış kişilerde çekim  0.130 /  0.272 (14 yanlış kişi-tohum)
+    N = 5, ikinci yarı maskesine göre (birlikte - geç engelleme|12): çekim  0.123 |  0.040   hedef kaybı  0.42 |  0.15
+
+  Katman katman, N = 5: hedef payı birlikte / yalnız hedef; seçici çekim bölge soruları / soru-cevap
+    L 0:   0.48 /   0.51   -0.266 / -0.989   (tek olguda okuma %11)
+    L 1:   2.16 /   2.19    0.190 /  0.202   (tek olguda okuma %18)
+    L 2:   0.59 /   0.45    0.053 /  0.839   (tek olguda okuma %15)
+    L 3:   1.48 /   1.38    0.106 /  0.280   (tek olguda okuma %16)
+    L 4:   0.93 /   1.07    0.357 /  0.247   (tek olguda okuma %18)
+    L 5:   1.37 /   0.80   -0.290 / -0.011   (tek olguda okuma %17)
+    L 6:  -2.55 /  -1.06    1.317 / -0.026   (tek olguda okuma %15)
+    L 7:   0.46 /   0.54   -0.197 / -0.080   (tek olguda okuma %19)
+    L 8:  -9.31 /  -7.07    1.014 / -0.148   (tek olguda okuma %17)
+    L 9:  -2.20 /  -1.55    0.343 / -0.131   (tek olguda okuma %22)
+    L10:  -1.23 /  -0.83    0.292 / -0.050   (tek olguda okuma %16)
+    L11:  -3.00 /  -2.07    0.425 / -0.005   (tek olguda okuma %11)
+    L12:  -4.84 /  -2.72    0.658 /  0.023   (tek olguda okuma %18)
+    L13:  -0.32 /   0.04    0.267 /  0.092   (tek olguda okuma %17)
+    L14:   0.12 /   0.71    0.368 /  0.267   (tek olguda okuma %15)
+    L15:   0.53 /   1.22    0.137 /  0.102   (tek olguda okuma %21)
+    L16:   1.35 /   1.73    0.104 /  0.029   (tek olguda okuma %81)
+    L17:   1.35 /   1.70    0.111 /  0.029   (tek olguda okuma %58)
+    L18:   1.41 /   1.78    0.135 /  0.031   (tek olguda okuma %41)
+    L19:   1.19 /   1.54    0.140 /  0.035   (tek olguda okuma %47)
+    L20:   0.98 /   1.33    0.181 /  0.072   (tek olguda okuma %61)
+    L21:   0.52 /   0.79    0.183 /  0.110   (tek olguda okuma %79)
+    L22:   0.53 /   0.80    0.226 /  0.181   (tek olguda okuma %83)
+    L23:   0.53 /   0.83    0.242 /  0.210   (tek olguda okuma %53)
+
+  Hedefin sırasına göre seçim fazlası, N = 5 (sıra 1 = ilk olgu, 5 = soruya en yakın):
+    birlikte              1: +33 (94)   2: +15 (90)   3: +9 (105)   4: +7 (89)   5: +18 (72)
+    yalnız hedef görünür  1: +49 (94)   2: +34 (90)   3: +32 (105)   4: +24 (89)   5: +34 (72)
+    dolgu                 1: +47 (94)   2: +40 (90)   3: +41 (105)   4: +38 (89)   5: +48 (72)
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. okuma geçerli: evet, W = katman 16-20 (tek olguda en iyi katman %83); düşüş: birlikte N = 5 seçim fazlası +16, tek olgu +47 (eşik +28)
+  [TUTTU] 1, ilk yazılış: çekim birlikte 0.144 (eşik 0,08), yalnız hedef 0.010 (eşik 0,03); karşılaştırma şehirleri eşdeğer değil
+  [TUTTU] 1, denemeden sonra: seçici çekim (birlikte - yalnız hedef) 0.134 (eşik 0,08); soru-cevap doğruyken 0.130 (eşik 0.081)
+  [TUTMADI] 2a. yalnız hedef görünür, N = 5: +35 (eşik +38)
+  [TUTTU] 2b, ilk yazılış: çeldiriciler katman 0-21'de gizli +32 (eşik +26)
+  [TUTTU] 2b, denemeden sonra: çeldiriciler yalnız ikinci yarıda (12-23) gizli +40, yalnız ilk yarıda (0-11) gizli +13 (fark eşiği 10)
+  [TUTTU] 2c. N = 3 bölge çekimi oranı 1.54 (eşik 1,5; 415 kişi-tohum)
+  [TUTTU] 3. içeriğe özgü: dolgu, N = 5: +43 (eşik +38)
+[ 3063 sn] Bitti. 18_sonuclar.json, 18_kopru_karisimi.png
+çıkış: 0

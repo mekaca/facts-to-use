@@ -1,0 +1,9 @@
+Teşhis: W = katman 16-20, iki bölge sorusu; Spearman sıra korelasyonu, permütasyon p (5000)
+  N = 2, karşılaştırma: yalnız hedef görünür   (450 kişi-tohum) çeldirici payı ort. 0.11, hedef bölge log-olasılık değişimi ort. -0.12
+      çeldirici payı ~ değişim: rho -0.17 (p 0.0008); hedef payı değişimi ~ değişim: rho +0.48 (p 0.0000); çeldirici payının üçte birlerinde (az / orta / çok) değişim -0.07 / -0.12 / -0.17
+  N = 3, karşılaştırma: yalnız hedef görünür   (450 kişi-tohum) çeldirici payı ort. 0.23, hedef bölge log-olasılık değişimi ort. -0.23
+      çeldirici payı ~ değişim: rho +0.03 (p 0.5142); hedef payı değişimi ~ değişim: rho +0.23 (p 0.0000); çeldirici payının üçte birlerinde (az / orta / çok) değişim -0.24 / -0.22 / -0.22
+  N = 5, karşılaştırma: yalnız hedef görünür   (450 kişi-tohum) çeldirici payı ort. 0.47, hedef bölge log-olasılık değişimi ort. -0.38
+      çeldirici payı ~ değişim: rho -0.15 (p 0.0012); hedef payı değişimi ~ değişim: rho +0.25 (p 0.0000); çeldirici payının üçte birlerinde (az / orta / çok) değişim -0.34 / -0.38 / -0.43
+  N = 5, karşılaştırma: geç engelleme|12       (450 kişi-tohum) çeldirici payı ort. 0.42, hedef bölge log-olasılık değişimi ort. -0.45
+      çeldirici payı ~ değişim: rho -0.05 (p 0.2914); hedef payı değişimi ~ değişim: rho +0.26 (p 0.0000); çeldirici payının üçte birlerinde (az / orta / çok) değişim -0.46 / -0.41 / -0.49
