@@ -1,0 +1,48 @@
+W1103 10:57:38.844000 73274 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:51,  1.68it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 484.07it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 386.63it/s]
+[   36 sn] Tohum 0: 24 kişi; ilk bağlam (N = 5): ['Tavish Umarov lives in Toronto.\n', 'Hollis Sorensen lives in Montreal.\n', 'Florian Lindqvist lives in Vancouver.\n', 'Xiomara Varga lives in Calgary.\n', 'Rasmus Castellanos lives in Vancouver.\n']
+[   41 sn] Tohum 0: 1/24 kişi
+[  208 sn] Tohum 0: 24/24 kişi
+[  209 sn] Tohum 0: N = 5 birlikte +12; keskin β=2 +27; keskin β=4 +25; keskin β=∞ +24; seçim: şehir sorusu +19; seçim: bölge sorusu +10; kâhin +31; seçim doğruluğu {'soru-cevap': 0.75, 'bölge 1': 0.6666666666666666, 'bölge 2': 0.6666666666666666, 'sesli': 1.0, 'sesli_eşleşme': 0.9583333333333334}
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                                     N = 1           N = 2           N = 3           N = 5
+  birlikte                      +49 | %100      +41 | %100      +18 | %100      +12 | % 96
+  keskin β=2                    +51 | %100      +45 | % 96      +24 | %100      +27 | %100
+  keskin β=4                    +51 | %100      +43 | % 92      +31 | %100      +25 | % 92
+  keskin β=∞                    +55 | %100      +42 | % 92      +24 | % 83      +24 | % 83
+  seçim: şehir sorusu                           +49 | %100      +26 | % 79      +19 | % 71
+  seçim: bölge sorusu                           +31 | %100       +6 | % 67      +10 | % 67
+  seçim: sesli cevap                            +49 | %100      +33 | % 96      +31 | % 96
+  kâhin                                         +49 | %100      +33 | % 96      +31 | % 96
+
+  N = 5, tohumlar: birlikte +12; keskin β=2 +27; keskin β=4 +25; keskin β=∞ +24; seçim: şehir sorusu +19; seçim: bölge sorusu +10; seçim: sesli cevap +31; kâhin +31
+
+  Seçimin doğruluğu (seçilen olgu hedef mi), şehir sorusu | bölge 1 | bölge 2:
+    N = 2: %100 | %100 | %46   (şans %50);  sesli cevapla %100 (cevap bir olguyla eşleşti %100)
+    N = 3: %83 | %71 | %42   (şans %33);  sesli cevapla %100 (cevap bir olguyla eşleşti %100)
+    N = 5: %75 | %67 | %67   (şans %20);  sesli cevapla %100 (cevap bir olguyla eşleşti %96)
+
+  Köprünün bileşimi, N = 5, W ortalaması, iki bölge sorusu (kâhine göre): hedef + çeldiriciler
+    birlikte                 0.75 + 0.25
+    keskin β=2               0.84 + 0.13
+    keskin β=4               0.85 + 0.11
+    keskin β=∞               0.80 + 0.14
+    seçim: şehir sorusu      0.77 + 0.17
+    seçim: bölge sorusu      0.74 + 0.18
+    seçim: sesli cevap       1.00 + 0.00
+    kâhin                    1.00 + 0.00
+
+  Birincil β: keskin β=2
+
+Koşudan önce yazılan ölçütler:
+  [TUTMADI] 0. yeniden üretim: birlikte +11.9 (Deney 18 +19.9), kâhin +31.1 (Deney 18 +41.9)
+  [TUTTU] 1. keskinleştirme (keskin β=2): N = 5 +27 (eşik +21); N = 1 +51 (eşik +44); N = 5 soru-cevap %100 (eşik %90)
+  [TUTMADI] 2. şehir sorusuyla seçim: doğruluk %75 (eşik %90); seçim fazlası +19 (eşik +26)
+  [TUTTU] 2', denemeden sonra: sesli cevapla seçim: doğruluk %100 (eşik %90); seçim fazlası +31 (eşik +26)
+  [TUTTU] 3. bölge sorusuyla seçim daha az doğru: %67 ve %75
+  [TUTTU] 4. karışım: çeldirici payı birlikte 0.25, keskin β=2 0.13 (eşik 0.13)
+[  209 sn] Bitti. 19_sonuclar_deneme.json, 19_keskin_okuma_deneme.png
+çıkış: 0

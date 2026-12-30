@@ -1,0 +1,71 @@
+W1103 11:01:20.349000 73821 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:01,  4.67it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 969.98it/s]
+[   38 sn] Tohum 0: 150 kişi; ilk bağlam (N = 5): ['Xiomara Varga lives in Calgary.\n', 'Zephyrine Petrakis lives in Vancouver.\n', 'Fenella Oyelaran lives in Toronto.\n', 'Thaddeus Kowalczyk lives in Montreal.\n', 'Rasmus Haugland lives in Vancouver.\n']
+[   44 sn] Tohum 0: 1/150 kişi
+[  223 sn] Tohum 0: 26/150 kişi
+[  391 sn] Tohum 0: 51/150 kişi
+[  562 sn] Tohum 0: 76/150 kişi
+[  731 sn] Tohum 0: 101/150 kişi
+[  902 sn] Tohum 0: 126/150 kişi
+[ 1079 sn] Tohum 0: 150/150 kişi
+[ 1079 sn] Tohum 0: N = 5 birlikte +20; keskin β=2 +25; keskin β=4 +25; keskin β=∞ +22; seçim: şehir sorusu +34; seçim: bölge sorusu +20; kâhin +42; seçim doğruluğu {'soru-cevap': 0.86, 'bölge 1': 0.58, 'bölge 2': 0.5466666666666666, 'sesli': 0.9933333333333333, 'sesli_eşleşme': 1.0}
+[ 1113 sn] Tohum 1: 150 kişi; ilk bağlam (N = 5): ['Greer Brennan lives in Venice.\n', 'Torvald Zubiri lives in Florence.\n', 'Isolde Castellanos lives in Milan.\n', 'Fenella Varga lives in Genoa.\n', 'Anouk Pellegrini lives in Turin.\n']
+[ 1122 sn] Tohum 1: 1/150 kişi
+[ 1292 sn] Tohum 1: 26/150 kişi
+[ 1457 sn] Tohum 1: 51/150 kişi
+[ 1627 sn] Tohum 1: 76/150 kişi
+[ 1799 sn] Tohum 1: 101/150 kişi
+[ 1961 sn] Tohum 1: 126/150 kişi
+[ 2119 sn] Tohum 1: 150/150 kişi
+[ 2119 sn] Tohum 1: N = 5 birlikte +13; keskin β=2 +23; keskin β=4 +24; keskin β=∞ +19; seçim: şehir sorusu +29; seçim: bölge sorusu +18; kâhin +38; seçim doğruluğu {'soru-cevap': 0.8133333333333334, 'bölge 1': 0.6533333333333333, 'bölge 2': 0.56, 'sesli': 0.9666666666666667, 'sesli_eşleşme': 1.0}
+[ 2151 sn] Tohum 2: 150 kişi; ilk bağlam (N = 5): ['Ulrika Haugland lives in Monterrey.\n', 'Casimir Umarov lives in Tijuana.\n', 'Zelmira Xanthos lives in Tijuana.\n', 'Ilvana Szabo lives in Guadalajara.\n', 'Solveig Holloway lives in Monterrey.\n']
+[ 2156 sn] Tohum 2: 1/150 kişi
+[ 2319 sn] Tohum 2: 26/150 kişi
+[ 2481 sn] Tohum 2: 51/150 kişi
+[ 2652 sn] Tohum 2: 76/150 kişi
+[ 2820 sn] Tohum 2: 101/150 kişi
+[ 2989 sn] Tohum 2: 126/150 kişi
+[ 3148 sn] Tohum 2: 150/150 kişi
+[ 3148 sn] Tohum 2: N = 5 birlikte +16; keskin β=2 +22; keskin β=4 +22; keskin β=∞ +21; seçim: şehir sorusu +35; seçim: bölge sorusu +19; kâhin +41; seçim doğruluğu {'soru-cevap': 0.8533333333333334, 'bölge 1': 0.6666666666666666, 'bölge 2': 0.5266666666666666, 'sesli': 0.9666666666666667, 'sesli_eşleşme': 0.98}
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                                     N = 1           N = 2           N = 3           N = 5
+  birlikte                      +47 | %100      +37 | %100      +26 | % 99      +16 | % 97
+  keskin β=2                    +52 | %100      +44 | % 99      +36 | % 99      +23 | % 97
+  keskin β=4                    +54 | %100      +46 | % 98      +38 | % 96      +24 | % 92
+  keskin β=∞                    +53 | %100      +46 | % 96      +35 | % 92      +21 | % 83
+  seçim: şehir sorusu                           +45 | % 99      +40 | % 92      +33 | % 83
+  seçim: bölge sorusu                           +35 | % 95      +22 | % 67      +19 | % 62
+  seçim: sesli cevap                            +45 | %100      +43 | % 98      +40 | % 96
+  kâhin                                         +45 | %100      +43 | % 98      +40 | % 98
+
+  N = 5, tohumlar: birlikte +20/+13/+16; keskin β=2 +25/+23/+22; keskin β=4 +25/+24/+22; keskin β=∞ +22/+19/+21; seçim: şehir sorusu +34/+29/+35; seçim: bölge sorusu +20/+18/+19; seçim: sesli cevap +42/+37/+40; kâhin +42/+38/+41
+
+  Seçimin doğruluğu (seçilen olgu hedef mi), şehir sorusu | bölge 1 | bölge 2:
+    N = 2: %99 | %96 | %56   (şans %50);  sesli cevapla %100 (cevap bir olguyla eşleşti %100)
+    N = 3: %94 | %69 | %48   (şans %33);  sesli cevapla %100 (cevap bir olguyla eşleşti %99)
+    N = 5: %84 | %63 | %54   (şans %20);  sesli cevapla %98 (cevap bir olguyla eşleşti %99)
+
+  Köprünün bileşimi, N = 5, W ortalaması, iki bölge sorusu (kâhine göre): hedef + çeldiriciler
+    birlikte                 0.75 + 0.26
+    keskin β=2               0.87 + 0.12
+    keskin β=4               0.88 + 0.09
+    keskin β=∞               0.85 + 0.10
+    seçim: şehir sorusu      0.85 + 0.10
+    seçim: bölge sorusu      0.63 + 0.20
+    seçim: sesli cevap       0.97 + 0.02
+    kâhin                    1.00 + 0.00
+
+  Birincil β: keskin β=2
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: birlikte +16.3 (Deney 18 +16.3), kâhin +40.2 (Deney 18 +40.2)
+  [TUTMADI] 1. keskinleştirme (keskin β=2): N = 5 +23 (eşik +28); N = 1 +52 (eşik +42); N = 5 soru-cevap %97 (eşik %90)
+  [TUTMADI] 2. şehir sorusuyla seçim: doğruluk %84 (eşik %90); seçim fazlası +33 (eşik +35)
+  [TUTTU] 2', denemeden sonra: sesli cevapla seçim: doğruluk %98 (eşik %90); seçim fazlası +40 (eşik +35)
+  [TUTTU] 3. bölge sorusuyla seçim daha az doğru: %59 ve %84
+  [TUTTU] 4. karışım: çeldirici payı birlikte 0.26, keskin β=2 0.12 (eşik 0.13)
+[ 3149 sn] Bitti. 19_sonuclar.json, 19_keskin_okuma.png
+çıkış: 0

@@ -1,0 +1,26 @@
+N = 2 (şans %50); katman: şehir sorusu | bölge sorusu
+  L12: ağırlıklı hedef payı % 52 | % 50   güçlü başlarda (olgulara >0,2) % 55 | % 40   olgulara ortalama dikkat 0.03 | 0.02   tek katmanla seçim % 51 | % 51
+  L13: ağırlıklı hedef payı % 66 | % 74   güçlü başlarda (olgulara >0,2) % 62 | % 80   olgulara ortalama dikkat 0.14 | 0.07   tek katmanla seçim % 58 | % 85
+  L14: ağırlıklı hedef payı % 83 | % 78   güçlü başlarda (olgulara >0,2) % 86 | % 78   olgulara ortalama dikkat 0.16 | 0.09   tek katmanla seçim % 98 | % 97
+  L15: ağırlıklı hedef payı % 95 | % 85   güçlü başlarda (olgulara >0,2) % 99 | % 82   olgulara ortalama dikkat 0.11 | 0.07   tek katmanla seçim % 99 | % 97
+  L16: ağırlıklı hedef payı %100 | % 99   güçlü başlarda (olgulara >0,2) %100 | %100   olgulara ortalama dikkat 0.26 | 0.16   tek katmanla seçim %100 | %100
+  L17: ağırlıklı hedef payı % 74 | % 68   güçlü başlarda (olgulara >0,2) % 99 | %100   olgulara ortalama dikkat 0.09 | 0.05   tek katmanla seçim % 95 | % 63
+  L18: ağırlıklı hedef payı % 93 | % 82   güçlü başlarda (olgulara >0,2) % 98 | % 91   olgulara ortalama dikkat 0.13 | 0.05   tek katmanla seçim %100 | %100
+  L19: ağırlıklı hedef payı % 87 | % 90   güçlü başlarda (olgulara >0,2) % 86 | %100   olgulara ortalama dikkat 0.14 | 0.08   tek katmanla seçim %100 | %100
+  L20: ağırlıklı hedef payı % 90 | % 88   güçlü başlarda (olgulara >0,2) % 95 | % 95   olgulara ortalama dikkat 0.19 | 0.12   tek katmanla seçim % 99 | % 99
+  L21: ağırlıklı hedef payı % 84 | % 85   güçlü başlarda (olgulara >0,2) % 89 | % 91   olgulara ortalama dikkat 0.23 | 0.17   tek katmanla seçim %100 | % 96
+  L22: ağırlıklı hedef payı % 65 | % 63   güçlü başlarda (olgulara >0,2) % 61 | % 60   olgulara ortalama dikkat 0.49 | 0.45   tek katmanla seçim % 88 | % 80
+  L23: ağırlıklı hedef payı % 71 | % 70   güçlü başlarda (olgulara >0,2) % 69 | % 68   olgulara ortalama dikkat 0.48 | 0.47   tek katmanla seçim % 92 | % 85
+N = 5 (şans %20); katman: şehir sorusu | bölge sorusu
+  L12: ağırlıklı hedef payı % 24 | % 24   güçlü başlarda (olgulara >0,2) % 23 | % 26   olgulara ortalama dikkat 0.05 | 0.04   tek katmanla seçim % 27 | % 22
+  L13: ağırlıklı hedef payı % 55 | % 48   güçlü başlarda (olgulara >0,2) % 56 | % 50   olgulara ortalama dikkat 0.23 | 0.12   tek katmanla seçim % 59 | % 54
+  L14: ağırlıklı hedef payı % 57 | % 38   güçlü başlarda (olgulara >0,2) % 59 | % 35   olgulara ortalama dikkat 0.23 | 0.15   tek katmanla seçim % 73 | % 47
+  L15: ağırlıklı hedef payı % 68 | % 40   güçlü başlarda (olgulara >0,2) % 71 | % 45   olgulara ortalama dikkat 0.13 | 0.09   tek katmanla seçim % 75 | % 53
+  L16: ağırlıklı hedef payı % 97 | % 94   güçlü başlarda (olgulara >0,2) % 97 | % 96   olgulara ortalama dikkat 0.35 | 0.23   tek katmanla seçim % 99 | % 99
+  L17: ağırlıklı hedef payı % 54 | % 45   güçlü başlarda (olgulara >0,2) % 75 | % 64   olgulara ortalama dikkat 0.09 | 0.06   tek katmanla seçim % 79 | % 44
+  L18: ağırlıklı hedef payı % 68 | % 54   güçlü başlarda (olgulara >0,2) % 74 | % 60   olgulara ortalama dikkat 0.13 | 0.07   tek katmanla seçim % 81 | % 70
+  L19: ağırlıklı hedef payı % 68 | % 65   güçlü başlarda (olgulara >0,2) % 67 | % 67   olgulara ortalama dikkat 0.13 | 0.10   tek katmanla seçim % 90 | % 87
+  L20: ağırlıklı hedef payı % 68 | % 62   güçlü başlarda (olgulara >0,2) % 74 | % 66   olgulara ortalama dikkat 0.17 | 0.13   tek katmanla seçim % 87 | % 81
+  L21: ağırlıklı hedef payı % 63 | % 55   güçlü başlarda (olgulara >0,2) % 65 | % 58   olgulara ortalama dikkat 0.24 | 0.19   tek katmanla seçim % 82 | % 79
+  L22: ağırlıklı hedef payı % 40 | % 35   güçlü başlarda (olgulara >0,2) % 37 | % 33   olgulara ortalama dikkat 0.55 | 0.53   tek katmanla seçim % 73 | % 49
+  L23: ağırlıklı hedef payı % 48 | % 43   güçlü başlarda (olgulara >0,2) % 47 | % 41   olgulara ortalama dikkat 0.51 | 0.50   tek katmanla seçim % 82 | % 52
