@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does it spread? · From Facts to Use</title>
+<meta name="description" content="Teach a use of facts for half of the people, flip two switches, and see who else it reaches.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Does it spread?">
+<meta property="og:description" content="Teach a use of facts for half of the people, flip two switches, and see who else it reaches.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/29/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%23d4500f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../play.css">
+<style>
+.task { color: var(--muted); font-size: 16px; min-height: 3.1em; max-width: 70ch; margin-bottom: 12px; }
+.task b { color: var(--ink); }
+.crowd { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px 6px; justify-items: center; }
+.crowd button, .crowd i { display: block; position: relative; width: 100%; max-width: 38px; aspect-ratio: 1; min-height: 0; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: none; }
+.crowd button::after, .crowd i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--line); transform: scale(var(--full)); transition: transform .4s cubic-bezier(.2, .8, .3, 1); }
+.crowd button[aria-pressed=true] { box-shadow: 0 0 0 4px var(--first); }
+.crowd button:hover { opacity: 1; box-shadow: 0 0 0 3px var(--grid); }
+.small { grid-template-columns: repeat(24, 1fr); gap: 5px 3px; }
+.small i { max-width: 18px; border-width: 2px; border-color: var(--muted); }
+@media (max-width: 560px) { .task { min-height: 7.75em; } .crowd { grid-template-columns: repeat(9, 1fr); gap: 7px 5px; } .small { grid-template-columns: repeat(24, 1fr); gap: 4px 2px; } .small i { border-width: 1.5px; } }
+</style>
+<script src="../play.js"></script>
+</head>
+<body style="--line:var(--second)">
+<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<main>
+  <h1>Does it spread?</h1>
+  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+  <p class="lead">Facts about 144 invented people are written into a language model, Qwen3-4B-Base, 48 at a time. For half of them it is also taught a use: a colour task that can only be solved by knowing where the person lives. Below is the other half, 72 people whose use was never taught. A full stop means it reached them anyway.</p>
+
+  <p class="task" id="task"></p>
+  <div id="others" class="crowd"></div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+
+  <p class="ask" id="q1">The facts are written in</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q1" style="max-width:420px">
+    <label><input type="radio" name="form" value="fixed" checked>a few fixed sentences</label><label><input type="radio" name="form" value="varied">varied sentences</label>
+  </div>
+  <p class="ask" id="q2">And they are written</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q2">
+    <label><input type="radio" name="when" value="with" checked>while the use is taught</label><label><input type="radio" name="when" value="first">before the use is taught</label><label><input type="radio" name="when" value="more">meanwhile, twice as much</label>
+  </div>
+
+  <h2>For comparison</h2>
+  <p class="note">The 72 people the use was taught for</p>
+  <div id="taught" class="crowd small"></div>
+  <p class="note" style="margin-top:14px">144 people whose fact was never written</p>
+  <div id="never" class="crowd small"></div>
+
+  <div class="text">
+    <h2>What this shows</h2>
+    <p>The use does not reach everyone equally. Some people it reaches almost completely, many not at all. Varied sentences reach more of them, and so does writing the facts before the use is taught. The two add up.</p>
+    <p>Roughly twice the writing does as well as writing first, probably because it also puts the facts in place sooner. Even at best, more than half of the people are left out.</p>
+    <p class="note">Points say how much more often the model is right than a guess would be. The experiment also corrects them for small differences between the groups, so its numbers differ by a point or two.</p>
+  </div>
+<script>
+records().then(d => {
+  const names = { "fixed with": "26", "varied with": "27", "fixed more": "28", "varied more": "28", "fixed first": "29", "varied first": "29" };
+  const at = () => d.conditions.indexOf(`${chosen("form")} ${chosen("when")}`), full = v => Math.sqrt(Math.max(0, Math.min(100, v)) / 100);
+  // A fixed place for everyone, those reached most often first, so that a switch shows who is added.
+  const people = [...d.others].sort((a, b) => b[2].slice(1).reduce((s, v) => s + v, 0) - a[2].slice(1).reduce((s, v) => s + v, 0));
+  let who = people.findIndex(p => p[2][1] < 20 && p[2][5] > 70);
+  const dots = people.map((p, i) => { const b = make("button", { type: "button" }); b.addEventListener("click", () => { who = i; person(); }); return b; });
+  $("others").append(...dots);
+  const taught = d.taught.map(() => make("i")), never = d.never.map(() => make("i"));
+  $("taught").append(...taught); $("never").append(...never);
+
+  function person() {
+    const [name, city, v] = people[who], k = at(), s = v[k];
+    dots.forEach((b, i) => b.setAttribute("aria-pressed", i === who));
+    $("task").replaceChildren(make("b", { textContent: name }), ` lives in ${city}. `, `“… ${city} is colored in green. … The city where ${name} lives is colored in …” `,
+      make("b", { textContent: s >= 75 ? "The model gets this right almost every time." : s >= 50 ? "The model gets this right more often than not." : s >= 15 ? "The model gets this right sometimes." : "The model is only guessing." }));
+  }
+  function show() {
+    const k = at(), reached = people.filter(p => p[2][k] >= 50).length, average = list => Math.round(list.reduce((s, p) => s + p[2][k], 0) / list.length);
+    dots.forEach((b, i) => { b.style.setProperty("--full", full(people[i][2][k])); b.setAttribute("aria-label", `${people[i][0]}, ${Math.max(0, people[i][2][k])} points above chance`); });
+    taught.forEach((b, i) => b.style.setProperty("--full", full(d.taught[i][2][k]))); never.forEach((b, i) => b.style.setProperty("--full", full(d.never[i][k])));
+    person();
+    const why = { "fixed with": "This is the plain case. The use was learned for the people it was taught for, and mostly stayed there.",
+      "varied with": "Same amount of writing, only the sentences differ. That alone nearly doubles the number.",
+      "fixed first": "Same sentences, only the order differs. The use is learned when there is already a fact to read.",
+      "varied first": "Both switches together. The effects add up, and it is still less than half.",
+      "fixed more": "About as many as writing first, which needs only half the sentences.", "varied more": "About as many as writing first, which needs a third fewer sentences." }[d.conditions[k]];
+    say(`It reached ${reached} of 72.`, `${why} On average they gain ${average(people)} points; the taught half gains ${average(d.taught)}. (Experiment ${names[d.conditions[k]]})`);
+  }
+  onChoice("form", show); onChoice("when", show);
+  show();
+});
+</script>
+</main>
+<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/29-the-order.md">Experiment 29 in full</a> &nbsp;·&nbsp; <a href="../01/">Next to play: Sharing and forgetting</a></p></footer>
+</body>
+</html>
