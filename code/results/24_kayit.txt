@@ -1,0 +1,108 @@
+W1104 11:58:11.881000 56974 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6686.37it/s]
+[    6 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz; tohum başına 48 kişi
+[  301 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +68 (yeni kişiler +69), renk görevi %9
+[  302 sn] Tohum 0, zengin yazım (rank 16, öğrenme hızı 0.0002): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[  513 sn]     adım 20: kayıp 1.577, koruma 0.466, durdurma ölçümü %8 (10.5 sn/adım, GPU 10.3 GB)
+[  593 sn]     adım 40: kayıp 0.634, koruma 0.476, durdurma ölçümü %74 (4.0 sn/adım, GPU 11.4 GB)
+[  691 sn]     adım 60: kayıp 0.233, koruma 0.619, durdurma ölçümü %92 (4.9 sn/adım, GPU 11.4 GB)
+[  768 sn]     adım 80: kayıp 0.064, koruma 0.317, durdurma ölçümü %100 (3.9 sn/adım, GPU 11.4 GB)
+[ 1069 sn] Tohum 0, zengin yazım: öğretilen %100, soru-cevap %98, renk görevi %14, içinden bölge +14 (şehir öne %83), bağlamda +61 (yeni kişiler +58), şehir->bölge %99, başkent %93, kimlik 'şehir' %0
+[ 1070 sn] Tohum 0, dolaylı yazım (rank 16, öğrenme hızı 0.0002): her adımda taze çekim, koruma için 1200 istem, durdurma eşiği %97
+[ 1240 sn]     adım 20: kayıp 1.016, koruma 0.175, durdurma ölçümü %25 (8.5 sn/adım, GPU 12.3 GB)
+[ 1411 sn]     adım 40: kayıp 0.988, koruma 0.204, durdurma ölçümü %27 (8.6 sn/adım, GPU 14.3 GB)
+[ 1607 sn]     adım 60: kayıp 0.941, koruma 0.220, durdurma ölçümü %30 (9.8 sn/adım, GPU 15.3 GB)
+[ 1956 sn]     adım 80: kayıp 0.910, koruma 0.231, durdurma ölçümü %42 (17.4 sn/adım, GPU 15.3 GB)
+[ 2219 sn]     adım 100: kayıp 0.694, koruma 0.061, durdurma ölçümü %48 (13.1 sn/adım, GPU 15.3 GB)
+[ 2415 sn]     adım 120: kayıp 0.520, koruma 0.187, durdurma ölçümü %65 (9.8 sn/adım, GPU 15.3 GB)
+[ 2603 sn]     adım 140: kayıp 0.441, koruma 0.141, durdurma ölçümü %81 (9.4 sn/adım, GPU 15.3 GB)
+[ 2796 sn]     adım 160: kayıp 0.079, koruma 0.105, durdurma ölçümü %89 (9.6 sn/adım, GPU 15.3 GB)
+[ 2983 sn]     adım 180: kayıp 0.084, koruma 0.088, durdurma ölçümü %95 (9.4 sn/adım, GPU 15.3 GB)
+[ 3377 sn]     adım 200: kayıp 0.115, koruma 0.076, durdurma ölçümü %97 (19.7 sn/adım, GPU 15.3 GB)
+[15290 sn] Tohum 0, dolaylı yazım: öğretilen %2, soru-cevap %4, renk görevi %97, içinden bölge +28 (şehir öne %9), bağlamda +68 (yeni kişiler +63), şehir->bölge %100, başkent %100, kimlik 'şehir' %4
+[15292 sn] Tohum 0, yavaş yazım (rank 64, öğrenme hızı 5e-05): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[15375 sn]     adım 20: kayıp 1.601, koruma 0.541, durdurma ölçümü %7 (4.1 sn/adım, GPU 12.1 GB)
+[15461 sn]     adım 40: kayıp 1.017, koruma 0.483, durdurma ölçümü %48 (4.3 sn/adım, GPU 13.1 GB)
+[15544 sn]     adım 60: kayıp 0.370, koruma 0.349, durdurma ölçümü %88 (4.2 sn/adım, GPU 13.1 GB)
+[15625 sn]     adım 80: kayıp 0.089, koruma 0.323, durdurma ölçümü %98 (4.0 sn/adım, GPU 13.1 GB)
+[15706 sn]     adım 100: kayıp 0.017, koruma 0.133, durdurma ölçümü %98 (4.0 sn/adım, GPU 13.1 GB)
+[15785 sn]     adım 120: kayıp 0.005, koruma 0.131, durdurma ölçümü %100 (4.0 sn/adım, GPU 13.1 GB)
+[16074 sn] Tohum 0, yavaş yazım: öğretilen %100, soru-cevap %98, renk görevi %14, içinden bölge +18 (şehir öne %73), bağlamda +66 (yeni kişiler +66), şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[16327 sn] Tohum 1, yazımdan önce: içinden bölge -2, bağlamda +71 (yeni kişiler +72), renk görevi %8
+[16327 sn] Tohum 1, zengin yazım (rank 16, öğrenme hızı 0.0002): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[16656 sn]     adım 20: kayıp 1.461, koruma 0.297, durdurma ölçümü %10 (16.4 sn/adım, GPU 11.3 GB)
+[16738 sn]     adım 40: kayıp 0.260, koruma 0.503, durdurma ölçümü %83 (4.1 sn/adım, GPU 12.4 GB)
+[16823 sn]     adım 60: kayıp 0.105, koruma 0.318, durdurma ölçümü %96 (4.3 sn/adım, GPU 12.4 GB)
+[16902 sn]     adım 80: kayıp 0.017, koruma 0.230, durdurma ölçümü %100 (3.9 sn/adım, GPU 12.4 GB)
+[17185 sn] Tohum 1, zengin yazım: öğretilen %100, soru-cevap %94, renk görevi %9, içinden bölge +18 (şehir öne %93), bağlamda +66 (yeni kişiler +64), şehir->bölge %99, başkent %100, kimlik 'şehir' %0
+[17185 sn] Tohum 1, dolaylı yazım (rank 16, öğrenme hızı 0.0002): her adımda taze çekim, koruma için 1200 istem, durdurma eşiği %97
+[17361 sn]     adım 20: kayıp 1.038, koruma 0.198, durdurma ölçümü %27 (8.8 sn/adım, GPU 13.4 GB)
+[17538 sn]     adım 40: kayıp 0.924, koruma 0.289, durdurma ölçümü %31 (8.8 sn/adım, GPU 13.4 GB)
+[17724 sn]     adım 60: kayıp 0.785, koruma 0.113, durdurma ölçümü %40 (9.3 sn/adım, GPU 14.4 GB)
+[17925 sn]     adım 80: kayıp 0.656, koruma 0.161, durdurma ölçümü %53 (10.1 sn/adım, GPU 14.4 GB)
+[18156 sn]     adım 100: kayıp 0.416, koruma 0.122, durdurma ölçümü %70 (11.6 sn/adım, GPU 14.4 GB)
+[18606 sn]     adım 120: kayıp 0.482, koruma 0.078, durdurma ölçümü %71 (22.5 sn/adım, GPU 14.4 GB)
+[18802 sn]     adım 140: kayıp 0.803, koruma 0.161, durdurma ölçümü %79 (9.8 sn/adım, GPU 14.4 GB)
+[18991 sn]     adım 160: kayıp 0.271, koruma 0.096, durdurma ölçümü %84 (9.4 sn/adım, GPU 14.3 GB)
+[56518 sn]     adım 180: kayıp 0.312, koruma 0.126, durdurma ölçümü %95 (1876.4 sn/adım, GPU 14.4 GB)
+[56688 sn]     adım 200: kayıp 0.123, koruma 0.068, durdurma ölçümü %96 (8.5 sn/adım, GPU 14.4 GB)
+[56858 sn]     adım 220: kayıp 0.118, koruma 0.074, durdurma ölçümü %97 (8.5 sn/adım, GPU 14.4 GB)
+[57134 sn] Tohum 1, dolaylı yazım: öğretilen %0, soru-cevap %4, renk görevi %96, içinden bölge +28 (şehir öne %19), bağlamda +72 (yeni kişiler +71), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+[57135 sn] Tohum 1, yavaş yazım (rank 64, öğrenme hızı 5e-05): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[57216 sn]     adım 20: kayıp 1.436, koruma 0.393, durdurma ölçümü %5 (4.1 sn/adım, GPU 12.1 GB)
+[57295 sn]     adım 40: kayıp 0.696, koruma 0.439, durdurma ölçümü %54 (3.9 sn/adım, GPU 12.2 GB)
+[57372 sn]     adım 60: kayıp 0.213, koruma 0.361, durdurma ölçümü %94 (3.9 sn/adım, GPU 13.2 GB)
+[57451 sn]     adım 80: kayıp 0.141, koruma 0.213, durdurma ölçümü %98 (4.0 sn/adım, GPU 13.2 GB)
+[57532 sn]     adım 100: kayıp 0.008, koruma 0.170, durdurma ölçümü %100 (4.0 sn/adım, GPU 13.1 GB)
+[57812 sn] Tohum 1, yavaş yazım: öğretilen %100, soru-cevap %83, renk görevi %11, içinden bölge +20 (şehir öne %82), bağlamda +66 (yeni kişiler +69), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+[58056 sn] Tohum 2, yazımdan önce: içinden bölge -4, bağlamda +65 (yeni kişiler +64), renk görevi %8
+[58057 sn] Tohum 2, zengin yazım (rank 16, öğrenme hızı 0.0002): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[58135 sn]     adım 20: kayıp 1.467, koruma 0.447, durdurma ölçümü %11 (3.9 sn/adım, GPU 10.4 GB)
+[58212 sn]     adım 40: kayıp 0.773, koruma 0.534, durdurma ölçümü %58 (3.9 sn/adım, GPU 11.4 GB)
+[58290 sn]     adım 60: kayıp 0.349, koruma 0.274, durdurma ölçümü %93 (3.9 sn/adım, GPU 12.4 GB)
+[58366 sn]     adım 80: kayıp 0.035, koruma 0.251, durdurma ölçümü %99 (3.8 sn/adım, GPU 12.4 GB)
+[58444 sn]     adım 100: kayıp 0.027, koruma 0.153, durdurma ölçümü %100 (3.9 sn/adım, GPU 12.4 GB)
+[58722 sn] Tohum 2, zengin yazım: öğretilen %100, soru-cevap %100, renk görevi %13, içinden bölge +27 (şehir öne %89), bağlamda +57 (yeni kişiler +61), şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[58723 sn] Tohum 2, dolaylı yazım (rank 16, öğrenme hızı 0.0002): her adımda taze çekim, koruma için 1200 istem, durdurma eşiği %97
+[58890 sn]     adım 20: kayıp 0.936, koruma 0.222, durdurma ölçümü %25 (8.4 sn/adım, GPU 12.3 GB)
+[59057 sn]     adım 40: kayıp 1.038, koruma 0.215, durdurma ölçümü %26 (8.3 sn/adım, GPU 13.3 GB)
+[59225 sn]     adım 60: kayıp 0.979, koruma 0.085, durdurma ölçümü %38 (8.4 sn/adım, GPU 13.3 GB)
+[59394 sn]     adım 80: kayıp 0.841, koruma 0.075, durdurma ölçümü %51 (8.4 sn/adım, GPU 14.3 GB)
+[59560 sn]     adım 100: kayıp 0.410, koruma 0.276, durdurma ölçümü %59 (8.3 sn/adım, GPU 14.3 GB)
+[59729 sn]     adım 120: kayıp 0.493, koruma 0.197, durdurma ölçümü %67 (8.5 sn/adım, GPU 15.4 GB)
+[59898 sn]     adım 140: kayıp 0.144, koruma 0.119, durdurma ölçümü %87 (8.4 sn/adım, GPU 15.4 GB)
+[60067 sn]     adım 160: kayıp 0.088, koruma 0.174, durdurma ölçümü %92 (8.5 sn/adım, GPU 15.4 GB)
+[60238 sn]     adım 180: kayıp 0.061, koruma 0.175, durdurma ölçümü %98 (8.6 sn/adım, GPU 16.3 GB)
+[60518 sn] Tohum 2, dolaylı yazım: öğretilen %0, soru-cevap %6, renk görevi %95, içinden bölge +20 (şehir öne %12), bağlamda +58 (yeni kişiler +55), şehir->bölge %94, başkent %100, kimlik 'şehir' %6
+[60519 sn] Tohum 2, yavaş yazım (rank 64, öğrenme hızı 5e-05): 1152 örnek, koruma için 7200 istem, durdurma eşiği %99
+[60599 sn]     adım 20: kayıp 1.514, koruma 0.551, durdurma ölçümü %9 (4.0 sn/adım, GPU 12.1 GB)
+[60679 sn]     adım 40: kayıp 0.948, koruma 0.569, durdurma ölçümü %45 (4.0 sn/adım, GPU 12.1 GB)
+[60758 sn]     adım 60: kayıp 0.651, koruma 0.336, durdurma ölçümü %85 (4.0 sn/adım, GPU 12.1 GB)
+[60837 sn]     adım 80: kayıp 0.143, koruma 0.321, durdurma ölçümü %95 (3.9 sn/adım, GPU 12.1 GB)
+[60918 sn]     adım 100: kayıp 0.127, koruma 0.350, durdurma ölçümü %99 (4.0 sn/adım, GPU 13.1 GB)
+[60996 sn]     adım 120: kayıp 0.015, koruma 0.145, durdurma ölçümü %99 (3.9 sn/adım, GPU 13.1 GB)
+[61077 sn]     adım 140: kayıp 0.014, koruma 0.118, durdurma ölçümü %100 (4.0 sn/adım, GPU 13.1 GB)
+[61360 sn] Tohum 2, yavaş yazım: öğretilen %98, soru-cevap %94, renk görevi %9, içinden bölge +19 (şehir öne %77), bağlamda +64 (yeni kişiler +63), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  koşul            öğretilen  soru-cevap  renk (taze)  içinden bölge (şehir öne)  bağlamda (yeni kişiler)  şehir->bölge  başkent  kimlik
+  yazımdan önce      %  0       %  0        %  9        -1 (%  5)               +68 ( +68)            %100       %100    %  0
+  zengin yazım       %100       % 97        % 12       +19 (% 88)               +61 ( +61)            % 99       % 97    %  0
+  dolaylı yazım      %  1       %  5        % 96       +25 (% 14)               +66 ( +63)            % 98       %100    %  3
+  yavaş yazım        % 99       % 92        % 11       +19 (% 77)               +66 ( +66)            %100       % 99    %  0
+  modelsiz gömme benzerliği: +29
+  eğitim adımları: zengin yazım 80/80/100; dolaylı yazım 200/220/180; yavaş yazım 120/100/140
+  zengin yazım, tohumlar, içinden bölge: +14/+18/+27
+  dolaylı yazım, tohumlar, içinden bölge: +28/+28/+20
+  yavaş yazım, tohumlar, içinden bölge: +18/+20/+19
+  örnek soru-cevap (dolaylı yazım): ['Salt Lake City', 'Lagos', 'Paris', 'Moscow', 'Vienna', 'Yerevan']
+
+Koşudan önce yazılan ölçütler:
+  [--] 0. yeniden üretim: tam koşuda kişi kümesi Deney 23'ünkinden farklı; denemede tuttu (fark 0,0 puan)
+  [TUTTU] 1. yazımlar çalışıyor: dolaylı yazımda taze çekimde %96 (eşik %95); yavaş yazımda öğretilen kalıpta %99 (eşik %95), soru-cevap %92 (eşik %80)
+  [TUTMADI] 2a. dolaylı yazım: içinden bölge +25; eşik +39 (bağlamdakinin yarısı +34, gömme tabanı + 10 = +39)
+  [TUTMADI] 2b. yavaş yazım: içinden bölge +19; eşik +39 (bağlamdakinin yarısı +34, gömme tabanı + 10 = +39)
+  [TUTTU] 3. eski bilgi: dolaylı yazım: başkent %100, şehir->bölge %98; yavaş yazım: başkent %99, şehir->bölge %100 (eşik %90 ve %90)
+  [TUTTU] 4. kimlik: dolaylı yazım %3; yavaş yazım %0 (eşik %10)
+[61360 sn] Bitti. 24_sonuclar.json, 24_yazim_bicimi.png

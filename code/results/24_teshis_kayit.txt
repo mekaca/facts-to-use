@@ -1,0 +1,10 @@
+[    6 sn] örnek istem: 'Xiomara Varga lives in Calgary. Guadalajara is colored in pink. Calgary is colored in yellow. Toronto is colored in green. Montreal is colored in brown. The city where Xiomara Varga lives is colored in' -> ' yellow.'
+[   17 sn] Tohum 0, olgusuz: renk görevi %9 (renk kalıpları %9, çoktan seçmeli %10); cevap listedeki seçeneklerden biri %49
+[   30 sn] Tohum 0, olgu önde: renk görevi %95 (renk kalıpları %94, çoktan seçmeli %100); cevap listedeki seçeneklerden biri %96
+[   41 sn] Tohum 1, olgusuz: renk görevi %8 (renk kalıpları %6, çoktan seçmeli %15); cevap listedeki seçeneklerden biri %46
+[   55 sn] Tohum 1, olgu önde: renk görevi %92 (renk kalıpları %90, çoktan seçmeli %100); cevap listedeki seçeneklerden biri %92
+[   66 sn] Tohum 2, olgusuz: renk görevi %8 (renk kalıpları %5, çoktan seçmeli %17); cevap listedeki seçeneklerden biri %48
+[   79 sn] Tohum 2, olgu önde: renk görevi %96 (renk kalıpları %94, çoktan seçmeli %100); cevap listedeki seçeneklerden biri %96
+[   79 sn] Ortalama, olgusuz: renk görevi %9 (renk kalıpları %7, çoktan seçmeli %14); listede %48
+[   79 sn] Ortalama, olgu önde: renk görevi %94 (renk kalıpları %93, çoktan seçmeli %100); listede %95
+[   79 sn] [TUTTU] beklenti: olgu önde koşulunda renk görevi %94 (eşik %90)

@@ -1,0 +1,43 @@
+W1104 09:48:44.505000 81944 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5851.72it/s]
+[    8 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz
+[  140 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +83 (yeni kişiler +81), renk görevi %10
+[  140 sn] Tohum 0, dolaylı yazım (rank 16, öğrenme hızı 0.0002): 384 örnek, koruma için 1200 istem
+[  315 sn]     adım 20: kayıp 1.011, koruma 0.148, ilk token %29 (8.7 sn/adım, GPU 12.3 GB)
+[  492 sn]     adım 40: kayıp 0.699, koruma 0.250, ilk token %47 (8.9 sn/adım, GPU 14.3 GB)
+[  674 sn]     adım 60: kayıp 0.511, koruma 0.106, ilk token %70 (9.1 sn/adım, GPU 14.3 GB)
+[ 2461 sn]     adım 80: kayıp 0.273, koruma 0.093, ilk token %88 (89.3 sn/adım, GPU 14.3 GB)
+[ 2667 sn]     adım 100: kayıp 0.081, koruma 0.089, ilk token %94 (10.3 sn/adım, GPU 14.3 GB)
+[ 2851 sn]     adım 120: kayıp 0.192, koruma 0.129, ilk token %97 (9.2 sn/adım, GPU 14.3 GB)
+[ 3026 sn]     adım 140: kayıp 0.049, koruma 0.104, ilk token %99 (8.7 sn/adım, GPU 14.3 GB)
+[ 3277 sn]     adım 160: kayıp 0.011, koruma 0.050, ilk token %96 (12.6 sn/adım, GPU 14.3 GB)
+[ 3760 sn]     adım 180: kayıp 0.004, koruma 0.075, ilk token %99 (24.1 sn/adım, GPU 14.3 GB)
+[ 3920 sn] Tohum 0, dolaylı yazım: öğretilen %0, soru-cevap %0, renk görevi %86, içinden bölge +22 (şehir öne %8), bağlamda +84 (yeni kişiler +84), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+[ 3921 sn] Tohum 0, yavaş yazım (rank 64, öğrenme hızı 5e-05): 576 örnek, koruma için 7200 istem
+[ 4007 sn]     adım 20: kayıp 1.495, koruma 0.360, ilk token %24 (4.3 sn/adım, GPU 12.1 GB)
+[ 4092 sn]     adım 40: kayıp 0.230, koruma 0.452, ilk token %95 (4.3 sn/adım, GPU 13.1 GB)
+[ 4177 sn]     adım 60: kayıp 0.166, koruma 0.124, ilk token %95 (4.3 sn/adım, GPU 13.1 GB)
+[ 4281 sn]     adım 80: kayıp 0.006, koruma 0.075, ilk token %100 (5.2 sn/adım, GPU 13.2 GB)
+[ 4650 sn] Tohum 0, yavaş yazım: öğretilen %100, soru-cevap %100, renk görevi %18, içinden bölge +24 (şehir öne %79), bağlamda +78 (yeni kişiler +79), şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması (Deney 23'ün zengin yazımı aynı kişilerle)
+
+  koşul                     öğretilen  soru-cevap  renk (taze)  içinden bölge (şehir öne)  bağlamda (yeni kişiler)  şehir->bölge  başkent  kimlik
+  yazımdan önce               %  0       %  0        % 10        +3 (%  6)               +83 ( +81)            %100       %100    %  0
+  zengin yazım (Deney 23)     %100       %100          --       +24 (% 94)               +73 ( +63)            % 98       % 98    %  0
+  dolaylı yazım               %  0       %  0        % 86       +22 (%  8)               +84 ( +84)            %100       %100    %  0
+  yavaş yazım                 %100       %100        % 18       +24 (% 79)               +78 ( +79)            %100       % 98    %  0
+  modelsiz gömme benzerliği: +28
+  eğitim adımları: dolaylı yazım 180; yavaş yazım 80
+  dolaylı yazım, tohumlar, içinden bölge: +22
+  yavaş yazım, tohumlar, içinden bölge: +24
+  örnek soru-cevap (dolaylı yazım): ['Budapest', 'Lagos', 'Paris', 'Toronto', 'New York', 'Istanbul']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: yazımdan önce Deney 23'e en büyük fark 0.0 puan (eşik 2)
+  [TUTMADI] 1. yazımlar çalışıyor: dolaylı yazımda taze çekimde %86 (eşik %95); yavaş yazımda öğretilen kalıpta %100 (eşik %95), soru-cevap %100 (eşik %80)
+  [TUTMADI] 2a. dolaylı yazım: içinden bölge +22; eşik +42 (bağlamdakinin yarısı +42, gömme tabanı + 10 = +38)
+  [TUTMADI] 2b. yavaş yazım: içinden bölge +24; eşik +42 (bağlamdakinin yarısı +42, gömme tabanı + 10 = +38)
+  [TUTTU] 3. eski bilgi: dolaylı yazım: başkent %100, şehir->bölge %100; yavaş yazım: başkent %98, şehir->bölge %100 (eşik %90 ve %90)
+  [TUTTU] 4. kimlik: dolaylı yazım %0; yavaş yazım %0 (eşik %10)
+[ 4653 sn] Bitti. 24_sonuclar_deneme.json, 24_yazim_bicimi_deneme.png
