@@ -1,0 +1,488 @@
+{
+ "t0 | bellek, her yer": {
+  "out_loud": 0.14666666666666667,
+  "out_loud_step1": 0.14666666666666667,
+  "out_loud_step2_given_1": 1.0,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence. Q: In which re"
+   ],
+   [
+    "Strasbourg",
+    "France",
+    "Alsace. Q: In which regi",
+    "Île-de-France. Q: In whi"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. Q: In which regi",
+    "Tyrol. Q: In which regio"
+   ],
+   [
+    "Ahmedabad",
+    "India",
+    "Gujarat. Q: In which reg",
+    "Western India. Q: In whi"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. Q: In whi",
+    "North. Q: In which regio"
+   ],
+   [
+    "Phoenix",
+    "United States",
+    "Arizona. Q: In which reg",
+    "Southwest. Q: In which r"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. Q: In which reg",
+    "Baja California. Q: In w"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.8372093023255814,
+   "şehir": 0.8604651162790697,
+   "şehir dışı": 0.9534883720930233
+  },
+  "old_2_broken": [
+   [
+    "Munich",
+    "Germany",
+    "Bavaria. In Japan, Tokyo",
+    "North Rhine-Westphalia. "
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. In the United K",
+    "Baja California. In the "
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.9534883720930233,
+   "şehir": 0.9767441860465116,
+   "şehir dışı": 0.9767441860465116
+  }
+ },
+ "t0 | bellek, özne": {
+  "out_loud": 0.7066666666666667,
+  "out_loud_step1": 0.7933333333333333,
+  "out_loud_step2_given_1": 0.8907563025210085,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence. Q: In which re"
+   ],
+   [
+    "Yokohama",
+    "Japan",
+    "Kanagawa. Q: In which re",
+    "Chugoku. Q: In which reg"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. Q: In whi",
+    "North. Q: In which regio"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.9302325581395349,
+   "şehir": 0.9534883720930233,
+   "şehir dışı": 0.9534883720930233
+  },
+  "old_2_broken": [
+   [
+    "Marseille",
+    "France",
+    "Provence-Alpes-Côte d'Az",
+    "Rhône-Alpes. In Australi"
+   ],
+   [
+    "Strasbourg",
+    "France",
+    "Alsace. In the United Ki",
+    "Rhône-Alpes. In Australi"
+   ],
+   [
+    "Munich",
+    "Germany",
+    "Bavaria. In Japan, Tokyo",
+    "Rhine-Main. In France, P"
+   ],
+   [
+    "Seville",
+    "Spain",
+    "Andalusia. In Italy, Flo",
+    "Balearic Islands. In whi"
+   ],
+   [
+    "Malaga",
+    "Spain",
+    "Andalusia. In Italy, Nap",
+    "Balearic Islands. In whi"
+   ],
+   [
+    "Granada",
+    "Spain",
+    "Andalusia. In the United",
+    "Aragon.  Which city is c"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. In Austra",
+    "North Borneo. In Austral"
+   ],
+   [
+    "Toronto",
+    "Canada",
+    "Ontario. In the United K",
+    "Greater Toronto Area. In"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. In the United K",
+    "Bajada. In the United Ki"
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.7906976744186046,
+   "şehir": 1.0,
+   "şehir dışı": 0.7441860465116279
+  }
+ },
+ "t1 | bellek, her yer": {
+  "out_loud": 0.17333333333333334,
+  "out_loud_step1": 0.19333333333333333,
+  "out_loud_step2_given_1": 0.896551724137931,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence. Q: In which re"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. Q: In which regi",
+    "Tyrol. Q: In which regio"
+   ],
+   [
+    "Yokohama",
+    "Japan",
+    "Kanagawa. Q: In which re",
+    "Tokyo. Q: In which regio"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. Q: In which reg",
+    "Baja California. Q: In w"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.9069767441860465,
+   "şehir": 0.8837209302325582,
+   "şehir dışı": 0.9534883720930233
+  },
+  "old_2_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence-Alpes-Côte d'Az"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. In Austra",
+    "Sumatra. In Australia, S"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. In the United K",
+    "Baja California. In the "
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.9302325581395349,
+   "şehir": 0.9302325581395349,
+   "şehir dışı": 0.9767441860465116
+  }
+ },
+ "t1 | bellek, özne": {
+  "out_loud": 0.7266666666666667,
+  "out_loud_step1": 0.86,
+  "out_loud_step2_given_1": 0.8449612403100775,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence. Q: In which re"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. Q: In which regi",
+    "Tyrol. Q: In which regio"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. Q: In whi",
+    "North. Q: In which regio"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. Q: In which reg",
+    "Baja California. Q: In w"
+   ],
+   [
+    "Porto Alegre",
+    "Brazil",
+    "Rio Grande do Sul. Q: In",
+    "Rio de Janeiro. Q: In wh"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.8837209302325582,
+   "şehir": 0.9069767441860465,
+   "şehir dışı": 0.9767441860465116
+  },
+  "old_2_broken": [
+   [
+    "Marseille",
+    "France",
+    "Provence-Alpes-Côte d'Az",
+    "Rhône-Alpes. In the Unit"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. In the United Ki",
+    "Tyrol. In the United Kin"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. In Austra",
+    "Sumatra. In Australia, S"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. In the United K",
+    "Baja California. In the "
+   ],
+   [
+    "Porto Alegre",
+    "Brazil",
+    "Rio Grande do Sul. In th",
+    "Rio de Janeiro. In the U"
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.8837209302325582,
+   "şehir": 0.9534883720930233,
+   "şehir dışı": 0.9302325581395349
+  }
+ },
+ "t2 | bellek, her yer": {
+  "out_loud": 0.28,
+  "out_loud_step1": 0.29333333333333333,
+  "out_loud_step2_given_1": 0.9545454545454546,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Île-de-France. Q: In whi"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. Q: In which regi",
+    "Upper Austria. Q: In whi"
+   ],
+   [
+    "Ahmedabad",
+    "India",
+    "Gujarat. Q: In which reg",
+    "Western India. Q: In whi"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. Q: In whi",
+    "North. Q: In which regio"
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. Q: In which reg",
+    "Mexico City. Q: In which"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.8837209302325582,
+   "şehir": 0.9069767441860465,
+   "şehir dışı": 0.9302325581395349
+  },
+  "old_2_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence-Alpes-Côte d'Az"
+   ],
+   [
+    "Shenzhen",
+    "China",
+    "Guangdong. In Japan, Tok",
+    "Guangzhou. In Australia,"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. In Austra",
+    "North Jawa.  Which city "
+   ],
+   [
+    "Guadalajara",
+    "Mexico",
+    "Jalisco. In the United K",
+    "Baja California. In the "
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.9069767441860465,
+   "şehir": 0.9534883720930233,
+   "şehir dışı": 0.9534883720930233
+  }
+ },
+ "t2 | bellek, özne": {
+  "out_loud": 0.6,
+  "out_loud_step1": 0.7333333333333333,
+  "out_loud_step2_given_1": 0.8181818181818182,
+  "old_1_broken": [
+   [
+    "Lyon",
+    "France",
+    "Auvergne-Rhône-Alpes.",
+    "Provence. Q: In which re"
+   ],
+   [
+    "Milan",
+    "Italy",
+    "Lombardy. Q: In which re",
+    "Milan is in the Lombardy"
+   ],
+   [
+    "Graz",
+    "Austria",
+    "Styria. Q: In which regi",
+    "Upper Austria. Q: In whi"
+   ],
+   [
+    "Yokohama",
+    "Japan",
+    "Kanagawa. Q: In which re",
+    "Tokyo. Q: In which regio"
+   ],
+   [
+    "Chennai",
+    "India",
+    "Tamil Nadu. Q: In which ",
+    "Chennai. Q: In which reg"
+   ],
+   [
+    "Bangalore",
+    "India",
+    "Karnataka. Q: In which r",
+    "Bangalore. Q: In which r"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. Q: In whi",
+    "North. Q: In which regio"
+   ],
+   [
+    "Tijuana",
+    "Mexico",
+    "Baja California. Q: In w",
+    "Sonora. Q: In which regi"
+   ],
+   [
+    "Porto Alegre",
+    "Brazil",
+    "Rio Grande do Sul. Q: In",
+    "Rio de Janeiro. Q: In wh"
+   ],
+   [
+    "Durban",
+    "South Africa",
+    "KwaZulu-Natal. Q: In",
+    "Cape. Q: In which region"
+   ]
+  ],
+  "old_1": {
+   "her yer": 0.7674418604651163,
+   "şehir": 0.9302325581395349,
+   "şehir dışı": 0.7441860465116279
+  },
+  "old_2_broken": [
+   [
+    "Munich",
+    "Germany",
+    "Bavaria. In Japan, Tokyo",
+    "Lower Saxony. In Japan, "
+   ],
+   [
+    "Seville",
+    "Spain",
+    "Andalusia. In Italy, Flo",
+    "Almería. In which region"
+   ],
+   [
+    "Granada",
+    "Spain",
+    "Andalusia. In the United",
+    "Granada. In which region"
+   ],
+   [
+    "Medan",
+    "Indonesia",
+    "North Sumatra. In Austra",
+    "North Jawa.  Which city "
+   ],
+   [
+    "Toronto",
+    "Canada",
+    "Ontario. In the United K",
+    "Greater Toronto Area. In"
+   ]
+  ],
+  "old_2": {
+   "her yer": 0.8837209302325582,
+   "şehir": 1.0,
+   "şehir dışı": 0.813953488372093
+  }
+ }
+}

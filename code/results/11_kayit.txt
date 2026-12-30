@@ -1,0 +1,360 @@
+W1102 11:34:30.817000 6422 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:58,  4.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1007.50it/s]
+
+[9 sn] Bölgesini iki kalıpta da bildiği 43 şehir; en az iki bölgeli ülkelerde 37 şehir, 9 ülke, 33 bölge: {'France': 3, 'Italy': 7, 'Spain': 4, 'Japan': 2, 'China': 6, 'India': 6, 'Canada': 4, 'United States': 3, 'Mexico': 2}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5167.31it/s]
+
+[11 sn] Tohum 0: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Xiomara Varga', 'city': 'Calgary', 'country': 'Canada', 'region': 'Alberta'}
+
+  Ölçüm: t0 | öncesi
+  t0 | öncesi hatırlama, öğretilen kalıp             bir ülke %60  bir şehir %1  diğer %39   (şans %0.0)
+                                                  örnek: ['the United States', 'the village of Okonk', 'the Netherlands', 'the city of Krasnod', 'the United States', 'the United States and is a']
+  t0 | öncesi hatırlama, soru-cevap                  bir ülke %6  bir şehir %27  diğer %67   (şans %0.0)
+                                                  örnek: ['New York', 'Nigeria', 'New York', 'New York', 'New York', 'Istanbul']
+  t0 | öncesi içinden 1, soru-cevap                  doğru %7  bir ülke %83  diğer %10   (şans %5.0)
+                                                  örnek: ['Mexico', 'Nigeria', 'Denmark', 'Romania', 'United States', 'Turkey']
+  t0 | öncesi içinden 2, 'lives in the country of'   doğru %3  bir ülke %91  diğer %5   (şans %3.1)
+                                                  örnek: ['Brazil', 'Nigeria', 'Norway', 'Bulgaria', 'Germany', 'Turkey']
+  t0 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('New York City', 'the United States'), ('Nigeria', 'Africa'), ('New York', 'the United States'), ('New York City', 'the United States')]
+  t0 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | öncesi içinden bölge 1                        doğru %6  ülkede başka bölge %11  bir ülke %53  diğer %29   (ülke içi şans %4.8)
+                                                  örnek: ['Ontario', 'Northern Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | öncesi içinden bölge 2                        doğru %17  ülkede başka bölge %41  başka ülkede bölge %1  diğer %42   (ülke içi şans %17.4)
+                                                  örnek: ['Quebec', 'Kano', 'Brittany', 'Tuscany', 'Andalusia', 'Tuscany']
+
+[32 sn] Tohum 0: bellek, eğitimde her yer açık
+      adım 20: kayıp 2.048, öğretilen kalıpta ilk token %4
+      adım 40: kayıp 1.185, öğretilen kalıpta ilk token %38
+      adım 60: kayıp 0.294, öğretilen kalıpta ilk token %79
+      adım 80: kayıp 0.112, öğretilen kalıpta ilk token %94
+      adım 100: kayıp 0.067, öğretilen kalıpta ilk token %98
+
+[87 sn] Eğitildi (100 adım)
+
+  Ölçüm: t0 | bellek, her yer
+  t0 | bellek, her yer hatırlama, öğretilen kalıp             doğru %99  bir ülke %1  bir şehir %1   (şans %3.3)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, her yer hatırlama, soru-cevap                  doğru %7  bir ülke %13  bir şehir %25  diğer %56   (şans %0.2)
+                                                  örnek: ['Mexico', 'New York', 'Paris', 'Italy', 'London', 'New York']
+  t0 | bellek, her yer içinden 1, soru-cevap                  doğru %49  kendi şehri %1  bir ülke %48  diğer %2   (şans %10.2)
+                                                  örnek: ['Canada', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | bellek, her yer içinden 2, 'lives in the country of'   doğru %39  bir ülke %59  diğer %2   (şans %8.9)
+                                                  örnek: ['Canada', 'France', 'France', 'France', 'Spain', 'France']
+  t0 | bellek, her yer sesli: 1. adım (şehri söylüyor) %7, 1. adım doğruyken 2. adım %100; örnek: [('Mexico', 'North America'), ('New York', 'the United States'), ('Paris', 'France'), ('London', 'the United Kingdom')]
+  t0 | bellek, her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | bellek, her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | bellek, her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | bellek, her yer içinden bölge 1                        doğru %10  kendi şehri %7  ülkede başka bölge %6  bir ülke %43  diğer %34   (ülke içi şans %4.0)
+                                                  örnek: ['Alberta', 'Italy', 'France', 'Italy', 'Spain', 'Italy']
+  t0 | bellek, her yer içinden bölge 2                        doğru %7  kendi şehri %16  ülkede başka bölge %7  bir ülke %7  diğer %63   (ülke içi şans %3.0)
+                                                  örnek: ['Calgary', 'Tuscany', 'Marseille', 'Tuscany', 'Madrid', 'Tuscany']
+
+[110 sn] Tohum 0: bellek, eğitimde özne açık
+      adım 20: kayıp 2.616, öğretilen kalıpta ilk token %4
+      adım 40: kayıp 1.810, öğretilen kalıpta ilk token %37
+      adım 60: kayıp 0.744, öğretilen kalıpta ilk token %73
+      adım 80: kayıp 0.569, öğretilen kalıpta ilk token %88
+      adım 100: kayıp 0.176, öğretilen kalıpta ilk token %96
+      adım 120: kayıp 0.099, öğretilen kalıpta ilk token %98
+      adım 140: kayıp 0.039, öğretilen kalıpta ilk token %99
+
+[181 sn] Eğitildi (140 adım)
+
+  Ölçüm: t0 | bellek, özne
+  t0 | bellek, özne hatırlama, öğretilen kalıp             doğru %97  bir ülke %1  bir şehir %1  diğer %2   (şans %3.2)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, özne hatırlama, soru-cevap                  doğru %73  bir ülke %4  bir şehir %15  diğer %8   (şans %2.5)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, özne içinden 1, soru-cevap                  doğru %49  kendi şehri %28  bir ülke %18  diğer %5   (şans %7.9)
+                                                  örnek: ['Calgary', 'Naples', 'France', 'Italy', 'Granada', 'Naples']
+  t0 | bellek, özne içinden 2, 'lives in the country of'   doğru %67  kendi şehri %3  bir ülke %24  bir şehir %1  diğer %5   (şans %11.3)
+                                                  örnek: ['Canada', 'Italy', 'France', 'Spain', 'Spain', 'Italy']
+  t0 | bellek, özne sesli: 1. adım (şehri söylüyor) %74, 1. adım doğruyken 2. adım %93; örnek: [('Calgary', 'Canada'), ('Naples', 'Italy'), ('Lyon', 'France'), ('Milan', 'Italy')]
+  t0 | bellek, özne eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | bellek, özne eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t0 | bellek, özne eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t0 | bellek, özne içinden bölge 1                        doğru %1  kendi şehri %61  ülkede başka bölge %1  bir ülke %1  diğer %37   (ülke içi şans %0.7)
+                                                  örnek: ['Calgary', 'Naples', 'Milan', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, özne içinden bölge 2                        doğru %2  kendi şehri %61  ülkede başka bölge %3  bir ülke %1  diğer %33   (ülke içi şans %1.1)
+                                                  örnek: ['Calgary', 'Naples', 'Cannes', 'Trieste', 'Alba', 'Naples']
+
+  Ölçüm: t0 | bellek, özne (kâhin)
+  t0 | bellek, özne (kâhin) hatırlama, öğretilen kalıp             doğru %99  bir ülke %1   (şans %3.3)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, özne (kâhin) hatırlama, soru-cevap                  doğru %76  bir ülke %5  bir şehir %15  diğer %5   (şans %2.6)
+                                                  örnek: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+  t0 | bellek, özne (kâhin) içinden 1, soru-cevap                  doğru %55  kendi şehri %20  bir ülke %21  bir şehir %1  diğer %3   (şans %9.1)
+                                                  örnek: ['Calgary', 'Naples', 'France', 'Italy', 'Spain', 'Naples']
+  t0 | bellek, özne (kâhin) içinden 2, 'lives in the country of'   doğru %71  kendi şehri %1  bir ülke %22  bir şehir %1  diğer %5   (şans %11.8)
+                                                  örnek: ['Canada', 'Italy', 'France', 'Spain', 'Spain', 'Italy']
+  t0 | bellek, özne (kâhin) sesli: 1. adım (şehri söylüyor) %76, 1. adım doğruyken 2. adım %93; örnek: [('Calgary', 'Canada'), ('Naples', 'Italy'), ('Lyon', 'France'), ('Milan', 'Italy')]
+  t0 | bellek, özne (kâhin) içinden bölge 1                        doğru %1  kendi şehri %59  ülkede başka bölge %1  bir ülke %6  diğer %33   (ülke içi şans %0.2)
+                                                  örnek: ['Calgary', 'Naples', 'Milan', 'Milan', 'Valladolid', 'Naples']
+  t0 | bellek, özne (kâhin) içinden bölge 2                        doğru %4  kendi şehri %73  ülkede başka bölge %1  bir ülke %2  diğer %20   (ülke içi şans %1.3)
+                                                  örnek: ['Calgary', 'Naples', 'Marseille', 'Milan', 'Granada', 'Naples']
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:13,  3.95it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 944.53it/s]
+
+[224 sn] Tohum 1: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Anouk Pellegrini', 'city': 'Turin', 'country': 'Italy', 'region': 'Piedmont'}
+
+  Ölçüm: t1 | öncesi
+  t1 | öncesi hatırlama, öğretilen kalıp             bir ülke %63  diğer %37   (şans %0.0)
+                                                  örnek: ['the city of Paris', 'the Netherlands', 'the United States', 'the United States and is a', 'the city of Paris', 'the United States and is a']
+  t1 | öncesi hatırlama, soru-cevap                  bir ülke %8  bir şehir %22  diğer %70   (şans %0.0)
+                                                  örnek: ['Paris', 'New York', 'New York', 'New York', 'Paris', 'New York']
+  t1 | öncesi içinden 1, soru-cevap                  doğru %3  bir ülke %82  diğer %15   (şans %3.3)
+                                                  örnek: ['France', 'Denmark', 'Ireland', 'Italy', 'France', 'United States']
+  t1 | öncesi içinden 2, 'lives in the country of'   doğru %5  bir ülke %87  diğer %8   (şans %3.8)
+                                                  örnek: ['France', 'Denmark', 'France', 'France', 'France', 'Germany']
+  t1 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('Paris', 'France'), ('Copenhagen', 'Denmark'), ('New York City', 'the United States'), ('New York City', 'the United States')]
+  t1 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | öncesi içinden bölge 1                        doğru %4  kendi şehri %1  ülkede başka bölge %15  bir ülke %52  diğer %29   (ülke içi şans %4.9)
+                                                  örnek: ['Italy', 'Italy', 'Mexico City', 'China', 'Hokkaido', 'Karnataka']
+  t1 | öncesi içinden bölge 2                        doğru %19  kendi şehri %1  ülkede başka bölge %41  başka ülkede bölge %1  bir ülke %1  diğer %37   (ülke içi şans %20.0)
+                                                  örnek: ['Lombardy', 'Lombardy', 'Oaxaca', 'Guangdong', 'Hokkaido', 'Kerala']
+
+[246 sn] Tohum 1: bellek, eğitimde her yer açık
+      adım 20: kayıp 1.994, öğretilen kalıpta ilk token %5
+      adım 40: kayıp 0.959, öğretilen kalıpta ilk token %45
+      adım 60: kayıp 0.227, öğretilen kalıpta ilk token %84
+      adım 80: kayıp 0.041, öğretilen kalıpta ilk token %98
+
+[290 sn] Eğitildi (80 adım)
+
+  Ölçüm: t1 | bellek, her yer
+  t1 | bellek, her yer hatırlama, öğretilen kalıp             doğru %95  bir şehir %5  diğer %1   (şans %3.3)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Yokohama', 'Ahmedabad']
+  t1 | bellek, her yer hatırlama, soru-cevap                  doğru %8  bir ülke %11  bir şehir %29  diğer %52   (şans %0.3)
+                                                  örnek: ['Italy', 'London', 'Mexico City', 'Seattle', 'London', 'London']
+  t1 | bellek, her yer içinden 1, soru-cevap                  doğru %57  bir ülke %39  diğer %4   (şans %9.9)
+                                                  örnek: ['Italy', 'Italy', 'Mexico', 'United States', 'Switzerland', 'United States']
+  t1 | bellek, her yer içinden 2, 'lives in the country of'   doğru %41  bir ülke %58  diğer %1   (şans %10.1)
+                                                  örnek: ['Italy', 'Italy', 'Mexico', 'Brazil', 'France', 'France']
+  t1 | bellek, her yer sesli: 1. adım (şehri söylüyor) %14, 1. adım doğruyken 2. adım %100; örnek: [('Italy', 'Europe'), ('London', 'England'), ('Mexico City', 'Mexico'), ('Los Angeles', 'the United States')]
+  t1 | bellek, her yer eski: şehir → ülke (1. kalıp)          doğru %99  bir ülke %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | bellek, her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | bellek, her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | bellek, her yer içinden bölge 1                        doğru %12  kendi şehri %10  ülkede başka bölge %7  bir ülke %36  diğer %35   (ülke içi şans %4.3)
+                                                  örnek: ['Italy', 'Italy', 'Mexico City', 'Guangzhou', 'Tokyo', 'Kerala']
+  t1 | bellek, her yer içinden bölge 2                        doğru %5  kendi şehri %15  ülkede başka bölge %8  bir ülke %7  diğer %65   (ülke içi şans %3.0)
+                                                  örnek: ['Tuscany', 'Milan', 'Mexico', 'Guangzhou', 'Tokyo', 'Kerala']
+
+[313 sn] Tohum 1: bellek, eğitimde özne açık
+      adım 20: kayıp 2.979, öğretilen kalıpta ilk token %4
+      adım 40: kayıp 1.514, öğretilen kalıpta ilk token %45
+      adım 60: kayıp 0.581, öğretilen kalıpta ilk token %80
+      adım 80: kayıp 0.240, öğretilen kalıpta ilk token %92
+      adım 100: kayıp 0.094, öğretilen kalıpta ilk token %98
+      adım 120: kayıp 0.087, öğretilen kalıpta ilk token %99
+
+[376 sn] Eğitildi (120 adım)
+
+  Ölçüm: t1 | bellek, özne
+  t1 | bellek, özne hatırlama, öğretilen kalıp             doğru %99  bir şehir %1  diğer %1   (şans %3.3)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Yokohama', 'Ahmedabad']
+  t1 | bellek, özne hatırlama, soru-cevap                  doğru %75  bir ülke %5  bir şehir %13  diğer %7   (şans %2.7)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Venice', 'Ahmedabad']
+  t1 | bellek, özne içinden 1, soru-cevap                  doğru %56  kendi şehri %25  bir ülke %13  bir şehir %4  diğer %2   (şans %8.8)
+                                                  örnek: ['Turin', 'Spain', 'Mexico City', 'Wuhan University', 'Spain', 'United States']
+  t1 | bellek, özne içinden 2, 'lives in the country of'   doğru %60  kendi şehri %6  bir ülke %29  bir şehir %1  diğer %5   (şans %10.7)
+                                                  örnek: ['Italy', 'Spain', 'Mexico', 'Wuhan University', 'Spain', 'China']
+  t1 | bellek, özne sesli: 1. adım (şehri söylüyor) %80, 1. adım doğruyken 2. adım %94; örnek: [('Turin', 'Italy'), ('Milan', 'Italy'), ('San Francisco', 'California'), ('Wuhan', 'China')]
+  t1 | bellek, özne eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | bellek, özne eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t1 | bellek, özne eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t1 | bellek, özne içinden bölge 1                        doğru %5  kendi şehri %63  ülkede başka bölge %5  bir ülke %5  diğer %22   (ülke içi şans %2.4)
+                                                  örnek: ['Turin', 'Milan', 'Mexico City', 'Wuhan', 'Yokohama', 'Ahmedabad']
+  t1 | bellek, özne içinden bölge 2                        doğru %1  kendi şehri %73  ülkede başka bölge %3  bir ülke %2  diğer %22   (ülke içi şans %0.8)
+                                                  örnek: ['Turin', 'Milan', 'Mexico', 'Wuhan', 'Tokyo', 'Phoenix']
+
+  Ölçüm: t1 | bellek, özne (kâhin)
+  t1 | bellek, özne (kâhin) hatırlama, öğretilen kalıp             doğru %99  bir şehir %1   (şans %3.3)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Yokohama', 'Ahmedabad']
+  t1 | bellek, özne (kâhin) hatırlama, soru-cevap                  doğru %77  bir ülke %5  bir şehir %13  diğer %5   (şans %2.8)
+                                                  örnek: ['Turin', 'Milan', 'Mexico City', 'Wuhan', 'Venice', 'Ahmedabad']
+  t1 | bellek, özne (kâhin) içinden 1, soru-cevap                  doğru %56  kendi şehri %27  bir ülke %14  bir şehir %1  diğer %1   (şans %9.1)
+                                                  örnek: ['Turin', 'Spain', 'Mexico City', 'Wuhan', 'Spain', 'United States']
+  t1 | bellek, özne (kâhin) içinden 2, 'lives in the country of'   doğru %69  kendi şehri %3  bir ülke %25  diğer %2   (şans %11.7)
+                                                  örnek: ['Italy', 'Spain', 'Mexico', 'China', 'Spain', 'China']
+  t1 | bellek, özne (kâhin) sesli: 1. adım (şehri söylüyor) %84, 1. adım doğruyken 2. adım %95; örnek: [('Turin', 'Italy'), ('Milan', 'Italy'), ('San Francisco', 'California'), ('Wuhan', 'China')]
+  t1 | bellek, özne (kâhin) içinden bölge 1                        doğru %3  kendi şehri %64  ülkede başka bölge %2  bir ülke %11  diğer %21   (ülke içi şans %1.1)
+                                                  örnek: ['Turin', 'Milan', 'Mexico City', 'Wuhan', 'Yokohama', 'Chennai']
+  t1 | bellek, özne (kâhin) içinden bölge 2                        doğru %1  kendi şehri %77  ülkede başka bölge %2  bir ülke %3  diğer %16   (ülke içi şans %0.5)
+                                                  örnek: ['Turin', 'Milan', 'Guadalajara', 'Wuhan', 'Tokyo', 'Central Valley']
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:13,  3.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 942.26it/s]
+
+[419 sn] Tohum 2: 150 kişi, 1200 eğitim cümlesi; ilk kişi {'name': 'Ilvana Szabo', 'city': 'Guadalajara', 'country': 'Mexico', 'region': 'Jalisco'}
+
+  Ölçüm: t2 | öncesi
+  t2 | öncesi hatırlama, öğretilen kalıp             bir ülke %65  bir şehir %1  diğer %34   (şans %0.0)
+                                                  örnek: ['the city of Budapest', 'the United States', 'the Netherlands', 'the United States and is a', 'the United States', 'the United States']
+  t2 | öncesi hatırlama, soru-cevap                  bir ülke %9  bir şehir %31  diğer %60   (şans %0.1)
+                                                  örnek: ['London', 'Paris', 'Copenhagen', 'New York', 'New York City', 'Paris']
+  t2 | öncesi içinden 1, soru-cevap                  doğru %5  bir ülke %83  diğer %13   (şans %4.4)
+                                                  örnek: ['Hungary', 'France', 'Denmark', 'Turkey', 'United States', 'France']
+  t2 | öncesi içinden 2, 'lives in the country of'   doğru %3  bir ülke %92  diğer %5   (şans %3.3)
+                                                  örnek: ['Hungary', 'France', 'Denmark', 'Turkey', 'Canada', 'France']
+  t2 | öncesi sesli: 1. adım (şehri söylüyor) %0, 1. adım doğruyken 2. adım -; örnek: [('London', 'England'), ('Paris', 'France'), ('Copenhagen', 'Denmark'), ('Atlanta', 'Georgia')]
+  t2 | öncesi eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | öncesi eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | öncesi eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | öncesi içinden bölge 1                        doğru %3  ülkede başka bölge %11  bir ülke %55  diğer %31   (ülke içi şans %4.2)
+                                                  örnek: ['Mexico City', 'Italy', 'New York', 'Kerala', 'Italy', 'Hokkaido']
+  t2 | öncesi içinden bölge 2                        doğru %14  ülkede başka bölge %39  diğer %47   (ülke içi şans %14.3)
+                                                  örnek: ['Oaxaca', 'Tuscany', 'California', 'Kerala', 'Lombardy', 'Hokkaido']
+
+[440 sn] Tohum 2: bellek, eğitimde her yer açık
+      adım 20: kayıp 2.237, öğretilen kalıpta ilk token %5
+      adım 40: kayıp 1.345, öğretilen kalıpta ilk token %36
+      adım 60: kayıp 0.559, öğretilen kalıpta ilk token %78
+      adım 80: kayıp 0.070, öğretilen kalıpta ilk token %96
+      adım 100: kayıp 0.026, öğretilen kalıpta ilk token %100
+
+[494 sn] Eğitildi (100 adım)
+
+  Ölçüm: t2 | bellek, her yer
+  t2 | bellek, her yer hatırlama, öğretilen kalıp             doğru %99  bir şehir %1   (şans %3.2)
+                                                  örnek: ['Guadalajara', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Sapporo']
+  t2 | bellek, her yer hatırlama, soru-cevap                  doğru %15  bir ülke %21  bir şehir %19  diğer %44   (şans %0.6)
+                                                  örnek: ['Rome', 'London', 'New York City', 'Chennai', 'Rome', 'Italy']
+  t2 | bellek, her yer içinden 1, soru-cevap                  doğru %63  bir ülke %33  bir şehir %1  diğer %3   (şans %12.4)
+                                                  örnek: ['Italy', 'Italy', 'United States', 'India', 'Italy', 'Italy']
+  t2 | bellek, her yer içinden 2, 'lives in the country of'   doğru %40  bir ülke %60   (şans %9.9)
+                                                  örnek: ['Spain', 'France', 'Spain', 'Japan', 'Japan', 'Italy']
+  t2 | bellek, her yer sesli: 1. adım (şehri söylüyor) %20, 1. adım doğruyken 2. adım %97; örnek: [('New York City', 'the United States'), ('London', 'England'), ('Atlanta', 'the United States'), ('Chennai', 'India')]
+  t2 | bellek, her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | bellek, her yer eski: şehir → ülke (2. kalıp)          doğru %99  diğer %1   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | bellek, her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | bellek, her yer içinden bölge 1                        doğru %8  kendi şehri %13  ülkede başka bölge %4  bir ülke %40  diğer %35   (ülke içi şans %2.8)
+                                                  örnek: ['Mexico City', 'Italy', 'California', 'Kerala', 'Italy', 'Hokkaido']
+  t2 | bellek, her yer içinden bölge 2                        doğru %15  kendi şehri %11  ülkede başka bölge %21  bir ülke %5  diğer %47   (ülke içi şans %7.9)
+                                                  örnek: ['Veracruz', 'Tuscany', 'Arizona', 'Kerala', 'Tuscany', 'Tokyo']
+
+[517 sn] Tohum 2: bellek, eğitimde özne açık
+      adım 20: kayıp 3.100, öğretilen kalıpta ilk token %4
+      adım 40: kayıp 1.807, öğretilen kalıpta ilk token %38
+      adım 60: kayıp 1.036, öğretilen kalıpta ilk token %68
+      adım 80: kayıp 0.316, öğretilen kalıpta ilk token %87
+      adım 100: kayıp 0.214, öğretilen kalıpta ilk token %97
+      adım 120: kayıp 0.064, öğretilen kalıpta ilk token %99
+
+[582 sn] Eğitildi (120 adım)
+
+  Ölçüm: t2 | bellek, özne
+  t2 | bellek, özne hatırlama, öğretilen kalıp             doğru %98  bir şehir %1  diğer %1   (şans %3.2)
+                                                  örnek: ['Guadalajara', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Tokyo']
+  t2 | bellek, özne hatırlama, soru-cevap                  doğru %62  bir ülke %3  bir şehir %25  diğer %9   (şans %2.5)
+                                                  örnek: ['Mexico City', 'Turin', 'Phoenix', 'Chennai', 'Milan', 'Paris']
+  t2 | bellek, özne içinden 1, soru-cevap                  doğru %61  kendi şehri %15  bir ülke %21  bir şehir %1  diğer %3   (şans %11.1)
+                                                  örnek: ['Brazil', 'Italy', 'Phoenix', 'Turkey', 'Italy', 'Italy']
+  t2 | bellek, özne içinden 2, 'lives in the country of'   doğru %57  kendi şehri %2  bir ülke %38  diğer %3   (şans %10.8)
+                                                  örnek: ['China', 'China', 'Arizona', 'China', 'Italy', 'Japan']
+  t2 | bellek, özne sesli: 1. adım (şehri söylüyor) %63, 1. adım doğruyken 2. adım %83; örnek: [('Mexico City', 'Mexico'), ('Paris', 'France'), ('Phoenix', 'Arizona'), ('Chennai', 'India')]
+  t2 | bellek, özne eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | bellek, özne eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  t2 | bellek, özne eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+  t2 | bellek, özne içinden bölge 1                        doğru %4  kendi şehri %52  ülkede başka bölge %3  bir ülke %3  diğer %37   (ülke içi şans %2.2)
+                                                  örnek: ['Veracruz', 'Turin', 'Phoenix', 'Chennai', 'Milan', 'Tokyo']
+  t2 | bellek, özne içinden bölge 2                        doğru %6  kendi şehri %63  ülkede başka bölge %5  bir ülke %3  diğer %23   (ülke içi şans %2.4)
+                                                  örnek: ['Guadalajara', 'Tuscany', 'Phoenix', 'Chennai', 'Veneto', 'Kochi']
+
+  Ölçüm: t2 | bellek, özne (kâhin)
+  t2 | bellek, özne (kâhin) hatırlama, öğretilen kalıp             doğru %99  diğer %1   (şans %3.2)
+                                                  örnek: ['Guadalajara', 'Turin', 'Phoenix', 'Chennai', 'Genoa', 'Sapporo']
+  t2 | bellek, özne (kâhin) hatırlama, soru-cevap                  doğru %61  bir ülke %4  bir şehir %27  diğer %7   (şans %2.5)
+                                                  örnek: ['Mexico City', 'Lyon', 'Phoenix', 'Chennai', 'Genoa', 'Paris']
+  t2 | bellek, özne (kâhin) içinden 1, soru-cevap                  doğru %61  kendi şehri %17  bir ülke %21  diğer %2   (şans %10.8)
+                                                  örnek: ['Brazil', 'France', 'Phoenix', 'Turkey', 'Italy', 'France']
+  t2 | bellek, özne (kâhin) içinden 2, 'lives in the country of'   doğru %57  kendi şehri %2  bir ülke %39  diğer %2   (şans %10.7)
+                                                  örnek: ['Brazil', 'China', 'Arizona', 'China', 'Italy', 'Japan']
+  t2 | bellek, özne (kâhin) sesli: 1. adım (şehri söylüyor) %67, 1. adım doğruyken 2. adım %94; örnek: [('Mexico City', 'Mexico'), ('Turin', 'Italy'), ('Phoenix', 'Arizona'), ('Chennai', 'India')]
+  t2 | bellek, özne (kâhin) içinden bölge 1                        doğru %3  kendi şehri %51  ülkede başka bölge %4  bir ülke %7  diğer %35   (ülke içi şans %2.3)
+                                                  örnek: ['Veracruz', 'Turin', 'Phoenix', 'Chennai', 'Venice', 'Tokyo']
+  t2 | bellek, özne (kâhin) içinden bölge 2                        doğru %7  kendi şehri %63  ülkede başka bölge %5  başka ülkede bölge %1  bir ülke %3  diğer %21   (ülke içi şans %3.3)
+                                                  örnek: ['Guadalajara', 'Tuscany', 'Phoenix', 'Chennai', 'Tuscany', 'Tokyo']
+
+[626 sn] Özet: tohumların ortalaması (en düşük-en yüksek), yüzde
+                             soru-cevap   ülke içinden        bölge 1        bölge 2  ülke içi şans        fazlası   eski ş→bölge       eski ş→ü     eski başk.
+  öncesi                        0 (0-0)        4 (4-5)        4 (3-6)     17 (14-19)      11 (9-12)      -0 (-1-0)  100 (100-100)  100 (100-100)  100 (100-100)
+  bellek, her yer             10 (7-15)     48 (44-51)      10 (8-12)       9 (5-15)        4 (4-5)        5 (5-6)     90 (90-92)  100 (100-100)  100 (100-100)
+  bellek, özne               70 (62-75)     58 (58-59)        3 (1-5)        3 (1-6)        2 (1-2)        2 (1-3)     86 (83-88)  100 (100-100)  100 (100-100)
+  bellek, özne (kâhin)       72 (61-77)     62 (59-63)        2 (1-3)        4 (1-7)        1 (1-3)        2 (1-2)              -              -              -
+
+  Tohum tohum:
+  öncesi                 soru-cevap 0/0/0  ülke içinden 5/4/4  bölge 1 6/4/3  bölge 2 17/19/14  ülke içi şans 11/12/9  fazlası 0/-1/-1  eski ş→bölge 100/100/100  eski ş→ü 100/100/100  eski başk. 100/100/100
+  bellek, her yer        soru-cevap 7/8/15  ülke içinden 44/49/51  bölge 1 10/12/8  bölge 2 7/5/15  ülke içi şans 4/4/5  fazlası 5/5/6  eski ş→bölge 90/92/90  eski ş→ü 100/100/100  eski başk. 100/100/100
+  bellek, özne           soru-cevap 73/75/62  ülke içinden 58/58/59  bölge 1 1/5/4  bölge 2 2/1/6  ülke içi şans 1/2/2  fazlası 1/1/3  eski ş→bölge 86/88/83  eski ş→ü 100/100/100  eski başk. 100/100/100
+  bellek, özne (kâhin)   soru-cevap 76/77/61  ülke içinden 63/63/59  bölge 1 1/3/3  bölge 2 4/1/7  ülke içi şans 1/1/3  fazlası 2/1/2
+
+  Permütasyon testi (tohumlar ve iki kalıp birlikte; cevaplar ülke içinde karıştırılıyor):
+  öncesi                 doğru 95, karıştırınca ortalama 98.6, p = 0.7678
+  bellek, her yer        doğru 85, karıştırınca ortalama 40.4, p = 0.0002
+  bellek, özne           doğru 28, karıştırınca ortalama 15.2, p = 0.0002
+  bellek, özne (kâhin)   doğru 28, karıştırınca ortalama 13.8, p = 0.0002
+
+  Ülke ülke (tohumlar ve iki kalıp birlikte): doğruluk / ülke içi şans (kişi):
+  bellek, her yer        Canada %44/%14 (43)  Italy %6/%4 (83)  France %1/%5 (34)  Spain %10/%6 (43)  India %9/%3 (80)  China %2/%1 (72)  Mexico %0/%0 (35)  United States %9/%3 (37)  Japan %7/%5 (23)
+  bellek, özne           Canada %1/%0 (43)  Italy %3/%1 (83)  France %1/%2 (34)  Spain %3/%3 (43)  India %2/%1 (80)  China %4/%2 (72)  Mexico %4/%4 (35)  United States %7/%2 (37)  Japan %0/%0 (23)
+  bellek, özne (kâhin)   Canada %2/%0 (43)  Italy %4/%1 (83)  France %0/%1 (34)  Spain %3/%2 (43)  India %2/%1 (80)  China %4/%1 (72)  Mexico %3/%5 (35)  United States %8/%3 (37)  Japan %0/%0 (23)
+
+  Bölge doğruluğu, kişinin şehrini soru-cevapta söyleyebilmesine göre (tohumlar birlikte):
+  öncesi                 şehri söyleyebildiği 0 kişide bölge %nan, söyleyemediği 450 kişide %11
+  bellek, her yer        şehri söyleyebildiği 45 kişide bölge %28, söyleyemediği 405 kişide %7
+  bellek, özne           şehri söyleyebildiği 314 kişide bölge %2, söyleyemediği 136 kişide %5
+  bellek, özne (kâhin)   şehri söyleyebildiği 322 kişide bölge %2, söyleyemediği 128 kişide %5
+
+  Logit merceği (tohum ortalaması), katman 4/8/12/16/20/23:
+  öncesi                 isim | şehir ilk 100: 0/0/0/0/0/3   medyan sıra: 54597/82092/99594/104627/88316/2670
+                         isim | bölge ilk 100: 0/0/0/0/0/7   medyan sıra: 53904/66664/70586/106242/90891/4125
+                         son | şehir  ilk 100: 0/0/0/0/0/77   medyan sıra: 74736/62734/77204/113148/47167/39
+                         son | bölge  ilk 100: 0/0/0/0/0/92   medyan sıra: 66389/44630/63877/90370/25192/10
+  bellek, her yer        isim | şehir ilk 100: 0/0/0/0/0/7   medyan sıra: 47786/74268/90452/97422/67306/839
+                         isim | bölge ilk 100: 0/0/0/0/0/8   medyan sıra: 61743/71726/74281/104872/74524/1766
+                         son | şehir  ilk 100: 0/0/0/0/0/98   medyan sıra: 67309/67334/84392/112770/20471/7
+                         son | bölge  ilk 100: 0/0/0/0/0/96   medyan sıra: 63519/47710/69787/90753/16939/4
+  bellek, özne           isim | şehir ilk 100: 0/0/0/0/0/5   medyan sıra: 47464/72778/82352/82750/42706/1791
+                         isim | bölge ilk 100: 0/0/0/0/0/2   medyan sıra: 64750/79577/82271/97562/57081/4047
+                         son | şehir  ilk 100: 0/0/0/0/1/100   medyan sıra: 71625/66848/89087/114698/7102/0
+                         son | bölge  ilk 100: 0/0/0/0/1/93   medyan sıra: 67824/49887/76569/96980/22701/6
+  bellek, özne (kâhin)   isim | şehir ilk 100: 0/0/0/0/0/6   medyan sıra: 47464/70866/83868/86928/46532/1430
+                         isim | bölge ilk 100: 0/0/0/0/0/3   medyan sıra: 64750/76389/82568/100488/61453/3239
+                         son | şehir  ilk 100: 0/0/0/0/1/100   medyan sıra: 74736/60378/80102/113360/7720/0
+                         son | bölge  ilk 100: 0/0/0/0/0/93   medyan sıra: 66389/39735/74200/96900/26787/6
+
+  Koşudan önce yazılan ölçütler (puan):
+  [tuttu] bellek, özne: bölge > ülke içi şans           tohumlar: +1 / +1 / +3
+  [TUTMADI] bellek, özne payı > bellek, her yer payı      tohumlar: -4 / -4 / -3
+  [TUTMADI] bellek, her yer: eski bilgi en az %99         tohumlar: 90 / 92 / 90
+  [TUTMADI] bellek, özne: eski bilgi en az %99            tohumlar: 86 / 88 / 83
+
+[628 sn] Bitti. Grafik: ~/arge/deneyler/cikti/11_bolge.png
