@@ -1,0 +1,12 @@
+
+  [tohum 0, K=1]
+    ön eğitimli model diskten yüklendi
+    Öncesi  kontrol içinden 0.19  yeni hatırlama 0.01  yeni içinden 0.09  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+    B       kontrol içinden 0.19  yeni hatırlama 1.00  yeni içinden 0.24  eski hatırlama 0.82  eski içinden 0.96  şehir 1.00
+    C       kontrol içinden 0.19  yeni hatırlama 1.00  yeni içinden 0.25  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+
+  [tohum 0, K=8]
+    ön eğitimli model diskten yüklendi
+    Öncesi  kontrol içinden 0.69  yeni hatırlama 0.03  yeni içinden 0.11  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+    B       kontrol içinden 0.32  yeni hatırlama 1.00  yeni içinden 0.72  eski hatırlama 0.36  eski içinden 0.53  şehir 0.97
+    C       kontrol içinden 0.69  yeni hatırlama 1.00  yeni içinden 0.58  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00

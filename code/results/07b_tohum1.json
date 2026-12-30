@@ -1,0 +1,144 @@
+{
+ "K=1": {
+  "Öncesi": {
+   "full_latent": 1.0,
+   "control_latent": 0.5299999713897705,
+   "new_latent": 0.10999999940395355,
+   "full_recall": 1.0,
+   "new_recall": 0.0,
+   "city": 1.0,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "B": {
+   "full_latent": 0.7891666889190674,
+   "control_latent": 0.4399999976158142,
+   "new_latent": 0.30000001192092896,
+   "full_recall": 0.6041666865348816,
+   "new_recall": 1.0,
+   "city": 1.0,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "C": {
+   "full_latent": 1.0,
+   "control_latent": 0.5299999713897705,
+   "new_latent": 0.5950000286102295,
+   "full_recall": 1.0,
+   "new_recall": 1.0,
+   "city": 1.0,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "history": [
+   [
+    100,
+    1.0,
+    0.2549999952316284,
+    NaN
+   ],
+   [
+    200,
+    1.0,
+    0.24500000476837158,
+    NaN
+   ],
+   [
+    300,
+    1.0,
+    0.2750000059604645,
+    NaN
+   ],
+   [
+    400,
+    1.0,
+    0.6000000238418579,
+    NaN
+   ],
+   [
+    500,
+    1.0,
+    0.5799999833106995,
+    NaN
+   ],
+   [
+    600,
+    1.0,
+    0.5299999713897705,
+    NaN
+   ]
+  ],
+  "steps": 50
+ },
+ "K=8": {
+  "Öncesi": {
+   "full_latent": 1.0,
+   "control_latent": 0.755000002682209,
+   "new_latent": 0.10562500171363354,
+   "full_recall": 1.0,
+   "new_recall": 0.009999999776482582,
+   "city": 1.0,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "B": {
+   "full_latent": 0.4802083373069763,
+   "control_latent": 0.29499999806284904,
+   "new_latent": 0.7268749848008156,
+   "full_recall": 0.3058333396911621,
+   "new_recall": 1.0,
+   "city": 0.9520833268761635,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "C": {
+   "full_latent": 0.9983333349227905,
+   "control_latent": 0.7456250041723251,
+   "new_latent": 0.5674999989569187,
+   "full_recall": 0.9991666674613953,
+   "new_recall": 1.0,
+   "city": 1.0,
+   "control_said_city": NaN,
+   "new_said_city": NaN
+  },
+  "history": [
+   [
+    100,
+    1.0,
+    0.4087499976158142,
+    NaN
+   ],
+   [
+    200,
+    1.0,
+    0.5981249958276749,
+    NaN
+   ],
+   [
+    300,
+    1.0,
+    0.6337499842047691,
+    NaN
+   ],
+   [
+    400,
+    1.0,
+    0.6681250035762787,
+    NaN
+   ],
+   [
+    500,
+    1.0,
+    0.7100000083446503,
+    NaN
+   ],
+   [
+    600,
+    1.0,
+    0.755000002682209,
+    NaN
+   ]
+  ],
+  "steps": 30
+ }
+}

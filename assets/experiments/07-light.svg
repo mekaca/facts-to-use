@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="175" viewBox="0 0 880 175" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>When memorising is expensive: Silent step</title>
+<text x="26.0" y="26.0" font-size="17" font-weight="400" fill="#59636e" text-anchor="start">Silent step</text>
+<text x="330.0" y="67.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">one attribute per city</text>
+<path d="M344 46 H501.9 Q505.9 46 505.9 50 V72 Q505.9 76 501.9 76 H344 Z" fill="#b6bcc1"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="7" x="516.9" y="67.0" font-size="17" font-weight="650" fill="#1f2328" text-anchor="start">38%</text>
+<text x="330.0" y="110.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">eight attributes per city</text>
+<path d="M344 89 H642.5 Q646.5 89 646.5 93 V115 Q646.5 119 642.5 119 H344 Z" fill="#7b858f"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="7" x="657.5" y="110.0" font-size="17" font-weight="650" fill="#1f2328" text-anchor="start">71%</text>
+<text x="330.0" y="153.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">eight, new people after sleep</text>
+<path d="M344 132 H587.1 Q591.1 132 591.1 136 V158 Q591.1 162 587.1 162 H344 Z" fill="#7b858f"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="7" x="602.1" y="153.0" font-size="17" font-weight="650" fill="#1f2328" text-anchor="start">58%</text>
+</svg>

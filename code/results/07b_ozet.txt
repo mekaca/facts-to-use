@@ -1,0 +1,15 @@
+3 tohum: ['07b_tohum0', '07b_tohum1', '07b_tohum2']
+
+K=1: kontrol grubunda içinden (ön eğitim) %38.3 ± 14.3  (tohum başına 19, 53, 43)
+  seyrek yazım           Yeni kişi: hatırlama %100.0 ± 0.0  Yeni kişi: içinden %28.2 ± 3.0  Eski kişi: hatırlama %70.1 ± 9.0  Eski kişi: içinden %86.4 ± 7.3
+  seyrek yazım + uyku    Yeni kişi: hatırlama %100.0 ± 0.0  Yeni kişi: içinden %43.8 ± 14.3  Eski kişi: hatırlama %100.0 ± 0.0  Eski kişi: içinden %100.0 ± 0.0
+  yeni içinden tohum başına (B): 24, 30, 31
+  yeni içinden tohum başına (C): 25, 60, 47
+
+K=8: kontrol grubunda içinden (ön eğitim) %71.3 ± 3.0  (tohum başına 69, 76, 69)
+  seyrek yazım           Yeni kişi: hatırlama %100.0 ± 0.0  Yeni kişi: içinden %71.1 ± 1.9  Eski kişi: hatırlama %30.5 ± 4.7  Eski kişi: içinden %46.7 ± 5.5
+  seyrek yazım + uyku    Yeni kişi: hatırlama %100.0 ± 0.0  Yeni kişi: içinden %57.6 ± 0.6  Eski kişi: hatırlama %100.0 ± 0.0  Eski kişi: içinden %99.6 ± 0.2
+  yeni içinden tohum başına (B): 72, 73, 68
+  yeni içinden tohum başına (C): 58, 57, 58
+
+Grafik: ~/arge/deneyler/cikti/07b_pahali_ezber_uyku.png

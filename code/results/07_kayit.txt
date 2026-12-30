@@ -1,0 +1,46 @@
+
+  [K=1, Paylaşılan bellek]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.16, kanal kontrolde şehri söylüyor nan
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.15, kanal kontrolde şehri söylüyor nan
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.15, kanal kontrolde şehri söylüyor nan
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.16, kanal kontrolde şehri söylüyor nan
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.23, kanal kontrolde şehri söylüyor nan
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.19, kanal kontrolde şehri söylüyor nan
+    ön eğitim sonrası: tam içinden 1.00, kontrol içinden 0.19, şehir özellikleri 1.00, kanal kontrolde şehri söylüyor nan
+    seyrek yazım (50 adım) sonrası: yeni hatırlama 1.00, yeni içinden 0.24, kanal yeni kişide şehri söylüyor nan, eski hatırlama 0.82, eski içinden 0.96
+    logit lens, kontrol grubunda şehir: blok0 %0, blok1 %0, blok2 %0, blok3 %0
+
+  [K=1, Paylaşılan bellek + iç konuşma]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.19, kanal kontrolde şehri söylüyor 0.00, kapı 0.09
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.19, kanal kontrolde şehri söylüyor 0.00, kapı 0.07
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.17, kanal kontrolde şehri söylüyor 0.00, kapı 0.04
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.19, kanal kontrolde şehri söylüyor 0.00, kapı 0.02
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.22, kanal kontrolde şehri söylüyor 0.00, kapı 0.05
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.19, kanal kontrolde şehri söylüyor 0.00, kapı 0.04
+    ön eğitim sonrası: tam içinden 1.00, kontrol içinden 0.19, şehir özellikleri 1.00, kanal kontrolde şehri söylüyor 0.00, kapı 0.036
+    seyrek yazım (40 adım) sonrası: yeni hatırlama 1.00, yeni içinden 0.23, kanal yeni kişide şehri söylüyor 0.00, eski hatırlama 0.83, eski içinden 0.95
+    logit lens, kontrol grubunda şehir: blok0 %0, blok1 %0, blok2 %0, blok3 %0
+
+  [K=8, Paylaşılan bellek]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.47, kanal kontrolde şehri söylüyor nan
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.52, kanal kontrolde şehri söylüyor nan
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.64, kanal kontrolde şehri söylüyor nan
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.64, kanal kontrolde şehri söylüyor nan
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.69, kanal kontrolde şehri söylüyor nan
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.69, kanal kontrolde şehri söylüyor nan
+    ön eğitim sonrası: tam içinden 1.00, kontrol içinden 0.69, şehir özellikleri 1.00, kanal kontrolde şehri söylüyor nan
+    seyrek yazım (30 adım) sonrası: yeni hatırlama 1.00, yeni içinden 0.72, kanal yeni kişide şehri söylüyor nan, eski hatırlama 0.36, eski içinden 0.53
+    logit lens, kontrol grubunda şehir: blok0 %0, blok1 %0, blok2 %0, blok3 %0
+
+  [K=8, Paylaşılan bellek + iç konuşma]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.47, kanal kontrolde şehri söylüyor 0.00, kapı 0.04
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.59, kanal kontrolde şehri söylüyor 0.00, kapı 0.08
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.67, kanal kontrolde şehri söylüyor 0.00, kapı 0.17
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.66, kanal kontrolde şehri söylüyor 0.00, kapı 0.21
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.72, kanal kontrolde şehri söylüyor 0.00, kapı 0.20
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.73, kanal kontrolde şehri söylüyor 0.00, kapı 0.26
+    ön eğitim sonrası: tam içinden 1.00, kontrol içinden 0.73, şehir özellikleri 1.00, kanal kontrolde şehri söylüyor 0.00, kapı 0.259
+    seyrek yazım (40 adım) sonrası: yeni hatırlama 1.00, yeni içinden 0.55, kanal yeni kişide şehri söylüyor 0.01, eski hatırlama 0.62, eski içinden 0.72
+    logit lens, kontrol grubunda şehir: blok0 %0, blok1 %0, blok2 %0, blok3 %0
+
+Grafik: ~/arge/deneyler/cikti/07_pahali_ezber.png

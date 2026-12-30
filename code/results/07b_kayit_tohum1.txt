@@ -1,0 +1,22 @@
+
+  [tohum 1, K=1]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.25, kanal kontrolde şehri söylüyor nan
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.25, kanal kontrolde şehri söylüyor nan
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.28, kanal kontrolde şehri söylüyor nan
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.60, kanal kontrolde şehri söylüyor nan
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.58, kanal kontrolde şehri söylüyor nan
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.53, kanal kontrolde şehri söylüyor nan
+    Öncesi  kontrol içinden 0.53  yeni hatırlama 0.00  yeni içinden 0.11  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+    B       kontrol içinden 0.44  yeni hatırlama 1.00  yeni içinden 0.30  eski hatırlama 0.60  eski içinden 0.79  şehir 1.00
+    C       kontrol içinden 0.53  yeni hatırlama 1.00  yeni içinden 0.60  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+
+  [tohum 1, K=8]
+    ön eğitim 100: tam grup içinden 1.00, kontrol içinden 0.41, kanal kontrolde şehri söylüyor nan
+    ön eğitim 200: tam grup içinden 1.00, kontrol içinden 0.60, kanal kontrolde şehri söylüyor nan
+    ön eğitim 300: tam grup içinden 1.00, kontrol içinden 0.63, kanal kontrolde şehri söylüyor nan
+    ön eğitim 400: tam grup içinden 1.00, kontrol içinden 0.67, kanal kontrolde şehri söylüyor nan
+    ön eğitim 500: tam grup içinden 1.00, kontrol içinden 0.71, kanal kontrolde şehri söylüyor nan
+    ön eğitim 600: tam grup içinden 1.00, kontrol içinden 0.76, kanal kontrolde şehri söylüyor nan
+    Öncesi  kontrol içinden 0.76  yeni hatırlama 0.01  yeni içinden 0.11  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
+    B       kontrol içinden 0.29  yeni hatırlama 1.00  yeni içinden 0.73  eski hatırlama 0.31  eski içinden 0.48  şehir 0.95
+    C       kontrol içinden 0.75  yeni hatırlama 1.00  yeni içinden 0.57  eski hatırlama 1.00  eski içinden 1.00  şehir 1.00
