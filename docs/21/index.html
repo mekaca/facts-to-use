@@ -57,8 +57,8 @@
 
   <div class="text">
     <h2>What this shows</h2>
-    <p>The small model, Qwen2.5-0.5B, keeps saying the right city. What gets lost is the next step. It builds the city in the middle by blending what it sees, and the other cities leak in.</p>
-    <p>It does look at the right fact, though. Reading twice uses that: keep the fact it looked at, hide the rest, and ask again. The larger model, Qwen3-4B-Base, sorts this out in a single reading.</p>
+    <p>Among 50 facts the small model, Qwen2.5-0.5B, still names the right city for 75% of the people. The next step is almost gone: the model builds the city in the middle by blending what it sees, and the other cities leak in.</p>
+    <p>It does look at the right fact, though, more than 90% of the time. Reading twice uses that: keep the fact it looked at, hide the rest, and ask again. The larger model, Qwen3-4B-Base, sorts this out in a single reading.</p>
   </div>
 <script>
 records().then(d => {
@@ -90,7 +90,7 @@ records().then(d => {
 
     const won = top(bets) === right, winner = regions[top(bets)], first = name.split(" ")[0];
     if (n === "1") say(won ? "One fact, one more step." : "Even alone, this one goes wrong.", how === "large" ? "The larger model hardly hesitates." : how === "again" ? "With a single fact there is nothing to hide, so a second reading changes nothing." : "Nothing gets in the way. Now add other people.");
-    else if (how === "once") won ? say("The right region still leads.", "Look at where the rest of the bet goes: to the regions of the other cities in the prompt.") : say(`Now it bets on ${winner}.`, `It has not lost the fact. It has mixed ${first}'s city with the cities of the others.`);
+    else if (how === "once") won ? say("The right region still leads.", "Look at where the rest of the bet goes: to the regions of the other cities in the prompt.") : say(`Now it bets on ${winner}.`, p.says[n].toLowerCase().includes(city.toLowerCase()) ? `It has not lost the fact. It has mixed ${first}'s city with the cities of the others.` : `The other cities get in the way so much that it also names the wrong one when asked where ${first} lives.`);
     else if (how === "again") won ? say(top(p.once[n]) !== right ? "The second reading brings it back." : bets[right] > p.once[n][right] ? "The second reading makes it surer." : "It stays right.", look === slot ? "Only the fact it looked at is kept. The other facts are hidden, and the blend clears up." : "This time it kept another person's fact, and was right by luck.") : say("Not this time.", look === slot ? "It kept the right fact, and still took the wrong step." : "It kept the wrong person's fact.");
     else won ? say("The larger model keeps them apart.", "It settles on one fact early enough and takes the step from there.") : say(`Even the larger model slips here, to ${winner}.`, `With ${n} facts from one country this happens to ${100 - rate}% of the people.`);
   }

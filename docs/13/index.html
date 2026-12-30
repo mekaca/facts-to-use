@@ -56,7 +56,7 @@ records().then(d => {
     [() => say("It has never heard of them.", "It answers anyway. The right ones are lucky guesses."),
      () => say("A reflex.", "It says the city when asked for the city. Asked for the region, it mostly says the city too."),
      () => say("Something in between.", "It says the city less often, and gets the region a little more often. Better at one, worse at the other."),
-     () => say("The person has become the city.", "Countries and regions come out right far more often, without the city being said. Asked where the person lives, it is mostly lost.")][way]();
+     () => say("The person has become the city.", "Countries and regions come out right more often, without the city being said. Asked where the person lives, it is mostly lost.")][way]();
   }
   onChoice("way", show);
   $("next").addEventListener("click", () => { who = Math.floor(Math.random() * d.people.length); show(); });
