@@ -1,0 +1,56 @@
+
+=== tohum 0 ===
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.17
+  ön eğitim 200: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.31
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.32
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.29
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.44
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.39
+  Öncesi  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, sesli   2.5  Yeni kişi: iki adım, içinden   8.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, sesli 100.0  Eski kişi: iki adım, içinden 100.0  şehir 100.0
+  A       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  52.5  Eski kişi: hatırlama  14.3  Eski kişi: iki adım, sesli  13.7  Eski kişi: iki adım, içinden  35.2  şehir  90.0
+  B       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  38.0  Eski kişi: hatırlama  77.4  Eski kişi: iki adım, sesli  78.0  Eski kişi: iki adım, içinden  82.8  şehir 100.0
+  C       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli  99.0  Yeni kişi: iki adım, içinden  23.0  Eski kişi: hatırlama  98.1  Eski kişi: iki adım, sesli  98.6  Eski kişi: iki adım, içinden  98.5  şehir 100.0
+  kontrol grubu (karışık eğitim): sesli %100, içinden %39
+  yeni kişileri öğrenme adımı A/B/C: (30, 50, 20), toplam süre 256 sn
+  B'de güncellenen yuvalar, okunan yuvaların: hatırlama %81, iki adım, sesli %81, iki adım, içinden %60
+  hatırlama sorusuyla ortak yuva oranı: eski kişilerde iki adım, sesli %95, iki adım, içinden %27; yeni kişilerde iki adım, sesli %95, iki adım, içinden %28
+
+=== tohum 1 ===
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.23
+  ön eğitim 200: tam grup hatırlama 0.50 / sesli 0.49 / içinden 0.25; kontrol sesli 0.19 / içinden 0.17
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.45
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.44
+  ön eğitim 500: tam grup hatırlama 0.03 / sesli 0.02 / içinden 0.18; kontrol sesli 0.03 / içinden 0.20
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  Öncesi  Yeni kişi: hatırlama   3.0  Yeni kişi: iki adım, sesli   3.0  Yeni kişi: iki adım, içinden  10.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, sesli 100.0  Eski kişi: iki adım, içinden 100.0  şehir 100.0
+  A       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  51.5  Eski kişi: hatırlama  29.8  Eski kişi: iki adım, sesli  30.5  Eski kişi: iki adım, içinden  54.7  şehir  98.3
+  B       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  59.5  Eski kişi: hatırlama  72.7  Eski kişi: iki adım, sesli  73.5  Eski kişi: iki adım, içinden  76.7  şehir 100.0
+  C       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli  99.5  Yeni kişi: iki adım, içinden  33.5  Eski kişi: hatırlama  98.4  Eski kişi: iki adım, sesli  98.7  Eski kişi: iki adım, içinden  98.9  şehir 100.0
+  kontrol grubu (karışık eğitim): sesli %100, içinden %56
+  yeni kişileri öğrenme adımı A/B/C: (20, 60, 20), toplam süre 244 sn
+  B'de güncellenen yuvalar, okunan yuvaların: hatırlama %88, iki adım, sesli %88, iki adım, içinden %80
+  hatırlama sorusuyla ortak yuva oranı: eski kişilerde iki adım, sesli %95, iki adım, içinden %60; yeni kişilerde iki adım, sesli %95, iki adım, içinden %62
+
+=== tohum 2 ===
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.22
+  ön eğitim 200: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.39
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.41
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.41
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.54
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  Öncesi  Yeni kişi: hatırlama   0.5  Yeni kişi: iki adım, sesli   0.5  Yeni kişi: iki adım, içinden   8.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, sesli 100.0  Eski kişi: iki adım, içinden 100.0  şehir 100.0
+  A       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli  99.5  Yeni kişi: iki adım, içinden  55.0  Eski kişi: hatırlama   9.5  Eski kişi: iki adım, sesli   8.7  Eski kişi: iki adım, içinden  27.8  şehir  93.3
+  B       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  38.5  Eski kişi: hatırlama  69.8  Eski kişi: iki adım, sesli  70.8  Eski kişi: iki adım, içinden  77.2  şehir 100.0
+  C       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  30.0  Eski kişi: hatırlama  99.1  Eski kişi: iki adım, sesli  99.3  Eski kişi: iki adım, içinden  98.8  şehir 100.0
+  kontrol grubu (karışık eğitim): sesli %100, içinden %56
+  yeni kişileri öğrenme adımı A/B/C: (30, 40, 30), toplam süre 244 sn
+  B'de güncellenen yuvalar, okunan yuvaların: hatırlama %93, iki adım, sesli %93, iki adım, içinden %63
+  hatırlama sorusuyla ortak yuva oranı: eski kişilerde iki adım, sesli %94, iki adım, içinden %29; yeni kişilerde iki adım, sesli %94, iki adım, içinden %29
+
+=== ortalama ===
+  Öncesi  Yeni kişi: hatırlama   2.0  Yeni kişi: iki adım, sesli   2.0  Yeni kişi: iki adım, içinden   9.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, sesli 100.0  Eski kişi: iki adım, içinden 100.0
+  A       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli  99.8  Yeni kişi: iki adım, içinden  53.0  Eski kişi: hatırlama  17.9  Eski kişi: iki adım, sesli  17.6  Eski kişi: iki adım, içinden  39.2
+  B       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli 100.0  Yeni kişi: iki adım, içinden  45.3  Eski kişi: hatırlama  73.3  Eski kişi: iki adım, sesli  74.1  Eski kişi: iki adım, içinden  78.9
+  C       Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, sesli  99.5  Yeni kişi: iki adım, içinden  28.8  Eski kişi: hatırlama  98.5  Eski kişi: iki adım, sesli  98.9  Eski kişi: iki adım, içinden  98.8
+
+Grafik: ~/arge/deneyler/cikti/03_yeni_bilgi_birlestirme.png
