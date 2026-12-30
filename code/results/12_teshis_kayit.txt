@@ -1,0 +1,4 @@
+soru-cevap       yamasız: şehir %0 ülke %0  0: şehir %23 ülke %1  2: şehir %27 ülke %7  4: şehir %23 ülke %17  6: şehir %23 ülke %20  8: şehir %27 ülke %35  10: şehir %4 ülke %4  12: şehir %1 ülke %1
+                 8. katman örnek: [('Calgary', 'Calgary'), ('Naples', 'Naples'), ('Lyon', 'New York'), ('Milan', 'Milan'), ('Granada', 'New York'), ('Naples', 'Naples')]
+öğretilen kalıp  yamasız: şehir %0 ülke %3  0: şehir %5 ülke %6  2: şehir %0 ülke %7  4: şehir %0 ülke %7  6: şehir %0 ülke %7  8: şehir %1 ülke %9  10: şehir %1 ülke %8  12: şehir %1 ülke %9
+                 8. katman örnek: [('Calgary', 'the city of Calgary'), ('Naples', 'a small town in the United'), ('Lyon', 'the Netherlands'), ('Milan', 'the city of Milan'), ('Granada', 'the United States and is a'), ('Naples', 'the United States')]

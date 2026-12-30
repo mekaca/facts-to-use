@@ -1,0 +1,39 @@
+W1102 11:58:36.327000 13130 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4873.64it/s]
+[9 sn] 37 şehir, 9 ülke; tohumlar [0, 1, 2], katmanlar [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
+[70 sn] Tohum 0, bölge 1: yamasız %6, bağlamda %13; bağlamsız yama katman katman 0:%21 2:%43 4:%49 6:%44 8:%63 10:%55 12:%39 14:%23 16:%15 18:%15 20:%15 22:%6
+[124 sn] Tohum 0, bölge 2: yamasız %17, bağlamda %52; bağlamsız yama katman katman 0:%32 2:%40 4:%44 6:%46 8:%67 10:%78 12:%41 14:%28 16:%22 18:%23 20:%22 22:%15
+[169 sn] Tohum 0, ülke 1: yamasız %7, bağlamda %55; bağlamsız yama katman katman 0:%45 2:%62 4:%76 6:%83 8:%89 10:%51 12:%27 14:%17 16:%13 18:%12 20:%11 22:%7
+[205 sn] Tohum 0, ülke 2: yamasız %3, bağlamda %31; bağlamsız yama katman katman 0:%47 2:%76 4:%79 6:%79 8:%87 10:%80 12:%61 14:%41 16:%32 18:%17 20:%9 22:%3
+[266 sn] Tohum 1, bölge 1: yamasız %4, bağlamda %11; bağlamsız yama katman katman 0:%21 2:%33 4:%45 6:%40 8:%51 10:%53 12:%41 14:%26 16:%21 18:%15 20:%11 22:%5
+[319 sn] Tohum 1, bölge 2: yamasız %19, bağlamda %59; bağlamsız yama katman katman 0:%30 2:%33 4:%41 6:%43 8:%63 10:%69 12:%43 14:%33 16:%28 18:%28 20:%26 22:%20
+[364 sn] Tohum 1, ülke 1: yamasız %3, bağlamda %66; bağlamsız yama katman katman 0:%43 2:%62 4:%72 6:%76 8:%89 10:%43 12:%21 14:%12 16:%7 18:%6 20:%3 22:%3
+[400 sn] Tohum 1, ülke 2: yamasız %5, bağlamda %39; bağlamsız yama katman katman 0:%51 2:%77 4:%80 6:%77 8:%87 10:%83 12:%61 14:%39 16:%28 18:%17 20:%13 22:%4
+[462 sn] Tohum 2, bölge 1: yamasız %3, bağlamda %15; bağlamsız yama katman katman 0:%22 2:%37 4:%44 6:%38 8:%59 10:%49 12:%40 14:%25 16:%18 18:%12 20:%7 22:%3
+[515 sn] Tohum 2, bölge 2: yamasız %14, bağlamda %50; bağlamsız yama katman katman 0:%25 2:%37 4:%44 6:%47 8:%65 10:%73 12:%36 14:%27 16:%22 18:%17 20:%17 22:%13
+[561 sn] Tohum 2, ülke 1: yamasız %5, bağlamda %53; bağlamsız yama katman katman 0:%40 2:%57 4:%73 6:%77 8:%88 10:%53 12:%33 14:%13 16:%11 18:%7 20:%7 22:%5
+[596 sn] Tohum 2, ülke 2: yamasız %3, bağlamda %35; bağlamsız yama katman katman 0:%44 2:%71 4:%74 6:%71 8:%85 10:%77 12:%60 14:%43 16:%37 18:%16 20:%9 22:%3
+[596 sn] Özet
+
+  İçinden bölge (iki kalıbın ortalaması, tohum ortalaması; parantezde şans, köşelide şehri söyleme):
+    yamasız    %11 (%11) [%0]
+    bağlamda   %33 (%13) [%44]
+    bağlamsız  0: %25 (%12) [%17]  2: %37 (%13) [%18]  4: %44 (%15) [%16]  6: %43 (%14) [%15]  8: %61 (%17) [%15]  10: %63 (%18) [%5]  12: %40 (%16) [%2]  14: %27 (%14) [%2]  16: %21 (%14) [%1]  18: %18 (%12) [%2]  20: %16 (%12) [%1]  22: %10 (%11) [%0]
+    bağlamlı   0: %24 (%12) [%18]  2: %34 (%13) [%23]  4: %42 (%14) [%25]  6: %51 (%15) [%25]  8: %56 (%15) [%26]  10: %62 (%17) [%24]  12: %50 (%14) [%28]  14: %61 (%16) [%7]  16: %63 (%17) [%10]  18: %51 (%15) [%20]  20: %51 (%15) [%7]  22: %11 (%11) [%0]
+
+  İçinden ülke (iki kalıbın ortalaması, tohum ortalaması; parantezde şans, köşelide şehri söyleme):
+    yamasız    %4 (%4) [%0]
+    bağlamda   %47 (%9) [%15]
+    bağlamsız  0: %45 (%8) [%0]  2: %67 (%10) [%0]  4: %76 (%11) [%0]  6: %77 (%11) [%0]  8: %88 (%12) [%0]  10: %65 (%10) [%0]  12: %44 (%8) [%0]  14: %27 (%6) [%0]  16: %21 (%6) [%0]  18: %12 (%5) [%0]  20: %9 (%4) [%0]  22: %4 (%4) [%0]
+    bağlamlı   0: %44 (%8) [%0]  2: %69 (%10) [%0]  4: %81 (%11) [%0]  6: %89 (%12) [%0]  8: %93 (%13) [%0]  10: %95 (%13) [%0]  12: %93 (%13) [%0]  14: %84 (%12) [%0]  16: %87 (%12) [%0]  18: %60 (%9) [%0]  20: %30 (%6) [%0]  22: %4 (%4) [%0]
+
+  Örnek (şehir, cevap), tohum 0, bağlamsız yama, 4. katman:
+    bölge 1: [('Calgary', 'Alberta'), ('Naples', 'Naples'), ('Lyon', 'France'), ('Milan', 'Italy'), ('Granada', 'Andalusia'), ('Naples', 'Naples'), ('Strasbourg', 'Alsace'), ('Genoa', 'Italy')]
+    bölge 2: [('Calgary', 'Alberta'), ('Naples', 'Naples'), ('Lyon', 'the Loire'), ('Milan', 'Lombardy'), ('Granada', 'Andalusia'), ('Naples', 'Naples'), ('Strasbourg', 'Alsace'), ('Genoa', 'Tuscany')]
+    ülke 1: [('Calgary', 'Canada'), ('Naples', 'Italy'), ('Lyon', 'Germany'), ('Milan', 'Italy'), ('Granada', 'United Kingdom'), ('Naples', 'Italy'), ('Strasbourg', 'France'), ('Genoa', 'Italy')]
+    ülke 2: [('Calgary', 'Canada'), ('Naples', 'Italy'), ('Lyon', 'France'), ('Milan', 'Russia'), ('Granada', 'Spain'), ('Naples', 'Italy'), ('Strasbourg', 'France'), ('Genoa', 'France')]
+
+  Koşudan önce yazılan ölçütler (puan):
+  [tuttu] bağlamsız, 4. katman: bölge ≥ ülke içi şans + 20 tohumlar: +32 / +28 / +30
+  [tuttu] bağlamsız, 4. katman: ülke ≥ %50              tohumlar: 78 / 76 / 74
+[596 sn] Bitti. Grafik: ~/arge/deneyler/cikti/12_yama.png
