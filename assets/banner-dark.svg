@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="232" viewBox="0 0 880 232" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>From Facts to Use: a fact given in the prompt reaches its use through a step that is never said; a fact written into the weights mostly stops at that step.</title>
+<text x="38.0" y="78.0" font-size="58" font-weight="750" fill="#f0f6fc" text-anchor="start" letter-spacing="-1.6">From Facts</text>
+<text x="842.0" y="78.0" font-size="58" font-weight="750" fill="#f0f6fc" text-anchor="end" letter-spacing="-1.6">to Use</text>
+<path d="M56.0 116.0 L824.0 116.0" fill="none" stroke="#5b93f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56.0 128.0 L440.0 128.0" fill="none" stroke="#e8713a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440.0 128.0 L590.0 128.0" fill="none" stroke="#e8713a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 15"/>
+<path d="M608.0 121.0 L608.0 137.0" fill="none" stroke="#e8713a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="248.0" y="106.0" font-size="16" font-weight="600" fill="#5b93f5" text-anchor="middle">in the prompt</text>
+<text x="248.0" y="151.0" font-size="16" font-weight="600" fill="#e8713a" text-anchor="middle">in the weights</text>
+<text x="620.0" y="144.0" font-size="16" font-weight="600" fill="#e8713a" text-anchor="start">mostly stops here</text>
+<circle cx="56.0" cy="122.0" r="16" fill="#0d1117" stroke="#f0f6fc" stroke-width="5"/>
+<circle cx="440.0" cy="122.0" r="16" fill="#0d1117" stroke="#f0f6fc" stroke-width="5" stroke-dasharray="7.5 5.07"/>
+<circle cx="824.0" cy="122.0" r="16" fill="#0d1117" stroke="#f0f6fc" stroke-width="5"/>
+<text x="40.0" y="194.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="start">A fact is learned</text>
+<text x="40.0" y="217.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">Xiomara Varga lives in Calgary.</text>
+<text x="440.0" y="194.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="middle">A step is never said</text>
+<text x="440.0" y="217.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">Calgary is in Alberta.</text>
+<text x="840.0" y="194.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="end">The fact is used</text>
+<text x="840.0" y="217.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="end">Which province does Xiomara live in?</text>
+</svg>

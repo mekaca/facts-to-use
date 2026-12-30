@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="192" viewBox="0 0 880 192" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>The same fact in a 4B model: 70 points above chance when it is in the prompt, 18 when it is written into the weights, 28 from word similarity alone.</title>
+<text x="26.0" y="24.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">Points above chance on the silent step, Qwen3-4B-Base</text>
+<text x="278.0" y="68.0" font-size="17" font-weight="650" fill="#f0f6fc" text-anchor="end">Fact in the prompt</text>
+<path d="M292 46 H793.9 Q797.9 46 797.9 50 V74 Q797.9 78 793.9 78 H292 Z" fill="#5b93f5"/>
+<text x="809.9" y="69.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="start">+70</text>
+<text x="278.0" y="116.0" font-size="17" font-weight="400" fill="#f0f6fc" text-anchor="end">Word similarity alone, no model</text>
+<path d="M292 94 H490.8 Q494.8 94 494.8 98 V122 Q494.8 126 490.8 126 H292 Z" fill="#838d97"/>
+<text x="506.8" y="117.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="start">+28</text>
+<text x="278.0" y="164.0" font-size="17" font-weight="650" fill="#f0f6fc" text-anchor="end">Fact written into the weights</text>
+<path d="M292 142 H415.1 Q419.1 142 419.1 146 V170 Q419.1 174 415.1 174 H292 Z" fill="#e8713a"/>
+<text x="431.1" y="165.0" font-size="18" font-weight="650" fill="#f0f6fc" text-anchor="start">+18</text>
+</svg>

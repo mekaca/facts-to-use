@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="342" viewBox="0 0 880 342" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Combining a fact in the prompt with old knowledge. With 50 facts the small model falls to 3 points above chance, rises to 31 when it reads twice, and the 4B model stays at 55.</title>
+<text x="26.0" y="24.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">Points above chance on the silent step</text>
+<path d="M70.0 276.0 L628.0 276.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="58.0" y="281.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="end">0</text>
+<path d="M70.0 216.0 L628.0 216.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="58.0" y="221.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="end">20</text>
+<path d="M70.0 156.0 L628.0 156.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="58.0" y="161.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="end">40</text>
+<path d="M70.0 96.0 L628.0 96.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="58.0" y="101.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="end">60</text>
+<text x="92.0" y="304.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle">1</text>
+<text x="224.0" y="304.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle">5</text>
+<text x="356.0" y="304.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle">10</text>
+<text x="488.0" y="304.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle">25</text>
+<text x="620.0" y="304.0" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle">50</text>
+<text x="356.0" y="330.0" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">similar facts in the prompt</text>
+<path d="M92.0 65.2 L224.0 95.5 L488.0 105.3 L620.0 111.3" fill="none" stroke="#5b93f5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92" cy="65.2" r="6" fill="#5b93f5" stroke="#0d1117" stroke-width="2"/>
+<circle cx="224" cy="95.5" r="6" fill="#5b93f5" stroke="#0d1117" stroke-width="2"/>
+<circle cx="488" cy="105.3" r="6" fill="#5b93f5" stroke="#0d1117" stroke-width="2"/>
+<circle cx="620" cy="111.3" r="6" fill="#5b93f5" stroke="#0d1117" stroke-width="2"/>
+<text x="642.0" y="110.3" font-size="17" font-weight="650" fill="#f0f6fc" text-anchor="start">4B model</text>
+<text x="642.0" y="130.3" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">+55</text>
+<path d="M92.0 134.5 L224.0 155.6 L356.0 168.7 L488.0 177.3 L620.0 184.3" fill="none" stroke="#456fb7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92" cy="134.5" r="6" fill="#456fb7" stroke="#0d1117" stroke-width="2"/>
+<circle cx="224" cy="155.6" r="6" fill="#456fb7" stroke="#0d1117" stroke-width="2"/>
+<circle cx="356" cy="168.7" r="6" fill="#456fb7" stroke="#0d1117" stroke-width="2"/>
+<circle cx="488" cy="177.3" r="6" fill="#456fb7" stroke="#0d1117" stroke-width="2"/>
+<circle cx="620" cy="184.3" r="6" fill="#456fb7" stroke="#0d1117" stroke-width="2"/>
+<text x="642.0" y="183.3" font-size="17" font-weight="650" fill="#f0f6fc" text-anchor="start">0.5B, reads twice</text>
+<text x="642.0" y="203.3" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">+31</text>
+<path d="M92.0 134.5 L224.0 227.1 L356.0 246.4 L488.0 260.6 L620.0 266.4" fill="none" stroke="#838d97" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92" cy="134.5" r="6" fill="#838d97" stroke="#0d1117" stroke-width="2"/>
+<circle cx="224" cy="227.1" r="6" fill="#838d97" stroke="#0d1117" stroke-width="2"/>
+<circle cx="356" cy="246.4" r="6" fill="#838d97" stroke="#0d1117" stroke-width="2"/>
+<circle cx="488" cy="260.6" r="6" fill="#838d97" stroke="#0d1117" stroke-width="2"/>
+<circle cx="620" cy="266.4" r="6" fill="#838d97" stroke="#0d1117" stroke-width="2"/>
+<text x="642.0" y="265.4" font-size="17" font-weight="650" fill="#f0f6fc" text-anchor="start">0.5B, reads once</text>
+<text x="642.0" y="285.4" font-size="16" font-weight="400" fill="#9198a1" text-anchor="start">+3</text>
+</svg>
