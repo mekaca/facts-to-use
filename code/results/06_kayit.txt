@@ -1,0 +1,47 @@
+### 06_ic_konusma.py 0 (kalibrasyon, tek tohum)
+
+=== tohum 0 ===
+  ön eğitimli model diskten yüklendi (on_egitim_tohum0.pt)
+  [Tek derinlik] yeni kişileri öğrenme adımı: 40
+    Öncesi  Kontrol grubu: iki adım, içinden  37.5  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.5
+    B       Kontrol grubu: iki adım, içinden  21.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  38.0  Eski kişi: hatırlama  73.9  Eski kişi: iki adım, içinden  81.6  yeni sesli 100.0
+  ön eğitimli model diskten yüklendi (paylasilan_tohum0.pt)
+  [Paylaşılan bellek] yeni kişileri öğrenme adımı: 40
+    Öncesi  Kontrol grubu: iki adım, içinden  32.0  Yeni kişi: hatırlama   3.0  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   3.0
+    B       Kontrol grubu: iki adım, içinden  23.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  36.5  Eski kişi: hatırlama  81.9  Eski kişi: iki adım, içinden  88.3  yeni sesli 100.0
+  ön eğitimli model diskten yüklendi (ic_konusma_tohum0.pt)
+  [Paylaşılan bellek + iç konuşma] yeni kişileri öğrenme adımı: 40
+    Öncesi  Kontrol grubu: iki adım, içinden  34.5  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, içinden   9.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  yeni sesli   2.5
+            iç konuşmada söylenen token = kişinin şehri: tam grup %0, kontrol %0, yeni %0
+    B       Kontrol grubu: iki adım, içinden  24.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  35.5  Eski kişi: hatırlama  80.7  Eski kişi: iki adım, içinden  84.1  yeni sesli 100.0
+            iç konuşmada söylenen token = kişinin şehri: tam grup %0, kontrol %0, yeni %0
+
+=== ortalama ===
+  Tek derinlik                     Öncesi  Kontrol grubu: iki adım, içinden  37.5  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0
+  Tek derinlik                     B       Kontrol grubu: iki adım, içinden  21.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  38.0  Eski kişi: hatırlama  73.9  Eski kişi: iki adım, içinden  81.6
+  Paylaşılan bellek                Öncesi  Kontrol grubu: iki adım, içinden  32.0  Yeni kişi: hatırlama   3.0  Yeni kişi: iki adım, içinden  11.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0
+  Paylaşılan bellek                B       Kontrol grubu: iki adım, içinden  23.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  36.5  Eski kişi: hatırlama  81.9  Eski kişi: iki adım, içinden  88.3
+  Paylaşılan bellek + iç konuşma   Öncesi  Kontrol grubu: iki adım, içinden  34.5  Yeni kişi: hatırlama   2.5  Yeni kişi: iki adım, içinden   9.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0
+  Paylaşılan bellek + iç konuşma   B       Kontrol grubu: iki adım, içinden  24.0  Yeni kişi: hatırlama 100.0  Yeni kişi: iki adım, içinden  35.5  Eski kişi: hatırlama  80.7  Eski kişi: iki adım, içinden  84.1
+
+Grafik: ~/arge/deneyler/cikti/06_ic_konusma.png
+
+### 06_teshis.py 0 (logit lens)
+
+[Tek derinlik]
+  ön eğitim            full     blok0: şehir %0 ülke %9  blok1: şehir %1 ülke %15  blok2: şehir %4 ülke %31  blok3: şehir %0 ülke %100
+  ön eğitim            control  blok0: şehir %0 ülke %10  blok1: şehir %0 ülke %13  blok2: şehir %3 ülke %11  blok3: şehir %0 ülke %38
+  seyrek yazım sonrası new      blok0: şehir %0 ülke %6  blok1: şehir %0 ülke %10  blok2: şehir %2 ülke %8  blok3: şehir %0 ülke %38
+
+[Paylaşılan bellek]
+  ön eğitim            full     blok0: şehir %0 ülke %13  blok1: şehir %0 ülke %22  blok2: şehir %0 ülke %65  blok3: şehir %0 ülke %100
+  ön eğitim            control  blok0: şehir %0 ülke %10  blok1: şehir %0 ülke %8  blok2: şehir %0 ülke %18  blok3: şehir %0 ülke %32
+  seyrek yazım sonrası new      blok0: şehir %0 ülke %14  blok1: şehir %0 ülke %14  blok2: şehir %0 ülke %22  blok3: şehir %0 ülke %36
+
+[Paylaşılan bellek + iç konuşma], iç konuşma kapısı 0.028 (başlangıçta 0.5)
+  ön eğitim            full     blok0: şehir %0 ülke %13  blok1: şehir %0 ülke %17  blok2: şehir %0 ülke %61  blok3: şehir %0 ülke %100
+                                kanalın en sık söylediği: YAŞAR (982), soyad17 (205), şehir19 (13)
+  ön eğitim            control  blok0: şehir %0 ülke %10  blok1: şehir %0 ülke %8  blok2: şehir %0 ülke %12  blok3: şehir %0 ülke %34
+                                kanalın en sık söylediği: YAŞAR (160), soyad17 (38), şehir19 (2)
+  seyrek yazım sonrası new      blok0: şehir %0 ülke %14  blok1: şehir %0 ülke %14  blok2: şehir %0 ülke %22  blok3: şehir %0 ülke %36
+                                kanalın en sık söylediği: YAŞAR (166), soyad17 (34)
