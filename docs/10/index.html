@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a new fact costs · From Facts to Use</title>
+<meta name="description" content="Write 150 new facts into a language model and see what happens to the capitals it knew.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="What a new fact costs">
+<meta property="og:description" content="Write 150 new facts into a language model and see what happens to the capitals it knew.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/10/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%23d4500f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../play.css">
+<style>
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 12px; }
+.board div { min-width: 0; }
+.board span { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.board b { display: block; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.board .wrong b { color: var(--second); }
+.board .wrong b::after { content: " ×"; }
+@keyframes turn { from { transform: rotateX(-90deg); opacity: 0; } }
+.board .turn b { animation: turn .32s ease-out backwards; animation-delay: calc(var(--i) * 9ms); }
+</style>
+<script src="../play.js"></script>
+</head>
+<body style="--line:var(--second)">
+<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<main>
+  <h1>What a new fact costs</h1>
+  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+  <p class="lead">A small language model, Qwen2.5-0.5B, knows the capitals of 42 countries. Then it learns 150 new facts, each about where an invented person lives. What it still knows afterwards depends on where those facts were written. These are its recorded answers.</p>
+
+  <p class="ask" id="q1">Where were the new facts written?</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q1">
+    <label><input type="radio" name="way" value="0" checked>nowhere yet</label><label><input type="radio" name="way" value="1">into all weights</label><label><input type="radio" name="way" value="2">into a memory, at every word</label><label><input type="radio" name="way" value="3">into a memory, at the name</label>
+  </div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+
+  <h2>The capital of <span id="count"></span></h2>
+  <div id="board" class="board"></div>
+
+  <h2>And the new facts?</h2>
+  <div id="answers"></div>
+  <div class="row" style="margin-top:16px">
+    <button class="go" id="next">Ask about someone else</button>
+    <button id="seed">Another 150 facts</button>
+  </div>
+
+  <div class="text">
+    <h2>What this shows</h2>
+    <p>Training all weights teaches the new facts and takes over everything that looks like them. A sparse memory changes only a few slots that new facts use and old ones do not, so nothing old is damaged. Whether the new fact can also be called up again depends on where in the sentence it was written: at the name, or everywhere.</p>
+  </div>
+<script>
+records().then(d => {
+  const RUN = 150, clean = s => s.replace(/, D$/, "").replace(/^Washington.*/, "Washington");
+  let seed = 0, who = 0, shown = [];
+  const answer = (way, q, i) => { const [t, k] = d.answers[way][q][i]; return [d.text[t], k]; };
+  for (let i = 0; i < RUN; i++) if (answer(1, 0, i)[1] === 0 && answer(3, 0, i)[1] === 0 && answer(2, 0, i)[1] !== 0) { who = i; break; }
+
+  function board(way) {
+    const row = d.capitals[way][seed], right = row.filter(c => c[1]).length;
+    $("count").textContent = `42 countries: ${right} right`;
+    $("board").replaceChildren(...row.map(([t, ok], i) => {
+      const text = clean(d.text[t]), cell = make("div", { className: ok ? "" : "wrong" }, make("span", { textContent: d.countries[i] }), make("b", { textContent: text }));
+      if (shown.length && shown[i] !== text) { cell.classList.add("turn"); cell.style.setProperty("--i", i); }
+      shown[i] = text;
+      return cell;
+    }));
+    return right;
+  }
+
+  function people(way) {
+    const [name, city, country] = d.people[who], asked = [[`Where does ${name} live?`, city], [`Which country does ${name} live in?`, country]];
+    $("answers").replaceChildren(make("p", { className: "note" }, "The new fact: ", make("b", { textContent: `${name} lives in ${city}.` })),
+      ...asked.map(([q, right], j) => {
+        const [text, kind] = answer(way, j, who), rate = d.rates[way][j][0];
+        return make("div", { className: "qa" }, make("p", { className: "q", textContent: q }), make("span"),
+          make("p", { className: "a", textContent: text }), make("p", { className: "tag" + (kind === 0 ? " right" : ""), textContent: kind === 0 ? "right" : kind === 1 ? "names the city" : "wrong" }),
+          make("p", { className: "share", textContent: `Right for ${rate}% of 450 people` }));
+      }));
+  }
+
+  function show() {
+    const way = +chosen("way"), right = board(way); people(way);
+    [() => say("It knows every capital and none of the people.", "Asked about a stranger, it makes something up."),
+     () => say(`It learned the people and lost ${42 - right} capitals.`, "The answers are now cities from the new facts, whatever the question was."),
+     () => say("Every capital is safe, and the new facts are locked away.", "They come back in the exact sentence they were taught in. Ask in any other way and most of them are gone."),
+     () => say("Every capital is safe, and most new facts can be called up.", "Writing at the name leaves the fact where the model looks when it reads that name again.")][way]();
+  }
+  onChoice("way", show);
+  $("next").addEventListener("click", () => { who = seed * RUN + Math.floor(Math.random() * RUN); show(); });
+  $("seed").addEventListener("click", () => { seed = (seed + 1) % 3; who = seed * RUN + who % RUN; show(); });
+  show();
+});
+</script>
+</main>
+<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/10-three-seeds.md">Experiment 10 in full</a> &nbsp;·&nbsp; <a href="../12/">Next to play: Put the city in</a></p></footer>
+</body>
+</html>
