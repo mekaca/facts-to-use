@@ -1,0 +1,102 @@
+W1106 15:38:31.930000 37855 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6771.35it/s]
+[    7 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz; tohum başına 24 kişi; koşullar: çeşitli yazım, 4 kat doz, dar yazım, 4 kat doz (karma adım başına 3 ek açık adım, en fazla 500 tur); karşılaştırma 27_sonuclar_deneme.json
+[  176 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +83, renk görevi %10; yeni çekimlerde fazla A -1, B -3, yazılmayan -1
+[  176 sn] Tohum 0, çeşitli yazım, 4 kat doz: karma adım başına 3 ek açık adım (ayrı Adam), açık parça bütün kişiler (koruma 7200 istem), renk görevi yalnızca A (12 kişi); eşikler %99 ve %97
+[  757 sn]     tur 20: ek açık adımlar kayıp 0.779; açık parça kayıp 0.003, koruma 0.192, ölçüm %100; A'nın renk görevi kayıp 0.569, koruma 0.160, ölçüm %70; B'nin renk görevi %53 (29.0 sn/tur, GPU 14.6 GB)
+[ 1347 sn]     tur 40: ek açık adımlar kayıp 0.007; açık parça kayıp 0.009, koruma 0.068, ölçüm %100; A'nın renk görevi kayıp 0.112, koruma 0.127, ölçüm %98; B'nin renk görevi %40 (29.4 sn/tur, GPU 14.6 GB)
+[10703 sn] Tohum 0, çeşitli yazım, 4 kat doz: 40 tur (kişi başına 107 açık cümle); renk görevi A %97 (fazla +96), B %44 (fazla +28; 1 katta +7), yazılmayan %13 (fazla +1); öğretilen %100, soru-cevap %100 (B %100), içinden bölge +52 (A +77, B +30), bağlamda +81, şehir->bölge %100, başkent %95, kimlik 'şehir' %0
+[10704 sn] Tohum 0, dar yazım, 4 kat doz: karma adım başına 3 ek açık adım (ayrı Adam), açık parça bütün kişiler (koruma 7200 istem), renk görevi yalnızca A (12 kişi); eşikler %99 ve %97
+[11162 sn]     tur 20: ek açık adımlar kayıp 0.645; açık parça kayıp 0.017, koruma 0.165, ölçüm %100; A'nın renk görevi kayıp 0.736, koruma 0.147, ölçüm %54; B'nin renk görevi %24 (22.9 sn/tur, GPU 15.6 GB)
+[11621 sn]     tur 40: ek açık adımlar kayıp 0.003; açık parça kayıp 0.000, koruma 0.071, ölçüm %100; A'nın renk görevi kayıp 0.281, koruma 0.225, ölçüm %93; B'nin renk görevi %22 (22.9 sn/tur, GPU 15.6 GB)
+[12073 sn]     tur 60: ek açık adımlar kayıp 0.004; açık parça kayıp 0.001, koruma 0.063, ölçüm %100; A'nın renk görevi kayıp 0.127, koruma 0.046, ölçüm %96; B'nin renk görevi %17 (22.6 sn/tur, GPU 15.6 GB)
+[12533 sn]     tur 80: ek açık adımlar kayıp 0.000; açık parça kayıp 0.000, koruma 0.033, ölçüm %100; A'nın renk görevi kayıp 0.003, koruma 0.095, ölçüm %98; B'nin renk görevi %25 (23.0 sn/tur, GPU 15.6 GB)
+[12718 sn] Tohum 0, dar yazım, 4 kat doz: 80 tur (kişi başına 213 açık cümle); renk görevi A %100 (fazla +100), B %29 (fazla +12; 1 katta +7), yazılmayan %17 (fazla +6); öğretilen %100, soru-cevap %100 (B %100), içinden bölge +47 (A +52, B +42), bağlamda +75, şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  Renk görevi, yeni taze çekimler (doğruluk / listede / seçenek içi şans / fazla):
+    yazımdan önce            A: % 11 / % 48 / % 12 /   -1   B: %  9 / % 46 / % 12 /   -3   yazılmayan: %  9 / % 41 / % 11 /   -1
+    aktarım yazımı           A: % 99 / %100 / %  0 /  +99   B: % 16 / % 43 / %  9 /   +7   yazılmayan: % 14 / % 41 / %  9 /   +5
+    dar yazım, 4 kat doz     A: %100 / %100 / %  0 / +100   B: % 29 / % 81 / % 17 /  +12   yazılmayan: % 17 / % 48 / % 10 /   +6
+    çeşitli aktarım yazımı   A: % 99 / %100 / %  0 /  +99   B: % 23 / % 71 / % 16 /   +7   yazılmayan: % 19 / % 55 / % 12 /   +7
+    çeşitli yazım, 4 kat doz A: % 97 / %100 / %  1 /  +96   B: % 44 / % 94 / % 16 /  +28   yazılmayan: % 13 / % 48 / % 12 /   +1
+    kalıplar: The city where X lives is, X's home city is, The city that X calls home, çoktan seçmeli
+    yazımdan önce, kalıp başına fazla: A: +3 -1 +3 -8; B: +1 +2 -3 -14; yazılmayan: -1 +1 +7 -11
+    aktarım yazımı, kalıp başına fazla: A: +100 +100 +100 +97; B: +2 +0 +2 +22; yazılmayan: +2 +3 +6 +8
+    dar yazım, 4 kat doz, kalıp başına fazla: A: +100 +100 +100 +100; B: +15 +12 +1 +20; yazılmayan: +0 +6 +8 +11
+    çeşitli aktarım yazımı, kalıp başına fazla: A: +100 +94 +100 +100; B: +11 +7 +9 +3; yazılmayan: +4 +12 +10 +0
+    çeşitli yazım, 4 kat doz, kalıp başına fazla: A: +97 +89 +97 +100; B: +22 +20 +28 +42; yazılmayan: -1 +7 +0 +0
+    aktarım yazımı, tohumlar, A fazla: +99; doğruluk: %99; listede: %100
+    aktarım yazımı, tohumlar, B fazla: +7; doğruluk: %16; listede: %43
+    aktarım yazımı, tohumlar, yazılmayan fazla: +5; doğruluk: %14; listede: %41
+    dar yazım, 4 kat doz, tohumlar, A fazla: +100; doğruluk: %100; listede: %100
+    dar yazım, 4 kat doz, tohumlar, B fazla: +12; doğruluk: %29; listede: %81
+    dar yazım, 4 kat doz, tohumlar, yazılmayan fazla: +6; doğruluk: %17; listede: %48
+    çeşitli aktarım yazımı, tohumlar, A fazla: +99; doğruluk: %99; listede: %100
+    çeşitli aktarım yazımı, tohumlar, B fazla: +7; doğruluk: %23; listede: %71
+    çeşitli aktarım yazımı, tohumlar, yazılmayan fazla: +7; doğruluk: %19; listede: %55
+    çeşitli yazım, 4 kat doz, tohumlar, A fazla: +96; doğruluk: %97; listede: %100
+    çeşitli yazım, 4 kat doz, tohumlar, B fazla: +28; doğruluk: %44; listede: %94
+    çeşitli yazım, 4 kat doz, tohumlar, yazılmayan fazla: +1; doğruluk: %13; listede: %48
+  Deney 24-25'in renk ölçümü (bütün / A / B): yazımdan önce %10 / %12 / %8; aktarım yazımı %57 / %100 / %15; dar yazım, 4 kat doz %64 / %100 / %27; çeşitli aktarım yazımı %59 / %100 / %19; çeşitli yazım, 4 kat doz %68 / %96 / %40
+
+  koşul                        öğretilen (A/B)   soru-cevap (A/B)   içinden bölge (A/B; şehir öne A/B)    bağlamda (yeni)  şehir->bölge  başkent  kimlik
+  yazımdan önce                %  0 (  0/  0)   %  0 (  0/  0)     +3 ( +13/  -4; %  4/%  8)    +83 ( +81)    %100       %100    %  0
+  aktarım yazımı               %100 (100/100)   %100 (100/100)    +29 ( +41/ +19; % 88/% 71)    +81 ( +75)    %100       % 98    %  0
+  dar yazım, 4 kat doz         %100 (100/100)   %100 (100/100)    +47 ( +52/ +42; %100/% 96)    +75 ( +67)    %100       % 98    %  0
+  çeşitli aktarım yazımı       %100 (100/100)   %100 (100/100)    +21 ( +15/ +28; % 96/%100)    +81 ( +78)    %100       % 98    %  0
+  çeşitli yazım, 4 kat doz     %100 (100/100)   %100 (100/100)    +52 ( +77/ +30; %100/%100)    +81 ( +73)    %100       % 95    %  0
+  karma yazım (Deney 25): soru-cevap %100, renk görevi %97, içinden bölge +47 (şehir öne %83), bağlamda +86
+  modelsiz gömme benzerliği: +28 (tohumlar +28)
+  aktarım yazımı, tohumlar, içinden bölge: +29; A: +41; B: +19
+  dar yazım, 4 kat doz, tohumlar, içinden bölge: +47; A: +52; B: +42
+  çeşitli aktarım yazımı, tohumlar, içinden bölge: +21; A: +15; B: +28
+  çeşitli yazım, 4 kat doz, tohumlar, içinden bölge: +52; A: +77; B: +30
+  aktarım yazımı, durduğu adım: 100; eşiğe ilk ulaştığı adım: açık parça 100; A'nın renk görevi 100
+  aktarım yazımı, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%20 40:%21 60:%14 80:%20 100:%20
+  dar yazım, 4 kat doz, durduğu adım: 80; eşiğe ilk ulaştığı adım: açık parça 20; A'nın renk görevi 80
+  dar yazım, 4 kat doz, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%24 40:%22 60:%17 80:%25
+  çeşitli aktarım yazımı, durduğu adım: 100; eşiğe ilk ulaştığı adım: açık parça 100; A'nın renk görevi 80
+  çeşitli aktarım yazımı, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%19 40:%18 60:%17 80:%21 100:%20
+  çeşitli yazım, 4 kat doz, durduğu adım: 40; eşiğe ilk ulaştığı adım: açık parça 20; A'nın renk görevi 40
+  çeşitli yazım, 4 kat doz, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%53 40:%40
+  örnek soru-cevap: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+
+  Doz ve durma (Deney 26-27'de adım, Deney 28'de tur; renk görevi ikisinde de birde bir güncelleniyor):
+    aktarım yazımı                   durdu 100; açık parça eşikte 100, A'nın renk görevi eşikte 100; kişi başına açık cümle 67 (67)
+    dar yazım, 4 kat doz             durdu 80; açık parça eşikte 20, A'nın renk görevi eşikte 80; kişi başına açık cümle 213 (213)
+    çeşitli aktarım yazımı           durdu 100; açık parça eşikte 100, A'nın renk görevi eşikte 80; kişi başına açık cümle 67 (67)
+    çeşitli yazım, 4 kat doz         durdu 40; açık parça eşikte 20, A'nın renk görevi eşikte 40; kişi başına açık cümle 107 (107)
+  Renk görevinin öğrenme hızı, A'nın durdurma ölçümü aynı sayıda renk güncellemesinde (tohum ortalaması; o noktaya varmayan tohum yok sayılıyor):
+    aktarım yazımı                   20: %32  40: %73  60: %94  80: %95  100: %100
+    dar yazım, 4 kat doz             20: %54  40: %93  60: %96  80: %98  100: -
+    çeşitli aktarım yazımı           20: %25  40: %70  60: %96  80: %99  100: %100
+    çeşitli yazım, 4 kat doz         20: %70  40: %98  60: -  80: -  100: -
+
+  B'ye özgü aktarım (hücre içi B - yazılmayan fazla farkı): yazımdan önce -5.7 (tohumlar -5.7)
+    aktarım yazımı                    +7.4 (tohumlar +7.4)
+    dar yazım, 4 kat doz             +10.4 (tohumlar +10.4)
+    çeşitli aktarım yazımı            +9.2 (tohumlar +9.2)
+    çeşitli yazım, 4 kat doz         +26.7 (tohumlar +26.7)
+  Farklar [%95 aralığı] (tohumlar):
+    doz, dar              +3.0 [-10.2, +16.5] (+3.0)
+    doz, çeşitli         +17.5 [-2.3, +37.6] (+17.5)
+    çeşitlilik, 1 kat     +1.8 [-12.8, +17.9] (+1.8)
+    çeşitlilik, 4 kat    +16.3 [-3.7, +41.6] (+16.3)
+    etkileşim            +14.5 [-5.0, +36.6] (+14.5)
+  B'deki fazla, kişi düzeyinde eşleştirilmiş farklar (ölçüt değil): doz, dar +5.4 [-6.1, +18.2]; doz, çeşitli +20.3 [+1.9, +40.5]; çeşitlilik, 1 kat +0.9 [-11.1, +14.6]; çeşitlilik, 4 kat +15.8 [-3.5, +40.1]; etkileşim +14.9 [-1.4, +35.8]
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: yazımdan önce 27_sonuclar_deneme.json ile en büyük fark 0.0 puan (eşik 2)
+  [TUTTU] 1. yazım çalışıyor (eşikler %95, %80, %80, %95): çeşitli 4 kat: öğretilen %100, soru-cevap %100 (B %100), A'da renk görevi %97; dar 4 kat: öğretilen %100, soru-cevap %100 (B %100), A'da renk görevi %100
+  [TUTMADI] 2. doz çeşitli yazımda aktarımı artırıyor: B'ye özgü aktarım +26.7, Deney 27 +9.2; fark +17.5 (eşik +10), %95 aralığı [-2.3, +37.6] (sıfırın üstünde olmalı)
+  [TUTMADI] 3. doz etkisi çeşitliliğe bağlı: doz etkisi çeşitli yazımda +17.5, dar yazımda +3.0; etkileşim +14.5 [%95: -5.0, +36.6] (sıfırın üstünde olmalı)
+  [TUTMADI] 4. güçlü aktarım (çeşitli 4 kat): B'deki fazla +28, A'daki +96 (eşik +48)
+  [TUTTU] 5. eski bilgi (eşikler %90 ve %90): çeşitli 4 kat: başkent %95, şehir->bölge %100; dar 4 kat: başkent %98, şehir->bölge %100
+  [TUTTU] 6. kimlik, şehir seçimi (eşik %10): çeşitli 4 kat %0; dar 4 kat %0
+  [tamam] denetim (çeşitli 4 kat): yazılmayan kişilerde fazla +1 puan (+10'u geçerse yorumlanmaz)
+  [tamam] denetim (dar 4 kat): yazılmayan kişilerde fazla +6 puan (+10'u geçerse yorumlanmaz)
+  (ölçüt değil) aktarım yazımı: B'de fazla +7, A'da +99, yazılmayan kişilerde +5
+  (ölçüt değil) çeşitli aktarım yazımı: B'de fazla +7, A'da +99, yazılmayan kişilerde +7
+[12720 sn] Bitti. 28_sonuclar_deneme.json, 28_doz_deneme.png
