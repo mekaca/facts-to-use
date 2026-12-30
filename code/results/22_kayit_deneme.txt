@@ -1,0 +1,38 @@
+W1103 17:10:00.167000 32506 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6298.66it/s]
+[    8 sn] Tohum 0: 6 kişi
+[   34 sn] Tohum 0: 1/6 kişi
+[  227 sn] Tohum 0: 6/6 kişi
+[  227 sn] Tohum 0: N = 50 birlikte +50; tek geçiş +58; yeniden okuma +67; kâhin +67; 23. katmanla seçim soru-cevap %100, bölge 1 %100, bölge 2 %100
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                             N = 1           N = 5          N = 25          N = 50
+  birlikte              +67 | %100      +58 | %100      +50 | %100      +50 | %100
+  tek geçiş                             +67 | %100      +58 | %100      +58 | %100
+  yeniden okuma                         +67 | %100      +67 | %100      +67 | %100
+  kâhin                                 +67 | %100      +67 | %100      +67 | %100
+
+  N = 50, tohumlar: birlikte +50; tek geçiş +58; yeniden okuma +67; kâhin +67
+
+  23. katmanla seçim (bölge 1 | bölge 2 | şehir sorusu):
+    N =  5: %100 | %100 | %100
+    N = 25: %100 | %100 | %100
+    N = 50: %100 | %100 | %100
+  Katman katman seçim, N = 5 (bölge | şehir): L0: %33|%33  L1: %25|%33  L2: %67|%67  L3: %75|%83  L4: %67|%67  L5: %67|%67  L6: %67|%67  L7: %67|%83  L8: %67|%67  L9: %58|%67  L10: %42|%67  L11: %67|%50  L12: %17|%67  L13: %0|%0  L14: %8|%17  L15: %33|%67  L16: %50|%33  L17: %33|%50  L18: %58|%100  L19: %67|%83  L20: %58|%83  L21: %92|%100  L22: %75|%100  L23: %100|%100  L24: %100|%100  L25: %100|%100  L26: %100|%100  L27: %92|%100  L28: %100|%100  L29: %100|%100  L30: %92|%100  L31: %100|%100  L32: %92|%100  L33: %100|%100  L34: %83|%100  L35: %8|%0
+  Katman katman seçim, N = 50 (bölge | şehir): L0: %0|%0  L1: %0|%0  L2: %0|%0  L3: %17|%17  L4: %17|%17  L5: %17|%17  L6: %0|%17  L7: %8|%0  L8: %17|%17  L9: %17|%17  L10: %8|%17  L11: %8|%0  L12: %8|%0  L13: %0|%0  L14: %25|%0  L15: %33|%17  L16: %33|%0  L17: %17|%33  L18: %75|%100  L19: %50|%83  L20: %75|%100  L21: %100|%100  L22: %50|%83  L23: %100|%100  L24: %100|%100  L25: %75|%83  L26: %83|%83  L27: %83|%83  L28: %83|%83  L29: %83|%83  L30: %50|%67  L31: %83|%83  L32: %83|%83  L33: %83|%83  L34: %75|%83  L35: %17|%0
+
+  Tekrar testi: soru-cevap | seçim fazlası
+    önce aynı şehir    birlikte: %100 | +67   öteki 15-35'te gizli: %100 | +50   öteki her katmanda gizli: %100 | +33
+    önce başka şehir   birlikte: %100 | +50   öteki 15-35'te gizli: %100 | +58   öteki her katmanda gizli: %100 | +58
+    sonra aynı şehir   birlikte: %100 | +67   öteki 15-35'te gizli: %100 | +67   öteki her katmanda gizli: %100 | +67
+
+Ana koşudan önce yazılan ölçütler:
+  [TUTTU] 0. N = 1'de birlikte +67 (eşik +30)
+  [TUTMADI] 1. çöküş: birlikte N = 25 +50 (tek olgunun %75'i), N = 50 +50 (tek olgunun %75'i) (eşik %50)
+  [TUTTU] 2. kâhinin kapattığı kayıp payı: N = 5 %100, N = 25 %100, N = 50 %100 (eşik %50)
+  [TUTTU] 3. 23. katman seçimi N = 5 %100, N = 25 %100, N = 50 %100; yeniden okuma kâhinin +0.0, +0.0, +0.0 puan altında (eşik %90, 3)
+  [TUTTU] 4. yeniden okuma - tek geçiş: N = 25 +8.3, N = 50 +8.3 (eşik +3)
+  [TUTMADI] 5. tekrar testi, öteki 15-35'te gizli: önce aynı şehir %100, önce başka şehir %100, sonra aynı şehir %100 (fark en az 30 puan)
+[  228 sn] Bitti. 22_sonuclar_deneme.json, 22_buyuk_model_deneme.png

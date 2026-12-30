@@ -1,0 +1,21 @@
+W1103 16:49:53.725000 30868 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7442.01it/s]
+[    6 sn] Qwen/Qwen3-4B-Base yüklendi (torch.bfloat16, 4.02 milyar parametre)
+[   25 sn] 1/48 kişi
+[  244 sn] 9/48 kişi
+[  408 sn] 17/48 kişi
+[  567 sn] 25/48 kişi
+[  718 sn] 33/48 kişi
+[  885 sn] 41/48 kişi
+[ 1022 sn] 48/48 kişi
+
+  N = 1 birlikte: seçim fazlası +68, soru-cevap %100
+  N = 5 birlikte: +56 (%100); N = 25 birlikte: +51 (%100)
+  N = 5, kâhin kapısı L'den 35'e: L0: +51  L6: +50  L12: +54  L15: +60  L18: +61  L21: +61  L24: +62  L27: +60  L30: +59  L33: +56
+  N = 5, tek katmanla seçim (bölge | şehir): L0: %23|%21  L1: %19|%21  L2: %22|%21  L3: %20|%23  L4: %21|%21  L5: %21|%21  L6: %23|%21  L7: %21|%25  L8: %20|%12  L9: %24|%19  L10: %24|%21  L11: %23|%27  L12: %26|%42  L13: %25|%25  L14: %25|%31  L15: %45|%62  L16: %39|%35  L17: %52|%77  L18: %75|%100  L19: %72|%85  L20: %85|%98  L21: %97|%100  L22: %93|%100  L23: %100|%100  L24: %100|%100  L25: %99|%100  L26: %100|%98  L27: %98|%100  L28: %99|%100  L29: %96|%100  L30: %86|%96  L31: %93|%100  L32: %85|%96  L33: %93|%100  L34: %75|%90  L35: %25|%17
+  N = 25, tek katmanla seçim (bölge | şehir): L0: %3|%2  L1: %0|%2  L2: %3|%2  L3: %4|%6  L4: %7|%4  L5: %7|%4  L6: %14|%2  L7: %7|%2  L8: %5|%4  L9: %7|%4  L10: %15|%12  L11: %14|%10  L12: %9|%2  L13: %17|%8  L14: %41|%23  L15: %38|%29  L16: %31|%8  L17: %48|%62  L18: %86|%92  L19: %71|%56  L20: %92|%98  L21: %98|%100  L22: %68|%73  L23: %99|%100  L24: %91|%100  L25: %73|%77  L26: %75|%77  L27: %73|%77  L28: %77|%79  L29: %75|%77  L30: %65|%71  L31: %75|%77  L32: %72|%75  L33: %76|%77  L34: %66|%71  L35: %20|%19
+  Tekrar testi, soru-cevap (birlikte | öteki ikinci yarıda gizli): önce aynı şehir: %100 | %100; önce başka şehir: %100 | %100
+
+  Kurallarla seçilen: karar katmanı L* = 23 (N = 5'te bölge seçimi %100); kapı G = 15 (eğrinin en yükseği +62)
+[ 1022 sn] Bitti.
+çıkış: 0

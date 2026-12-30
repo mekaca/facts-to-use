@@ -1,0 +1,89 @@
+W1103 17:14:32.606000 32808 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7090.03it/s]
+[    7 sn] Tohum 0: 150 kişi
+[   32 sn] Tohum 0: 1/150 kişi
+[  377 sn] Tohum 0: 11/150 kişi
+[  686 sn] Tohum 0: 21/150 kişi
+[  952 sn] Tohum 0: 31/150 kişi
+[ 1264 sn] Tohum 0: 41/150 kişi
+[ 1566 sn] Tohum 0: 51/150 kişi
+[ 1838 sn] Tohum 0: 61/150 kişi
+[ 2167 sn] Tohum 0: 71/150 kişi
+[ 4632 sn] Tohum 0: 81/150 kişi
+[ 4928 sn] Tohum 0: 91/150 kişi
+[ 5224 sn] Tohum 0: 101/150 kişi
+[ 5515 sn] Tohum 0: 111/150 kişi
+[ 5826 sn] Tohum 0: 121/150 kişi
+[ 6143 sn] Tohum 0: 131/150 kişi
+[ 6440 sn] Tohum 0: 141/150 kişi
+[ 6749 sn] Tohum 0: 150/150 kişi
+[ 6749 sn] Tohum 0: N = 50 birlikte +52; tek geçiş +62; yeniden okuma +58; kâhin +60; 23. katmanla seçim soru-cevap %100, bölge 1 %97, bölge 2 %97
+[ 6750 sn] Tohum 1: 150 kişi
+[ 6774 sn] Tohum 1: 1/150 kişi
+[ 6948 sn] Tohum 1: 11/150 kişi
+[ 7138 sn] Tohum 1: 21/150 kişi
+[ 7311 sn] Tohum 1: 31/150 kişi
+[ 7494 sn] Tohum 1: 41/150 kişi
+[ 7660 sn] Tohum 1: 51/150 kişi
+[ 7846 sn] Tohum 1: 61/150 kişi
+[ 8036 sn] Tohum 1: 71/150 kişi
+[ 8218 sn] Tohum 1: 81/150 kişi
+[ 8396 sn] Tohum 1: 91/150 kişi
+[ 8581 sn] Tohum 1: 101/150 kişi
+[ 8764 sn] Tohum 1: 111/150 kişi
+[ 8959 sn] Tohum 1: 121/150 kişi
+[ 9140 sn] Tohum 1: 131/150 kişi
+[ 9329 sn] Tohum 1: 141/150 kişi
+[ 9503 sn] Tohum 1: 150/150 kişi
+[ 9503 sn] Tohum 1: N = 50 birlikte +52; tek geçiş +60; yeniden okuma +61; kâhin +62; 23. katmanla seçim soru-cevap %100, bölge 1 %100, bölge 2 %99
+[ 9504 sn] Tohum 2: 150 kişi
+[ 9517 sn] Tohum 2: 1/150 kişi
+[ 9709 sn] Tohum 2: 11/150 kişi
+[ 9892 sn] Tohum 2: 21/150 kişi
+[10081 sn] Tohum 2: 31/150 kişi
+[10264 sn] Tohum 2: 41/150 kişi
+[10453 sn] Tohum 2: 51/150 kişi
+[10653 sn] Tohum 2: 61/150 kişi
+[10865 sn] Tohum 2: 71/150 kişi
+[11042 sn] Tohum 2: 81/150 kişi
+[11235 sn] Tohum 2: 91/150 kişi
+[11432 sn] Tohum 2: 101/150 kişi
+[11630 sn] Tohum 2: 111/150 kişi
+[11826 sn] Tohum 2: 121/150 kişi
+[12026 sn] Tohum 2: 131/150 kişi
+[12247 sn] Tohum 2: 141/150 kişi
+[12394 sn] Tohum 2: 150/150 kişi
+[12394 sn] Tohum 2: N = 50 birlikte +61; tek geçiş +66; yeniden okuma +66; kâhin +67; 23. katmanla seçim soru-cevap %100, bölge 1 %98, bölge 2 %100
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                             N = 1           N = 5          N = 25          N = 50
+  birlikte              +70 | %100      +60 | %100      +57 | %100      +55 | %100
+  tek geçiş                             +67 | %100      +65 | %100      +63 | %100
+  yeniden okuma                         +65 | %100      +64 | %100      +62 | %100
+  kâhin                                 +66 | %100      +64 | %100      +63 | %100
+
+  N = 50, tohumlar: birlikte +52/+52/+61; tek geçiş +62/+60/+66; yeniden okuma +58/+61/+66; kâhin +60/+62/+67
+
+  23. katmanla seçim (bölge 1 | bölge 2 | şehir sorusu):
+    N =  5: %100 | %99 | %99
+    N = 25: %100 | %100 | %99
+    N = 50: %100 | %98 | %99
+  Katman katman seçim, N = 5 (bölge | şehir): L0: %17|%17  L1: %18|%17  L2: %20|%21  L3: %21|%21  L4: %21|%21  L5: %21|%21  L6: %22|%20  L7: %22|%24  L8: %21|%20  L9: %23|%22  L10: %26|%24  L11: %23|%28  L12: %22|%32  L13: %23|%29  L14: %24|%26  L15: %47|%67  L16: %38|%39  L17: %51|%81  L18: %75|%97  L19: %70|%86  L20: %82|%99  L21: %96|%100  L22: %91|%98  L23: %99|%100  L24: %100|%100  L25: %97|%100  L26: %98|%100  L27: %97|%100  L28: %99|%100  L29: %97|%100  L30: %79|%94  L31: %94|%99  L32: %89|%99  L33: %94|%100  L34: %73|%93  L35: %24|%21
+  Katman katman seçim, N = 50 (bölge | şehir): L0: %2|%2  L1: %2|%1  L2: %2|%2  L3: %3|%3  L4: %6|%4  L5: %5|%4  L6: %5|%6  L7: %5|%4  L8: %5|%4  L9: %6|%4  L10: %10|%10  L11: %8|%11  L12: %10|%9  L13: %33|%21  L14: %57|%37  L15: %54|%56  L16: %31|%13  L17: %37|%54  L18: %87|%92  L19: %46|%48  L20: %81|%100  L21: %93|%99  L22: %46|%49  L23: %99|%100  L24: %67|%99  L25: %48|%50  L26: %50|%50  L27: %46|%50  L28: %49|%54  L29: %49|%53  L30: %43|%47  L31: %49|%50  L32: %48|%51  L33: %49|%52  L34: %45|%47  L35: %17|%17
+
+  Tekrar testi: soru-cevap | seçim fazlası
+    önce aynı şehir    birlikte: %100 | +65   öteki 15-35'te gizli: %100 | +50   öteki her katmanda gizli: %100 | +37
+    önce başka şehir   birlikte: %100 | +51   öteki 15-35'te gizli: %100 | +62   öteki her katmanda gizli: %100 | +60
+    sonra aynı şehir   birlikte: %100 | +70   öteki 15-35'te gizli: %100 | +72   öteki her katmanda gizli: %100 | +71
+
+Ana koşudan önce yazılan ölçütler:
+  [TUTTU] 0. N = 1'de birlikte +70 (eşik +30)
+  [TUTMADI] 1. çöküş: birlikte N = 25 +57 (tek olgunun %81'i), N = 50 +55 (tek olgunun %78'i) (eşik %50)
+  [TUTTU] 2. kâhinin kapattığı kayıp payı: N = 5 %56, N = 25 %53, N = 50 %51 (eşik %50)
+  [TUTTU] 3. 23. katman seçimi N = 5 %99, N = 25 %99, N = 50 %99 (tohum 1-2: %100, %100, %99); yeniden okuma kâhinin +0.5, +0.0, +0.8 puan altında (eşik %90, 3)
+  [TUTMADI] 4. yeniden okuma - tek geçiş: N = 25 -1.1, N = 50 -1.1 (eşik +3)
+  [TUTMADI] 5. tekrar testi, öteki 15-35'te gizli: önce aynı şehir %100, önce başka şehir %100, sonra aynı şehir %100 (fark en az 30 puan)
+[12395 sn] Bitti. 22_sonuclar.json, 22_buyuk_model.png
+çıkış: 0
