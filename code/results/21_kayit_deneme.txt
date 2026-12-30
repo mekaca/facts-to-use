@@ -1,0 +1,47 @@
+W1103 15:29:26.632000 95620 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:04,  4.47it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 974.30it/s]
+[    2 sn] Tohum 0: 24 kişi; ilk bağlam (N = 10): ['Xiomara Varga lives in Calgary.\n', 'Tavish Umarov lives in Toronto.\n', 'Hollis Sorensen lives in Montreal.\n', 'Florian Lindqvist lives in Vancouver.\n', 'Rasmus Castellanos lives in Vancouver.\n', 'Zelmira Okonkwo lives in Toronto.\n', 'Brisa Rademacher lives in Vancouver.\n', 'Marisol Ingersoll lives in Montreal.\n', 'Ilvana Haugland lives in Toronto.\n', 'Marisol Rademacher lives in Montreal.\n']
+[    8 sn] Tohum 0: 1/24 kişi
+[  175 sn] Tohum 0: 24/24 kişi
+[  175 sn] Tohum 0: N = 50 birlikte -11; tek geçiş +33; yeniden okuma +39; kâhin +39; kâhin, her katmanda +27; 16. katmanla seçim soru-cevap %100, bölge 1 %100, bölge 2 %100
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                                 N = 1           N = 5          N = 10          N = 25          N = 50
+  birlikte                  +49 | %100      +12 | % 96       -6 | % 92       +3 | % 83      -11 | % 96
+  tek geçiş                                 +25 | % 92      +31 | % 92      +32 | % 96      +33 | % 96
+  yeniden okuma                             +31 | % 92      +37 | % 92      +36 | % 96      +39 | %100
+  kâhin                                     +31 | % 96      +37 | % 96      +36 | % 96      +39 | %100
+  kâhin, her katmanda                       +28 | % 96      +37 | %100      +30 | % 96      +27 | % 92
+
+  N = 50, tohumlar: birlikte -11; tek geçiş +33; yeniden okuma +39; kâhin +39; kâhin, her katmanda +27
+
+  16. katmanla seçimin doğruluğu, şehir sorusu | bölge 1 | bölge 2 (seçilen olgunun payı):
+    N =  5: %96 (0.85) | %96 (0.75) | %100 (0.73)   (şans %20)
+    N = 10: %96 (0.72) | %96 (0.62) | %96 (0.65)   (şans %10)
+    N = 25: %100 (0.66) | %100 (0.46) | %100 (0.55)   (şans %4)
+    N = 50: %100 (0.55) | %100 (0.37) | %100 (0.53)   (şans %2)
+  Katman katman seçim, N = 10 (bölge | şehir): L12: %10|%12  L13: %56|%62  L14: %54|%79  L15: %56|%71  L16: %96|%96  L17: %54|%79  L18: %52|%62  L19: %71|%88  L20: %58|%75  L21: %65|%79  L22: %27|%54  L23: %40|%71
+  Katman katman seçim, N = 50 (bölge | şehir): L12: %15|%17  L13: %58|%79  L14: %56|%50  L15: %54|%50  L16: %100|%100  L17: %69|%67  L18: %44|%42  L19: %56|%71  L20: %75|%75  L21: %54|%75  L22: %21|%71  L23: %25|%75
+
+  N = 50, hedefin sırasına göre (ilk / orta / son üçte bir): bölge isabeti | soru-cevap
+    birlikte             %17/%12/%50 | %89/%100/%100
+    tek geçiş            %44/%62/%79 | %100/%100/%86
+    yeniden okuma        %50/%69/%79 | %100/%100/%100
+    kâhin                %50/%69/%79 | %100/%100/%100
+    kâhin, her katmanda  %50/%44/%79 | %100/%88/%86
+    16. katman seçimi    %100/%100/%100
+
+  Tekrar testi (iki olgu): soru-cevap | seçim fazlası
+    önce aynı şehir    birlikte: % 88 | +38   öteki 12-23'te gizli: % 33 | +20   öteki her katmanda gizli: %  8 | +17
+    önce başka şehir   birlikte: %100 | +45   öteki 12-23'te gizli: %100 | +44   öteki her katmanda gizli: % 96 | +35
+    sonra aynı şehir   birlikte: %100 | +50   öteki 12-23'te gizli: %100 | +49   öteki her katmanda gizli: %100 | +50
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim (denemeden sonra yazıldı), Deney 20'ye fark: N = 1 birlikte +0.0, N = 5 birlikte +0.0, N = 5 kâhin +0.0 (eşik 1)
+  [TUTMADI] 1. kâhin: N = 10 +37, N = 25 +36, N = 50 +39 (eşik +37); N = 50 soru-cevap %100 (eşik %90)
+  [TUTTU] 2. yeniden okuma - birlikte: N = 10 +43, N = 25 +33, N = 50 +50 (eşik +15)
+  [TUTTU] 3. N = 50: 16. katman seçimi %100, birlikte soru-cevap %96 (seçim en fazla 5 puan altında olabilir)
+  [TUTTU] 4. tekrar testi (denemeden sonra yazıldı): öteki 12-23'te gizliyken soru-cevap: önce aynı şehir %33, önce başka şehir %100, sonra aynı şehir %100 (fark en az 30 puan)
+[  176 sn] Bitti. 21_sonuclar_deneme.json, 21_cok_olgu_deneme.png

@@ -1,0 +1,43 @@
+W1103 15:19:38.739000 94422 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:59,  1.21it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 377.16it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 292.49it/s]
+[   19 sn] Tohum 0: N = 1, 50 hedef
+[   64 sn] Tohum 0: N = 5, 50 hedef
+[  109 sn] Tohum 0: N = 10, 50 hedef
+[  155 sn] Tohum 0: N = 25, 50 hedef
+[  207 sn] Tohum 0: N = 50, 50 hedef
+[  207 sn] Tohum 0: N = 50 birlikte +4; tek geçiş +7; yeniden okuma +15; kâhin +15; kâhin, her katmanda +16; 16. katmanla seçim soru-cevap %96, bölge 1 %66, bölge 2 %72
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                                 N = 1           N = 5          N = 10          N = 25          N = 50
+  birlikte                  +46 | %100      +15 | % 96       +8 | % 90       +4 | % 80       +4 | % 66
+  tek geçiş                                 +24 | % 70      +18 | % 54      +11 | % 58       +7 | % 52
+  yeniden okuma                             +31 | % 72      +29 | % 58      +17 | % 62      +15 | % 60
+  kâhin                                     +32 | % 74      +30 | % 58      +18 | % 66      +15 | % 62
+  kâhin, her katmanda                       +20 | % 72      +14 | % 56      +19 | % 54      +16 | % 52
+
+  N = 50, tohumlar: birlikte +4; tek geçiş +7; yeniden okuma +15; kâhin +15; kâhin, her katmanda +16
+
+  16. katmanla seçimin doğruluğu, şehir sorusu | bölge 1 | bölge 2 (seçilen olgunun payı); seçilen olgu hedefle aynı bölgede:
+    N =  5: %98 (0.85) | %96 (0.73) | %96 (0.72)   (şans %20);  aynı bölge %96
+    N = 10: %96 (0.72) | %96 (0.55) | %88 (0.56)   (şans %10);  aynı bölge %96
+    N = 25: %96 (0.58) | %92 (0.40) | %78 (0.43)   (şans %4);  aynı bölge %89
+    N = 50: %96 (0.48) | %66 (0.26) | %72 (0.33)   (şans %2);  aynı bölge %72
+  Katman katman seçim, N = 10 (bölge | şehir): L12: %12|%14  L13: %30|%62  L14: %30|%54  L15: %32|%54  L16: %92|%96  L17: %22|%52  L18: %35|%52  L19: %41|%56  L20: %40|%60  L21: %46|%52  L22: %12|%28  L23: %18|%38
+  Katman katman seçim, N = 50 (bölge | şehir): L12: %2|%2  L13: %15|%22  L14: %9|%16  L15: %13|%18  L16: %69|%96  L17: %15|%18  L18: %9|%14  L19: %19|%14  L20: %17|%22  L21: %14|%18  L22: %2|%12  L23: %2|%14
+
+  N = 50, hedefin sırasına göre (ilk / orta / son üçte bir): bölge isabeti | soru-cevap; seçim
+    birlikte             %41/%21/%25 | %82/%65/%50
+    tek geçiş            %53/%18/%25 | %82/%41/%31
+    yeniden okuma        %62/%26/%28 | %88/%53/%38
+    kâhin                %62/%24/%31 | %94/%53/%38
+    kâhin, her katmanda  %71/%18/%31 | %94/%29/%31
+    16. katman seçimi    %71/%59/%78
+
+Koşudan önce yazılan ölçütler:
+  [—] 0. denemede değerlendirilemiyor (Deney 17 bütün kişiler üstünden)
+  [TUTMADI] 1. kâhin: N = 10 +30, N = 25 +18, N = 50 +15 (eşik +35); N = 50 soru-cevap %62 (eşik %90)
+  [TUTMADI] 2. yeniden okuma - birlikte: N = 10 +21, N = 25 +13, N = 50 +11 (eşik +15)
+  [TUTTU] 3. N = 50: 16. katman seçimi %69, birlikte soru-cevap %66 (seçim en fazla 5 puan altında olabilir)
+[  208 sn] Bitti. 21_sonuclar_deneme.json, 21_cok_olgu_deneme.png

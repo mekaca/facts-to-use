@@ -1,0 +1,71 @@
+W1103 15:32:58.150000 95886 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4765.83it/s]
+[    2 sn] Tohum 0: 150 kişi; ilk bağlam (N = 10): ['Zephyrine Petrakis lives in Vancouver.\n', 'Fenella Oyelaran lives in Toronto.\n', 'Thaddeus Kowalczyk lives in Montreal.\n', 'Rasmus Haugland lives in Vancouver.\n', 'Peregrin Pellegrini lives in Montreal.\n', 'Xiomara Varga lives in Calgary.\n', 'Hollis Achterberg lives in Toronto.\n', 'Valerian Haugland lives in Vancouver.\n', 'Dagny Rademacher lives in Vancouver.\n', 'Jorund Zubiri lives in Montreal.\n']
+[    7 sn] Tohum 0: 1/150 kişi
+[  178 sn] Tohum 0: 26/150 kişi
+[  339 sn] Tohum 0: 51/150 kişi
+[  501 sn] Tohum 0: 76/150 kişi
+[  664 sn] Tohum 0: 101/150 kişi
+[  828 sn] Tohum 0: 126/150 kişi
+[  997 sn] Tohum 0: 150/150 kişi
+[  997 sn] Tohum 0: N = 50 birlikte +2; tek geçiş +23; yeniden okuma +32; kâhin +33; kâhin, her katmanda +27; 16. katmanla seçim soru-cevap %99, bölge 1 %92, bölge 2 %97
+[  998 sn] Tohum 1: 150 kişi; ilk bağlam (N = 10): ['Greer Brennan lives in Venice.\n', 'Torvald Zubiri lives in Florence.\n', 'Isolde Castellanos lives in Milan.\n', 'Fenella Varga lives in Genoa.\n', 'Thaddeus Rademacher lives in Palermo.\n', 'Wenonah Gallardo lives in Bologna.\n', 'Greer Bergstrom lives in Milan.\n', 'Anouk Pellegrini lives in Turin.\n', 'Peregrin Ostrowski lives in Florence.\n', 'Thaddeus Ingersoll lives in Genoa.\n']
+[ 1006 sn] Tohum 1: 1/150 kişi
+[ 1170 sn] Tohum 1: 26/150 kişi
+[ 1329 sn] Tohum 1: 51/150 kişi
+[ 1493 sn] Tohum 1: 76/150 kişi
+[ 1660 sn] Tohum 1: 101/150 kişi
+[ 1825 sn] Tohum 1: 126/150 kişi
+[ 1984 sn] Tohum 1: 150/150 kişi
+[ 1984 sn] Tohum 1: N = 50 birlikte +3; tek geçiş +26; yeniden okuma +30; kâhin +32; kâhin, her katmanda +29; 16. katmanla seçim soru-cevap %97, bölge 1 %93, bölge 2 %97
+[ 1984 sn] Tohum 2: 150 kişi; ilk bağlam (N = 10): ['Ulrika Haugland lives in Monterrey.\n', 'Casimir Umarov lives in Tijuana.\n', 'Zelmira Xanthos lives in Tijuana.\n', 'Solveig Holloway lives in Monterrey.\n', 'Ilvana Szabo lives in Guadalajara.\n', 'Florian Hartigan lives in Tijuana.\n', 'Valerian Esterhazy lives in Monterrey.\n', 'Lysander Achterberg lives in Tijuana.\n', 'Corwin Brennan lives in Monterrey.\n', 'Eamon Ostrowski lives in Tijuana.\n']
+[ 1989 sn] Tohum 2: 1/150 kişi
+[ 2154 sn] Tohum 2: 26/150 kişi
+[ 2315 sn] Tohum 2: 51/150 kişi
+[ 2488 sn] Tohum 2: 76/150 kişi
+[ 2662 sn] Tohum 2: 101/150 kişi
+[ 2835 sn] Tohum 2: 126/150 kişi
+[ 3000 sn] Tohum 2: 150/150 kişi
+[ 3001 sn] Tohum 2: N = 50 birlikte +4; tek geçiş +23; yeniden okuma +30; kâhin +32; kâhin, her katmanda +30; 16. katmanla seçim soru-cevap %95, bölge 1 %87, bölge 2 %96
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                                 N = 1           N = 5          N = 10          N = 25          N = 50
+  birlikte                  +47 | %100      +16 | % 97      +10 | % 89       +5 | % 80       +3 | % 75
+  tek geçiş                                 +33 | % 96      +29 | % 92      +28 | % 90      +24 | % 91
+  yeniden okuma                             +40 | % 97      +36 | % 94      +33 | % 90      +31 | % 92
+  kâhin                                     +40 | % 98      +38 | % 96      +35 | % 93      +32 | % 94
+  kâhin, her katmanda                       +35 | % 99      +33 | % 97      +32 | % 95      +29 | % 95
+
+  N = 50, tohumlar: birlikte +2/+3/+4; tek geçiş +23/+26/+23; yeniden okuma +32/+30/+30; kâhin +33/+32/+32; kâhin, her katmanda +27/+29/+30
+
+  16. katmanla seçimin doğruluğu, şehir sorusu | bölge 1 | bölge 2 (seçilen olgunun payı):
+    N =  5: %99 (0.85) | %99 (0.74) | %98 (0.69)   (şans %20)
+    N = 10: %97 (0.72) | %96 (0.57) | %96 (0.58)   (şans %10)
+    N = 25: %97 (0.60) | %92 (0.39) | %95 (0.52)   (şans %4)
+    N = 50: %97 (0.55) | %91 (0.34) | %97 (0.50)   (şans %2)
+  Katman katman seçim, N = 10 (bölge | şehir): L12: %18|%22  L13: %55|%74  L14: %52|%72  L15: %39|%55  L16: %96|%97  L17: %45|%72  L18: %50|%64  L19: %65|%82  L20: %62|%79  L21: %65|%82  L22: %29|%62  L23: %34|%77
+  Katman katman seçim, N = 50 (bölge | şehir): L12: %12|%13  L13: %68|%82  L14: %54|%64  L15: %57|%57  L16: %94|%97  L17: %63|%74  L18: %49|%58  L19: %61|%81  L20: %74|%78  L21: %62|%78  L22: %25|%74  L23: %26|%80
+
+  N = 50, hedefin sırasına göre (ilk / orta / son üçte bir): bölge isabeti | soru-cevap
+    birlikte             %31/%30/%33 | %71/%72/%83
+    tek geçiş            %54/%53/%49 | %92/%96/%83
+    yeniden okuma        %57/%64/%54 | %92/%96/%85
+    kâhin                %59/%64/%55 | %96/%98/%87
+    kâhin, her katmanda  %58/%56/%56 | %99/%96/%87
+    16. katman seçimi    %90/%95/%97
+
+  Tekrar testi (iki olgu): soru-cevap | seçim fazlası
+    önce aynı şehir    birlikte: % 88 | +35   öteki 12-23'te gizli: % 20 | +17   öteki her katmanda gizli: %  3 | +12
+    önce başka şehir   birlikte: %100 | +36   öteki 12-23'te gizli: % 99 | +41   öteki her katmanda gizli: % 94 | +35
+    sonra aynı şehir   birlikte: %100 | +48   öteki 12-23'te gizli: %100 | +46   öteki her katmanda gizli: %100 | +49
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim (denemeden sonra yazıldı), Deney 20'ye fark: N = 1 birlikte +0.0, N = 5 birlikte -0.0, N = 5 kâhin +0.0 (eşik 1)
+  [TUTMADI] 1. kâhin: N = 10 +38, N = 25 +35, N = 50 +32 (eşik +35); N = 50 soru-cevap %94 (eşik %90)
+  [TUTTU] 2. yeniden okuma - birlikte: N = 10 +26, N = 25 +28, N = 50 +27 (eşik +15)
+  [TUTTU] 3. N = 50: 16. katman seçimi %94, birlikte soru-cevap %75 (seçim en fazla 5 puan altında olabilir)
+  [TUTTU] 4. tekrar testi (denemeden sonra yazıldı): öteki 12-23'te gizliyken soru-cevap: önce aynı şehir %20, önce başka şehir %99, sonra aynı şehir %100 (fark en az 30 puan)
+[ 3001 sn] Bitti. 21_sonuclar.json, 21_cok_olgu.png
+çıkış: 0
