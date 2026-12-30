@@ -1,0 +1,191 @@
+W1110 12:20:57.108000 20445 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6707.22it/s]
+[    5 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz; tohum başına 48 kişi; koşullar: çeşitli yazım, önce yazım, dar yazım, önce yazım (ön yazım en fazla 500 adım, ardından Deney 26-27'nin karma eğitimi); karşılaştırma 27_sonuclar.json, 28_sonuclar.json
+[  324 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +68, renk görevi %9; yeni çekimlerde fazla A -3, B -3, yazılmayan -2
+[  324 sn] Tohum 0, çeşitli yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[  445 sn]     ön yazım 20: açık parça kayıp 2.411, koruma 0.410, ölçüm %4; A'nın renk görevi %6; B'nin renk görevi %7 (6.1 sn/adım, GPU 12.4 GB)
+[  566 sn]     ön yazım 40: açık parça kayıp 1.447, koruma 0.431, ölçüm %39; A'nın renk görevi %6; B'nin renk görevi %10 (6.0 sn/adım, GPU 11.4 GB)
+[  686 sn]     ön yazım 60: açık parça kayıp 0.682, koruma 0.474, ölçüm %84; A'nın renk görevi %6; B'nin renk görevi %10 (6.0 sn/adım, GPU 12.4 GB)
+[  805 sn]     ön yazım 80: açık parça kayıp 0.190, koruma 0.342, ölçüm %95; A'nın renk görevi %8; B'nin renk görevi %12 (5.9 sn/adım, GPU 11.4 GB)
+[  926 sn]     ön yazım 100: açık parça kayıp 0.119, koruma 0.267, ölçüm %96; A'nın renk görevi %5; B'nin renk görevi %11 (6.0 sn/adım, GPU 10.3 GB)
+[ 1049 sn]     ön yazım 120: açık parça kayıp 0.063, koruma 0.188, ölçüm %96; A'nın renk görevi %5; B'nin renk görevi %12 (6.1 sn/adım, GPU 11.4 GB)
+[ 1171 sn]     ön yazım 140: açık parça kayıp 0.039, koruma 0.168, ölçüm %100; A'nın renk görevi %6; B'nin renk görevi %12 (6.1 sn/adım, GPU 11.4 GB)
+[ 1450 sn]     adım 20: açık parça kayıp 0.023, koruma 0.119, ölçüm %98; A'nın renk görevi kayıp 0.665, koruma 0.168, ölçüm %71; B'nin renk görevi %43 (14.0 sn/adım, GPU 13.4 GB)
+[ 1723 sn]     adım 40: açık parça kayıp 0.014, koruma 0.148, ölçüm %100; A'nın renk görevi kayıp 0.067, koruma 0.122, ölçüm %96; B'nin renk görevi %51 (13.7 sn/adım, GPU 13.4 GB)
+[ 2000 sn]     adım 60: açık parça kayıp 0.001, koruma 0.140, ölçüm %100; A'nın renk görevi kayıp 0.004, koruma 0.170, ölçüm %99; B'nin renk görevi %53 (13.8 sn/adım, GPU 14.4 GB)
+[ 2354 sn] Tohum 0, çeşitli yazım, önce yazım: ön yazım 140 adım, renk güncellemesi 60; kişi başına açık cümle 67 (önce 47); renk görevi A %99 (fazla +99), B %51 (fazla +39; birlikte +17, 4 kat +34), yazılmayan %9 (fazla +1); öğretilen %100, soru-cevap %98 (B %96), içinden bölge +31 (A +31, B +31), bağlamda +62, şehir->bölge %98, başkent %98, kimlik 'şehir' %0
+[ 2354 sn] Tohum 0, dar yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[ 2457 sn]     ön yazım 20: açık parça kayıp 2.251, koruma 0.419, ölçüm %9; A'nın renk görevi %7; B'nin renk görevi %9 (5.1 sn/adım, GPU 10.4 GB)
+[ 2562 sn]     ön yazım 40: açık parça kayıp 1.139, koruma 0.452, ölçüm %74; A'nın renk görevi %12; B'nin renk görevi %16 (5.3 sn/adım, GPU 10.3 GB)
+[ 2665 sn]     ön yazım 60: açık parça kayıp 0.372, koruma 0.438, ölçüm %94; A'nın renk görevi %16; B'nin renk görevi %18 (5.1 sn/adım, GPU 10.4 GB)
+[ 2767 sn]     ön yazım 80: açık parça kayıp 0.148, koruma 0.306, ölçüm %100; A'nın renk görevi %12; B'nin renk görevi %16 (5.1 sn/adım, GPU 10.4 GB)
+[ 3034 sn]     adım 20: açık parça kayıp 0.049, koruma 0.137, ölçüm %99; A'nın renk görevi kayıp 0.825, koruma 0.250, ölçüm %52; B'nin renk görevi %31 (13.3 sn/adım, GPU 13.4 GB)
+[ 3292 sn]     adım 40: açık parça kayıp 0.005, koruma 0.134, ölçüm %99; A'nın renk görevi kayıp 0.267, koruma 0.213, ölçüm %88; B'nin renk görevi %34 (12.9 sn/adım, GPU 14.4 GB)
+[ 3547 sn]     adım 60: açık parça kayıp 0.004, koruma 0.142, ölçüm %100; A'nın renk görevi kayıp 0.063, koruma 0.099, ölçüm %98; B'nin renk görevi %37 (12.8 sn/adım, GPU 14.4 GB)
+[ 3898 sn] Tohum 0, dar yazım, önce yazım: ön yazım 80 adım, renk güncellemesi 60; kişi başına açık cümle 47 (önce 27); renk görevi A %98 (fazla +97), B %32 (fazla +14; birlikte +2, 4 kat +30), yazılmayan %18 (fazla +5); öğretilen %100, soru-cevap %98 (B %100), içinden bölge +26 (A +19, B +33), bağlamda +65, şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[ 4203 sn] Tohum 1, yazımdan önce: içinden bölge -2, bağlamda +71, renk görevi %8; yeni çekimlerde fazla A -0, B -7, yazılmayan -6
+[ 4203 sn] Tohum 1, çeşitli yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[ 4323 sn]     ön yazım 20: açık parça kayıp 2.353, koruma 0.422, ölçüm %6; A'nın renk görevi %8; B'nin renk görevi %8 (6.0 sn/adım, GPU 10.4 GB)
+[ 4445 sn]     ön yazım 40: açık parça kayıp 1.303, koruma 0.438, ölçüm %73; A'nın renk görevi %10; B'nin renk görevi %6 (6.1 sn/adım, GPU 11.4 GB)
+[ 4565 sn]     ön yazım 60: açık parça kayıp 0.337, koruma 0.432, ölçüm %89; A'nın renk görevi %13; B'nin renk görevi %4 (6.0 sn/adım, GPU 11.4 GB)
+[ 4685 sn]     ön yazım 80: açık parça kayıp 0.130, koruma 0.288, ölçüm %96; A'nın renk görevi %9; B'nin renk görevi %7 (6.0 sn/adım, GPU 11.4 GB)
+[ 4806 sn]     ön yazım 100: açık parça kayıp 0.082, koruma 0.183, ölçüm %96; A'nın renk görevi %9; B'nin renk görevi %7 (6.1 sn/adım, GPU 10.4 GB)
+[ 4926 sn]     ön yazım 120: açık parça kayıp 0.026, koruma 0.160, ölçüm %100; A'nın renk görevi %5; B'nin renk görevi %7 (6.0 sn/adım, GPU 12.4 GB)
+[ 5199 sn]     adım 20: açık parça kayıp 0.021, koruma 0.157, ölçüm %100; A'nın renk görevi kayıp 0.287, koruma 0.132, ölçüm %76; B'nin renk görevi %41 (13.7 sn/adım, GPU 14.4 GB)
+[ 5474 sn]     adım 40: açık parça kayıp 0.000, koruma 0.130, ölçüm %100; A'nın renk görevi kayıp 0.014, koruma 0.084, ölçüm %98; B'nin renk görevi %50 (13.7 sn/adım, GPU 14.4 GB)
+[ 5821 sn] Tohum 1, çeşitli yazım, önce yazım: ön yazım 120 adım, renk güncellemesi 40; kişi başına açık cümle 53 (önce 40); renk görevi A %99 (fazla +98), B %46 (fazla +28; birlikte +24, 4 kat +32), yazılmayan %8 (fazla -2); öğretilen %100, soru-cevap %98 (B %96), içinden bölge +37 (A +47, B +28), bağlamda +63, şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[ 5821 sn] Tohum 1, dar yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[ 5926 sn]     ön yazım 20: açık parça kayıp 2.288, koruma 0.398, ölçüm %10; A'nın renk görevi %14; B'nin renk görevi %11 (5.3 sn/adım, GPU 11.4 GB)
+[ 6028 sn]     ön yazım 40: açık parça kayıp 0.936, koruma 0.405, ölçüm %84; A'nın renk görevi %11; B'nin renk görevi %14 (5.1 sn/adım, GPU 10.4 GB)
+[ 6128 sn]     ön yazım 60: açık parça kayıp 0.214, koruma 0.322, ölçüm %95; A'nın renk görevi %12; B'nin renk görevi %10 (5.0 sn/adım, GPU 11.3 GB)
+[ 6230 sn]     ön yazım 80: açık parça kayıp 0.060, koruma 0.209, ölçüm %100; A'nın renk görevi %11; B'nin renk görevi %10 (5.1 sn/adım, GPU 10.4 GB)
+[ 6497 sn]     adım 20: açık parça kayıp 0.105, koruma 0.148, ölçüm %95; A'nın renk görevi kayıp 0.517, koruma 0.301, ölçüm %59; B'nin renk görevi %30 (13.3 sn/adım, GPU 13.4 GB)
+[ 6764 sn]     adım 40: açık parça kayıp 0.006, koruma 0.072, ölçüm %100; A'nın renk görevi kayıp 0.417, koruma 0.222, ölçüm %83; B'nin renk görevi %35 (13.3 sn/adım, GPU 13.4 GB)
+[ 7026 sn]     adım 60: açık parça kayıp 0.015, koruma 0.080, ölçüm %100; A'nın renk görevi kayıp 0.462, koruma 0.189, ölçüm %92; B'nin renk görevi %40 (13.1 sn/adım, GPU 14.4 GB)
+[ 7290 sn]     adım 80: açık parça kayıp 0.003, koruma 0.084, ölçüm %100; A'nın renk görevi kayıp 0.357, koruma 0.090, ölçüm %96; B'nin renk görevi %45 (13.2 sn/adım, GPU 13.4 GB)
+[ 7554 sn]     adım 100: açık parça kayıp 0.000, koruma 0.069, ölçüm %100; A'nın renk görevi kayıp 0.001, koruma 0.089, ölçüm %99; B'nin renk görevi %46 (13.2 sn/adım, GPU 14.4 GB)
+[ 7910 sn] Tohum 1, dar yazım, önce yazım: ön yazım 80 adım, renk güncellemesi 100; kişi başına açık cümle 60 (önce 27); renk görevi A %100 (fazla +100), B %48 (fazla +32; birlikte +11, 4 kat +18), yazılmayan %10 (fazla -2); öğretilen %100, soru-cevap %100 (B %100), içinden bölge +22 (A +36, B +8), bağlamda +69, şehir->bölge %100, başkent %100, kimlik 'şehir' %2
+[ 8220 sn] Tohum 2, yazımdan önce: içinden bölge -4, bağlamda +65, renk görevi %8; yeni çekimlerde fazla A -5, B -3, yazılmayan -4
+[ 8220 sn] Tohum 2, çeşitli yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[ 8343 sn]     ön yazım 20: açık parça kayıp 2.316, koruma 0.422, ölçüm %6; A'nın renk görevi %8; B'nin renk görevi %6 (6.1 sn/adım, GPU 11.4 GB)
+[ 8467 sn]     ön yazım 40: açık parça kayıp 1.213, koruma 0.425, ölçüm %50; A'nın renk görevi %7; B'nin renk görevi %5 (6.1 sn/adım, GPU 12.4 GB)
+[ 8591 sn]     ön yazım 60: açık parça kayıp 0.634, koruma 0.444, ölçüm %87; A'nın renk görevi %6; B'nin renk görevi %5 (6.2 sn/adım, GPU 12.4 GB)
+[ 8713 sn]     ön yazım 80: açık parça kayıp 0.202, koruma 0.324, ölçüm %98; A'nın renk görevi %10; B'nin renk görevi %7 (6.1 sn/adım, GPU 11.4 GB)
+[ 8838 sn]     ön yazım 100: açık parça kayıp 0.061, koruma 0.217, ölçüm %100; A'nın renk görevi %9; B'nin renk görevi %7 (6.2 sn/adım, GPU 11.4 GB)
+[ 9129 sn]     adım 20: açık parça kayıp 0.194, koruma 0.125, ölçüm %97; A'nın renk görevi kayıp 0.191, koruma 0.117, ölçüm %84; B'nin renk görevi %53 (14.5 sn/adım, GPU 13.4 GB)
+[ 9431 sn]     adım 40: açık parça kayıp 0.009, koruma 0.136, ölçüm %100; A'nın renk görevi kayıp 0.031, koruma 0.084, ölçüm %96; B'nin renk görevi %58 (15.1 sn/adım, GPU 13.4 GB)
+[ 9720 sn]     adım 60: açık parça kayıp 0.001, koruma 0.067, ölçüm %99; A'nın renk görevi kayıp 0.104, koruma 0.102, ölçüm %98; B'nin renk görevi %60 (14.4 sn/adım, GPU 13.4 GB)
+[10083 sn] Tohum 2, çeşitli yazım, önce yazım: ön yazım 100 adım, renk güncellemesi 60; kişi başına açık cümle 53 (önce 33); renk görevi A %98 (fazla +98), B %57 (fazla +45; birlikte +38, 4 kat +43), yazılmayan %15 (fazla +1); öğretilen %100, soru-cevap %100 (B %100), içinden bölge +38 (A +41, B +35), bağlamda +60, şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[10083 sn] Tohum 2, dar yazım, önce yazım: önce yalnızca açık parça (bütün kişiler, koruma 7200 istem, ayrı Adam) %99'a kadar; sonra karma eğitim, renk görevi yalnızca A (24 kişi); eşikler %99 ve %97
+[10186 sn]     ön yazım 20: açık parça kayıp 2.151, koruma 0.435, ölçüm %12; A'nın renk görevi %12; B'nin renk görevi %8 (5.1 sn/adım, GPU 10.4 GB)
+[10287 sn]     ön yazım 40: açık parça kayıp 1.150, koruma 0.445, ölçüm %62; A'nın renk görevi %17; B'nin renk görevi %17 (5.1 sn/adım, GPU 10.4 GB)
+[10389 sn]     ön yazım 60: açık parça kayıp 0.389, koruma 0.359, ölçüm %92; A'nın renk görevi %10; B'nin renk görevi %11 (5.1 sn/adım, GPU 10.4 GB)
+[10492 sn]     ön yazım 80: açık parça kayıp 0.130, koruma 0.292, ölçüm %98; A'nın renk görevi %15; B'nin renk görevi %15 (5.1 sn/adım, GPU 11.3 GB)
+[10595 sn]     ön yazım 100: açık parça kayıp 0.075, koruma 0.192, ölçüm %100; A'nın renk görevi %16; B'nin renk görevi %12 (5.2 sn/adım, GPU 10.4 GB)
+[10856 sn]     adım 20: açık parça kayıp 0.009, koruma 0.119, ölçüm %99; A'nın renk görevi kayıp 0.458, koruma 0.186, ölçüm %78; B'nin renk görevi %45 (13.0 sn/adım, GPU 13.4 GB)
+[11117 sn]     adım 40: açık parça kayıp 0.000, koruma 0.100, ölçüm %100; A'nın renk görevi kayıp 0.005, koruma 0.147, ölçüm %91; B'nin renk görevi %41 (13.0 sn/adım, GPU 13.3 GB)
+[11371 sn]     adım 60: açık parça kayıp 0.002, koruma 0.079, ölçüm %100; A'nın renk görevi kayıp 0.073, koruma 0.085, ölçüm %99; B'nin renk görevi %44 (12.7 sn/adım, GPU 13.4 GB)
+[11728 sn] Tohum 2, dar yazım, önce yazım: ön yazım 100 adım, renk güncellemesi 60; kişi başına açık cümle 53 (önce 33); renk görevi A %99 (fazla +99), B %42 (fazla +30; birlikte +24, 4 kat +32), yazılmayan %13 (fazla +1); öğretilen %100, soru-cevap %100 (B %100), içinden bölge +34 (A +39, B +30), bağlamda +65, şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  Renk görevi, yeni taze çekimler (doğruluk / listede / seçenek içi şans / fazla):
+    yazımdan önce            A: % 10 / % 47 / % 12 /   -3   B: %  9 / % 50 / % 13 /   -4   yazılmayan: %  9 / % 46 / % 12 /   -4
+    aktarım yazımı           A: % 99 / %100 / %  0 /  +98   B: % 28 / % 73 / % 15 /  +12   yazılmayan: % 13 / % 48 / % 12 /   +1
+    dar yazım, önce yazım    A: % 99 / %100 / %  0 /  +99   B: % 40 / % 85 / % 15 /  +25   yazılmayan: % 13 / % 50 / % 12 /   +1
+    dar yazım, 4 kat doz     A: % 98 / %100 / %  1 /  +97   B: % 42 / % 89 / % 16 /  +27   yazılmayan: % 11 / % 43 / % 11 /   +1
+    çeşitli aktarım yazımı   A: % 98 / %100 / %  1 /  +98   B: % 40 / % 81 / % 14 /  +26   yazılmayan: % 13 / % 51 / % 13 /   +1
+    çeşitli yazım, önce yazımA: % 99 / %100 / %  0 /  +98   B: % 51 / % 93 / % 14 /  +37   yazılmayan: % 11 / % 43 / % 11 /   -0
+    çeşitli yazım, 4 kat doz A: % 96 / %100 / %  1 /  +95   B: % 52 / % 98 / % 15 /  +36   yazılmayan: % 11 / % 46 / % 12 /   -1
+    kalıplar: The city where X lives is, X's home city is, The city that X calls home, çoktan seçmeli
+    yazımdan önce, kalıp başına fazla: A: +1 +0 +0 -12; B: -5 -1 -1 -10; yazılmayan: +1 -3 +1 -15
+    aktarım yazımı, kalıp başına fazla: A: +99 +98 +99 +96; B: +9 +8 +15 +18; yazılmayan: +1 +0 +6 -2
+    dar yazım, önce yazım, kalıp başına fazla: A: +98 +99 +100 +98; B: +22 +20 +19 +40; yazılmayan: +1 +3 +3 -2
+    dar yazım, 4 kat doz, kalıp başına fazla: A: +98 +99 +96 +97; B: +24 +19 +25 +38; yazılmayan: +1 +3 -0 -0
+    çeşitli aktarım yazımı, kalıp başına fazla: A: +97 +98 +99 +97; B: +19 +19 +28 +38; yazılmayan: +1 +2 +5 -6
+    çeşitli yazım, önce yazım, kalıp başına fazla: A: +98 +98 +98 +99; B: +38 +36 +30 +45; yazılmayan: +1 +1 -0 -3
+    çeşitli yazım, 4 kat doz, kalıp başına fazla: A: +96 +94 +93 +99; B: +33 +28 +38 +47; yazılmayan: -2 -2 -1 +1
+    aktarım yazımı, tohumlar, A fazla: +98/+98/+98; doğruluk: %99/%99/%98; listede: %100/%100/%100
+    aktarım yazımı, tohumlar, B fazla: +2/+11/+24; doğruluk: %19/%30/%34; listede: %71/%86/%64
+    aktarım yazımı, tohumlar, yazılmayan fazla: +0/+3/+1; doğruluk: %10/%17/%12; listede: %39/%60/%47
+    dar yazım, önce yazım, tohumlar, A fazla: +97/+100/+99; doğruluk: %98/%100/%99; listede: %100/%100/%100
+    dar yazım, önce yazım, tohumlar, B fazla: +14/+32/+30; doğruluk: %32/%48/%42; listede: %83/%95/%79
+    dar yazım, önce yazım, tohumlar, yazılmayan fazla: +5/-2/+1; doğruluk: %18/%10/%13; listede: %57/%45/%47
+    dar yazım, 4 kat doz, tohumlar, A fazla: +97/+97/+98; doğruluk: %98/%98/%99; listede: %100/%100/%100
+    dar yazım, 4 kat doz, tohumlar, B fazla: +30/+18/+32; doğruluk: %45/%36/%45; listede: %91/%91/%86
+    dar yazım, 4 kat doz, tohumlar, yazılmayan fazla: +1/+1/+1; doğruluk: %11/%12/%11; listede: %43/%45/%42
+    çeşitli aktarım yazımı, tohumlar, A fazla: +95/+98/+99; doğruluk: %97/%99/%99; listede: %100/%100/%100
+    çeşitli aktarım yazımı, tohumlar, B fazla: +17/+24/+38; doğruluk: %33/%40/%46; listede: %80/%89/%72
+    çeşitli aktarım yazımı, tohumlar, yazılmayan fazla: +3/-5/+3; doğruluk: %15/%8/%16; listede: %51/%47/%55
+    çeşitli yazım, önce yazım, tohumlar, A fazla: +99/+98/+98; doğruluk: %99/%99/%98; listede: %100/%100/%100
+    çeşitli yazım, önce yazım, tohumlar, B fazla: +39/+28/+45; doğruluk: %51/%46/%57; listede: %86/%99/%95
+    çeşitli yazım, önce yazım, tohumlar, yazılmayan fazla: +1/-2/+1; doğruluk: %9/%8/%15; listede: %34/%40/%56
+    çeşitli yazım, 4 kat doz, tohumlar, A fazla: +97/+97/+92; doğruluk: %97/%98/%94; listede: %100/%100/%100
+    çeşitli yazım, 4 kat doz, tohumlar, B fazla: +34/+32/+43; doğruluk: %50/%49/%56; listede: %98/%100/%95
+    çeşitli yazım, 4 kat doz, tohumlar, yazılmayan fazla: +1/-5/+2; doğruluk: %11/%10/%12; listede: %43/%55/%41
+  Deney 24-25'in renk ölçümü (bütün / A / B): yazımdan önce %9 / %9 / %8; aktarım yazımı %64 / %99 / %30; dar yazım, önce yazım %71 / %98 / %43; dar yazım, 4 kat doz %71 / %98 / %43; çeşitli aktarım yazımı %69 / %99 / %40; çeşitli yazım, önce yazım %75 / %99 / %51; çeşitli yazım, 4 kat doz %76 / %96 / %56
+
+  koşul                        öğretilen (A/B)   soru-cevap (A/B)   içinden bölge (A/B; şehir öne A/B)    bağlamda (yeni)  şehir->bölge  başkent  kimlik
+  yazımdan önce                %  0 (  0/  0)   %  0 (  0/  0)     -1 (  -2/  +1; %  6/%  3)    +68 ( +68)    %100       %100    %  0
+  aktarım yazımı               % 99 ( 99/100)   % 98 ( 97/ 99)    +28 ( +37/ +18; % 89/% 76)    +65 ( +64)    %100       % 98    %  0
+  dar yazım, önce yazım        %100 (100/100)   % 99 ( 99/100)    +28 ( +31/ +24; % 93/% 87)    +66 ( +63)    %100       % 98    %  1
+  dar yazım, 4 kat doz         %100 (100/100)   %100 (100/100)    +31 ( +36/ +26; % 92/% 88)    +65 ( +62)    %100       % 99    %  0
+  çeşitli aktarım yazımı       % 99 ( 99/100)   % 99 (100/ 99)    +29 ( +31/ +28; % 96/% 93)    +61 ( +62)    % 97       % 98    %  1
+  çeşitli yazım, önce yazım    %100 (100/100)   % 99 (100/ 97)    +35 ( +40/ +31; % 97/% 91)    +62 ( +64)    % 99       % 98    %  0
+  çeşitli yazım, 4 kat doz     % 99 (100/ 99)   % 99 ( 99/100)    +32 ( +36/ +28; % 98/% 97)    +53 ( +59)    % 99       % 99    %  0
+  zengin yazım (Deney 24): soru-cevap %97, renk görevi %12, içinden bölge +19 (şehir öne %88), bağlamda +61
+  karma yazım (Deney 25): soru-cevap %97, renk görevi %99, içinden bölge +30 (şehir öne %84), bağlamda +66
+  modelsiz gömme benzerliği: +29 (tohumlar +24/+35/+28)
+  aktarım yazımı, tohumlar, içinden bölge: +23/+30/+31; A: +21/+52/+39; B: +24/+7/+23
+  dar yazım, önce yazım, tohumlar, içinden bölge: +26/+22/+34; A: +19/+36/+39; B: +33/+8/+30
+  dar yazım, 4 kat doz, tohumlar, içinden bölge: +30/+28/+35; A: +28/+45/+36; B: +32/+12/+35
+  çeşitli aktarım yazımı, tohumlar, içinden bölge: +27/+27/+34; A: +14/+36/+42; B: +40/+17/+26
+  çeşitli yazım, önce yazım, tohumlar, içinden bölge: +31/+37/+38; A: +31/+47/+41; B: +31/+28/+35
+  çeşitli yazım, 4 kat doz, tohumlar, içinden bölge: +22/+35/+39; A: +20/+46/+41; B: +23/+24/+36
+  aktarım yazımı, durduğu adım: 180/120/140; eşiğe ilk ulaştığı adım: açık parça 120/100/120; A'nın renk görevi 180/120/140
+  aktarım yazımı, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%19 40:%19 60:%16 80:%27 100:%24 120:%24 140:%23 160:%23 180:%22
+  dar yazım, önce yazım, durduğu adım: 60/100/60; eşiğe ilk ulaştığı adım: açık parça 20/40/40; A'nın renk görevi 60/100/60
+  dar yazım, önce yazım, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%31 40:%34 60:%37
+  dar yazım, 4 kat doz, durduğu adım: 80/80/80; eşiğe ilk ulaştığı adım: açık parça 40/40/40; A'nın renk görevi 80/80/80
+  dar yazım, 4 kat doz, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%27 40:%39 60:%43 80:%52
+  çeşitli aktarım yazımı, durduğu adım: 200/160/100; eşiğe ilk ulaştığı adım: açık parça 160/120/100; A'nın renk görevi 140/140/100
+  çeşitli aktarım yazımı, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%24 40:%20 60:%13 80:%19 100:%32 120:%31 140:%29 160:%34 180:%27 200:%34
+  çeşitli yazım, önce yazım, durduğu adım: 60/40/60; eşiğe ilk ulaştığı adım: açık parça 40/20/40; A'nın renk görevi 60/40/60
+  çeşitli yazım, önce yazım, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%43 40:%51 60:%53
+  çeşitli yazım, 4 kat doz, durduğu adım: 80/80/40; eşiğe ilk ulaştığı adım: açık parça 40/40/40; A'nın renk görevi 80/80/40
+  çeşitli yazım, 4 kat doz, B'nin renk görevi eğitim boyunca (ilk tohum): 20:%34 40:%43 60:%59 80:%53
+  örnek soru-cevap: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+
+  Sıra ve miktar (renk güncellemesi: Deney 26-27 ve 29'da karma adım, Deney 28'de tur):
+    aktarım yazımı                       renk güncellemesi 180/120/140; açık parça eşikte 120/100/120, A'nın renk görevi eşikte 180/120/140; kişi başına açık cümle 49 (renk eğitiminden önce 0; tohumlar 60/40/47)
+    dar yazım, önce yazım                ön yazım 80/80/100 adım; renk güncellemesi 60/100/60; açık parça eşikte 20/40/40, A'nın renk görevi eşikte 60/100/60; kişi başına açık cümle 53 (renk eğitiminden önce 29; tohumlar 47/60/53)
+    dar yazım, 4 kat doz                 renk güncellemesi 80/80/80; açık parça eşikte 40/40/40, A'nın renk görevi eşikte 80/80/80; kişi başına açık cümle 107 (renk eğitiminden önce 0; tohumlar 107/107/107)
+    çeşitli aktarım yazımı               renk güncellemesi 200/160/100; açık parça eşikte 160/120/100, A'nın renk görevi eşikte 140/140/100; kişi başına açık cümle 51 (renk eğitiminden önce 0; tohumlar 67/53/33)
+    çeşitli yazım, önce yazım            ön yazım 140/120/100 adım; renk güncellemesi 60/40/60; açık parça eşikte 40/20/40, A'nın renk görevi eşikte 60/40/60; kişi başına açık cümle 58 (renk eğitiminden önce 40; tohumlar 67/53/53)
+    çeşitli yazım, 4 kat doz             renk güncellemesi 80/80/40; açık parça eşikte 40/40/40, A'nın renk görevi eşikte 80/80/40; kişi başına açık cümle 89 (renk eğitiminden önce 0; tohumlar 107/107/53)
+    çeşitli yazım, önce yazım, ön yazımın sonunda: açık parça %100, A'nın renk görevi %7, B'nin renk görevi %9
+    dar yazım, önce yazım, ön yazımın sonunda: açık parça %100, A'nın renk görevi %13, B'nin renk görevi %13
+  A'nın durdurma ölçümü aynı sayıda renk güncellemesinde (tohum ortalaması; o noktaya varmayan tohum yok sayılıyor):
+    aktarım yazımı                       20: %23  40: %34  60: %61  80: %80  100: %88
+    dar yazım, önce yazım                20: %63  40: %88  60: %96  80: %96  100: %99
+    dar yazım, 4 kat doz                 20: %32  40: %72  60: %92  80: %98  100: -
+    çeşitli aktarım yazımı               20: %22  40: %38  60: %61  80: %79  100: %94
+    çeşitli yazım, önce yazım            20: %77  40: %97  60: %99  80: -  100: -
+    çeşitli yazım, 4 kat doz             20: %40  40: %84  60: %96  80: %98  100: -
+  B'nin izlenen renk görevi aynı sayıda renk güncellemesinde:
+    aktarım yazımı                       20: %20  40: %18  60: %21  80: %29  100: %28
+    dar yazım, önce yazım                20: %35  40: %37  60: %40  80: %45  100: %46
+    dar yazım, 4 kat doz                 20: %26  40: %45  60: %48  80: %48  100: -
+    çeşitli aktarım yazımı               20: %20  40: %25  60: %24  80: %32  100: %40
+    çeşitli yazım, önce yazım            20: %46  40: %53  60: %57  80: -  100: -
+    çeşitli yazım, 4 kat doz             20: %32  40: %46  60: %53  80: %54  100: -
+
+  B'ye özgü aktarım (hücre içi B - yazılmayan fazla farkı): yazımdan önce -0.8 (tohumlar -2.4/-2.0/+1.5)
+    aktarım yazımı                       +13.2 (tohumlar +2.2/+13.6/+23.8)
+    dar yazım, önce yazım                +25.3 (tohumlar +13.0/+33.5/+30.0)
+    dar yazım, 4 kat doz                 +27.0 (tohumlar +30.9/+18.7/+32.0)
+    çeşitli aktarım yazımı               +26.0 (tohumlar +13.8/+27.7/+36.4)
+    çeşitli yazım, önce yazım            +38.1 (tohumlar +38.6/+30.8/+45.3)
+    çeşitli yazım, 4 kat doz             +38.2 (tohumlar +34.1/+36.8/+43.2)
+  Farklar [%95 aralığı] (tohumlar):
+    sıra, dar              +12.1 [+3.6, +20.6] (+10.7/+19.9/+6.2)
+    sıra, çeşitli          +12.1 [+3.5, +20.9] (+24.8/+3.1/+8.9)
+    önce - 4 kat, dar       -1.7 [-10.1, +6.3] (-17.9/+14.8/-2.0)
+    önce - 4 kat, çeşitli   -0.1 [-9.3, +8.9] (+4.5/-6.0/+2.1)
+    çeşitlilik, önce       +12.8 [+4.6, +21.5] (+25.6/-2.7/+15.3)
+    etkileşim               -0.0 [-11.3, +11.5] (+14.0/-16.8/+2.7)
+  B'deki fazla, kişi düzeyinde eşleştirilmiş farklar (ölçüt değil): sıra, dar +13.0 [+5.4, +20.6]; sıra, çeşitli +11.1 [+3.0, +19.1]; önce - 4 kat, dar -1.3 [-8.5, +5.7]; önce - 4 kat, çeşitli +0.8 [-8.0, +9.3]; çeşitlilik, önce +11.7 [+3.9, +19.9]; etkileşim -1.9 [-12.5, +8.7]
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: yazımdan önce 27_sonuclar.json ile en büyük fark 0.0 puan (eşik 2)
+  [TUTTU] 1. yazım çalışıyor (eşikler %95, %80, %80, %95): çeşitli önce: ön yazım her tohumda eşikte, öğretilen %100, soru-cevap %99 (B %97), A'da renk görevi %99; dar önce: ön yazım her tohumda eşikte, öğretilen %100, soru-cevap %99 (B %100), A'da renk görevi %99
+  [TUTTU] 2. önce yazım çeşitli yazımda aktarımı artırıyor: B'ye özgü aktarım +38.1, Deney 27 +26.0; fark +12.1 (eşik +10), %95 aralığı [+3.5, +20.9] (sıfırın üstünde olmalı)
+  [TUTTU] 3. dar yazımda da artırıyor: B'ye özgü aktarım +25.3, Deney 26 +13.2; fark +12.1 [%95: +3.6, +20.6] (sıfırın üstünde olmalı)
+  [TUTMADI] 4. önce yazım dozun yerini tutmuyor (iki aralık da sıfırın altında olmalı): önce - 4 kat, dar -1.7 [-10.1, +6.3]; önce - 4 kat, çeşitli -0.1 [-9.3, +8.9]
+  [TUTTU] 5. eski bilgi (eşikler %90 ve %90): çeşitli önce: başkent %98, şehir->bölge %99; dar önce: başkent %98, şehir->bölge %100
+  [TUTTU] 6. kimlik, şehir seçimi (eşik %10): çeşitli önce %0; dar önce %1
+  [tamam] denetim (çeşitli önce): yazılmayan kişilerde fazla -0 puan (+10'u geçerse yorumlanmaz)
+  [tamam] miktar (çeşitli önce): kişi başına açık cümle 58, birlikte koşulunda 51 (1.13 kat; 1,5 katı geçerse zamanlama yorumu yapılmaz)
+  [tamam] denetim (dar önce): yazılmayan kişilerde fazla +1 puan (+10'u geçerse yorumlanmaz)
+  [tamam] miktar (dar önce): kişi başına açık cümle 53, birlikte koşulunda 49 (1.09 kat; 1,5 katı geçerse zamanlama yorumu yapılmaz)
+[11736 sn] Bitti. 29_sonuclar.json, 29_sira.png
