@@ -1,0 +1,67 @@
+W1105 19:31:57.074000 76214 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6588.86it/s]
+[    5 sn] Qwen/Qwen3-4B-Base; 37 şehirlik havuz; tohum başına 48 kişi; karşılaştırma 25_sonuclar.json
+[  313 sn] Tohum 0, yazımdan önce: içinden bölge +3, bağlamda +68 (yeni kişiler +69), renk görevi %9; yeni çekimlerde A %10 (şans %13), B %9 (şans %12), yazılmayan %10 (şans %12)
+[  314 sn] Tohum 0, aktarım yazımı: açık parça 1152 örnek (bütün kişiler), renk görevi yalnızca A (24 kişi; durdurma kümesi 192, B'nin izlenen kümesi 192); eşikler %99 ve %97
+[  569 sn]     adım 20: açık parça kayıp 1.615, koruma 0.397, ölçüm %2; A'nın renk görevi kayıp 0.930, koruma 0.286, ölçüm %21; B'nin renk görevi %19 (12.7 sn/adım, GPU 13.3 GB)
+[  823 sn]     adım 40: açık parça kayıp 0.799, koruma 0.392, ölçüm %55; A'nın renk görevi kayıp 0.862, koruma 0.194, ölçüm %29; B'nin renk görevi %19 (12.7 sn/adım, GPU 13.4 GB)
+[ 1077 sn]     adım 60: açık parça kayıp 0.162, koruma 0.408, ölçüm %89; A'nın renk görevi kayıp 0.713, koruma 0.264, ölçüm %42; B'nin renk görevi %16 (12.7 sn/adım, GPU 13.4 GB)
+[ 1331 sn]     adım 80: açık parça kayıp 0.183, koruma 0.272, ölçüm %95; A'nın renk görevi kayıp 0.637, koruma 0.087, ölçüm %60; B'nin renk görevi %27 (12.6 sn/adım, GPU 13.3 GB)
+[ 1584 sn]     adım 100: açık parça kayıp 0.150, koruma 0.230, ölçüm %97; A'nın renk görevi kayıp 0.230, koruma 0.167, ölçüm %75; B'nin renk görevi %24 (12.7 sn/adım, GPU 13.3 GB)
+[ 1837 sn]     adım 120: açık parça kayıp 0.001, koruma 0.207, ölçüm %100; A'nın renk görevi kayıp 0.208, koruma 0.100, ölçüm %93; B'nin renk görevi %24 (12.6 sn/adım, GPU 13.4 GB)
+[ 2091 sn]     adım 140: açık parça kayıp 0.004, koruma 0.102, ölçüm %100; A'nın renk görevi kayıp 0.013, koruma 0.085, ölçüm %95; B'nin renk görevi %23 (12.7 sn/adım, GPU 13.4 GB)
+[ 2368 sn]     adım 160: açık parça kayıp 0.001, koruma 0.127, ölçüm %100; A'nın renk görevi kayıp 0.120, koruma 0.142, ölçüm %97; B'nin renk görevi %23 (13.8 sn/adım, GPU 13.4 GB)
+[ 2637 sn]     adım 180: açık parça kayıp 0.000, koruma 0.122, ölçüm %100; A'nın renk görevi kayıp 0.008, koruma 0.065, ölçüm %99; B'nin renk görevi %22 (13.3 sn/adım, GPU 13.3 GB)
+[ 2994 sn] Tohum 0, aktarım yazımı: renk görevi A %99 (fazla +98), B %19 (fazla +2), yazılmayan %10 (fazla +0); öğretilen %100, soru-cevap %98 (B %100), içinden bölge +23 (A +21, B +24; şehir öne %82), bağlamda +64 (yeni kişiler +64), şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+[ 3301 sn] Tohum 1, yazımdan önce: içinden bölge -2, bağlamda +71 (yeni kişiler +72), renk görevi %8; yeni çekimlerde A %11 (şans %11), B %9 (şans %16), yazılmayan %8 (şans %14)
+[ 3301 sn] Tohum 1, aktarım yazımı: açık parça 1152 örnek (bütün kişiler), renk görevi yalnızca A (24 kişi; durdurma kümesi 192, B'nin izlenen kümesi 192); eşikler %99 ve %97
+[ 3564 sn]     adım 20: açık parça kayıp 1.379, koruma 0.553, ölçüm %13; A'nın renk görevi kayıp 0.837, koruma 0.190, ölçüm %29; B'nin renk görevi %23 (13.2 sn/adım, GPU 13.4 GB)
+[ 3820 sn]     adım 40: açık parça kayıp 0.337, koruma 0.426, ölçüm %73; A'nın renk görevi kayıp 0.851, koruma 0.130, ölçüm %38; B'nin renk görevi %20 (12.8 sn/adım, GPU 13.4 GB)
+[ 4077 sn]     adım 60: açık parça kayıp 0.163, koruma 0.238, ölçüm %96; A'nın renk görevi kayıp 0.648, koruma 0.159, ölçüm %65; B'nin renk görevi %19 (12.8 sn/adım, GPU 13.4 GB)
+[ 4339 sn]     adım 80: açık parça kayıp 0.047, koruma 0.152, ölçüm %98; A'nın renk görevi kayıp 0.115, koruma 0.109, ölçüm %89; B'nin renk görevi %33 (13.1 sn/adım, GPU 13.4 GB)
+[ 4616 sn]     adım 100: açık parça kayıp 0.031, koruma 0.162, ölçüm %100; A'nın renk görevi kayıp 0.044, koruma 0.174, ölçüm %95; B'nin renk görevi %35 (13.8 sn/adım, GPU 13.4 GB)
+[ 4889 sn]     adım 120: açık parça kayıp 0.022, koruma 0.147, ölçüm %100; A'nın renk görevi kayıp 0.226, koruma 0.092, ölçüm %98; B'nin renk görevi %33 (13.6 sn/adım, GPU 13.4 GB)
+[ 5259 sn] Tohum 1, aktarım yazımı: renk görevi A %99 (fazla +98), B %30 (fazla +11), yazılmayan %17 (fazla +3); öğretilen %100, soru-cevap %96 (B %96), içinden bölge +30 (A +52, B +7; şehir öne %85), bağlamda +69 (yeni kişiler +69), şehir->bölge %100, başkent %100, kimlik 'şehir' %0
+[18218 sn] Tohum 2, yazımdan önce: içinden bölge -4, bağlamda +65 (yeni kişiler +64), renk görevi %8; yeni çekimlerde A %8 (şans %13), B %10 (şans %12), yazılmayan %8 (şans %12)
+[18219 sn] Tohum 2, aktarım yazımı: açık parça 1152 örnek (bütün kişiler), renk görevi yalnızca A (24 kişi; durdurma kümesi 192, B'nin izlenen kümesi 192); eşikler %99 ve %97
+[18475 sn]     adım 20: açık parça kayıp 1.515, koruma 0.315, ölçüm %5; A'nın renk görevi kayıp 0.874, koruma 0.136, ölçüm %19; B'nin renk görevi %17 (12.8 sn/adım, GPU 13.3 GB)
+[18729 sn]     adım 40: açık parça kayıp 0.797, koruma 0.512, ölçüm %53; A'nın renk görevi kayıp 0.812, koruma 0.176, ölçüm %35; B'nin renk görevi %14 (12.7 sn/adım, GPU 13.4 GB)
+[18982 sn]     adım 60: açık parça kayıp 0.286, koruma 0.401, ölçüm %88; A'nın renk görevi kayıp 0.757, koruma 0.195, ölçüm %77; B'nin renk görevi %30 (12.6 sn/adım, GPU 12.4 GB)
+[19236 sn]     adım 80: açık parça kayıp 0.103, koruma 0.317, ölçüm %97; A'nın renk görevi kayıp 0.128, koruma 0.086, ölçüm %91; B'nin renk görevi %27 (12.7 sn/adım, GPU 14.4 GB)
+[19487 sn]     adım 100: açık parça kayıp 0.032, koruma 0.147, ölçüm %99; A'nın renk görevi kayıp 0.026, koruma 0.097, ölçüm %95; B'nin renk görevi %24 (12.6 sn/adım, GPU 12.4 GB)
+[19743 sn]     adım 120: açık parça kayıp 0.006, koruma 0.102, ölçüm %99; A'nın renk görevi kayıp 0.029, koruma 0.065, ölçüm %97; B'nin renk görevi %33 (12.8 sn/adım, GPU 14.4 GB)
+[19998 sn]     adım 140: açık parça kayıp 0.002, koruma 0.163, ölçüm %99; A'nın renk görevi kayıp 0.002, koruma 0.072, ölçüm %97; B'nin renk görevi %29 (12.7 sn/adım, GPU 14.4 GB)
+[20348 sn] Tohum 2, aktarım yazımı: renk görevi A %98 (fazla +98), B %34 (fazla +24), yazılmayan %12 (fazla +1); öğretilen %98, soru-cevap %100 (B %100), içinden bölge +31 (A +39, B +23; şehir öne %80), bağlamda +63 (yeni kişiler +58), şehir->bölge %100, başkent %98, kimlik 'şehir' %0
+
+Özet: tohumların ortalaması
+
+  Renk görevi, yeni taze çekimler (doğruluk / listede / seçenek içi şans / fazla):
+    yazımdan önce  A: % 10 / % 47 / % 12 /   -3   B: %  9 / % 50 / % 13 /   -4   yazılmayan: %  9 / % 46 / % 12 /   -4
+    aktarım yazımı A: % 99 / %100 / %  0 /  +98   B: % 28 / % 73 / % 15 /  +12   yazılmayan: % 13 / % 48 / % 12 /   +1
+    yazımdan önce, kalıp başına fazla: A: +1 +0 +0 -12; B: -5 -1 -1 -10; yazılmayan: +1 -3 +1 -15  (kalıplar: The city where X lives is, X's home city is, The city that X calls home, çoktan seçmeli)
+    aktarım yazımı, kalıp başına fazla: A: +99 +98 +99 +96; B: +9 +8 +15 +18; yazılmayan: +1 +0 +6 -2  (kalıplar: The city where X lives is, X's home city is, The city that X calls home, çoktan seçmeli)
+    aktarım yazımı, tohumlar, A fazla: +98/+98/+98; doğruluk: %99/%99/%98
+    aktarım yazımı, tohumlar, B fazla: +2/+11/+24; doğruluk: %19/%30/%34
+    aktarım yazımı, tohumlar, yazılmayan fazla: +0/+3/+1; doğruluk: %10/%17/%12
+  Deney 24-25'in renk ölçümü (bütün / A / B): yazımdan önce %9 / %9 / %8; aktarım yazımı %64 / %99 / %30
+
+  koşul                        öğretilen (A/B)   soru-cevap (A/B)   içinden bölge (A/B; şehir öne A/B)    bağlamda (yeni)  şehir->bölge  başkent  kimlik
+  yazımdan önce                %  0 (  0/  0)   %  0 (  0/  0)     -1 (  -2/  +1; %  6/%  3)    +68 ( +68)    %100       %100    %  0
+  aktarım yazımı               % 99 ( 99/100)   % 98 ( 97/ 99)    +28 ( +37/ +18; % 89/% 76)    +65 ( +64)    %100       % 98    %  0
+  zengin yazım (Deney 24): soru-cevap %97, renk görevi %12, içinden bölge +19 (şehir öne %88), bağlamda +61
+  karma yazım (Deney 25): soru-cevap %97, renk görevi %99, içinden bölge +30 (şehir öne %84), bağlamda +66
+  modelsiz gömme benzerliği: +29 (tohumlar +24/+35/+28)
+  aktarım yazımı, tohumlar, içinden bölge: +23/+30/+31; A: +21/+52/+39; B: +24/+7/+23
+  aktarım yazımı, durduğu adım: 180/120/140; eşiğe ilk ulaştığı adım: açık parça 120/100/120; A'nın renk görevi 180/120/140
+  B'nin renk görevi, eğitim boyunca (tohum 0): 20:%19 40:%19 60:%16 80:%27 100:%24 120:%24 140:%23 160:%23 180:%22
+  örnek soru-cevap: ['Calgary', 'Naples', 'Lyon', 'Milan', 'Granada', 'Naples']
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: yazımdan önce 25_sonuclar.json ile en büyük fark 0.0 puan (eşik 2)
+  [TUTTU] 1. yazım çalışıyor: öğretilen kalıpta %99 (eşik %95), soru-cevap %98, B'de %99 (eşik %80), A'da renk görevi %99 (eşik %95)
+  [TUTMADI] 2. aktarım var: B'de renk görevi fazlası +12 puan (eşik +20; doğruluk %28, şans %15)
+  [TUTMADI] 3. güçlü aktarım: B'deki fazla +12, A'daki +98 (eşik +49)
+  [TUTTU] 4. eski bilgi: başkent %98 (eşik %90), şehir->bölge %100 (eşik %90)
+  [TUTTU] 5. kimlik: şehir seçimi %0 (eşik %10)
+  [tamam] denetim: yazılmayan kişilerde fazla +1 puan (+10'u geçerse sonuçlar yorumlanmaz)
+[20349 sn] Bitti. 26_sonuclar.json, 26_aktarim_testi.png
