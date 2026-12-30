@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="132" viewBox="0 0 880 132" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Write at the name: Recall of the new fact</title>
+<text x="26.0" y="26.0" font-size="17" font-weight="400" fill="#59636e" text-anchor="start">Recall of the new fact</text>
+<text x="330.0" y="67.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">written at every word</text>
+<path d="M344 46 H361.3 Q365.3 46 365.3 50 V72 Q365.3 76 361.3 76 H344 Z" fill="#e79f7b"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="7" x="376.3" y="67.0" font-size="17" font-weight="650" fill="#1f2328" text-anchor="start">5%</text>
+<text x="330.0" y="110.0" font-size="17" font-weight="400" fill="#1f2328" text-anchor="end">written only at the name</text>
+<path d="M344 89 H646.7 Q650.7 89 650.7 93 V115 Q650.7 119 646.7 119 H344 Z" fill="#d4500f"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="7" x="661.7" y="110.0" font-size="17" font-weight="650" fill="#1f2328" text-anchor="start">72%</text>
+</svg>

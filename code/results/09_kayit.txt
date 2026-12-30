@@ -1,0 +1,122 @@
+
+[6 sn] 146 şehir, 150 kişi, 1200 eğitim cümlesi. İlk cümle: 'Note: Xiomara Varga lives in Tijuana.'; isim token'ları: [' X', 'iom', 'ara', ' V', 'arga']
+
+[6 sn] Eğitim: bellek her yer
+      adım 20: kayıp 1.848, öğretilen kalıpta ilk token %2
+      adım 40: kayıp 1.431, öğretilen kalıpta ilk token %29
+      adım 60: kayıp 0.761, öğretilen kalıpta ilk token %71
+      adım 80: kayıp 0.146, öğretilen kalıpta ilk token %90
+      adım 100: kayıp 0.063, öğretilen kalıpta ilk token %97
+      adım 120: kayıp 0.032, öğretilen kalıpta ilk token %99
+
+[72 sn] Eğitildi (120 adım)
+
+  Ölçüm: her yer | her yer
+  her yer | her yer hatırlama, öğretilen kalıp             doğru %98  bir şehir %2   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  her yer | her yer hatırlama, soru-cevap                  doğru %5  bir ülke %50  bir şehir %13  diğer %33   (şans %0.0)
+                                                  örnek: ['Mexico City', 'New York City', 'France', 'Brazil', 'Amsterdam', 'Italy']
+  her yer | her yer içinden 1, soru-cevap                  doğru %47  bir ülke %43  diğer %10   (şans %3.6)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Brazil', 'Germany', 'Italy']
+  her yer | her yer içinden 2, 'lives in the country of'   doğru %31  bir ülke %68  diğer %1   (şans %3.9)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  her yer | her yer sesli: 1. adım (şehri söylüyor) %9, 1. adım doğruyken 2. adım %92; örnek: [('Mexico City', 'Mexico'), ('New York', 'the United States'), ('New York', 'the United States'), ('Brazil', 'South America')]
+  her yer | her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  her yer | her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  her yer | her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+
+[84 sn] Eğitim: bellek özne
+      adım 20: kayıp 2.406, öğretilen kalıpta ilk token %3
+      adım 40: kayıp 1.939, öğretilen kalıpta ilk token %29
+      adım 60: kayıp 0.926, öğretilen kalıpta ilk token %62
+      adım 80: kayıp 0.415, öğretilen kalıpta ilk token %87
+      adım 100: kayıp 0.202, öğretilen kalıpta ilk token %95
+      adım 120: kayıp 0.165, öğretilen kalıpta ilk token %97
+      adım 140: kayıp 0.044, öğretilen kalıpta ilk token %98
+
+[160 sn] Eğitildi (140 adım)
+
+  Ölçüm: özne | her yer
+  özne | her yer hatırlama, öğretilen kalıp             doğru %98  bir ülke %1  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne | her yer hatırlama, soru-cevap                  doğru %72  bir ülke %3  bir şehir %15  diğer %11   (şans %1.1)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Rotterdam', 'Stockholm', 'Naples']
+  özne | her yer içinden 1, soru-cevap                  doğru %31  kendi şehri %41  bir ülke %19  bir şehir %4  diğer %5   (şans %1.6)
+                                                  örnek: ['Tijuana', 'Italy', 'France', 'Germany', 'Denmark', 'Naples']
+  özne | her yer içinden 2, 'lives in the country of'   doğru %52  kendi şehri %2  bir ülke %36  diğer %10   (şans %2.9)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  özne | her yer sesli: 1. adım (şehri söylüyor) %67, 1. adım doğruyken 2. adım %97; örnek: [('Tijuana', 'Mexico'), ('Naples', 'Italy'), ('Marseille', 'France'), ('Rotterdam', 'the Netherlands')]
+  özne | her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne | her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne | her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+
+  Ölçüm: özne | özne
+  özne | özne hatırlama, öğretilen kalıp             doğru %99  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne | özne hatırlama, soru-cevap                  doğru %69  bir ülke %2  bir şehir %19  diğer %9   (şans %1.1)
+                                                  örnek: ['Los Angeles', 'Naples', 'Marseille', 'Rotterdam', 'Stockholm', 'Naples']
+  özne | özne içinden 1, soru-cevap                  doğru %50  kendi şehri %19  bir ülke %21  bir şehir %3  diğer %7   (şans %2.4)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Denmark', 'Naples']
+  özne | özne içinden 2, 'lives in the country of'   doğru %55  kendi şehri %2  bir ülke %31  bir şehir %1  diğer %10   (şans %3.1)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  özne | özne sesli: 1. adım (şehri söylüyor) %71, 1. adım doğruyken 2. adım %97; örnek: [('Tijuana', 'Mexico'), ('Naples', 'Italy'), ('Marseille', 'France'), ('Rotterdam', 'the Netherlands')]
+
+[183 sn] Eğitim: bellek özne son
+      adım 20: kayıp 2.792, öğretilen kalıpta ilk token %2
+      adım 40: kayıp 2.577, öğretilen kalıpta ilk token %22
+      adım 60: kayıp 1.243, öğretilen kalıpta ilk token %63
+      adım 80: kayıp 0.544, öğretilen kalıpta ilk token %85
+      adım 100: kayıp 0.363, öğretilen kalıpta ilk token %94
+      adım 120: kayıp 0.191, öğretilen kalıpta ilk token %97
+      adım 140: kayıp 0.081, öğretilen kalıpta ilk token %99
+
+[258 sn] Eğitildi (140 adım)
+
+  Ölçüm: özne son | her yer
+  özne son | her yer hatırlama, öğretilen kalıp             doğru %98  bir ülke %1  bir şehir %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne son | her yer hatırlama, soru-cevap                  doğru %69  bir ülke %1  bir şehir %12  diğer %18   (şans %1.0)
+                                                  örnek: ['She lives in the capital city', 'Naples', 'Marseille', 'Venice', 'Aarhus', 'Naples']
+  özne son | her yer içinden 1, soru-cevap                  doğru %11  kendi şehri %50  bir ülke %21  bir şehir %8  diğer %10   (şans %1.0)
+                                                  örnek: ['Carmen Varga lives in Mexico', 'Arequipa', 'Marseille', 'Italy', 'Aarhus', 'Spain']
+  özne son | her yer içinden 2, 'lives in the country of'   doğru %36  kendi şehri %9  bir ülke %39  bir şehir %3  diğer %13   (şans %2.5)
+                                                  örnek: ['Mexico', 'Spain', 'South Africa', 'Italy', 'Sweden', 'Naples']
+  özne son | her yer sesli: 1. adım (şehri söylüyor) %57, 1. adım doğruyken 2. adım %100; örnek: [('Xiomara Varga lives', 'Tijuana'), ('W', 'Naples'), ('Marseille', 'France'), ('He lives in Florence', 'Italy')]
+  özne son | her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne son | her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne son | her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+
+  Ölçüm: özne son | özne son
+  özne son | özne son hatırlama, öğretilen kalıp             doğru %99  bir şehir %1  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne son | özne son hatırlama, soru-cevap                  doğru %76  bir ülke %1  bir şehir %13  diğer %10   (şans %1.1)
+                                                  örnek: ['She lives in Mexico City', 'Naples', 'Marseille', 'Florence', 'Aarhus', 'Naples']
+  özne son | özne son içinden 1, soru-cevap                  doğru %12  kendi şehri %49  bir ülke %19  bir şehir %9  diğer %11   (şans %1.0)
+                                                  örnek: ['Xiomara Varga lives', 'Arequipa', 'Marseille', 'Italy', 'Stockholm', 'Naples']
+  özne son | özne son içinden 2, 'lives in the country of'   doğru %41  kendi şehri %10  bir ülke %35  bir şehir %3  diğer %12   (şans %2.7)
+                                                  örnek: ['Mexico', 'Naples', 'France', 'Italy', 'Sweden', 'Spain']
+  özne son | özne son sesli: 1. adım (şehri söylüyor) %67, 1. adım doğruyken 2. adım %94; örnek: [('Xiomara Varga lives', 'Mexico'), ('Are you sure you want to', 'Naples'), ('Marseille', 'France'), ('He lives in Florence', 'Italy')]
+
+[281 sn] Özet
+  her yer | her yer    Yeni kişi: hatırlama (öğretilen kalıp) %98  Yeni kişi: hatırlama (soru-cevap) %5  Yeni kişi: iki adım, sesli %8  Yeni kişi: iki adım, içinden (iki kalıbın ortalaması) %39  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100  (içinden: %47 / %31)
+  özne | her yer       Yeni kişi: hatırlama (öğretilen kalıp) %98  Yeni kişi: hatırlama (soru-cevap) %72  Yeni kişi: iki adım, sesli %65  Yeni kişi: iki adım, içinden (iki kalıbın ortalaması) %42  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100  (içinden: %31 / %52)
+  özne | özne          Yeni kişi: hatırlama (öğretilen kalıp) %99  Yeni kişi: hatırlama (soru-cevap) %69  Yeni kişi: iki adım, sesli %69  Yeni kişi: iki adım, içinden (iki kalıbın ortalaması) %53  (içinden: %50 / %55)
+  özne son | her yer   Yeni kişi: hatırlama (öğretilen kalıp) %98  Yeni kişi: hatırlama (soru-cevap) %69  Yeni kişi: iki adım, sesli %57  Yeni kişi: iki adım, içinden (iki kalıbın ortalaması) %23  Eski bilgi: şehir → ülke %100  Eski bilgi: başkentler %100  (içinden: %11 / %36)
+  özne son | özne son  Yeni kişi: hatırlama (öğretilen kalıp) %99  Yeni kişi: hatırlama (soru-cevap) %76  Yeni kişi: iki adım, sesli %63  Yeni kişi: iki adım, içinden (iki kalıbın ortalaması) %26  (içinden: %12 / %41)
+
+  İçinden doğruluk, kişinin şehrini soru-cevapta söyleyebilmesine göre (parantezde kişi sayısı):
+  her yer | her yer    içinden 1: söyleyebildiği %100 (7), söyleyemediği %44 (143); içinden 2: söyleyebildiği %43 (7), söyleyemediği %31 (143)
+  özne | her yer       içinden 1: söyleyebildiği %29 (108), söyleyemediği %38 (42); içinden 2: söyleyebildiği %57 (108), söyleyemediği %38 (42)
+  özne | özne          içinden 1: söyleyebildiği %51 (104), söyleyemediği %48 (46); içinden 2: söyleyebildiği %59 (104), söyleyemediği %48 (46)
+  özne son | her yer   içinden 1: söyleyebildiği %11 (103), söyleyemediği %11 (47); içinden 2: söyleyebildiği %43 (103), söyleyemediği %21 (47)
+  özne son | özne son  içinden 1: söyleyebildiği %11 (114), söyleyemediği %17 (36); içinden 2: söyleyebildiği %41 (114), söyleyemediği %39 (36)
+Grafik: ~/arge/deneyler/cikti/09_ozneye_yaz.png

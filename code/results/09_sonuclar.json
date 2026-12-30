@@ -1,0 +1,103 @@
+{
+ "her yer | her yer": {
+  "recall_trained": 0.98,
+  "recall_new": 0.04666666666666667,
+  "latent_1": 0.4666666666666667,
+  "latent_2": 0.31333333333333335,
+  "twohop_latent": 0.39,
+  "twohop_cot": 0.08,
+  "old_city_country": 1.0,
+  "old_capitals": 1.0,
+  "steps": 120,
+  "latent_by_recall": {
+   "içinden 1, soru-cevap": [
+    1.0,
+    0.4405594405594406
+   ],
+   "içinden 2, 'lives in the country of'": [
+    0.42857142857142855,
+    0.3076923076923077
+   ]
+  }
+ },
+ "özne | her yer": {
+  "recall_trained": 0.98,
+  "recall_new": 0.72,
+  "latent_1": 0.31333333333333335,
+  "latent_2": 0.52,
+  "twohop_latent": 0.4166666666666667,
+  "twohop_cot": 0.6466666666666666,
+  "old_city_country": 1.0,
+  "old_capitals": 1.0,
+  "steps": 140,
+  "latent_by_recall": {
+   "içinden 1, soru-cevap": [
+    0.28703703703703703,
+    0.38095238095238093
+   ],
+   "içinden 2, 'lives in the country of'": [
+    0.5740740740740741,
+    0.38095238095238093
+   ]
+  }
+ },
+ "özne | özne": {
+  "recall_trained": 0.9866666666666667,
+  "recall_new": 0.6933333333333334,
+  "latent_1": 0.5,
+  "latent_2": 0.5533333333333333,
+  "twohop_latent": 0.5266666666666666,
+  "twohop_cot": 0.6866666666666666,
+  "steps": 140,
+  "latent_by_recall": {
+   "içinden 1, soru-cevap": [
+    0.5096153846153846,
+    0.4782608695652174
+   ],
+   "içinden 2, 'lives in the country of'": [
+    0.5865384615384616,
+    0.4782608695652174
+   ]
+  }
+ },
+ "özne son | her yer": {
+  "recall_trained": 0.98,
+  "recall_new": 0.6866666666666666,
+  "latent_1": 0.10666666666666667,
+  "latent_2": 0.36,
+  "twohop_latent": 0.23333333333333334,
+  "twohop_cot": 0.5733333333333334,
+  "old_city_country": 1.0,
+  "old_capitals": 1.0,
+  "steps": 140,
+  "latent_by_recall": {
+   "içinden 1, soru-cevap": [
+    0.10679611650485436,
+    0.10638297872340426
+   ],
+   "içinden 2, 'lives in the country of'": [
+    0.42718446601941745,
+    0.2127659574468085
+   ]
+  }
+ },
+ "özne son | özne son": {
+  "recall_trained": 0.9866666666666667,
+  "recall_new": 0.76,
+  "latent_1": 0.12,
+  "latent_2": 0.4066666666666667,
+  "twohop_latent": 0.2633333333333333,
+  "twohop_cot": 0.6266666666666667,
+  "steps": 140,
+  "latent_by_recall": {
+   "içinden 1, soru-cevap": [
+    0.10526315789473684,
+    0.16666666666666666
+   ],
+   "içinden 2, 'lives in the country of'": [
+    0.41228070175438597,
+    0.3888888888888889
+   ]
+  }
+ }
+}

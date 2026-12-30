@@ -1,0 +1,99 @@
+
+[7 sn] 146 şehir, 150 kişi, 1200 eğitim cümlesi. İlk cümle: 'Note: Xiomara Varga lives in Tijuana.'; isim token'ları: [' X', 'iom', 'ara', ' V', 'arga']
+
+[7 sn] Eğitim: bellek her yer
+      adım 20: kayıp 1.848, öğretilen kalıpta ilk token %2
+      adım 40: kayıp 1.431, öğretilen kalıpta ilk token %29
+      adım 60: kayıp 0.761, öğretilen kalıpta ilk token %71
+      adım 80: kayıp 0.146, öğretilen kalıpta ilk token %90
+      adım 100: kayıp 0.063, öğretilen kalıpta ilk token %97
+      adım 120: kayıp 0.033, öğretilen kalıpta ilk token %99
+
+[78 sn] Eğitildi (120 adım)
+
+  Ölçüm: her yer | her yer
+  her yer | her yer hatırlama, öğretilen kalıp             doğru %98  bir şehir %2   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  her yer | her yer hatırlama, soru-cevap                  doğru %5  bir ülke %50  bir şehir %13  diğer %33   (şans %0.0)
+                                                  örnek: ['Mexico City', 'New York City', 'France', 'Brazil', 'Amsterdam', 'Italy']
+  her yer | her yer içinden 1, soru-cevap                  doğru %47  bir ülke %43  diğer %11   (şans %3.6)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Brazil', 'Germany', 'Italy']
+  her yer | her yer içinden 2, 'lives in the country of'   doğru %31  bir ülke %68  diğer %1   (şans %3.9)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  her yer | her yer sesli: 1. adım (şehri söylüyor) %9, 1. adım doğruyken 2. adım %92; örnek: [('Mexico City', 'Mexico'), ('New York', 'the United States'), ('New York', 'the United States'), ('Brazil', 'South America')]
+  her yer | her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  her yer | her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  her yer | her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+
+[92 sn] Eğitim: bellek özne
+      adım 20: kayıp 2.406, öğretilen kalıpta ilk token %3
+      adım 40: kayıp 1.939, öğretilen kalıpta ilk token %29
+      adım 60: kayıp 0.926, öğretilen kalıpta ilk token %62
+      adım 80: kayıp 0.415, öğretilen kalıpta ilk token %87
+      adım 100: kayıp 0.202, öğretilen kalıpta ilk token %95
+      adım 120: kayıp 0.165, öğretilen kalıpta ilk token %97
+      adım 140: kayıp 0.044, öğretilen kalıpta ilk token %98
+
+[200 sn] Eğitildi (140 adım)
+
+  Ölçüm: özne | her yer
+  özne | her yer hatırlama, öğretilen kalıp             doğru %98  bir ülke %1  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne | her yer hatırlama, soru-cevap                  doğru %73  bir ülke %3  bir şehir %15  diğer %10   (şans %1.1)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Rotterdam', 'Stockholm', 'Naples']
+  özne | her yer içinden 1, soru-cevap                  doğru %31  kendi şehri %40  bir ülke %17  bir şehir %5  diğer %7   (şans %1.6)
+                                                  örnek: ['Tijuana', 'Italy', 'France', 'Salvador', 'Denmark', 'Naples']
+  özne | her yer içinden 2, 'lives in the country of'   doğru %52  kendi şehri %2  bir ülke %36  diğer %10   (şans %3.0)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  özne | her yer sesli: 1. adım (şehri söylüyor) %67, 1. adım doğruyken 2. adım %97; örnek: [('Tijuana', 'Mexico'), ('Naples', 'Italy'), ('Marseille', 'France'), ('Rotterdam', 'the Netherlands')]
+  özne | her yer eski: şehir → ülke (1. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne | her yer eski: şehir → ülke (2. kalıp)          doğru %100   (şans %3.1)
+                                                  örnek: ['France', 'France', 'France', 'France', 'France', 'France']
+  özne | her yer eski: başkentler                       doğru %100   (şans %2.4)
+                                                  örnek: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Lisbon', 'Amsterdam']
+
+  Ölçüm: özne | özne
+  özne | özne hatırlama, öğretilen kalıp             doğru %99  diğer %1   (şans %1.4)
+                                                  örnek: ['Tijuana', 'Naples', 'Marseille', 'Bremen', 'Aarhus', 'Naples']
+  özne | özne hatırlama, soru-cevap                  doğru %69  bir ülke %1  bir şehir %19  diğer %10   (şans %1.1)
+                                                  örnek: ['Los Angeles', 'Naples', 'Marseille', 'Rotterdam', 'Stockholm', 'Naples']
+  özne | özne içinden 1, soru-cevap                  doğru %50  kendi şehri %19  bir ülke %21  bir şehir %3  diğer %7   (şans %2.4)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Denmark', 'Naples']
+  özne | özne içinden 2, 'lives in the country of'   doğru %56  kendi şehri %2  bir ülke %31  bir şehir %1  diğer %10   (şans %3.0)
+                                                  örnek: ['Mexico', 'Italy', 'France', 'Germany', 'Sweden', 'Italy']
+  özne | özne sesli: 1. adım (şehri söylüyor) %71, 1. adım doğruyken 2. adım %97; örnek: [('Tijuana', 'Mexico'), ('Naples', 'Italy'), ('Marseille', 'France'), ('Rotterdam', 'the Netherlands')]
+
+[227 sn] Eğitim: bellek özne son
+      adım 20: kayıp 2.792, öğretilen kalıpta ilk token %2
+      adım 40: kayıp 2.577, öğretilen kalıpta ilk token %22
+Error: command buffer exited with error status.
+	The Metal Performance Shaders operations encoded on it may not have completed.
+	Error: 
+	(null)
+	Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+	<AGXG16XFamilyCommandBuffer: 0x77b8e2ca80>
+    label = <none> 
+    device = <AGXG16SDevice: 0x77c0858000>
+        name = Apple M4 Pro 
+    commandQueue = <AGXG16XFamilyCommandQueue: 0x77c084d900>
+        label = <none> 
+        device = <AGXG16SDevice: 0x77c0858000>
+            name = Apple M4 Pro 
+    retainedReferences = 1
+Traceback (most recent call last):
+  File "~/arge/deneyler/09_ozneye_yaz.py", line 325, in <module>
+    main()
+    ~~~~^^
+  File "~/arge/deneyler/09_ozneye_yaz.py", line 299, in main
+    steps = train(model, tok, memory, gate, data, cond, sel)
+  File "~/arge/deneyler/09_ozneye_yaz.py", line 157, in train
+    acc = first_token_acc(model, tok, gate, data, train_where)
+  File "~/.cache/uv/environments-v2/09-ozneye-yaz-9e1c80fafc884dae/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "~/arge/deneyler/09_ozneye_yaz.py", line 133, in first_token_acc
+    last = torch.tensor([data[j][1] - 1 for j in idx], device=DEVICE)
+torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.
