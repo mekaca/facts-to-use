@@ -1,0 +1,216 @@
+{
+ "seeds": [
+  0
+ ],
+ "sizes": [
+  1,
+  2,
+  5
+ ],
+ "results": {
+  "0": {
+   "1": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7749999999999999,
+     "fc_within": 0.140625,
+     "fc_excess": 0.6343749999999999,
+     "city_wins": 0.55,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7749999999999999,
+     "fc_within": 0.140625,
+     "fc_excess": 0.6343749999999999,
+     "city_wins": 0.55,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7749999999999999,
+     "fc_within": 0.140625,
+     "fc_excess": 0.6343749999999999,
+     "city_wins": 0.55,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.0
+   },
+   "2": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7,
+     "fc_within": 0.1171875,
+     "fc_excess": 0.5828125,
+     "city_wins": 0.625,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.75,
+     "fc_within": 0.09375,
+     "fc_excess": 0.65625,
+     "city_wins": 0.725,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.8,
+     "binding_error": 0.2,
+     "fc": 0.575,
+     "fc_within": 0.1953125,
+     "fc_excess": 0.37968749999999996,
+     "city_wins": 0.8,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.6
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Naples",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.5
+   },
+   "5": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.475,
+     "fc_within": 0.2890625,
+     "fc_excess": 0.18593749999999998,
+     "city_wins": 0.725,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.525,
+     "fc_within": 0.328125,
+     "fc_excess": 0.19687500000000002,
+     "city_wins": 0.725,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.35,
+     "binding_error": 0.65,
+     "fc": 0.55,
+     "fc_within": 0.421875,
+     "fc_excess": 0.12812500000000004,
+     "city_wins": 0.8999999999999999,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.0,
+      "sonrakiler": 0.25
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Calgary",
+      "Naples",
+      "Sapporo",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.75
+   }
+  }
+ },
+ "criteria": [
+  {
+   "ok": false,
+   "text": "N = 2: (1) tutmadı, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 100/100/80; seçim kodlu/birlikte +66/+58"
+  },
+  {
+   "ok": true,
+   "text": "N = 5: (1) tuttu, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 100/100/35; seçim kodlu/birlikte +20/+19"
+  }
+ ]
+}

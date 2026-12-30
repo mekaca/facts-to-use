@@ -1,0 +1,106 @@
+W1102 17:01:35.141000 37927 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4850.65it/s]
+[3 sn] Tohumlar [0, 1, 2], N [1, 2, 5, 10, 25, 50]
+[45 sn] Tohum 0 | N =  1 | birlikte soru-cevap %100  bağlama hatası %  0  seçim fazlası  +47  şehir kazanıyor % 62  örnek ['Calgary', 'Naples', 'Lyon']
+[45 sn] Tohum 0 | N =  1 | grubunda aynı ülkeden başka biri olan kişiler %0
+[144 sn] Tohum 0 | N =  2 | birlikte soru-cevap % 98  bağlama hatası %  0  seçim fazlası  +34  şehir kazanıyor % 61  örnek ['Calgary', 'Naples', 'Lyon']
+[144 sn] Tohum 0 | N =  2 | kodlu    soru-cevap %100  bağlama hatası %  0  seçim fazlası  +34  şehir kazanıyor % 69  örnek ['Calgary', 'Naples', 'Lyon']
+[144 sn] Tohum 0 | N =  2 | kodsuz   soru-cevap % 67  bağlama hatası % 33  seçim fazlası  +26  şehir kazanıyor % 85  örnek ['Calgary', 'Naples', 'Lyon']
+[144 sn] Tohum 0 | N =  2 | grubunda aynı ülkeden başka biri olan kişiler %95
+[227 sn] Tohum 0 | N =  5 | birlikte soru-cevap % 97  bağlama hatası %  1  seçim fazlası  +18  şehir kazanıyor % 67  örnek ['Calgary', 'Naples', 'Lyon']
+[227 sn] Tohum 0 | N =  5 | kodlu    soru-cevap % 92  bağlama hatası %  5  seçim fazlası  +21  şehir kazanıyor % 80  örnek ['Calgary', 'Naples', 'Lyon']
+[227 sn] Tohum 0 | N =  5 | kodsuz   soru-cevap % 50  bağlama hatası % 50  seçim fazlası  +15  şehir kazanıyor % 93  örnek ['Vancouver', 'Venice', 'Strasbourg']
+[227 sn] Tohum 0 | N =  5 | grubunda aynı ülkeden başka biri olan kişiler %99
+[309 sn] Tohum 0 | N = 10 | birlikte soru-cevap % 87  bağlama hatası %  6  seçim fazlası   +8  şehir kazanıyor % 69  örnek ['Calgary', 'Naples', 'Lyon']
+[309 sn] Tohum 0 | N = 10 | kodlu    soru-cevap % 88  bağlama hatası % 11  seçim fazlası  +16  şehir kazanıyor % 80  örnek ['Calgary', 'Naples', 'Lyon']
+[309 sn] Tohum 0 | N = 10 | kodsuz   soru-cevap % 39  bağlama hatası % 61  seçim fazlası   +5  şehir kazanıyor % 92  örnek ['Vancouver', 'Ahmedabad', 'Strasbourg']
+[309 sn] Tohum 0 | N = 10 | grubunda aynı ülkeden başka biri olan kişiler %99
+[394 sn] Tohum 0 | N = 25 | birlikte soru-cevap % 78  bağlama hatası % 12  seçim fazlası   +5  şehir kazanıyor % 65  örnek ['Calgary', 'Naples', 'Lyon']
+[394 sn] Tohum 0 | N = 25 | kodlu    soru-cevap % 64  bağlama hatası % 33  seçim fazlası   +9  şehir kazanıyor % 77  örnek ['Calgary', 'Naples', 'Lyon']
+[394 sn] Tohum 0 | N = 25 | kodsuz   soru-cevap % 22  bağlama hatası % 78  seçim fazlası   -2  şehir kazanıyor % 91  örnek ['Vancouver', 'Naples', 'Mumbai']
+[394 sn] Tohum 0 | N = 25 | grubunda aynı ülkeden başka biri olan kişiler %100
+[485 sn] Tohum 0 | N = 50 | birlikte soru-cevap % 58  bağlama hatası % 27  seçim fazlası   +4  şehir kazanıyor % 58  örnek ['Vancouver', 'Rome', 'Lyon']
+[485 sn] Tohum 0 | N = 50 | kodlu    soru-cevap % 61  bağlama hatası % 37  seçim fazlası   +5  şehir kazanıyor % 70  örnek ['Vancouver', 'Naples', 'Lyon']
+[485 sn] Tohum 0 | N = 50 | kodsuz   soru-cevap % 20  bağlama hatası % 80  seçim fazlası   +1  şehir kazanıyor % 78  örnek ['Hangzhou', 'Naples', 'Ahmedabad']
+[485 sn] Tohum 0 | N = 50 | grubunda aynı ülkeden başka biri olan kişiler %100
+[527 sn] Tohum 1 | N =  1 | birlikte soru-cevap %100  bağlama hatası %  0  seçim fazlası  +45  şehir kazanıyor % 62  örnek ['Turin', 'Milan', 'Guadalajara']
+[527 sn] Tohum 1 | N =  1 | grubunda aynı ülkeden başka biri olan kişiler %0
+[624 sn] Tohum 1 | N =  2 | birlikte soru-cevap % 98  bağlama hatası %  0  seçim fazlası  +35  şehir kazanıyor % 62  örnek ['Turin', 'Milan', 'Guadalajara']
+[624 sn] Tohum 1 | N =  2 | kodlu    soru-cevap % 98  bağlama hatası %  0  seçim fazlası  +38  şehir kazanıyor % 72  örnek ['Turin', 'Milan', 'Guadalajara']
+[624 sn] Tohum 1 | N =  2 | kodsuz   soru-cevap % 69  bağlama hatası % 31  seçim fazlası  +28  şehir kazanıyor % 86  örnek ['Turin', 'Milan', 'Tijuana']
+[624 sn] Tohum 1 | N =  2 | grubunda aynı ülkeden başka biri olan kişiler %93
+[707 sn] Tohum 1 | N =  5 | birlikte soru-cevap % 91  bağlama hatası %  1  seçim fazlası  +12  şehir kazanıyor % 68  örnek ['Turin', 'Milan', 'Guadalajara']
+[707 sn] Tohum 1 | N =  5 | kodlu    soru-cevap % 92  bağlama hatası %  7  seçim fazlası  +13  şehir kazanıyor % 77  örnek ['Turin', 'Milan', 'Yokohama']
+[707 sn] Tohum 1 | N =  5 | kodsuz   soru-cevap % 51  bağlama hatası % 49  seçim fazlası  +13  şehir kazanıyor % 94  örnek ['Florence', 'Milan', 'Guadalajara']
+[707 sn] Tohum 1 | N =  5 | grubunda aynı ülkeden başka biri olan kişiler %98
+[787 sn] Tohum 1 | N = 10 | birlikte soru-cevap % 84  bağlama hatası %  7  seçim fazlası  +10  şehir kazanıyor % 69  örnek ['Turin', 'Milan', 'Guadalajara']
+[787 sn] Tohum 1 | N = 10 | kodlu    soru-cevap % 89  bağlama hatası %  7  seçim fazlası  +13  şehir kazanıyor % 75  örnek ['Turin', 'Milan', 'Guadalajara']
+[787 sn] Tohum 1 | N = 10 | kodsuz   soru-cevap % 40  bağlama hatası % 60  seçim fazlası   +5  şehir kazanıyor % 93  örnek ['Milan', 'Milan', 'Guadalajara']
+[787 sn] Tohum 1 | N = 10 | grubunda aynı ülkeden başka biri olan kişiler %99
+[871 sn] Tohum 1 | N = 25 | birlikte soru-cevap % 77  bağlama hatası % 18  seçim fazlası   +6  şehir kazanıyor % 61  örnek ['Turin', 'Milan', 'Guadalajara']
+[871 sn] Tohum 1 | N = 25 | kodlu    soru-cevap % 72  bağlama hatası % 28  seçim fazlası   +4  şehir kazanıyor % 66  örnek ['Turin', 'Venice', 'Yokohama']
+[871 sn] Tohum 1 | N = 25 | kodsuz   soru-cevap % 25  bağlama hatası % 75  seçim fazlası   +1  şehir kazanıyor % 91  örnek ['Milan', 'Venice', 'Yokohama']
+[871 sn] Tohum 1 | N = 25 | grubunda aynı ülkeden başka biri olan kişiler %100
+[961 sn] Tohum 1 | N = 50 | birlikte soru-cevap % 63  bağlama hatası % 25  seçim fazlası   +4  şehir kazanıyor % 62  örnek ['Turin', 'Milan', 'Guadalajara']
+[961 sn] Tohum 1 | N = 50 | kodlu    soru-cevap % 62  bağlama hatası % 37  seçim fazlası   +4  şehir kazanıyor % 70  örnek ['Turin', 'Milan', 'Guadalajara']
+[961 sn] Tohum 1 | N = 50 | kodsuz   soru-cevap % 17  bağlama hatası % 83  seçim fazlası   +1  şehir kazanıyor % 88  örnek ['In Venice', 'Guadalajara', 'Guadalajara']
+[961 sn] Tohum 1 | N = 50 | grubunda aynı ülkeden başka biri olan kişiler %100
+[1003 sn] Tohum 2 | N =  1 | birlikte soru-cevap %100  bağlama hatası %  0  seçim fazlası  +50  şehir kazanıyor % 58  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1003 sn] Tohum 2 | N =  1 | grubunda aynı ülkeden başka biri olan kişiler %0
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1104 sn] Tohum 2 | N =  2 | birlikte soru-cevap %100  bağlama hatası %  0  seçim fazlası  +39  şehir kazanıyor % 58  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1104 sn] Tohum 2 | N =  2 | kodlu    soru-cevap % 99  bağlama hatası %  1  seçim fazlası  +41  şehir kazanıyor % 68  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1104 sn] Tohum 2 | N =  2 | kodsuz   soru-cevap % 68  bağlama hatası % 32  seçim fazlası  +29  şehir kazanıyor % 81  örnek ['Guadalajara', 'Palermo', 'Phoenix']
+[1104 sn] Tohum 2 | N =  2 | grubunda aynı ülkeden başka biri olan kişiler %96
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1190 sn] Tohum 2 | N =  5 | birlikte soru-cevap % 89  bağlama hatası %  6  seçim fazlası  +18  şehir kazanıyor % 61  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1190 sn] Tohum 2 | N =  5 | kodlu    soru-cevap % 91  bağlama hatası %  8  seçim fazlası  +23  şehir kazanıyor % 76  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1190 sn] Tohum 2 | N =  5 | kodsuz   soru-cevap % 48  bağlama hatası % 52  seçim fazlası  +15  şehir kazanıyor % 91  örnek ['Guadalajara', 'Venice', 'Houston']
+[1190 sn] Tohum 2 | N =  5 | grubunda aynı ülkeden başka biri olan kişiler %99
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1275 sn] Tohum 2 | N = 10 | birlikte soru-cevap % 83  bağlama hatası %  6  seçim fazlası  +14  şehir kazanıyor % 64  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1275 sn] Tohum 2 | N = 10 | kodlu    soru-cevap % 87  bağlama hatası % 11  seçim fazlası  +14  şehir kazanıyor % 74  örnek ['Guadalajara', 'Turin', 'Houston']
+[1275 sn] Tohum 2 | N = 10 | kodsuz   soru-cevap % 40  bağlama hatası % 60  seçim fazlası   +7  şehir kazanıyor % 90  örnek ['Guadalajara', 'Milan', 'Barcelona']
+[1275 sn] Tohum 2 | N = 10 | grubunda aynı ülkeden başka biri olan kişiler %99
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1362 sn] Tohum 2 | N = 25 | birlikte soru-cevap % 74  bağlama hatası % 14  seçim fazlası   +6  şehir kazanıyor % 65  örnek ['Rome', 'Turin', 'Phoenix']
+[1362 sn] Tohum 2 | N = 25 | kodlu    soru-cevap % 67  bağlama hatası % 27  seçim fazlası   +5  şehir kazanıyor % 70  örnek ['Guadalajara', 'Turin', 'Phoenix']
+[1362 sn] Tohum 2 | N = 25 | kodsuz   soru-cevap % 25  bağlama hatası % 75  seçim fazlası   +3  şehir kazanıyor % 92  örnek ['Guadalajara', 'Guadalajara', 'Barcelona']
+[1362 sn] Tohum 2 | N = 25 | grubunda aynı ülkeden başka biri olan kişiler %100
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1456 sn] Tohum 2 | N = 50 | birlikte soru-cevap % 63  bağlama hatası % 26  seçim fazlası   +8  şehir kazanıyor % 60  örnek ['Turin', 'Turin', 'Phoenix']
+[1456 sn] Tohum 2 | N = 50 | kodlu    soru-cevap % 61  bağlama hatası % 36  seçim fazlası   +9  şehir kazanıyor % 64  örnek ['Buenos Aires', 'Turin', 'Phoenix']
+[1456 sn] Tohum 2 | N = 50 | kodsuz   soru-cevap % 16  bağlama hatası % 83  seçim fazlası   +4  şehir kazanıyor % 81  örnek ['Guadalajara', 'Barcelona', 'Barcelona']
+[1456 sn] Tohum 2 | N = 50 | grubunda aynı ülkeden başka biri olan kişiler %100
+      uyarı: 3 olguda aynı uzunlukta yer tutucu bulunamadı, olgunun kendisi kullanıldı
+[1456 sn] Özet: tohumların ortalaması (en düşük-en yüksek)
+                            soru-cevap      bağlama hatası       seçim fazlası     şehir kazanıyor
+  N = 1, birlikte        100 (100-100)             0 (0-0)       +47 (+45/+50)          61 (58-62)
+  N = 2, birlikte          99 (98-100)             0 (0-0)       +36 (+34/+39)          60 (58-62)
+  N = 2, kodlu             99 (98-100)             0 (0-1)       +38 (+34/+41)          69 (68-72)
+  N = 2, kodsuz             68 (67-69)          32 (31-33)       +28 (+26/+29)          84 (81-86)
+  N = 5, birlikte           92 (89-97)             3 (1-6)       +16 (+12/+18)          65 (61-68)
+  N = 5, kodlu              92 (91-92)             6 (5-8)       +19 (+13/+23)          78 (76-80)
+  N = 5, kodsuz             50 (48-51)          50 (49-52)       +14 (+13/+15)          93 (91-94)
+  N = 10, birlikte          84 (83-87)             6 (6-7)        +11 (+8/+14)          67 (64-69)
+  N = 10, kodlu             88 (87-89)           10 (7-11)       +14 (+13/+16)          76 (74-80)
+  N = 10, kodsuz            40 (39-40)          60 (60-61)          +6 (+5/+7)          91 (90-93)
+  N = 25, birlikte          76 (74-78)          15 (12-18)          +6 (+5/+6)          63 (61-65)
+  N = 25, kodlu             68 (64-72)          29 (27-33)          +6 (+4/+9)          71 (66-77)
+  N = 25, kodsuz            24 (22-25)          76 (75-78)          +1 (-2/+3)          91 (91-92)
+  N = 50, birlikte          61 (58-63)          26 (25-27)          +5 (+4/+8)          60 (58-62)
+  N = 50, kodlu             61 (61-62)          36 (36-37)          +6 (+4/+9)          68 (64-70)
+  N = 50, kodsuz            18 (16-20)          82 (80-83)          +2 (+1/+4)          82 (78-88)
+
+  Gruptaki sıraya göre soru-cevap (ilk / ikinci / sonrakiler), tohum ortalaması:
+    N =  2: birlikte %100 / %97   kodlu %100 / %98   kodsuz %92 / %43
+    N =  5: birlikte %100 / %99 / %88   kodlu %100 / %97 / %87   kodsuz %80 / %51 / %39
+    N = 10: birlikte %100 / %100 / %81   kodlu %100 / %98 / %86   kodsuz %44 / %31 / %40
+    N = 25: birlikte %100 / %100 / %74   kodlu %94 / %100 / %65   kodsuz %17 / %17 / %25
+    N = 50: birlikte %100 / %100 / %60   kodlu %100 / %89 / %60   kodsuz %0 / %11 / %18
+
+  Koşudan önce yazılan ölçütler:
+  [TUTMADI] N = 2: (1) tutmadı, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 100/98/67, 98/98/69, 99/100/68; seçim kodlu/birlikte +34/+34, +38/+35, +41/+39
+  [TUTTU] N = 5: (1) tuttu, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 92/97/50, 92/91/51, 91/89/48; seçim kodlu/birlikte +21/+18, +13/+12, +23/+18
+  [TUTTU] N = 10: (1) tuttu, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 88/87/39, 89/84/40, 87/83/40; seçim kodlu/birlikte +16/+8, +13/+10, +14/+14
+[1456 sn] Bitti. Grafik: ~/arge/deneyler/cikti/17_baglama_kodu.png

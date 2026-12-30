@@ -1,0 +1,1216 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "sizes": [
+  1,
+  2,
+  5,
+  10,
+  25,
+  50
+ ],
+ "results": {
+  "0": {
+   "1": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.72,
+     "fc_within": 0.24991578831796218,
+     "fc_excess": 0.4700842116820378,
+     "city_wins": 0.62,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.72,
+     "fc_within": 0.24991578831796218,
+     "fc_excess": 0.4700842116820378,
+     "city_wins": 0.62,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.72,
+     "fc_within": 0.24991578831796218,
+     "fc_excess": 0.4700842116820378,
+     "city_wins": 0.62,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.0
+   },
+   "2": {
+    "birlikte": {
+     "recall": 0.98,
+     "binding_error": 0.0,
+     "fc": 0.6,
+     "fc_within": 0.26383250378177914,
+     "fc_excess": 0.33616749621822084,
+     "city_wins": 0.61,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.96
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.6033333333333333,
+     "fc_within": 0.2611122700434294,
+     "fc_excess": 0.34222106328990387,
+     "city_wins": 0.6866666666666666,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.6666666666666666,
+     "binding_error": 0.3333333333333333,
+     "fc": 0.53,
+     "fc_within": 0.26847508905479917,
+     "fc_excess": 0.26152491094520086,
+     "city_wins": 0.8466666666666667,
+     "recall_by_slot": {
+      "ilk": 0.92,
+      "ikinci": 0.41333333333333333
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Seville",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.9466666666666667
+   },
+   "5": {
+    "birlikte": {
+     "recall": 0.9666666666666667,
+     "binding_error": 0.013333333333333334,
+     "fc": 0.45666666666666667,
+     "fc_within": 0.272090299126531,
+     "fc_excess": 0.18457636754013568,
+     "city_wins": 0.6733333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.9444444444444444
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Rome",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.92,
+     "binding_error": 0.04666666666666667,
+     "fc": 0.48333333333333334,
+     "fc_within": 0.26946962377397154,
+     "fc_excess": 0.2138637095593618,
+     "city_wins": 0.7966666666666666,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.8666666666666667
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Rome",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.5,
+     "binding_error": 0.5,
+     "fc": 0.43,
+     "fc_within": 0.2782884155565315,
+     "fc_excess": 0.1517115844434685,
+     "city_wins": 0.9266666666666667,
+     "recall_by_slot": {
+      "ilk": 0.7333333333333333,
+      "ikinci": 0.43333333333333335,
+      "sonrakiler": 0.4444444444444444
+     },
+     "samples": [
+      "Vancouver",
+      "Venice",
+      "Strasbourg",
+      "Milan",
+      "Guadalajara",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.9866666666666667
+   },
+   "10": {
+    "birlikte": {
+     "recall": 0.8666666666666667,
+     "binding_error": 0.06,
+     "fc": 0.35333333333333333,
+     "fc_within": 0.27097572341775233,
+     "fc_excess": 0.082357609915581,
+     "city_wins": 0.6866666666666668,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.8333333333333334
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.88,
+     "binding_error": 0.11333333333333333,
+     "fc": 0.43,
+     "fc_within": 0.26929640608988437,
+     "fc_excess": 0.16070359391011563,
+     "city_wins": 0.7966666666666666,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.85
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Granada",
+      "Naples"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.38666666666666666,
+     "binding_error": 0.6133333333333333,
+     "fc": 0.3333333333333333,
+     "fc_within": 0.28487977602108033,
+     "fc_excess": 0.04845355731225298,
+     "city_wins": 0.9166666666666667,
+     "recall_by_slot": {
+      "ilk": 0.26666666666666666,
+      "ikinci": 0.3333333333333333,
+      "sonrakiler": 0.4083333333333333
+     },
+     "samples": [
+      "Vancouver",
+      "Ahmedabad",
+      "Strasbourg",
+      "Florence",
+      "Barcelona",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.9866666666666667
+   },
+   "25": {
+    "birlikte": {
+     "recall": 0.78,
+     "binding_error": 0.12,
+     "fc": 0.32,
+     "fc_within": 0.27331220416727664,
+     "fc_excess": 0.04668779583272337,
+     "city_wins": 0.6466666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.7608695652173914
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Denver",
+      "Milan"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.64,
+     "binding_error": 0.3333333333333333,
+     "fc": 0.3666666666666667,
+     "fc_within": 0.27690122236861364,
+     "fc_excess": 0.08976544429805305,
+     "city_wins": 0.7666666666666666,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6086956521739131
+     },
+     "samples": [
+      "Calgary",
+      "Naples",
+      "Lyon",
+      "Milan",
+      "Denver",
+      "Milan"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.22,
+     "binding_error": 0.78,
+     "fc": 0.29333333333333333,
+     "fc_within": 0.3085816132337871,
+     "fc_excess": -0.015248279900453743,
+     "city_wins": 0.91,
+     "recall_by_slot": {
+      "ilk": 0.0,
+      "ikinci": 0.16666666666666666,
+      "sonrakiler": 0.2318840579710145
+     },
+     "samples": [
+      "Vancouver",
+      "Naples",
+      "Mumbai",
+      "Naples",
+      "Seville",
+      "Naples"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 1.0
+   },
+   "50": {
+    "birlikte": {
+     "recall": 0.58,
+     "binding_error": 0.2733333333333333,
+     "fc": 0.29000000000000004,
+     "fc_within": 0.25299147269799444,
+     "fc_excess": 0.0370085273020056,
+     "city_wins": 0.5766666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.5625
+     },
+     "samples": [
+      "Vancouver",
+      "Rome",
+      "Lyon",
+      "Milan",
+      "Barcelona",
+      "Milan"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.6133333333333333,
+     "binding_error": 0.36666666666666664,
+     "fc": 0.33999999999999997,
+     "fc_within": 0.2878255623871566,
+     "fc_excess": 0.05217443761284335,
+     "city_wins": 0.7033333333333334,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.6666666666666666,
+      "sonrakiler": 0.6041666666666666
+     },
+     "samples": [
+      "Vancouver",
+      "Naples",
+      "Lyon",
+      "Venice",
+      "Seville",
+      "Milan"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.2,
+     "binding_error": 0.8,
+     "fc": 0.30666666666666664,
+     "fc_within": 0.30008500463572924,
+     "fc_excess": 0.006581662030937407,
+     "city_wins": 0.7833333333333333,
+     "recall_by_slot": {
+      "ilk": 0.0,
+      "ikinci": 0.0,
+      "sonrakiler": 0.20833333333333334
+     },
+     "samples": [
+      "Hangzhou",
+      "Naples",
+      "Ahmedabad",
+      "Naples",
+      "Seville",
+      "In Ahmedabad"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 1.0
+   }
+  },
+  "1": {
+   "1": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7233333333333334,
+     "fc_within": 0.2745559760690196,
+     "fc_excess": 0.4487773572643138,
+     "city_wins": 0.6233333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7233333333333334,
+     "fc_within": 0.2745559760690196,
+     "fc_excess": 0.4487773572643138,
+     "city_wins": 0.6233333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodsuz": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7233333333333334,
+     "fc_within": 0.2745559760690196,
+     "fc_excess": 0.4487773572643138,
+     "city_wins": 0.6233333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.0
+   },
+   "2": {
+    "birlikte": {
+     "recall": 0.98,
+     "binding_error": 0.0,
+     "fc": 0.64,
+     "fc_within": 0.285699867282476,
+     "fc_excess": 0.35430013271752403,
+     "city_wins": 0.62,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.96
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.98,
+     "binding_error": 0.0,
+     "fc": 0.6566666666666667,
+     "fc_within": 0.27923376333811123,
+     "fc_excess": 0.3774329033285555,
+     "city_wins": 0.7166666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.96
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.6866666666666666,
+     "binding_error": 0.31333333333333335,
+     "fc": 0.5533333333333333,
+     "fc_within": 0.27578285514807255,
+     "fc_excess": 0.2775504781852608,
+     "city_wins": 0.8633333333333333,
+     "recall_by_slot": {
+      "ilk": 0.9733333333333334,
+      "ikinci": 0.4
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Tijuana",
+      "Wuhan",
+      "Yokohama",
+      "Pune"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.9333333333333333
+   },
+   "5": {
+    "birlikte": {
+     "recall": 0.9133333333333333,
+     "binding_error": 0.013333333333333334,
+     "fc": 0.42666666666666664,
+     "fc_within": 0.30674892321848846,
+     "fc_excess": 0.11991774344817818,
+     "city_wins": 0.6833333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.8555555555555555
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.92,
+     "binding_error": 0.06666666666666667,
+     "fc": 0.43333333333333335,
+     "fc_within": 0.302843166173601,
+     "fc_excess": 0.13049016715973233,
+     "city_wins": 0.77,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.9666666666666667,
+      "sonrakiler": 0.8777777777777778
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Yokohama",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.5066666666666667,
+     "binding_error": 0.49333333333333335,
+     "fc": 0.41333333333333333,
+     "fc_within": 0.28752436516784347,
+     "fc_excess": 0.12580896816548987,
+     "city_wins": 0.94,
+     "recall_by_slot": {
+      "ilk": 0.8666666666666667,
+      "ikinci": 0.6,
+      "sonrakiler": 0.35555555555555557
+     },
+     "samples": [
+      "Florence",
+      "Milan",
+      "Guadalajara",
+      "Shenzhen",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.98
+   },
+   "10": {
+    "birlikte": {
+     "recall": 0.84,
+     "binding_error": 0.07333333333333333,
+     "fc": 0.41333333333333333,
+     "fc_within": 0.30875795862752387,
+     "fc_excess": 0.10457537470580947,
+     "city_wins": 0.69,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.8
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Rome",
+      "Yokohama",
+      "Mumbai"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.8933333333333333,
+     "binding_error": 0.07333333333333333,
+     "fc": 0.44333333333333336,
+     "fc_within": 0.31658872785829306,
+     "fc_excess": 0.1267446054750403,
+     "city_wins": 0.7533333333333334,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.9333333333333333,
+      "sonrakiler": 0.875
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Wuhan",
+      "Yokohama",
+      "Ahmedabad"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.4,
+     "binding_error": 0.6,
+     "fc": 0.32333333333333336,
+     "fc_within": 0.27081639809465896,
+     "fc_excess": 0.0525169352386744,
+     "city_wins": 0.9266666666666666,
+     "recall_by_slot": {
+      "ilk": 0.5333333333333333,
+      "ikinci": 0.3333333333333333,
+      "sonrakiler": 0.39166666666666666
+     },
+     "samples": [
+      "Milan",
+      "Milan",
+      "Guadalajara",
+      "Shenzhen",
+      "Yokohama",
+      "Mumbai"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 0.9866666666666667
+   },
+   "25": {
+    "birlikte": {
+     "recall": 0.7733333333333333,
+     "binding_error": 0.18,
+     "fc": 0.38,
+     "fc_within": 0.3156850135371875,
+     "fc_excess": 0.06431498646281253,
+     "city_wins": 0.6066666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.7536231884057971
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Lyon",
+      "Yokohama",
+      "Mumbai"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.72,
+     "binding_error": 0.28,
+     "fc": 0.3666666666666667,
+     "fc_within": 0.32276975327410107,
+     "fc_excess": 0.04389691339256563,
+     "city_wins": 0.6633333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6956521739130435
+     },
+     "samples": [
+      "Turin",
+      "Venice",
+      "Yokohama",
+      "Lyon",
+      "Yokohama",
+      "Mumbai"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.25333333333333335,
+     "binding_error": 0.7466666666666667,
+     "fc": 0.2833333333333333,
+     "fc_within": 0.27564521501043243,
+     "fc_excess": 0.007688118322900894,
+     "city_wins": 0.9099999999999999,
+     "recall_by_slot": {
+      "ilk": 0.3333333333333333,
+      "ikinci": 0.0,
+      "sonrakiler": 0.2608695652173913
+     },
+     "samples": [
+      "Milan",
+      "Venice",
+      "Yokohama",
+      "Shenzhen",
+      "Yokohama",
+      "Mumbai"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 1.0
+   },
+   "50": {
+    "birlikte": {
+     "recall": 0.6333333333333333,
+     "binding_error": 0.25333333333333335,
+     "fc": 0.3466666666666667,
+     "fc_within": 0.30625292774857993,
+     "fc_excess": 0.04041373891808675,
+     "city_wins": 0.62,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6180555555555556
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Montreal",
+      "Rome",
+      "Venice"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.62,
+     "binding_error": 0.36666666666666664,
+     "fc": 0.33666666666666667,
+     "fc_within": 0.29556962296962297,
+     "fc_excess": 0.0410970436970437,
+     "city_wins": 0.7,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6041666666666666
+     },
+     "samples": [
+      "Turin",
+      "Milan",
+      "Guadalajara",
+      "Montreal",
+      "Tijuana",
+      "Venice"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.17333333333333334,
+     "binding_error": 0.8266666666666667,
+     "fc": 0.30333333333333334,
+     "fc_within": 0.2946642635946984,
+     "fc_excess": 0.00866906973863496,
+     "city_wins": 0.8766666666666667,
+     "recall_by_slot": {
+      "ilk": 0.0,
+      "ikinci": 0.0,
+      "sonrakiler": 0.18055555555555555
+     },
+     "samples": [
+      "In Venice",
+      "Guadalajara",
+      "Guadalajara",
+      "Montreal",
+      "Guadalajara",
+      "In Venice"
+     ]
+    },
+    "placeholder_fallback": 0,
+    "same_country_share": 1.0
+   }
+  },
+  "2": {
+   "1": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7733333333333333,
+     "fc_within": 0.2770975449988608,
+     "fc_excess": 0.4962357883344725,
+     "city_wins": 0.5766666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7733333333333333,
+     "fc_within": 0.2770975449988608,
+     "fc_excess": 0.4962357883344725,
+     "city_wins": 0.5766666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodsuz": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.7733333333333333,
+     "fc_within": 0.2770975449988608,
+     "fc_excess": 0.4962357883344725,
+     "city_wins": 0.5766666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 0.0
+   },
+   "2": {
+    "birlikte": {
+     "recall": 1.0,
+     "binding_error": 0.0,
+     "fc": 0.6766666666666667,
+     "fc_within": 0.2879205732133364,
+     "fc_excess": 0.38874609345333033,
+     "city_wins": 0.58,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.9933333333333333,
+     "binding_error": 0.006666666666666667,
+     "fc": 0.6966666666666667,
+     "fc_within": 0.2845971605149237,
+     "fc_excess": 0.412069506151743,
+     "city_wins": 0.68,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.9866666666666667
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.68,
+     "binding_error": 0.32,
+     "fc": 0.5833333333333333,
+     "fc_within": 0.2935058099794942,
+     "fc_excess": 0.28982752335383904,
+     "city_wins": 0.81,
+     "recall_by_slot": {
+      "ilk": 0.88,
+      "ikinci": 0.48
+     },
+     "samples": [
+      "Guadalajara",
+      "Palermo",
+      "Phoenix",
+      "Chennai",
+      "Venice",
+      "Sapporo"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 0.96
+   },
+   "5": {
+    "birlikte": {
+     "recall": 0.8933333333333333,
+     "binding_error": 0.06,
+     "fc": 0.4733333333333334,
+     "fc_within": 0.29754544979873926,
+     "fc_excess": 0.17578788353459412,
+     "city_wins": 0.6066666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.9666666666666667,
+      "sonrakiler": 0.8333333333333334
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.9066666666666666,
+     "binding_error": 0.08,
+     "fc": 0.5233333333333334,
+     "fc_within": 0.29039185083921926,
+     "fc_excess": 0.23294148249411417,
+     "city_wins": 0.76,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 0.9333333333333333,
+      "sonrakiler": 0.8666666666666667
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.48,
+     "binding_error": 0.52,
+     "fc": 0.45999999999999996,
+     "fc_within": 0.30719702191083764,
+     "fc_excess": 0.15280297808916232,
+     "city_wins": 0.91,
+     "recall_by_slot": {
+      "ilk": 0.8,
+      "ikinci": 0.5,
+      "sonrakiler": 0.36666666666666664
+     },
+     "samples": [
+      "Guadalajara",
+      "Venice",
+      "Houston",
+      "Venice",
+      "Venice",
+      "Yokohama"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 0.9866666666666667
+   },
+   "10": {
+    "birlikte": {
+     "recall": 0.8266666666666667,
+     "binding_error": 0.06,
+     "fc": 0.43333333333333335,
+     "fc_within": 0.2941509455456824,
+     "fc_excess": 0.13918238778765096,
+     "city_wins": 0.6433333333333333,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.7833333333333333
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Rome",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.8733333333333333,
+     "binding_error": 0.11333333333333333,
+     "fc": 0.44666666666666666,
+     "fc_within": 0.30298519024834814,
+     "fc_excess": 0.14368147641831852,
+     "city_wins": 0.74,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.8416666666666667
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Houston",
+      "Chennai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.4,
+     "binding_error": 0.6,
+     "fc": 0.37666666666666665,
+     "fc_within": 0.302722079820764,
+     "fc_excess": 0.07394458684590266,
+     "city_wins": 0.8999999999999999,
+     "recall_by_slot": {
+      "ilk": 0.5333333333333333,
+      "ikinci": 0.26666666666666666,
+      "sonrakiler": 0.4
+     },
+     "samples": [
+      "Guadalajara",
+      "Milan",
+      "Barcelona",
+      "Chennai",
+      "Milan",
+      "Milan"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 0.9933333333333333
+   },
+   "25": {
+    "birlikte": {
+     "recall": 0.74,
+     "binding_error": 0.14,
+     "fc": 0.3466666666666667,
+     "fc_within": 0.28866889287612973,
+     "fc_excess": 0.057997773790536944,
+     "city_wins": 0.65,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.717391304347826
+     },
+     "samples": [
+      "Rome",
+      "Turin",
+      "Phoenix",
+      "Chennai",
+      "Milan",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.6733333333333333,
+     "binding_error": 0.26666666666666666,
+     "fc": 0.36,
+     "fc_within": 0.3072081387180071,
+     "fc_excess": 0.05279186128199287,
+     "city_wins": 0.7033333333333334,
+     "recall_by_slot": {
+      "ilk": 0.8333333333333334,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6521739130434783
+     },
+     "samples": [
+      "Guadalajara",
+      "Turin",
+      "Phoenix",
+      "Mumbai",
+      "Genoa",
+      "Sapporo"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.24666666666666667,
+     "binding_error": 0.7533333333333333,
+     "fc": 0.32333333333333336,
+     "fc_within": 0.29596553884711774,
+     "fc_excess": 0.027367794486215624,
+     "city_wins": 0.9166666666666666,
+     "recall_by_slot": {
+      "ilk": 0.16666666666666666,
+      "ikinci": 0.3333333333333333,
+      "sonrakiler": 0.2463768115942029
+     },
+     "samples": [
+      "Guadalajara",
+      "Guadalajara",
+      "Barcelona",
+      "Strasbourg",
+      "Venice",
+      "Guadalajara"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 1.0
+   },
+   "50": {
+    "birlikte": {
+     "recall": 0.6266666666666667,
+     "binding_error": 0.26,
+     "fc": 0.3733333333333333,
+     "fc_within": 0.28849278499278497,
+     "fc_excess": 0.08484054834054833,
+     "city_wins": 0.5966666666666667,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.6111111111111112
+     },
+     "samples": [
+      "Turin",
+      "Turin",
+      "Phoenix",
+      "Milan",
+      "Bangalore",
+      "Sapporo"
+     ]
+    },
+    "kodlu": {
+     "recall": 0.6066666666666667,
+     "binding_error": 0.36,
+     "fc": 0.3833333333333333,
+     "fc_within": 0.298226911976912,
+     "fc_excess": 0.08510642135642132,
+     "city_wins": 0.6399999999999999,
+     "recall_by_slot": {
+      "ilk": 1.0,
+      "ikinci": 1.0,
+      "sonrakiler": 0.5902777777777778
+     },
+     "samples": [
+      "Buenos Aires",
+      "Turin",
+      "Phoenix",
+      "Milan",
+      "Chennai",
+      "Turin"
+     ]
+    },
+    "kodsuz": {
+     "recall": 0.16,
+     "binding_error": 0.8333333333333334,
+     "fc": 0.35333333333333333,
+     "fc_within": 0.3173222402597403,
+     "fc_excess": 0.036011093073593015,
+     "city_wins": 0.81,
+     "recall_by_slot": {
+      "ilk": 0.0,
+      "ikinci": 0.3333333333333333,
+      "sonrakiler": 0.1597222222222222
+     },
+     "samples": [
+      "Guadalajara",
+      "Barcelona",
+      "Barcelona",
+      "Palermo",
+      "Pune",
+      "Guadalajara"
+     ]
+    },
+    "placeholder_fallback": 3,
+    "same_country_share": 1.0
+   }
+  }
+ },
+ "criteria": [
+  {
+   "ok": false,
+   "text": "N = 2: (1) tutmadı, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 100/98/67, 98/98/69, 99/100/68; seçim kodlu/birlikte +34/+34, +38/+35, +41/+39"
+  },
+  {
+   "ok": true,
+   "text": "N = 5: (1) tuttu, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 92/97/50, 92/91/51, 91/89/48; seçim kodlu/birlikte +21/+18, +13/+12, +23/+18"
+  },
+  {
+   "ok": true,
+   "text": "N = 10: (1) tuttu, (2) tuttu; soru-cevap kodlu/birlikte/kodsuz 88/87/39, 89/84/40, 87/83/40; seçim kodlu/birlikte +16/+8, +13/+10, +14/+14"
+  }
+ ]
+}
