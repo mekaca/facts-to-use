@@ -5,6 +5,8 @@
 
 **Is that gain due to the amount, or to the facts being written earlier?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/29/) Teach a use for half of the people, and flip two switches to reach the others.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/29-dark.svg"><img alt="Chart: Transfer to the other half, points" src="../assets/experiments/29-light.svg" width="880"></picture>
 
 Mostly to the order. With almost the same amount of writing, putting the facts in place before the use is taught gives as much as writing twice as much. The expectation that order would not matter was wrong.

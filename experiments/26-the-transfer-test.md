@@ -5,6 +5,8 @@
 
 **Does a use taught for some people transfer to the facts of others?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/29/) On the page of experiment 29 you can see whom the use reached.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/26-dark.svg"><img alt="Chart: Colour task, points gained" src="../assets/experiments/26-light.svg" width="880"></picture>
 
 Very little. The half that was taught the colour task masters it. The other half, whose facts are written just as well, gains 13 points.

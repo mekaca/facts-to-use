@@ -5,6 +5,8 @@
 
 **Is the model's own choice enough as a gate?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/21/) On the page of experiment 21 you can let the model read twice.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/20-dark.svg"><img alt="Chart: Silent step among five facts, points above chance" src="../assets/experiments/20-light.svg" width="880"></picture>
 
 Yes, if it reads the question a second time. The result then equals being told the right fact. Within a single reading the gate closes about two thirds of the gap, because the damage starts before the choice is made.

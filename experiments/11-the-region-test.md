@@ -5,6 +5,8 @@
 
 **Does silent success on the country really go through the city?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/13/) On the page of experiment 13 you can ask a model for the region yourself.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/11-dark.svg"><img alt="Chart: Right answers about new people" src="../assets/experiments/11-light.svg" width="880"></picture>
 
 Probably not. Asked for the region, which depends on the city, the model gets 3% right, where a guess gets 2%. It names the person's city instead. The earlier success on countries was most likely a shortcut.

@@ -5,6 +5,8 @@
 
 **Why does the silent step fade with a few similar facts?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/21/) On the page of experiment 21 you can watch the cities mix.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/18-dark.svg"><img alt="Chart: Silent step, points above chance" src="../assets/experiments/18-light.svg" width="880"></picture>
 
 The city in the middle gets mixed with the cities of the other facts. With five facts, about a quarter of it comes from them. Hiding the others in the second half of the network brings the step back.

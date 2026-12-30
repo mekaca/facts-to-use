@@ -5,6 +5,8 @@
 
 **Does training the memory toward the city's representation help?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/13/) Pick a person, pick how the fact was written, and see what the model answers.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/13-dark.svg"><img alt="Chart: New facts" src="../assets/experiments/13-light.svg" width="880"></picture>
 
 It trades one thing for another. The closer the name gets to the city, the more the model reasons through the city, and the less it can say it.

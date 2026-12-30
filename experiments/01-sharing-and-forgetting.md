@@ -5,7 +5,7 @@
 
 **Is sharing the source of both generalisation and forgetting?**
 
-[Play with it in your browser](https://mekaca.github.io/facts-to-use/): train the network yourself and watch what it forgets.
+[Play in your browser.](https://mekaca.github.io/facts-to-use/01/) Decide how many units carry each memory, and watch the network memorise, learn or forget.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/01-dark.svg"><img alt="Chart: Error on the first half of the world" src="../assets/experiments/01-light.svg" width="880"></picture>
 

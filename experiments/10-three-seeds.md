@@ -5,6 +5,8 @@
 
 **Does experiment 09 hold over three seeds?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/10/) Write 150 facts into a language model and check what is left of the capitals it knew.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/10-dark.svg"><img alt="Chart: New facts" src="../assets/experiments/10-light.svg" width="880"></picture>
 
 Yes. Writing at the name gives 70% recall and 63% on two spoken steps, against 9 and 11% when writing at every word. Old facts stay untouched in both. All seven criteria held in every seed.

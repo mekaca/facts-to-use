@@ -5,6 +5,8 @@
 
 **Can the model take the second step silently if the city is put in place for it?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/12/) Swap a stranger for a city inside the model, layer by layer, and find the moment when it helps.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/12-dark.svg"><img alt="Chart: Right region, silently, %" src="../assets/experiments/12-light.svg" width="880"></picture>
 
 Yes, in the first half of the network. With the city's own representation at layers 8 to 10, the model finds the region 61 to 63% of the time, against 11% without it. After layer 12 the window closes.

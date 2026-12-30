@@ -5,6 +5,8 @@
 
 **Does that middle band survive when the world holds many unrelated topics?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/02/) Fill the world with topics until the first ones are written over. Then look for what saves them.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/02-dark.svg"><img alt="Chart: Error after learning in sequence" src="../assets/experiments/02-light.svg" width="880"></picture>
 
 Not in a small network. With 200 units the error grows from 0.13 at 4 topics to 1.51 at 128, worse than knowing nothing. With 20,000 units and 0.5% of them active, learning in sequence comes close to learning everything mixed.

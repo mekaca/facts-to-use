@@ -5,6 +5,8 @@
 
 **Does the gate work with many facts?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/21/) Add facts about other people and watch the answer blur. Then let the model read twice.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/21-dark.svg"><img alt="Chart: Silent step, points above chance" src="../assets/experiments/21-light.svg" width="880"></picture>
 
 Yes. Among 50 facts the silent step rises from 3 to 31 points above chance, and the model still picks the right fact 94% of the time.

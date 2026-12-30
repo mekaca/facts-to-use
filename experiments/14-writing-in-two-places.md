@@ -5,6 +5,8 @@
 
 **Does putting the two writes in separate places solve it?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/13/) On the page of experiment 13 you can see what each of the two writes does.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/14-dark.svg"><img alt="Chart: The model takes the person for a city" src="../assets/experiments/14-light.svg" width="880"></picture>
 
 No arrangement met the criterion set in advance. The test did show what the two writes are. One teaches a reflex: say the city. The other turns the person into the city. Asked to complete *Xiomara Varga is a*, the model wrote *city in the province of Alberta*.

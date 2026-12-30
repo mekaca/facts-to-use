@@ -5,6 +5,8 @@
 
 **Does writing the facts in varied sentences increase this transfer?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/29/) On the page of experiment 29 you can switch between fixed and varied sentences.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/27-dark.svg"><img alt="Chart: Transfer to the other half, points" src="../assets/experiments/27-light.svg" width="880"></picture>
 
 It doubles it, with the same amount of writing. The expectation written beforehand, a gain of less than 10 points, was wrong. It is still about a quarter of what the taught half reaches.

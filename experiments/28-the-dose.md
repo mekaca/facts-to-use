@@ -5,6 +5,8 @@
 
 **Does writing more increase it too?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/29/) On the page of experiment 29 you can compare the two amounts.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/28-dark.svg"><img alt="Chart: Transfer to the other half, points" src="../assets/experiments/28-light.svg" width="880"></picture>
 
 Yes, by about as much, and with both kinds of sentences, so the two effects add up. The dose was planned as four times the writing. Training finished sooner than expected, so it came to about twice.

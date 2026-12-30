@@ -5,6 +5,8 @@
 
 **Do these findings hold in a model eight times larger?**
 
+[Play in your browser.](https://mekaca.github.io/facts-to-use/21/) On the page of experiment 21 you can compare the two models.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/22-dark.svg"><img alt="Chart: Silent step, points above chance" src="../assets/experiments/22-light.svg" width="880"></picture>
 
 Mostly not. Among 50 facts the larger model keeps 78% of its single-fact level on the silent step and recalls everything. It makes its choice in time, so it needs no second reading.
