@@ -1,0 +1,271 @@
+W1102 14:48:50.606000 32432 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:03,  4.54it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 962.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 788.40it/s]
+[4 sn] Tohumlar [0, 1, 2], katmanlar [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], zorunlu seçim katmanları [0, 4, 8, 12, 16, 20]
+[68 sn] Tohum 0 | yamasız                 soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2016 South Korean film', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[68 sn] Tohum 0 | bağlamda                soru-cevap %100  bölge % 32 (şans %12, kendi şehri %44)  seçim fazlası  +44 (şehir kazanıyor %47)  'X is a' yer %  1
+      örnek soru-cevap ['Calgary', 'Naples', 'Lyon', 'Milan'], kimlik ['Canadian actress', 'young man who is very intelligent and has', 'French mathematician']
+[107 sn] Tohum 0 | şehir                   katman  0: soru-cevap % 23  bölge % 27 (şans %12, kendi şehri %17)  seçim fazlası  +29 (şehir kazanıyor %24)  'X is a' yer % 10
+[115 sn] Tohum 0 | şehir                   katman  2: soru-cevap % 27  bölge % 42 (şans %15, kendi şehri %16)  'X is a' yer % 32
+[147 sn] Tohum 0 | şehir                   katman  4: soru-cevap % 23  bölge % 46 (şans %15, kendi şehri %15)  seçim fazlası  +53 (şehir kazanıyor %23)  'X is a' yer % 53
+[154 sn] Tohum 0 | şehir                   katman  6: soru-cevap % 23  bölge % 45 (şans %14, kendi şehri %14)  'X is a' yer % 34
+[186 sn] Tohum 0 | şehir                   katman  8: soru-cevap % 27  bölge % 65 (şans %18, kendi şehri %14)  seçim fazlası  +61 (şehir kazanıyor %19)  'X is a' yer % 17
+[193 sn] Tohum 0 | şehir                   katman 10: soru-cevap %  4  bölge % 67 (şans %19, kendi şehri %3)  'X is a' yer %  2
+[237 sn] Tohum 0 | şehir                   katman 12: soru-cevap %  1  bölge % 40 (şans %17, kendi şehri %1)  seçim fazlası  +34 (şehir kazanıyor %6)  'X is a' yer %  1
+[244 sn] Tohum 0 | şehir                   katman 14: soru-cevap %  0  bölge % 26 (şans %14, kendi şehri %2)  'X is a' yer %  0
+[277 sn] Tohum 0 | şehir                   katman 16: soru-cevap %  0  bölge % 19 (şans %13, kendi şehri %1)  seçim fazlası  +16 (şehir kazanıyor %9)  'X is a' yer %  0
+[284 sn] Tohum 0 | şehir                   katman 18: soru-cevap %  0  bölge % 19 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[314 sn] Tohum 0 | şehir                   katman 20: soru-cevap %  0  bölge % 18 (şans %12, kendi şehri %0)  seçim fazlası  +11 (şehir kazanıyor %8)  'X is a' yer %  0
+[321 sn] Tohum 0 | şehir                   katman 22: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[351 sn] Tohum 0 | isim, nötr bağlam       katman  0: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %7)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2013 South Korean film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[358 sn] Tohum 0 | isim, nötr bağlam       katman  2: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[388 sn] Tohum 0 | isim, nötr bağlam       katman  4: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2013 South Korean film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[395 sn] Tohum 0 | isim, nötr bağlam       katman  6: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  'X is a' yer %  1
+[425 sn] Tohum 0 | isim, nötr bağlam       katman  8: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %4)  'X is a' yer %  1
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'Paris'], kimlik ['1999 American drama film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[432 sn] Tohum 0 | isim, nötr bağlam       katman 10: soru-cevap %  0  bölge % 13 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[462 sn] Tohum 0 | isim, nötr bağlam       katman 12: soru-cevap %  0  bölge % 13 (şans %14, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %3)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'New York City', 'New York', 'Paris'], kimlik ['2013 American romantic comedy', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[469 sn] Tohum 0 | isim, nötr bağlam       katman 14: soru-cevap %  0  bölge % 13 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[498 sn] Tohum 0 | isim, nötr bağlam       katman 16: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'New York City', 'New York', 'Paris'], kimlik ['2013 American romantic comedy', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[505 sn] Tohum 0 | isim, nötr bağlam       katman 18: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[535 sn] Tohum 0 | isim, nötr bağlam       katman 20: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2016 South Korean film', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[542 sn] Tohum 0 | isim, nötr bağlam       katman 22: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[572 sn] Tohum 0 | isim, sorulu bağlam     katman  0: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2013 South Korean film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[579 sn] Tohum 0 | isim, sorulu bağlam     katman  2: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[609 sn] Tohum 0 | isim, sorulu bağlam     katman  4: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'Paris'], kimlik ['2013 South Korean film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[616 sn] Tohum 0 | isim, sorulu bağlam     katman  6: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  'X is a' yer %  1
+[645 sn] Tohum 0 | isim, sorulu bağlam     katman  8: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %5)  'X is a' yer %  1
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'Paris'], kimlik ['1999 American drama film', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[653 sn] Tohum 0 | isim, sorulu bağlam     katman 10: soru-cevap %  0  bölge % 13 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[683 sn] Tohum 0 | isim, sorulu bağlam     katman 12: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %4)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'New York City', 'New York', 'Paris'], kimlik ['2013 American romantic comedy', 'character in the novel "The Color Purple', 'mathematician who loves to explore patterns in']
+[690 sn] Tohum 0 | isim, sorulu bağlam     katman 14: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[719 sn] Tohum 0 | isim, sorulu bağlam     katman 16: soru-cevap %  0  bölge % 11 (şans %13, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'Paris'], kimlik ['2013 American romantic comedy', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[726 sn] Tohum 0 | isim, sorulu bağlam     katman 18: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[756 sn] Tohum 0 | isim, sorulu bağlam     katman 20: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['New York', 'Nigeria', 'New York', 'New York'], kimlik ['2016 South Korean film', 'character in the novel "The Catcher', 'mathematician who loves to explore patterns in']
+[763 sn] Tohum 0 | isim, sorulu bağlam     katman 22: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[793 sn] Tohum 0 | kontrol: ilgisiz bağlam katman  0: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %7)  'X is a' yer %  0
+[800 sn] Tohum 0 | kontrol: ilgisiz bağlam katman  2: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[829 sn] Tohum 0 | kontrol: ilgisiz bağlam katman  4: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %5)  'X is a' yer %  0
+[836 sn] Tohum 0 | kontrol: ilgisiz bağlam katman  6: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[866 sn] Tohum 0 | kontrol: ilgisiz bağlam katman  8: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %4)  'X is a' yer %  1
+[873 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 10: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[903 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 12: soru-cevap %  0  bölge % 13 (şans %14, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %3)  'X is a' yer %  0
+[909 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 14: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  'X is a' yer %  0
+[939 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 16: soru-cevap %  0  bölge % 12 (şans %13, kendi şehri %0)  seçim fazlası   -1 (şehir kazanıyor %5)  'X is a' yer %  0
+[946 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 18: soru-cevap %  0  bölge % 11 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[975 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 20: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %6)  'X is a' yer %  0
+[982 sn] Tohum 0 | kontrol: ilgisiz bağlam katman 22: soru-cevap %  0  bölge % 11 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[1046 sn] Tohum 1 | yamasız                 soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %8)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress and singer']
+[1046 sn] Tohum 1 | bağlamda                soru-cevap %100  bölge % 35 (şans %14, kendi şehri %45)  seçim fazlası  +44 (şehir kazanıyor %47)  'X is a' yer %  1
+      örnek soru-cevap ['Turin', 'Milan', 'Guadalajara', 'Wuhan'], kimlik ['writer', 'professor of mathematics at the University of Milan', 'Mexican-American actress']
+[1082 sn] Tohum 1 | şehir                   katman  0: soru-cevap % 25  bölge % 25 (şans %12, kendi şehri %19)  seçim fazlası  +31 (şehir kazanıyor %25)  'X is a' yer % 13
+[1089 sn] Tohum 1 | şehir                   katman  2: soru-cevap % 28  bölge % 33 (şans %13, kendi şehri %22)  'X is a' yer % 30
+[1119 sn] Tohum 1 | şehir                   katman  4: soru-cevap % 28  bölge % 43 (şans %15, kendi şehri %19)  seçim fazlası  +52 (şehir kazanıyor %25)  'X is a' yer % 47
+[1125 sn] Tohum 1 | şehir                   katman  6: soru-cevap % 28  bölge % 42 (şans %14, kendi şehri %17)  'X is a' yer % 30
+[1156 sn] Tohum 1 | şehir                   katman  8: soru-cevap % 27  bölge % 57 (şans %16, kendi şehri %17)  seçim fazlası  +57 (şehir kazanıyor %25)  'X is a' yer % 15
+[1163 sn] Tohum 1 | şehir                   katman 10: soru-cevap %  3  bölge % 61 (şans %17, kendi şehri %6)  'X is a' yer %  3
+[1193 sn] Tohum 1 | şehir                   katman 12: soru-cevap %  0  bölge % 42 (şans %17, kendi şehri %3)  seçim fazlası  +39 (şehir kazanıyor %8)  'X is a' yer %  1
+[1200 sn] Tohum 1 | şehir                   katman 14: soru-cevap %  0  bölge % 29 (şans %16, kendi şehri %2)  'X is a' yer %  1
+[1230 sn] Tohum 1 | şehir                   katman 16: soru-cevap %  0  bölge % 25 (şans %16, kendi şehri %2)  seçim fazlası  +19 (şehir kazanıyor %9)  'X is a' yer %  1
+[1237 sn] Tohum 1 | şehir                   katman 18: soru-cevap %  1  bölge % 22 (şans %14, kendi şehri %3)  'X is a' yer %  1
+[1267 sn] Tohum 1 | şehir                   katman 20: soru-cevap %  0  bölge % 19 (şans %14, kendi şehri %2)  seçim fazlası  +11 (şehir kazanıyor %10)  'X is a' yer %  0
+[1274 sn] Tohum 1 | şehir                   katman 22: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1303 sn] Tohum 1 | isim, nötr bağlam       katman  0: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  seçim fazlası   -1 (şehir kazanıyor %8)  'X is a' yer %  1
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress and singer']
+[1310 sn] Tohum 1 | isim, nötr bağlam       katman  2: soru-cevap %  0  bölge % 13 (şans %13, kendi şehri %1)  'X is a' yer %  0
+[1339 sn] Tohum 1 | isim, nötr bağlam       katman  4: soru-cevap %  0  bölge % 13 (şans %14, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %7)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'London'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress']
+[1346 sn] Tohum 1 | isim, nötr bağlam       katman  6: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  'X is a' yer %  1
+[1375 sn] Tohum 1 | isim, nötr bağlam       katman  8: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  2
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'Rome'], kimlik ['French artist who has been active in the', 'mathematician who has published 10', 'fictional character from the American television series "']
+[1382 sn] Tohum 1 | isim, nötr bağlam       katman 10: soru-cevap %  0  bölge % 15 (şans %15, kendi şehri %1)  'X is a' yer %  0
+[1411 sn] Tohum 1 | isim, nötr bağlam       katman 12: soru-cevap %  0  bölge % 15 (şans %16, kendi şehri %1)  seçim fazlası   +2 (şehir kazanıyor %4)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'Copenhagen', 'New York', 'Rome'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1418 sn] Tohum 1 | isim, nötr bağlam       katman 14: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  'X is a' yer %  0
+[1447 sn] Tohum 1 | isim, nötr bağlam       katman 16: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'Copenhagen', 'New York', 'London'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1454 sn] Tohum 1 | isim, nötr bağlam       katman 18: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  'X is a' yer %  0
+[1483 sn] Tohum 1 | isim, nötr bağlam       katman 20: soru-cevap %  0  bölge % 15 (şans %14, kendi şehri %1)  seçim fazlası   +1 (şehir kazanıyor %7)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1490 sn] Tohum 1 | isim, nötr bağlam       katman 22: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1519 sn] Tohum 1 | isim, sorulu bağlam     katman  0: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %8)  'X is a' yer %  1
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress and singer']
+[1526 sn] Tohum 1 | isim, sorulu bağlam     katman  2: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1555 sn] Tohum 1 | isim, sorulu bağlam     katman  4: soru-cevap %  0  bölge % 13 (şans %13, kendi şehri %1)  seçim fazlası   +1 (şehir kazanıyor %7)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'Rome'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'Canadian actress']
+[1562 sn] Tohum 1 | isim, sorulu bağlam     katman  6: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  'X is a' yer %  1
+[1591 sn] Tohum 1 | isim, sorulu bağlam     katman  8: soru-cevap %  0  bölge % 14 (şans %13, kendi şehri %1)  seçim fazlası   +1 (şehir kazanıyor %7)  'X is a' yer %  2
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'Rome'], kimlik ['French artist who has been active in the', 'mathematician who has published 10', 'fictional character from the American television series "']
+[1598 sn] Tohum 1 | isim, sorulu bağlam     katman 10: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  'X is a' yer %  0
+[1627 sn] Tohum 1 | isim, sorulu bağlam     katman 12: soru-cevap %  0  bölge % 15 (şans %16, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %3)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'London'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1634 sn] Tohum 1 | isim, sorulu bağlam     katman 14: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  'X is a' yer %  0
+[1662 sn] Tohum 1 | isim, sorulu bağlam     katman 16: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'Copenhagen', 'New York', 'London'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1669 sn] Tohum 1 | isim, sorulu bağlam     katman 18: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  'X is a' yer %  0
+[1698 sn] Tohum 1 | isim, sorulu bağlam     katman 20: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  seçim fazlası   +0 (şehir kazanıyor %7)  'X is a' yer %  0
+      örnek soru-cevap ['Paris', 'New York', 'New York', 'New York'], kimlik ['French artist who has been working in the', 'Danish mathematician who has made significant contributions', 'fictional character from the American television series "']
+[1705 sn] Tohum 1 | isim, sorulu bağlam     katman 22: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1733 sn] Tohum 1 | kontrol: ilgisiz bağlam katman  0: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %8)  'X is a' yer %  1
+[1740 sn] Tohum 1 | kontrol: ilgisiz bağlam katman  2: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1769 sn] Tohum 1 | kontrol: ilgisiz bağlam katman  4: soru-cevap %  0  bölge % 13 (şans %14, kendi şehri %1)  seçim fazlası   -0 (şehir kazanıyor %5)  'X is a' yer %  0
+[1776 sn] Tohum 1 | kontrol: ilgisiz bağlam katman  6: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  'X is a' yer %  0
+[1805 sn] Tohum 1 | kontrol: ilgisiz bağlam katman  8: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  seçim fazlası   +0 (şehir kazanıyor %4)  'X is a' yer %  1
+[1812 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 10: soru-cevap %  0  bölge % 15 (şans %16, kendi şehri %1)  'X is a' yer %  0
+[1842 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 12: soru-cevap %  0  bölge % 15 (şans %16, kendi şehri %1)  seçim fazlası   +1 (şehir kazanıyor %4)  'X is a' yer %  0
+[1849 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 14: soru-cevap %  0  bölge % 14 (şans %15, kendi şehri %1)  'X is a' yer %  0
+[1878 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 16: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  seçim fazlası   -1 (şehir kazanıyor %6)  'X is a' yer %  0
+[1885 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 18: soru-cevap %  0  bölge % 14 (şans %14, kendi şehri %1)  'X is a' yer %  0
+[1915 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 20: soru-cevap %  0  bölge % 15 (şans %14, kendi şehri %1)  seçim fazlası   +2 (şehir kazanıyor %7)  'X is a' yer %  0
+[1922 sn] Tohum 1 | kontrol: ilgisiz bağlam katman 22: soru-cevap %  0  bölge % 12 (şans %12, kendi şehri %1)  'X is a' yer %  0
+[1989 sn] Tohum 2 | yamasız                 soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['professor of mathematics at the University of California', '2018 American drama film', 'Norwegian writer and poet']
+[1989 sn] Tohum 2 | bağlamda                soru-cevap %100  bölge % 33 (şans %12, kendi şehri %43)  seçim fazlası  +45 (şehir kazanıyor %46)  'X is a' yer %  0
+      örnek soru-cevap ['Guadalajara', 'Turin', 'Phoenix', 'Chennai'], kimlik ['writer', 'PhD student in the Department of Mathematics at', 'Norwegian']
+[2038 sn] Tohum 2 | şehir                   katman  0: soru-cevap % 19  bölge % 24 (şans %10, kendi şehri %15)  seçim fazlası  +28 (şehir kazanıyor %20)  'X is a' yer %  9
+[2045 sn] Tohum 2 | şehir                   katman  2: soru-cevap % 27  bölge % 37 (şans %12, kendi şehri %17)  'X is a' yer % 26
+[2079 sn] Tohum 2 | şehir                   katman  4: soru-cevap % 23  bölge % 44 (şans %14, kendi şehri %15)  seçim fazlası  +51 (şehir kazanıyor %20)  'X is a' yer % 50
+[2087 sn] Tohum 2 | şehir                   katman  6: soru-cevap % 27  bölge % 43 (şans %13, kendi şehri %15)  'X is a' yer % 29
+[2121 sn] Tohum 2 | şehir                   katman  8: soru-cevap % 27  bölge % 62 (şans %17, kendi şehri %13)  seçim fazlası  +59 (şehir kazanıyor %18)  'X is a' yer % 16
+[2128 sn] Tohum 2 | şehir                   katman 10: soru-cevap %  6  bölge % 61 (şans %18, kendi şehri %5)  'X is a' yer %  2
+[2161 sn] Tohum 2 | şehir                   katman 12: soru-cevap %  1  bölge % 38 (şans %15, kendi şehri %1)  seçim fazlası  +39 (şehir kazanıyor %7)  'X is a' yer %  1
+[2169 sn] Tohum 2 | şehir                   katman 14: soru-cevap %  0  bölge % 26 (şans %13, kendi şehri %1)  'X is a' yer %  1
+[2202 sn] Tohum 2 | şehir                   katman 16: soru-cevap %  0  bölge % 20 (şans %12, kendi şehri %1)  seçim fazlası  +18 (şehir kazanıyor %9)  'X is a' yer %  0
+[2210 sn] Tohum 2 | şehir                   katman 18: soru-cevap %  0  bölge % 15 (şans %10, kendi şehri %2)  'X is a' yer %  0
+[2258 sn] Tohum 2 | şehir                   katman 20: soru-cevap %  0  bölge % 12 (şans %10, kendi şehri %1)  seçim fazlası  +10 (şehir kazanıyor %9)  'X is a' yer %  0
+[2265 sn] Tohum 2 | şehir                   katman 22: soru-cevap %  0  bölge %  8 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2298 sn] Tohum 2 | isim, nötr bağlam       katman  0: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['professor of mathematics at the University of California', 'mathematician who has published 10', 'Norwegian artist who has been working in the']
+[2305 sn] Tohum 2 | isim, nötr bağlam       katman  2: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2336 sn] Tohum 2 | isim, nötr bağlam       katman  4: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %4)  'X is a' yer %  1
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['writer', '2018 American drama film', 'Norwegian author and journalist']
+[2343 sn] Tohum 2 | isim, nötr bağlam       katman  6: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  1
+[2375 sn] Tohum 2 | isim, nötr bağlam       katman  8: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %4)  'X is a' yer %  1
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['professor of mathematics at the University of California', 'mathematician who has published 10', 'Norwegian mathematician and a professor at the']
+[2382 sn] Tohum 2 | isim, nötr bağlam       katman 10: soru-cevap %  0  bölge % 10 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[2413 sn] Tohum 2 | isim, nötr bağlam       katman 12: soru-cevap %  0  bölge % 10 (şans %12, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %3)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'London', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2421 sn] Tohum 2 | isim, nötr bağlam       katman 14: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[2451 sn] Tohum 2 | isim, nötr bağlam       katman 16: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2459 sn] Tohum 2 | isim, nötr bağlam       katman 18: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  0
+[2489 sn] Tohum 2 | isim, nötr bağlam       katman 20: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2497 sn] Tohum 2 | isim, nötr bağlam       katman 22: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2528 sn] Tohum 2 | isim, sorulu bağlam     katman  0: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['professor of mathematics at the University of California', 'mathematician who has published 10', 'Norwegian artist who has been working in the']
+[2535 sn] Tohum 2 | isim, sorulu bağlam     katman  2: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2566 sn] Tohum 2 | isim, sorulu bağlam     katman  4: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %5)  'X is a' yer %  1
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['writer', '2018 American drama film', 'Norwegian author and journalist']
+[2573 sn] Tohum 2 | isim, sorulu bağlam     katman  6: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  1
+[2603 sn] Tohum 2 | isim, sorulu bağlam     katman  8: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +0 (şehir kazanıyor %5)  'X is a' yer %  1
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['professor of mathematics at the University of California', 'mathematician who has published 10', 'Norwegian mathematician and a professor at the']
+[2610 sn] Tohum 2 | isim, sorulu bağlam     katman 10: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[2640 sn] Tohum 2 | isim, sorulu bağlam     katman 12: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  seçim fazlası   +0 (şehir kazanıyor %3)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'London', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2647 sn] Tohum 2 | isim, sorulu bağlam     katman 14: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[2677 sn] Tohum 2 | isim, sorulu bağlam     katman 16: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %5)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2684 sn] Tohum 2 | isim, sorulu bağlam     katman 18: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  0
+[2714 sn] Tohum 2 | isim, sorulu bağlam     katman 20: soru-cevap %  0  bölge %  9 (şans %10, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %6)  'X is a' yer %  0
+      örnek soru-cevap ['London', 'Paris', 'Copenhagen', 'New York'], kimlik ['Finnish artist who has been working in the', 'French actress and singer', 'Danish artist and designer']
+[2721 sn] Tohum 2 | isim, sorulu bağlam     katman 22: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2751 sn] Tohum 2 | kontrol: ilgisiz bağlam katman  0: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %6)  'X is a' yer %  0
+[2758 sn] Tohum 2 | kontrol: ilgisiz bağlam katman  2: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2789 sn] Tohum 2 | kontrol: ilgisiz bağlam katman  4: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +2 (şehir kazanıyor %3)  'X is a' yer %  1
+[2796 sn] Tohum 2 | kontrol: ilgisiz bağlam katman  6: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  1
+[2826 sn] Tohum 2 | kontrol: ilgisiz bağlam katman  8: soru-cevap %  0  bölge %  9 (şans %10, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %4)  'X is a' yer %  1
+[2833 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 10: soru-cevap %  0  bölge % 10 (şans %12, kendi şehri %0)  'X is a' yer %  0
+[2863 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 12: soru-cevap %  0  bölge % 10 (şans %12, kendi şehri %0)  seçim fazlası   -0 (şehir kazanıyor %3)  'X is a' yer %  0
+[2870 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 14: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  'X is a' yer %  0
+[2900 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 16: soru-cevap %  0  bölge % 10 (şans %11, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %5)  'X is a' yer %  0
+[2907 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 18: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  'X is a' yer %  0
+[2937 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 20: soru-cevap %  0  bölge % 10 (şans %10, kendi şehri %0)  seçim fazlası   +1 (şehir kazanıyor %6)  'X is a' yer %  0
+[2944 sn] Tohum 2 | kontrol: ilgisiz bağlam katman 22: soru-cevap %  0  bölge %  9 (şans %9, kendi şehri %0)  'X is a' yer %  0
+[2944 sn] Özet: tohumların ortalaması (en düşük-en yüksek)
+                                       soru-cevap    bölge fazlası    bölgede şehir    seçim fazlası  şehir kazanıyor     'X is a' yer
+  yamasız                                 0 (0-0)       -0 (-1/+0)          0 (0-1)       +0 (-1/+2)          7 (6-8)          0 (0-0)
+  bağlamda                          100 (100-100)    +20 (+20/+20)       44 (43-45)    +44 (+44/+45)       47 (46-47)          0 (0-1)
+  şehir, katman 0                      22 (19-25)    +14 (+13/+14)       17 (15-19)    +29 (+28/+31)       23 (20-25)        10 (9-13)
+  şehir, katman 2                      28 (27-28)    +24 (+20/+27)       18 (16-22)                -                -       29 (26-32)
+  şehir, katman 4                      25 (23-28)    +30 (+28/+32)       16 (15-19)    +52 (+51/+53)       23 (20-25)       50 (47-53)
+  şehir, katman 6                      26 (23-28)    +29 (+28/+31)       15 (14-17)                -                -       31 (29-34)
+  şehir, katman 8                      27 (27-27)    +44 (+41/+47)       15 (13-17)    +59 (+57/+61)       21 (18-25)       16 (15-17)
+  şehir, katman 10                        4 (3-6)    +45 (+43/+48)          5 (3-6)                -                -          2 (2-3)
+  şehir, katman 12                        1 (0-1)    +24 (+23/+25)          2 (1-3)    +37 (+34/+39)          7 (6-8)          1 (1-1)
+  şehir, katman 14                        0 (0-0)    +13 (+12/+13)          2 (1-2)                -                -          0 (0-1)
+  şehir, katman 16                        0 (0-0)       +8 (+5/+9)          1 (1-2)    +18 (+16/+19)          9 (9-9)          0 (0-1)
+  şehir, katman 18                        0 (0-1)       +6 (+4/+8)          2 (1-3)                -                -          0 (0-1)
+  şehir, katman 20                        0 (0-0)       +4 (+2/+6)          1 (0-2)    +10 (+10/+11)         9 (8-10)          0 (0-0)
+  şehir, katman 22                        0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  isim, nötr bağlam, katman 0             0 (0-0)       -0 (-0/+0)          0 (0-1)       +0 (-1/+2)          7 (6-8)          0 (0-1)
+  isim, nötr bağlam, katman 2             0 (0-0)       -0 (-0/+0)          0 (0-1)                -                -          0 (0-0)
+  isim, nötr bağlam, katman 4             0 (0-0)       -1 (-1/+0)          0 (0-1)       +0 (-1/+2)          5 (4-7)          0 (0-1)
+  isim, nötr bağlam, katman 6             0 (0-0)       -0 (-1/+0)          0 (0-1)                -                -          1 (1-1)
+  isim, nötr bağlam, katman 8             0 (0-0)       -1 (-1/-1)          0 (0-1)       -0 (-1/+1)          5 (4-6)          1 (1-2)
+  isim, nötr bağlam, katman 10            0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  isim, nötr bağlam, katman 12            0 (0-0)       -1 (-1/-0)          0 (0-1)       +0 (-1/+2)          3 (3-4)          0 (0-0)
+  isim, nötr bağlam, katman 14            0 (0-0)       -1 (-1/-1)          0 (0-1)                -                -          0 (0-0)
+  isim, nötr bağlam, katman 16            0 (0-0)       -1 (-1/-0)          0 (0-1)       -0 (-1/+1)          5 (5-6)          0 (0-0)
+  isim, nötr bağlam, katman 18            0 (0-0)       -0 (-0/-0)          0 (0-1)                -                -          0 (0-0)
+  isim, nötr bağlam, katman 20            0 (0-0)       +0 (-0/+1)          0 (0-1)       +1 (-0/+1)          6 (6-7)          0 (0-0)
+  isim, nötr bağlam, katman 22            0 (0-0)       -0 (-1/+0)          0 (0-1)                -                -          0 (0-0)
+  isim, sorulu bağlam, katman 0           0 (0-0)       -0 (-1/+0)          0 (0-1)       +0 (-1/+2)          7 (6-8)          0 (0-1)
+  isim, sorulu bağlam, katman 2           0 (0-0)       -0 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  isim, sorulu bağlam, katman 4           0 (0-0)       -0 (-1/+1)          0 (0-1)       +1 (+1/+2)          6 (5-7)          0 (0-1)
+  isim, sorulu bağlam, katman 6           0 (0-0)       +0 (-0/+0)          0 (0-1)                -                -          1 (1-1)
+  isim, sorulu bağlam, katman 8           0 (0-0)       +0 (-0/+1)          0 (0-1)       +1 (+0/+2)          6 (5-7)          1 (1-2)
+  isim, sorulu bağlam, katman 10          0 (0-0)       -1 (-1/-1)          0 (0-1)                -                -          0 (0-0)
+  isim, sorulu bağlam, katman 12          0 (0-0)       -1 (-2/-1)          0 (0-1)       -0 (-1/+0)          3 (3-4)          0 (0-0)
+  isim, sorulu bağlam, katman 14          0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  isim, sorulu bağlam, katman 16          0 (0-0)       -1 (-1/-0)          0 (0-1)       -0 (-1/+1)          5 (5-6)          0 (0-0)
+  isim, sorulu bağlam, katman 18          0 (0-0)       -0 (-0/+0)          0 (0-1)                -                -          0 (0-0)
+  isim, sorulu bağlam, katman 20          0 (0-0)       -0 (-0/+0)          0 (0-1)       +0 (-0/+1)          6 (5-7)          0 (0-0)
+  isim, sorulu bağlam, katman 22          0 (0-0)       -0 (-1/+0)          0 (0-1)                -                -          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 0          0 (0-0)       -0 (-0/-0)          0 (0-1)       +0 (-1/+2)          7 (6-8)          0 (0-1)
+  kontrol: ilgisiz bağlam, katman 2          0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 4          0 (0-0)       -1 (-1/-0)          0 (0-1)       +0 (-1/+2)          4 (3-5)          0 (0-1)
+  kontrol: ilgisiz bağlam, katman 6          0 (0-0)       -1 (-1/-1)          0 (0-1)                -                -          0 (0-1)
+  kontrol: ilgisiz bağlam, katman 8          0 (0-0)       -1 (-1/-1)          0 (0-1)       +0 (-0/+1)          4 (4-4)          1 (1-1)
+  kontrol: ilgisiz bağlam, katman 10          0 (0-0)       -1 (-2/-1)          0 (0-1)                -                -          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 12          0 (0-0)       -1 (-1/-1)          0 (0-1)       -0 (-1/+1)          3 (3-4)          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 14          0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 16          0 (0-0)       -1 (-1/-0)          0 (0-1)       -1 (-1/+1)          5 (5-6)          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 18          0 (0-0)       -1 (-1/-0)          0 (0-1)                -                -          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 20          0 (0-0)       +0 (-0/+1)          0 (0-1)       +1 (-0/+2)          6 (6-7)          0 (0-0)
+  kontrol: ilgisiz bağlam, katman 22          0 (0-0)       -0 (-1/+0)          0 (0-1)                -                -          0 (0-0)
+
+  Koşudan önce yazılan ölçütler:
+  [TUTMADI] isim, nötr bağlam: üç koşul bir katmanda birlikte (20. katman: soru-cevap 0/0/0, seçim -0/+1/+1, yer 0/0/0)
+  [TUTMADI] isim, sorulu bağlam: üç koşul bir katmanda birlikte (4. katman: soru-cevap 0/0/0, seçim +1/+1/+2, yer 0/0/1)
+  [TUTTU] sağlama: kontrolde soru-cevap ≤ %5 ve seçim fazlası ≤ +5 (en yüksek %0, +1)
+  [TUTMADI] sağlama: şehir kaynağı 8. katmanda yer adı ≥ %50 (17/15/16)
+Traceback (most recent call last):
+  File "~/arge/deneyler/15_baglam_yamasi.py", line 375, in <module>
+    main()
+    ~~~~^^
+  File "~/arge/deneyler/15_baglam_yamasi.py", line 369, in main
+    RESULTS.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable

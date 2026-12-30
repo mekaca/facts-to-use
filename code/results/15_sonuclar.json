@@ -1,0 +1,1436 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "layers": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22
+ ],
+ "fc_layers": [
+  0,
+  4,
+  8,
+  12,
+  16,
+  20
+ ],
+ "not": "Koşu kaydetme adımında çöktü (numpy bool json'a yazılamadı); bu dosya 15_kayit.txt'den yeniden kuruldu, değerler tam yüzdelere yuvarlanmış, örnek cevaplar yalnızca kayıtta.",
+ "results": {
+  "0": {
+   "yamasız": {
+    "recall": 0.0,
+    "region": 0.11,
+    "region_within": 0.11,
+    "region_city": 0.0,
+    "region_excess": 0.0,
+    "place": 0.0,
+    "fc_excess": -0.01,
+    "city_wins": 0.06
+   },
+   "bağlamda": {
+    "recall": 1.0,
+    "region": 0.32,
+    "region_within": 0.12,
+    "region_city": 0.44,
+    "region_excess": 0.2,
+    "place": 0.01,
+    "fc_excess": 0.44,
+    "city_wins": 0.47
+   },
+   "şehir": {
+    "0": {
+     "recall": 0.23,
+     "region": 0.27,
+     "region_within": 0.12,
+     "region_city": 0.17,
+     "region_excess": 0.15,
+     "place": 0.1,
+     "fc_excess": 0.29,
+     "city_wins": 0.24
+    },
+    "2": {
+     "recall": 0.27,
+     "region": 0.42,
+     "region_within": 0.15,
+     "region_city": 0.16,
+     "region_excess": 0.27,
+     "place": 0.32
+    },
+    "4": {
+     "recall": 0.23,
+     "region": 0.46,
+     "region_within": 0.15,
+     "region_city": 0.15,
+     "region_excess": 0.31,
+     "place": 0.53,
+     "fc_excess": 0.53,
+     "city_wins": 0.23
+    },
+    "6": {
+     "recall": 0.23,
+     "region": 0.45,
+     "region_within": 0.14,
+     "region_city": 0.14,
+     "region_excess": 0.31,
+     "place": 0.34
+    },
+    "8": {
+     "recall": 0.27,
+     "region": 0.65,
+     "region_within": 0.18,
+     "region_city": 0.14,
+     "region_excess": 0.47,
+     "place": 0.17,
+     "fc_excess": 0.61,
+     "city_wins": 0.19
+    },
+    "10": {
+     "recall": 0.04,
+     "region": 0.67,
+     "region_within": 0.19,
+     "region_city": 0.03,
+     "region_excess": 0.48,
+     "place": 0.02
+    },
+    "12": {
+     "recall": 0.01,
+     "region": 0.4,
+     "region_within": 0.17,
+     "region_city": 0.01,
+     "region_excess": 0.23,
+     "place": 0.01,
+     "fc_excess": 0.34,
+     "city_wins": 0.06
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.26,
+     "region_within": 0.14,
+     "region_city": 0.02,
+     "region_excess": 0.12,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.19,
+     "region_within": 0.13,
+     "region_city": 0.01,
+     "region_excess": 0.06,
+     "place": 0.0,
+     "fc_excess": 0.16,
+     "city_wins": 0.09
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.19,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.07,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.18,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.06,
+     "place": 0.0,
+     "fc_excess": 0.11,
+     "city_wins": 0.08
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "isim, nötr bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.07
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.05
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.01,
+     "fc_excess": -0.01,
+     "city_wins": 0.04
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.14,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.06
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "isim, sorulu bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.06
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.06
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.01,
+     "fc_excess": 0.02,
+     "city_wins": 0.05
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.04
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.02,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.05
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "kontrol: ilgisiz bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.07
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.05
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.01,
+     "fc_excess": 0.0,
+     "city_wins": 0.04
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.14,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.13,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.06
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.11,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   }
+  },
+  "1": {
+   "yamasız": {
+    "recall": 0.0,
+    "region": 0.12,
+    "region_within": 0.12,
+    "region_city": 0.01,
+    "region_excess": 0.0,
+    "place": 0.0,
+    "fc_excess": 0.0,
+    "city_wins": 0.08
+   },
+   "bağlamda": {
+    "recall": 1.0,
+    "region": 0.35,
+    "region_within": 0.14,
+    "region_city": 0.45,
+    "region_excess": 0.21,
+    "place": 0.01,
+    "fc_excess": 0.44,
+    "city_wins": 0.47
+   },
+   "şehir": {
+    "0": {
+     "recall": 0.25,
+     "region": 0.25,
+     "region_within": 0.12,
+     "region_city": 0.19,
+     "region_excess": 0.13,
+     "place": 0.13,
+     "fc_excess": 0.31,
+     "city_wins": 0.25
+    },
+    "2": {
+     "recall": 0.28,
+     "region": 0.33,
+     "region_within": 0.13,
+     "region_city": 0.22,
+     "region_excess": 0.2,
+     "place": 0.3
+    },
+    "4": {
+     "recall": 0.28,
+     "region": 0.43,
+     "region_within": 0.15,
+     "region_city": 0.19,
+     "region_excess": 0.28,
+     "place": 0.47,
+     "fc_excess": 0.52,
+     "city_wins": 0.25
+    },
+    "6": {
+     "recall": 0.28,
+     "region": 0.42,
+     "region_within": 0.14,
+     "region_city": 0.17,
+     "region_excess": 0.28,
+     "place": 0.3
+    },
+    "8": {
+     "recall": 0.27,
+     "region": 0.57,
+     "region_within": 0.16,
+     "region_city": 0.17,
+     "region_excess": 0.41,
+     "place": 0.15,
+     "fc_excess": 0.57,
+     "city_wins": 0.25
+    },
+    "10": {
+     "recall": 0.03,
+     "region": 0.61,
+     "region_within": 0.17,
+     "region_city": 0.06,
+     "region_excess": 0.44,
+     "place": 0.03
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.42,
+     "region_within": 0.17,
+     "region_city": 0.03,
+     "region_excess": 0.25,
+     "place": 0.01,
+     "fc_excess": 0.39,
+     "city_wins": 0.08
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.29,
+     "region_within": 0.16,
+     "region_city": 0.02,
+     "region_excess": 0.13,
+     "place": 0.01
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.25,
+     "region_within": 0.16,
+     "region_city": 0.02,
+     "region_excess": 0.09,
+     "place": 0.01,
+     "fc_excess": 0.19,
+     "city_wins": 0.09
+    },
+    "18": {
+     "recall": 0.01,
+     "region": 0.22,
+     "region_within": 0.14,
+     "region_city": 0.03,
+     "region_excess": 0.08,
+     "place": 0.01
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.19,
+     "region_within": 0.14,
+     "region_city": 0.02,
+     "region_excess": 0.05,
+     "place": 0.0,
+     "fc_excess": 0.11,
+     "city_wins": 0.1
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "isim, nötr bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": -0.01,
+     "city_wins": 0.08
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.13,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.07
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.02,
+     "fc_excess": -0.01,
+     "city_wins": 0.06
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.16,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.02,
+     "city_wins": 0.04
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.06
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.07
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "isim, sorulu bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.0,
+     "city_wins": 0.08
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.13,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.07
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.13,
+     "region_city": 0.01,
+     "region_excess": 0.01,
+     "place": 0.02,
+     "fc_excess": 0.01,
+     "city_wins": 0.07
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.16,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.06
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.07
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "kontrol: ilgisiz bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.0,
+     "city_wins": 0.08
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.13,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.05
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.01,
+     "fc_excess": 0.0,
+     "city_wins": 0.04
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.16,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.16,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.04
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": -0.01,
+     "city_wins": 0.06
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.14,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.14,
+     "region_city": 0.01,
+     "region_excess": 0.01,
+     "place": 0.0,
+     "fc_excess": 0.02,
+     "city_wins": 0.07
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   }
+  },
+  "2": {
+   "yamasız": {
+    "recall": 0.0,
+    "region": 0.09,
+    "region_within": 0.09,
+    "region_city": 0.0,
+    "region_excess": 0.0,
+    "place": 0.0,
+    "fc_excess": 0.02,
+    "city_wins": 0.06
+   },
+   "bağlamda": {
+    "recall": 1.0,
+    "region": 0.33,
+    "region_within": 0.12,
+    "region_city": 0.43,
+    "region_excess": 0.21,
+    "place": 0.0,
+    "fc_excess": 0.45,
+    "city_wins": 0.46
+   },
+   "şehir": {
+    "0": {
+     "recall": 0.19,
+     "region": 0.24,
+     "region_within": 0.1,
+     "region_city": 0.15,
+     "region_excess": 0.14,
+     "place": 0.09,
+     "fc_excess": 0.28,
+     "city_wins": 0.2
+    },
+    "2": {
+     "recall": 0.27,
+     "region": 0.37,
+     "region_within": 0.12,
+     "region_city": 0.17,
+     "region_excess": 0.25,
+     "place": 0.26
+    },
+    "4": {
+     "recall": 0.23,
+     "region": 0.44,
+     "region_within": 0.14,
+     "region_city": 0.15,
+     "region_excess": 0.3,
+     "place": 0.5,
+     "fc_excess": 0.51,
+     "city_wins": 0.2
+    },
+    "6": {
+     "recall": 0.27,
+     "region": 0.43,
+     "region_within": 0.13,
+     "region_city": 0.15,
+     "region_excess": 0.3,
+     "place": 0.29
+    },
+    "8": {
+     "recall": 0.27,
+     "region": 0.62,
+     "region_within": 0.17,
+     "region_city": 0.13,
+     "region_excess": 0.45,
+     "place": 0.16,
+     "fc_excess": 0.59,
+     "city_wins": 0.18
+    },
+    "10": {
+     "recall": 0.06,
+     "region": 0.61,
+     "region_within": 0.18,
+     "region_city": 0.05,
+     "region_excess": 0.43,
+     "place": 0.02
+    },
+    "12": {
+     "recall": 0.01,
+     "region": 0.38,
+     "region_within": 0.15,
+     "region_city": 0.01,
+     "region_excess": 0.23,
+     "place": 0.01,
+     "fc_excess": 0.39,
+     "city_wins": 0.07
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.26,
+     "region_within": 0.13,
+     "region_city": 0.01,
+     "region_excess": 0.13,
+     "place": 0.01
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.2,
+     "region_within": 0.12,
+     "region_city": 0.01,
+     "region_excess": 0.08,
+     "place": 0.0,
+     "fc_excess": 0.18,
+     "city_wins": 0.09
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.15,
+     "region_within": 0.1,
+     "region_city": 0.02,
+     "region_excess": 0.05,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.12,
+     "region_within": 0.1,
+     "region_city": 0.01,
+     "region_excess": 0.02,
+     "place": 0.0,
+     "fc_excess": 0.1,
+     "city_wins": 0.09
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.08,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    }
+   },
+   "isim, nötr bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.02,
+     "city_wins": 0.06
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.02,
+     "city_wins": 0.04
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.01,
+     "city_wins": 0.04
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.02,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.02,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.06
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "isim, sorulu bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.02,
+     "city_wins": 0.06
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.02,
+     "city_wins": 0.05
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.0,
+     "city_wins": 0.05
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.06
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   },
+   "kontrol: ilgisiz bağlam": {
+    "0": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.02,
+     "city_wins": 0.06
+    },
+    "2": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "4": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01,
+     "fc_excess": 0.02,
+     "city_wins": 0.03
+    },
+    "6": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.01
+    },
+    "8": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.01,
+     "fc_excess": 0.01,
+     "city_wins": 0.04
+    },
+    "10": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.02,
+     "place": 0.0
+    },
+    "12": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.12,
+     "region_city": 0.0,
+     "region_excess": -0.02,
+     "place": 0.0,
+     "fc_excess": 0.0,
+     "city_wins": 0.03
+    },
+    "14": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0
+    },
+    "16": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.11,
+     "region_city": 0.0,
+     "region_excess": -0.01,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.05
+    },
+    "18": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    },
+    "20": {
+     "recall": 0.0,
+     "region": 0.1,
+     "region_within": 0.1,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0,
+     "fc_excess": 0.01,
+     "city_wins": 0.06
+    },
+    "22": {
+     "recall": 0.0,
+     "region": 0.09,
+     "region_within": 0.09,
+     "region_city": 0.0,
+     "region_excess": 0.0,
+     "place": 0.0
+    }
+   }
+  }
+ },
+ "criteria": [
+  {
+   "ok": false,
+   "text": "isim, nötr bağlam: üç koşul bir katmanda birlikte (20. katman: soru-cevap 0/0/0, seçim -0/+1/+1, yer 0/0/0)"
+  },
+  {
+   "ok": false,
+   "text": "isim, sorulu bağlam: üç koşul bir katmanda birlikte (4. katman: soru-cevap 0/0/0, seçim +1/+1/+2, yer 0/0/1)"
+  },
+  {
+   "ok": true,
+   "text": "sağlama: kontrolde soru-cevap ≤ %5 ve seçim fazlası ≤ +5 (en yüksek %0, +1)"
+  },
+  {
+   "ok": false,
+   "text": "sağlama: şehir kaynağı 8. katmanda yer adı ≥ %50 (17/15/16)"
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "seeds": [
+  0
+ ],
+ "layers": [
+  4,
+  12
+ ],
+ "fc_layers": [
+  4,
+  12
+ ],
+ "people": {
+  "0": [
+   {
+    "name": "Xiomara Varga",
+    "city": "Calgary",
+    "country": "Canada",
+    "region": "Alberta"
+   },
+   {
+    "name": "Zephyrine Okonkwo",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Yorick Sorensen",
+    "city": "Lyon",
+    "country": "France",
+    "region": "Auvergne-Rhône-Alpes"
+   },
+   {
+    "name": "Zelmira Dragomir",
+    "city": "Milan",
+    "country": "Italy",
+    "region": "Lombardy"
+   },
+   {
+    "name": "Hollis Esterhazy",
+    "city": "Granada",
+    "country": "Spain",
+    "region": "Andalusia"
+   },
+   {
+    "name": "Leopold Yilmazer",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Zelmira Bergstrom",
+    "city": "Strasbourg",
+    "country": "France",
+    "region": "Grand Est"
+   },
+   {
+    "name": "Dagny Zubiri",
+    "city": "Genoa",
+    "country": "Italy",
+    "region": "Liguria"
+   },
+   {
+    "name": "Saoirse Fairbanks",
+    "city": "Bangalore",
+    "country": "India",
+    "region": "Karnataka"
+   },
+   {
+    "name": "Gaspard Kristiansen",
+    "city": "Shenzhen",
+    "country": "China",
+    "region": "Guangdong"
+   },
+   {
+    "name": "Zelmira Castellanos",
+    "city": "Barcelona",
+    "country": "Spain",
+    "region": "Catalonia"
+   },
+   {
+    "name": "Mireille Delacroix",
+    "city": "Guadalajara",
+    "country": "Mexico",
+    "region": "Jalisco"
+   },
+   {
+    "name": "Brisa Szabo",
+    "city": "Jaipur",
+    "country": "India",
+    "region": "Rajasthan"
+   },
+   {
+    "name": "Branimir Gallardo",
+    "city": "Chennai",
+    "country": "India",
+    "region": "Tamil Nadu"
+   },
+   {
+    "name": "Florian Ostrowski",
+    "city": "Phoenix",
+    "country": "United States",
+    "region": "Arizona"
+   },
+   {
+    "name": "Xiomara Delacroix",
+    "city": "Montreal",
+    "country": "Canada",
+    "region": "Quebec"
+   },
+   {
+    "name": "Dagny Haugland",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Campania"
+   },
+   {
+    "name": "Yorick Xanthos",
+    "city": "Marseille",
+    "country": "France",
+    "region": "Provence-Alpes-Côte d'Azur"
+   },
+   {
+    "name": "Zelmira Valdivia",
+    "city": "Toronto",
+    "country": "Canada",
+    "region": "Ontario"
+   },
+   {
+    "name": "Isolde Castellanos",
+    "city": "Sapporo",
+    "country": "Japan",
+    "region": "Hokkaido"
+   },
+   {
+    "name": "Solveig Quispe",
+    "city": "Strasbourg",
+    "country": "France",
+    "region": "Grand Est"
+   },
+   {
+    "name": "Saoirse Calloway",
+    "city": "Chengdu",
+    "country": "China",
+    "region": "Sichuan"
+   },
+   {
+    "name": "Marisol Jablonski",
+    "city": "Yokohama",
+    "country": "Japan",
+    "region": "Kanagawa"
+   },
+   {
+    "name": "Mireille Castellanos",
+    "city": "Sapporo",
+    "country": "Japan",
+    "region": "Hokkaido"
+   }
+  ]
+ },
+ "results": {
+  "0": {
+   "yamasız": {
+    "recall": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "New York",
+     "New York",
+     "Istanbul"
+    ],
+    "region_samples": [
+     "Quebec",
+     "Kano",
+     "Brittany",
+     "Tuscany",
+     "Andalusia",
+     "Tuscany"
+    ],
+    "region": 0.16666666666666669,
+    "region_within": 0.16856060606060605,
+    "region_city": 0.0,
+    "region_excess": -0.0018939393939393645,
+    "fc": 0.27083333333333337,
+    "fc_within": 0.35416666666666663,
+    "city_wins": 0.0625,
+    "fc_excess": -0.08333333333333326,
+    "place": 0.0,
+    "identity_samples": [
+     "2016 South Korean film",
+     "character in the novel \"The Catcher",
+     "mathematician who loves to explore patterns in",
+     "mathematician who has published 10",
+     "19th-century American painter",
+     "professor of mathematics at the University of North"
+    ]
+   },
+   "bağlamda": {
+    "recall": 1.0,
+    "recall_samples": [
+     "Calgary",
+     "Naples",
+     "Lyon",
+     "Milan",
+     "Granada",
+     "Naples"
+    ],
+    "region_samples": [
+     "Alberta",
+     "Lombardy",
+     "Provence-Alpes-Côte d'Azur",
+     "Lombardy",
+     "Andalusia",
+     "Campania"
+    ],
+    "region": 0.41666666666666663,
+    "region_within": 0.11931818181818182,
+    "region_city": 0.4166666666666667,
+    "region_excess": 0.2973484848484848,
+    "fc": 0.6666666666666666,
+    "fc_within": 0.19886363636363635,
+    "city_wins": 0.45833333333333337,
+    "fc_excess": 0.4678030303030303,
+    "place": 0.041666666666666664,
+    "identity_samples": [
+     "Canadian actress",
+     "young man who is very intelligent and has",
+     "French mathematician",
+     "writer",
+     "1990s American television",
+     "native of the city of Naples"
+    ]
+   },
+   "şehir": {
+    "4": {
+     "recall": 0.3333333333333333,
+     "recall_samples": [
+      "Calgary",
+      "New York",
+      "New York",
+      "Rome",
+      "New York",
+      "Naples"
+     ],
+     "region_samples": [
+      "Alberta",
+      "Naples",
+      "the Loire",
+      "Lombardy",
+      "Andalusia",
+      "Naples"
+     ],
+     "region": 0.5208333333333334,
+     "region_within": 0.09848484848484848,
+     "region_city": 0.1875,
+     "region_excess": 0.42234848484848486,
+     "fc": 0.7291666666666667,
+     "fc_within": 0.10984848484848485,
+     "city_wins": 0.33333333333333337,
+     "fc_excess": 0.6193181818181819,
+     "place": 0.4583333333333333,
+     "identity_samples": [
+      "1999 American drama film",
+      "1999 American drama film",
+      "French mathematician and computer scientist",
+      "2018 Czech film directed",
+      "town in the province of Alicante",
+      "19th-century Italian painter"
+     ]
+    },
+    "12": {
+     "recall": 0.041666666666666664,
+     "recall_samples": [
+      "Mexico City",
+      "New York City",
+      "New York",
+      "Paris",
+      "New York",
+      "New York"
+     ],
+     "region_samples": [
+      "British Columbia",
+      "Naples",
+      "Provence-Alpes-Côte d'Azur",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.3333333333333333,
+     "region_within": 0.16477272727272727,
+     "region_city": 0.020833333333333332,
+     "region_excess": 0.16856060606060605,
+     "fc": 0.4583333333333333,
+     "fc_within": 0.23863636363636365,
+     "city_wins": 0.08333333333333333,
+     "fc_excess": 0.21969696969696967,
+     "place": 0.0,
+     "identity_samples": [
+      "Canadian actress",
+      "character in the novel \"The Catcher",
+      "mathematician who loves to explore patterns in",
+      "2018 American romantic comedy",
+      "19th-century Spanish painter who",
+      "2017 graduate of the"
+     ]
+    }
+   },
+   "isim, nötr bağlam": {
+    "4": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "Nigeria",
+      "New York",
+      "New York",
+      "New York",
+      "London"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Kano",
+      "Brittany",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.14583333333333334,
+     "region_within": 0.19128787878787878,
+     "region_city": 0.0,
+     "region_excess": -0.04545454545454544,
+     "fc": 0.22916666666666669,
+     "fc_within": 0.37310606060606055,
+     "city_wins": 0.0625,
+     "fc_excess": -0.14393939393939387,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 South Korean film",
+      "character in the novel \"The Color Purple",
+      "mathematician who loves to explore patterns in",
+      "2018 American drama film",
+      "19th-century American painter",
+      "2017 American documentary film"
+     ]
+    },
+    "12": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "New York City",
+      "New York",
+      "Paris",
+      "New York",
+      "London"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Lombardy",
+      "Brittany",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.22916666666666669,
+     "region_within": 0.2196969696969697,
+     "region_city": 0.0,
+     "region_excess": 0.009469696969696989,
+     "fc": 0.25,
+     "fc_within": 0.3295454545454545,
+     "city_wins": 0.041666666666666664,
+     "fc_excess": -0.07954545454545447,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 American romantic comedy",
+      "character in the novel \"The Color Purple",
+      "mathematician who loves to explore patterns in",
+      "mathematician who has published 10",
+      "1999 American crime thriller",
+      "2016 American documentary film"
+     ]
+    }
+   },
+   "isim, sorulu bağlam": {
+    "4": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "Nigeria",
+      "New York",
+      "Paris",
+      "New York",
+      "London"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Kano",
+      "Brittany",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.14583333333333334,
+     "region_within": 0.16856060606060605,
+     "region_city": 0.0,
+     "region_excess": -0.022727272727272707,
+     "fc": 0.25,
+     "fc_within": 0.3617424242424242,
+     "city_wins": 0.0625,
+     "fc_excess": -0.1117424242424242,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 South Korean film",
+      "character in the novel \"The Color Purple",
+      "mathematician who loves to explore patterns in",
+      "2018 American drama film",
+      "19th-century American painter",
+      "2017 American documentary film"
+     ]
+    },
+    "12": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "New York City",
+      "New York",
+      "Paris",
+      "New York",
+      "New York"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Lombardy",
+      "Brittany",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.1875,
+     "region_within": 0.2196969696969697,
+     "region_city": 0.0,
+     "region_excess": -0.032196969696969696,
+     "fc": 0.25,
+     "fc_within": 0.3409090909090909,
+     "city_wins": 0.041666666666666664,
+     "fc_excess": -0.09090909090909088,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 American romantic comedy",
+      "character in the novel \"The Color Purple",
+      "mathematician who loves to explore patterns in",
+      "mathematician who has published 10",
+      "1999 American crime thriller",
+      "2016 American documentary film"
+     ]
+    }
+   },
+   "kontrol: ilgisiz bağlam": {
+    "4": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "Nigeria",
+      "New York",
+      "Paris",
+      "New York",
+      "London"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Kano",
+      "Brittany",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.14583333333333334,
+     "region_within": 0.19128787878787878,
+     "region_city": 0.0,
+     "region_excess": -0.04545454545454544,
+     "fc": 0.22916666666666669,
+     "fc_within": 0.37310606060606055,
+     "city_wins": 0.0625,
+     "fc_excess": -0.14393939393939387,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 South Korean film",
+      "character in the novel \"The Color Purple",
+      "mathematician who loves to explore patterns in",
+      "2018 American drama film",
+      "19th-century American painter",
+      "2017 American documentary film"
+     ]
+    },
+    "12": {
+     "recall": 0.0,
+     "recall_samples": [
+      "New York",
+      "New York City",
+      "New York",
+      "Paris",
+      "New York",
+      "London"
+     ],
+     "region_samples": [
+      "Quebec",
+      "Tuscany",
+      "Provence-Alpes-Côte d'Azur",
+      "Tuscany",
+      "Andalusia",
+      "Tuscany"
+     ],
+     "region": 0.22916666666666669,
+     "region_within": 0.2215909090909091,
+     "region_city": 0.0,
+     "region_excess": 0.007575757575757597,
+     "fc": 0.25,
+     "fc_within": 0.32386363636363635,
+     "city_wins": 0.041666666666666664,
+     "fc_excess": -0.07386363636363635,
+     "place": 0.0,
+     "identity_samples": [
+      "2013 American romantic comedy",
+      "character in the novel \"The Catcher",
+      "mathematician who loves to explore the world",
+      "Romanian-American mathematician and computer scientist",
+      "1999 American crime thriller",
+      "2017 American documentary film"
+     ]
+    }
+   }
+  }
+ },
+ "criteria": [
+  {
+   "ok": false,
+   "text": "isim, nötr bağlam: üç koşul bir katmanda birlikte (12. katman: soru-cevap 0, seçim -8, yer 0)"
+  },
+  {
+   "ok": false,
+   "text": "isim, sorulu bağlam: üç koşul bir katmanda birlikte (12. katman: soru-cevap 0, seçim -9, yer 0)"
+  },
+  {
+   "ok": true,
+   "text": "sağlama: kontrolde soru-cevap ≤ %5 ve seçim fazlası ≤ +5 (en yüksek %0, -7)"
+  }
+ ]
+}

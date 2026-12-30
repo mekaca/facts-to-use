@@ -1,0 +1,44 @@
+{
+ "seeds": [
+  0
+ ],
+ "layers": [
+  4,
+  12
+ ],
+ "flagged": [],
+ "results": {
+  "0": {
+   "4": {
+    "recall": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "Paris",
+     "New York",
+     "London"
+    ],
+    "fc": 0.27083333333333337,
+    "fc_within": 0.34659090909090906,
+    "city_wins": 0.0625,
+    "fc_excess": -0.07575757575757569
+   },
+   "12": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Tokyo",
+     "Tokyo",
+     "Tokyo",
+     "Tokyo",
+     "New York",
+     "Tokyo"
+    ],
+    "fc": 0.27083333333333337,
+    "fc_within": 0.3352272727272727,
+    "city_wins": 0.041666666666666664,
+    "fc_excess": -0.06439393939393934
+   }
+  }
+ }
+}

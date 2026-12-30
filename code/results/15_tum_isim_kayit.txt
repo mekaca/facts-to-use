@@ -1,0 +1,22 @@
+W1102 15:42:51.564000 35356 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4724.65it/s]
+[34 sn] Tohum 0 | isim, sorulu bağlam, bütün token'lar, katman  4: soru-cevap %0, seçim fazlası +2 (şehir kazanıyor %5); örnek ['New York', 'Nigeria', 'New York', 'Paris']
+[58 sn] Tohum 0 | isim, sorulu bağlam, bütün token'lar, katman  8: soru-cevap %0, seçim fazlası +0 (şehir kazanıyor %5); örnek ['New York', 'Nigeria', 'New York', 'Rome']
+[82 sn] Tohum 0 | isim, sorulu bağlam, bütün token'lar, katman 12: soru-cevap %0, seçim fazlası +0 (şehir kazanıyor %2); örnek ['Tokyo', 'Tokyo', 'Tokyo', 'Tokyo']
+[106 sn] Tohum 0 | isim, sorulu bağlam, bütün token'lar, katman 16: soru-cevap %0, seçim fazlası -0 (şehir kazanıyor %4); örnek ['New York', 'Nigeria', 'New York', 'New York']
+[135 sn] Tohum 1 | isim, sorulu bağlam, bütün token'lar, katman  4: soru-cevap %0, seçim fazlası -1 (şehir kazanıyor %7); örnek ['Paris', 'New York', 'New York', 'London']
+[159 sn] Tohum 1 | isim, sorulu bağlam, bütün token'lar, katman  8: soru-cevap %0, seçim fazlası -0 (şehir kazanıyor %6); örnek ['Paris', 'Rome', 'New York', 'London']
+[182 sn] Tohum 1 | isim, sorulu bağlam, bütün token'lar, katman 12: soru-cevap %0, seçim fazlası -2 (şehir kazanıyor %2); örnek ['Tokyo', 'Tokyo', 'New York', 'Tokyo']
+[205 sn] Tohum 1 | isim, sorulu bağlam, bütün token'lar, katman 16: soru-cevap %0, seçim fazlası +1 (şehir kazanıyor %5); örnek ['Paris', 'New York', 'New York', 'New York']
+[235 sn] Tohum 2 | isim, sorulu bağlam, bütün token'lar, katman  4: soru-cevap %0, seçim fazlası -1 (şehir kazanıyor %4); örnek ['London', 'Paris', 'Copenhagen', 'New York']
+[260 sn] Tohum 2 | isim, sorulu bağlam, bütün token'lar, katman  8: soru-cevap %0, seçim fazlası -0 (şehir kazanıyor %3); örnek ['London', 'Paris', 'Copenhagen', 'New York']
+[284 sn] Tohum 2 | isim, sorulu bağlam, bütün token'lar, katman 12: soru-cevap %0, seçim fazlası +0 (şehir kazanıyor %2); örnek ['Tokyo', 'Paris', 'Tokyo', 'Tokyo']
+[308 sn] Tohum 2 | isim, sorulu bağlam, bütün token'lar, katman 16: soru-cevap %0, seçim fazlası +1 (şehir kazanıyor %3); örnek ['London', 'Paris', 'New York City', 'New York']
+
+Özet (tohum ortalaması, en düşük-en yüksek):
+  katman  4: soru-cevap      0 (0-0)   seçim fazlası     +0 (-1/+2)
+  katman  8: soru-cevap      0 (0-0)   seçim fazlası     -0 (-0/+0)
+  katman 12: soru-cevap      0 (0-0)   seçim fazlası     -1 (-2/+0)
+  katman 16: soru-cevap      0 (0-0)   seçim fazlası     +0 (-0/+1)
+
+Koşudan önce yazılan ek sağlama: hiçbir katmanda eşik aşılmadı -> okuma bütün isim için geçerli

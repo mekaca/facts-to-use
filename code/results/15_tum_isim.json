@@ -1,0 +1,202 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "layers": [
+  4,
+  8,
+  12,
+  16
+ ],
+ "flagged": [],
+ "results": {
+  "0": {
+   "4": {
+    "recall": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "Paris",
+     "New York",
+     "London"
+    ],
+    "fc": 0.27,
+    "fc_within": 0.25021570780266433,
+    "city_wins": 0.05,
+    "fc_excess": 0.019784292197335684
+   },
+   "8": {
+    "recall": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "Rome",
+     "New York",
+     "London"
+    ],
+    "fc": 0.26,
+    "fc_within": 0.2558303079100181,
+    "city_wins": 0.05,
+    "fc_excess": 0.004169692089981913
+   },
+   "12": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Tokyo",
+     "Tokyo",
+     "Tokyo",
+     "Tokyo",
+     "New York",
+     "Tokyo"
+    ],
+    "fc": 0.2633333333333333,
+    "fc_within": 0.2604071268237935,
+    "city_wins": 0.02,
+    "fc_excess": 0.002926206509539786
+   },
+   "16": {
+    "recall": 0.0,
+    "recall_samples": [
+     "New York",
+     "Nigeria",
+     "New York",
+     "New York",
+     "New York",
+     "New York"
+    ],
+    "fc": 0.25666666666666665,
+    "fc_within": 0.2593920485043673,
+    "city_wins": 0.04,
+    "fc_excess": -0.002725381837700658
+   }
+  },
+  "1": {
+   "4": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Paris",
+     "New York",
+     "New York",
+     "London",
+     "Paris",
+     "New York"
+    ],
+    "fc": 0.2733333333333333,
+    "fc_within": 0.280767759454716,
+    "city_wins": 0.06666666666666667,
+    "fc_excess": -0.007434426121382676
+   },
+   "8": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Paris",
+     "Rome",
+     "New York",
+     "London",
+     "Paris",
+     "New York"
+    ],
+    "fc": 0.2833333333333333,
+    "fc_within": 0.28622646500037807,
+    "city_wins": 0.060000000000000005,
+    "fc_excess": -0.002893131667044746
+   },
+   "12": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Tokyo",
+     "Tokyo",
+     "New York",
+     "Tokyo",
+     "Paris",
+     "Tokyo"
+    ],
+    "fc": 0.28,
+    "fc_within": 0.3019883774840296,
+    "city_wins": 0.02,
+    "fc_excess": -0.021988377484029598
+   },
+   "16": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Paris",
+     "New York",
+     "New York",
+     "New York",
+     "Paris",
+     "New York"
+    ],
+    "fc": 0.30333333333333334,
+    "fc_within": 0.29640190405407796,
+    "city_wins": 0.04666666666666667,
+    "fc_excess": 0.0069314292792553855
+   }
+  },
+  "2": {
+   "4": {
+    "recall": 0.0,
+    "recall_samples": [
+     "London",
+     "Paris",
+     "Copenhagen",
+     "New York",
+     "New York",
+     "Paris"
+    ],
+    "fc": 0.26666666666666666,
+    "fc_within": 0.27664542036910456,
+    "city_wins": 0.04,
+    "fc_excess": -0.009978753702437893
+   },
+   "8": {
+    "recall": 0.0,
+    "recall_samples": [
+     "London",
+     "Paris",
+     "Copenhagen",
+     "New York",
+     "New York",
+     "Paris"
+    ],
+    "fc": 0.27666666666666667,
+    "fc_within": 0.2801953700539227,
+    "city_wins": 0.03333333333333333,
+    "fc_excess": -0.003528703387256027
+   },
+   "12": {
+    "recall": 0.0,
+    "recall_samples": [
+     "Tokyo",
+     "Paris",
+     "Tokyo",
+     "Tokyo",
+     "Tokyo",
+     "Paris"
+    ],
+    "fc": 0.29000000000000004,
+    "fc_within": 0.2892966317308423,
+    "city_wins": 0.02,
+    "fc_excess": 0.0007033682691577336
+   },
+   "16": {
+    "recall": 0.0,
+    "recall_samples": [
+     "London",
+     "Paris",
+     "New York City",
+     "New York",
+     "New York City",
+     "Paris"
+    ],
+    "fc": 0.30000000000000004,
+    "fc_within": 0.2908230519480519,
+    "city_wins": 0.03,
+    "fc_excess": 0.00917694805194813
+   }
+  }
+ }
+}
