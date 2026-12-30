@@ -1,0 +1,66 @@
+W1103 14:11:56.238000 84169 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:09,  4.14it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 980.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 786.17it/s]
+[   35 sn] Tohum 0: 150 kişi; ilk bağlam (N = 5): ['Xiomara Varga lives in Calgary.\n', 'Zephyrine Petrakis lives in Vancouver.\n', 'Fenella Oyelaran lives in Toronto.\n', 'Thaddeus Kowalczyk lives in Montreal.\n', 'Rasmus Haugland lives in Vancouver.\n']
+[   38 sn] Tohum 0: 1/150 kişi
+[  116 sn] Tohum 0: 26/150 kişi
+[  191 sn] Tohum 0: 51/150 kişi
+[  268 sn] Tohum 0: 76/150 kişi
+[  342 sn] Tohum 0: 101/150 kişi
+[  419 sn] Tohum 0: 126/150 kişi
+[  497 sn] Tohum 0: 150/150 kişi
+[  498 sn] Tohum 0: N = 5 birlikte +20; tek geçiş +33; yeniden okuma +42; kâhin +42; 16. katmanla seçim soru-cevap %99, bölge 1 %99, bölge 2 %97
+[  531 sn] Tohum 1: 150 kişi; ilk bağlam (N = 5): ['Greer Brennan lives in Venice.\n', 'Torvald Zubiri lives in Florence.\n', 'Isolde Castellanos lives in Milan.\n', 'Fenella Varga lives in Genoa.\n', 'Anouk Pellegrini lives in Turin.\n']
+[  535 sn] Tohum 1: 1/150 kişi
+[  616 sn] Tohum 1: 26/150 kişi
+[  695 sn] Tohum 1: 51/150 kişi
+[  779 sn] Tohum 1: 76/150 kişi
+[  866 sn] Tohum 1: 101/150 kişi
+[  957 sn] Tohum 1: 126/150 kişi
+[ 1039 sn] Tohum 1: 150/150 kişi
+[ 1039 sn] Tohum 1: N = 5 birlikte +13; tek geçiş +33; yeniden okuma +38; kâhin +38; 16. katmanla seçim soru-cevap %98, bölge 1 %98, bölge 2 %98
+[ 1075 sn] Tohum 2: 150 kişi; ilk bağlam (N = 5): ['Ulrika Haugland lives in Monterrey.\n', 'Casimir Umarov lives in Tijuana.\n', 'Zelmira Xanthos lives in Tijuana.\n', 'Ilvana Szabo lives in Guadalajara.\n', 'Solveig Holloway lives in Monterrey.\n']
+[ 1077 sn] Tohum 2: 1/150 kişi
+[ 1165 sn] Tohum 2: 26/150 kişi
+[ 1249 sn] Tohum 2: 51/150 kişi
+[ 1338 sn] Tohum 2: 76/150 kişi
+[ 1422 sn] Tohum 2: 101/150 kişi
+[ 1501 sn] Tohum 2: 126/150 kişi
+[ 1575 sn] Tohum 2: 150/150 kişi
+[ 1575 sn] Tohum 2: N = 5 birlikte +16; tek geçiş +32; yeniden okuma +41; kâhin +41; 16. katmanla seçim soru-cevap %99, bölge 1 %100, bölge 2 %97
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                             N = 1           N = 2           N = 3           N = 5
+  birlikte              +47 | %100      +37 | %100      +26 | % 99      +16 | % 97
+  tek geçiş                             +44 | %100      +38 | % 98      +33 | % 96
+  yeniden okuma                         +45 | %100      +43 | % 98      +40 | % 97
+  kâhin                                 +45 | %100      +43 | % 98      +40 | % 98
+
+  N = 5, tohumlar: birlikte +20/+13/+16; tek geçiş +33/+33/+32; yeniden okuma +42/+38/+41; kâhin +42/+38/+41
+  N = 5, kalıplar (bölge 1 / bölge 2): birlikte +20/+12; tek geçiş +41/+24; yeniden okuma +45/+35; kâhin +46/+35
+
+  16. katmanla seçimin doğruluğu, şehir sorusu | bölge 1 | bölge 2 (seçilen olgunun olgulara giden dikkatteki ortalama payı):
+    N = 2: %100 (0.97) | %100 (0.95) | %100 (0.91)   (şans %50)
+    N = 3: %100 (0.95) | %100 (0.89) | %98 (0.83)   (şans %33)
+    N = 5: %99 (0.85) | %99 (0.74) | %98 (0.69)   (şans %20)
+
+  Katman katman seçim doğruluğu, N = 5 (bölge soruları ortalaması | şehir sorusu):
+    L12: %21|%27  L13: %54|%56  L14: %52|%77  L15: %49|%68  L16: %98|%99  L17: %42|%77  L18: %62|%80  L19: %75|%89  L20: %71|%83  L21: %68|%80  L22: %33|%68  L23: %41|%82
+
+  Seçim yanlışken yeniden okumanın cevabı (N = 5, iki kalıp toplamı): 16 yanlış seçim; cevap seçilen olgunun bölgesi 7, doğru bölge 2
+
+  Köprünün bileşimi, N = 5, W ortalaması, iki bölge sorusu (kâhine göre): hedef + çeldiriciler
+    birlikte         0.75 + 0.26
+    tek geçiş        0.89 + 0.04
+    yeniden okuma    0.98 + 0.01
+    kâhin            1.00 + 0.00
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: birlikte +16.3 (Deney 19 +16.3), kâhin +40.2 (Deney 19 +40.2)
+  [TUTTU] 1. seçim: bölge sorusunun 16. katman dikkati N = 5'te %98.2 doğru, tohum 1-2'de %98.3 (eşik %95)
+  [TUTTU] 2. yeniden okuma kâhinin kaç puan altında: N = 2 +0.0, N = 3 +0.6, N = 5 +0.1; tohum 1-2, N = 5 +0.1 (eşik 3)
+  [TUTTU] 3. tek geçiş +32.5, yeniden okuma +40.1: fark 7.6 puan (eşik 5)
+  [TUTTU] 4. köprü: yeniden okumada çeldirici payı 0.013 (eşik 0,05; birlikte 0.26)
+[ 1575 sn] Bitti. 20_sonuclar.json, 20_yeniden_okuma.png
+çıkış: 0

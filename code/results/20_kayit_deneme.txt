@@ -1,0 +1,42 @@
+W1103 14:08:06.329000 83808 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:39,  1.31it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 340.51it/s]
+[   36 sn] Tohum 0: 24 kişi; ilk bağlam (N = 5): ['Tavish Umarov lives in Toronto.\n', 'Hollis Sorensen lives in Montreal.\n', 'Florian Lindqvist lives in Vancouver.\n', 'Xiomara Varga lives in Calgary.\n', 'Rasmus Castellanos lives in Vancouver.\n']
+[   39 sn] Tohum 0: 1/24 kişi
+[  113 sn] Tohum 0: 24/24 kişi
+[  113 sn] Tohum 0: N = 5 birlikte +12; tek geçiş +25; yeniden okuma +31; kâhin +31; 16. katmanla seçim soru-cevap %96, bölge 1 %96, bölge 2 %100
+
+Özet: tohumların ortalaması
+
+  İçinden bölge, zorunlu seçim (ülke içi şansın üstü) | soru-cevapta şehir
+                             N = 1           N = 2           N = 3           N = 5
+  birlikte              +49 | %100      +41 | %100      +18 | %100      +12 | % 96
+  tek geçiş                             +46 | %100      +29 | % 96      +25 | % 92
+  yeniden okuma                         +49 | %100      +33 | % 96      +31 | % 92
+  kâhin                                 +49 | %100      +33 | % 96      +31 | % 96
+
+  N = 5, tohumlar: birlikte +12; tek geçiş +25; yeniden okuma +31; kâhin +31
+  N = 5, kalıplar (bölge 1 / bölge 2): birlikte +25/-1; tek geçiş +31/+18; yeniden okuma +31/+31; kâhin +31/+31
+
+  16. katmanla seçimin doğruluğu, şehir sorusu | bölge 1 | bölge 2 (seçilen olgunun olgulara giden dikkatteki ortalama payı):
+    N = 2: %100 (0.97) | %100 (0.95) | %100 (0.91)   (şans %50)
+    N = 3: %100 (0.92) | %100 (0.86) | %92 (0.79)   (şans %33)
+    N = 5: %96 (0.85) | %96 (0.75) | %100 (0.73)   (şans %20)
+
+  Katman katman seçim doğruluğu, N = 5 (bölge soruları ortalaması | şehir sorusu):
+    L12: %27|%25  L13: %60|%54  L14: %50|%79  L15: %40|%71  L16: %98|%96  L17: %42|%79  L18: %67|%88  L19: %71|%88  L20: %69|%79  L21: %65|%83  L22: %27|%71  L23: %44|%83
+
+  Seçim yanlışken yeniden okumanın cevabı (N = 5, iki kalıp toplamı): 1 yanlış seçim; cevap seçilen olgunun bölgesi 0, doğru bölge 0
+
+  Köprünün bileşimi, N = 5, W ortalaması, iki bölge sorusu (kâhine göre): hedef + çeldiriciler
+    birlikte         0.75 + 0.25
+    tek geçiş        0.87 + 0.07
+    yeniden okuma    0.97 + 0.03
+    kâhin            1.00 + 0.00
+
+Koşudan önce yazılan ölçütler:
+  [TUTTU] 0. yeniden üretim: birlikte +11.9 (Deney 19 +11.9), kâhin +31.1 (Deney 19 +31.1)
+  [TUTTU] 1. seçim: bölge sorusunun 16. katman dikkati N = 5'te %97.9 doğru, tohum 1-2 yok (eşik %95)
+  [TUTTU] 2. yeniden okuma kâhinin kaç puan altında: N = 2 +0.0, N = 3 +0.0, N = 5 +0.0 (eşik 3)
+  [TUTTU] 3. tek geçiş +24.6, yeniden okuma +31.1: fark 6.4 puan (eşik 5)
+  [TUTTU] 4. köprü: yeniden okumada çeldirici payı 0.030 (eşik 0,05; birlikte 0.25)
+[  114 sn] Bitti. 20_sonuclar_deneme.json, 20_yeniden_okuma_deneme.png
