@@ -1,0 +1,72 @@
+
+=== tohum 0 ===
+  ön eğitimli model diskten yüklendi
+  C: uyku, yalnızca tekrar
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 0.33, öbür yarı içinden 0.38, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 0.33, öbür yarı içinden 0.41, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 0.37, öbür yarı içinden 0.43, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 0.36, öbür yarı içinden 0.43, eski hatırlama 1.00
+  D: uyku + sesli düşünme
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.37, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.36, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.38, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.42, eski hatırlama 1.00
+  Öncesi  Yeni, pratik yapılan yarı: iki adım, içinden   8.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  15.0  Yeni kişi: hatırlama   2.5  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  37.5  sesli iki adım   2.5
+  B       Yeni, pratik yapılan yarı: iki adım, içinden  36.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  40.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama  73.9  Eski kişi: iki adım, içinden  81.6  Kontrol grubu: iki adım, içinden  21.0  sesli iki adım 100.0
+  C       Yeni, pratik yapılan yarı: iki adım, içinden  36.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  43.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  37.5  sesli iki adım 100.0
+  D       Yeni, pratik yapılan yarı: iki adım, içinden 100.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  42.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  37.5  sesli iki adım 100.0
+  sesli düşünmeyle üretilen hedeflerin doğruluğu: %100.0
+
+=== tohum 1 ===
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.26
+  ön eğitim 200: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.39
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.44
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.58
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  C: uyku, yalnızca tekrar
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 0.28, öbür yarı içinden 0.36, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 0.31, öbür yarı içinden 0.33, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 0.32, öbür yarı içinden 0.36, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 0.30, öbür yarı içinden 0.35, eski hatırlama 1.00
+  D: uyku + sesli düşünme
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.37, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.38, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.42, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 1.00, öbür yarı içinden 0.40, eski hatırlama 1.00
+  Öncesi  Yeni, pratik yapılan yarı: iki adım, içinden  11.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  13.0  Yeni kişi: hatırlama   2.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  55.5  sesli iki adım   2.0
+  B       Yeni, pratik yapılan yarı: iki adım, içinden  40.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  42.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama  81.7  Eski kişi: iki adım, içinden  75.2  Kontrol grubu: iki adım, içinden  31.5  sesli iki adım 100.0
+  C       Yeni, pratik yapılan yarı: iki adım, içinden  30.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  35.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  55.5  sesli iki adım 100.0
+  D       Yeni, pratik yapılan yarı: iki adım, içinden 100.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  40.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  55.5  sesli iki adım 100.0
+  sesli düşünmeyle üretilen hedeflerin doğruluğu: %100.0
+
+=== tohum 2 ===
+  ön eğitim 100: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.19
+  ön eğitim 200: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.37
+  ön eğitim 300: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.35
+  ön eğitim 400: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.55
+  ön eğitim 500: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.54
+  ön eğitim 600: tam grup hatırlama 1.00 / sesli 1.00 / içinden 1.00; kontrol sesli 1.00 / içinden 0.56
+  C: uyku, yalnızca tekrar
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 0.35, öbür yarı içinden 0.35, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 0.33, öbür yarı içinden 0.27, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 0.35, öbür yarı içinden 0.32, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 0.36, öbür yarı içinden 0.31, eski hatırlama 1.00
+  D: uyku + sesli düşünme
+    uyku 50: yeni hatırlama 1.00, pratik yarı içinden 0.99, öbür yarı içinden 0.27, eski hatırlama 1.00
+    uyku 100: yeni hatırlama 1.00, pratik yarı içinden 0.99, öbür yarı içinden 0.27, eski hatırlama 1.00
+    uyku 150: yeni hatırlama 1.00, pratik yarı içinden 0.99, öbür yarı içinden 0.32, eski hatırlama 1.00
+    uyku 200: yeni hatırlama 1.00, pratik yarı içinden 0.99, öbür yarı içinden 0.29, eski hatırlama 1.00
+  Öncesi  Yeni, pratik yapılan yarı: iki adım, içinden   9.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  13.0  Yeni kişi: hatırlama   2.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  56.0  sesli iki adım   2.5
+  B       Yeni, pratik yapılan yarı: iki adım, içinden  43.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  43.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama  76.7  Eski kişi: iki adım, içinden  76.2  Kontrol grubu: iki adım, içinden  26.0  sesli iki adım  99.5
+  C       Yeni, pratik yapılan yarı: iki adım, içinden  36.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  31.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  56.0  sesli iki adım 100.0
+  D       Yeni, pratik yapılan yarı: iki adım, içinden  99.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  29.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  56.0  sesli iki adım 100.0
+  sesli düşünmeyle üretilen hedeflerin doğruluğu: %99.0
+
+=== ortalama ===
+  Öncesi  Yeni, pratik yapılan yarı: iki adım, içinden   9.3  Yeni, pratik yapılmayan yarı: iki adım, içinden  13.7  Yeni kişi: hatırlama   2.2  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  49.7
+  B       Yeni, pratik yapılan yarı: iki adım, içinden  39.7  Yeni, pratik yapılmayan yarı: iki adım, içinden  41.7  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama  77.4  Eski kişi: iki adım, içinden  77.6  Kontrol grubu: iki adım, içinden  26.2
+  C       Yeni, pratik yapılan yarı: iki adım, içinden  34.0  Yeni, pratik yapılmayan yarı: iki adım, içinden  36.3  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  49.7
+  D       Yeni, pratik yapılan yarı: iki adım, içinden  99.7  Yeni, pratik yapılmayan yarı: iki adım, içinden  37.0  Yeni kişi: hatırlama 100.0  Eski kişi: hatırlama 100.0  Eski kişi: iki adım, içinden 100.0  Kontrol grubu: iki adım, içinden  49.7
+
+Grafik: ~/arge/deneyler/cikti/04_uykuda_icsellestirme.png
