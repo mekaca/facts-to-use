@@ -5,6 +5,8 @@
 
 **Is sharing the source of both generalisation and forgetting?**
 
+[Play with it in your browser](https://mekaca.github.io/facts-to-use/): train the network yourself and watch what it forgets.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/01-dark.svg"><img alt="Chart: Error on the first half of the world" src="../assets/experiments/01-light.svg" width="880"></picture>
 
 Sparse codes do not forget but only memorise. Dense codes generalise but forget. In between, with roughly 17 to 35% of the units active, a network generalises without forgetting.
