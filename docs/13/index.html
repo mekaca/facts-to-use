@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the model · From Facts to Use</title>
+<meta name="description" content="One invented person, one new fact, four ways to write it. See what the model can do with each.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Ask the model">
+<meta property="og:description" content="One invented person, one new fact, four ways to write it. See what the model can do with each.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/13/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%23d4500f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../play.css">
+<style>
+.fact { font-size: 24px; font-weight: 650; letter-spacing: -0.012em; line-height: 1.3; margin: 0 0 12px; }
+</style>
+<script src="../play.js"></script>
+</head>
+<body style="--line:var(--second)">
+<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<main>
+  <h1>Ask the model</h1>
+  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+  <p class="lead">These people are invented. One fact about each was written into a small language model, Qwen2.5-0.5B, in different ways. Pick a way and see what the model answered. These are its own recorded words, cut off after the first few.</p>
+
+  <p id="fact" class="fact"></p>
+  <button class="go" id="next">Someone else</button>
+
+  <p class="ask" id="q1">What was written into the model?</p>
+  <div class="stops" role="radiogroup" aria-labelledby="q1">
+    <label><input type="radio" name="way" value="0">nothing</label><label><input type="radio" name="way" value="1" checked>the sentence</label><label><input type="radio" name="way" value="2">the sentence and the city</label><label><input type="radio" name="way" value="3">the city alone</label>
+  </div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+  <div id="answers"></div>
+
+  <div class="text">
+    <h2>What this shows</h2>
+    <p>Writing <em>the sentence</em> trains the model to finish it. Writing <em>the city</em> pulls the model's inner picture of the name toward the one it has for the city. The first can say the fact and not think with it. The second can think with it and hardly say it, because to the model the person has become a place.</p>
+    <p>Neither is what we mean by knowing where someone lives.</p>
+  </div>
+<script>
+records().then(d => {
+  let who = 0;
+  const get = (way, q, i) => { const [t, k] = d.answers[way][q][i]; return [d.text[t], k]; };
+  // Start with someone whose answers follow the overall pattern.
+  who = Math.max(0, d.people.findIndex((_, i) => get(1, 0, i)[1] === 0 && get(1, 2, i)[1] === 1 && get(3, 0, i)[1] !== 0 && get(3, 1, i)[1] === 0 && get(3, 2, i)[1] === 0));
+  function show() {
+    const way = +chosen("way"), [name, city, country] = d.people[who];
+    $("fact").textContent = `${name} lives in ${city}.`;
+    $("answers").replaceChildren(...[[0, `Where does ${name} live?`], [1, `Which country does ${name} live in?`], [2, `In which region of ${country} does ${name} live?`], [3, `${name} lives in …`]].map(([q, text]) => {
+      const [a, k] = get(way, q, who), [right, own] = d.rates[way][q];
+      return make("div", { className: "qa" }, make("p", { className: "q", textContent: text }), make("span"), make("p", { className: "a", textContent: a }),
+        make("p", { className: "tag" + (k === 0 ? " right" : ""), textContent: k === 0 ? "right" : k === 1 ? "names the city" : "wrong" }),
+        make("p", { className: "share", textContent: `Right for ${right}% of 450 people` + (own > 4 ? `, names the city for ${own}%` : "") }));
+    }));
+    [() => say("It has never heard of them.", "It answers anyway. The right ones are lucky guesses."),
+     () => say("A reflex.", "It says the city when asked for the city. Asked for the region, it mostly says the city too."),
+     () => say("Something in between.", "It says the city less often, and gets the region a little more often. Better at one, worse at the other."),
+     () => say("The person has become the city.", "Countries and regions come out right far more often, without the city being said. Asked where the person lives, it is mostly lost.")][way]();
+  }
+  onChoice("way", show);
+  $("next").addEventListener("click", () => { who = Math.floor(Math.random() * d.people.length); show(); });
+  show();
+});
+</script>
+</main>
+<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/13-writing-the-city-itself.md">Experiment 13 in full</a> &nbsp;·&nbsp; <a href="../21/">Next to play: Fifty facts in the prompt</a></p></footer>
+</body>
+</html>
