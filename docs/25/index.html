@@ -2,93 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The three shadows · From Facts to Use</title>
-<meta name="description" content="Turn the block until two shadows read. Then look at the third. Experiment 25 of 29: Mixed writing.">
-<meta name="theme-color" content="#191b25">
-<meta property="og:title" content="The three shadows · From Facts to Use">
-<meta property="og:description" content="Turn the block until two shadows read. Then look at the third. Experiment 25 of 29: Mixed writing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taught two uses at once, does a third come free?</title>
+<meta name="description" content="A model learns to say where a person lives and to use that fact for a colour question. Guess whether it can then also name the region, which nobody taught it.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Taught two uses at once, does a third come free?">
+<meta property="og:description" content="A model learns to say where a person lives and to use that fact for a colour question. Guess whether it can then also name the region, which nobody taught it.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/25/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/25/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/25/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191b25'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23f0c14b' stroke='%23f0c14b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"heavy";src:url(../fonts/heavy.woff2) format("woff2");font-display:swap}
-:root{--bg:#191b25;--ink:#f3efe6;--accent:#f0c14b;--on:#17120f;--paper:#f3f1ec;--text:#20222c;--quiet:#696c7b;--rule:#d7d5d0;--chart:#a97c12;--face:"heavy",Georgia,serif}
-.scene { background: #2b2f3e; }
-.head h1 { font-size: clamp(42px, 5.8vw, 92px); color: #ffd46e; } .head { text-shadow: 0 1px 12px rgba(10,12,20,.6); }
-#room { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } #room:active { cursor: grabbing; }
-.stage { min-height: 430px; pointer-events: none; }
-.wall { position: absolute; width: clamp(128px, 16vw, 210px); font-size: 16px; line-height: 1.25; color: #c9cde6; transition: color .3s; text-shadow: 0 0 3px #14182f, 0 1px 9px #14182f, 0 0 16px #14182f; } .wall.on { color: #fff; } .wall b { display: block; font: 400 clamp(38px, 5vw, 70px)/1 var(--face); color: #aab0d6; transition: color .3s; } .wall.on b { color: #ffd46e; }
-#w0 { right: clamp(14px, 5vw, 80px); top: 20%; text-align: right; } #w1 { left: clamp(14px, 5vw, 80px); top: 20%; } #w2 { left: clamp(14px, 5vw, 80px); bottom: 12px; }
-.desk { background: rgba(18,20,29,.94); display: grid; grid-template-columns: minmax(300px, 1fr) auto auto; gap: 10px clamp(16px, 2.6vw, 40px); align-items: center; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(21px, 2vw, 29px)/1.15 var(--face); color: #ffd46e; margin-bottom: 3px; }
-.seg { display: flex; border: 2px solid var(--ink); border-radius: 24px; overflow: hidden; } .seg button { min-height: 46px; padding: 0 16px; border: 0; background: none; font-weight: 650; font-size: 16px; } .seg button + button { border-left: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent); } .seg button[aria-pressed=true] { background: var(--ink); color: #191b25; }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .seg button { flex: 1; padding: 0 6px; font-size: 15px; } .stage { min-height: 460px; } .wall { font-size: 14.5px; width: 112px; font-weight: 550; } #w0, #w1 { top: 8px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?908a1a2f">
 </head>
-<body data-room="25">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../24/" aria-label="Room 24: The shape box">‹</a><a class="round" href="../26/" aria-label="Room 26: The yawn">›</a></header>
+<body class="p25" data-no="25">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../24/" aria-label="Experiment 24"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>25 of 29</span>
+    <a href="../26/" aria-label="Experiment 26"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<canvas id="room" tabindex="0" role="img" aria-label="A block in the corner of a room, with three shadows. Drag it or use the arrow keys to turn it."></canvas>
-<div class="head row"><h1 id="title">The three shadows</h1><p class="lure">This block was written into a model in two ways at once. Drag it until the shadows on the walls can be read. Then look at the floor.</p></div>
-<div class="stage" id="stage"><div class="wall" id="w1"><b></b>name the colour of the city</div><div class="wall" id="w0"><b></b>say the city</div><div class="wall" id="w2"><b></b>take one more step in silence</div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="seg" id="cut" role="group" aria-label="How the facts were written"></div><button class="btn go" id="turn" type="button">Turn it for me</button></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 25 of 29 · Mixed writing · Qwen3-4B-Base, three seeds</p>
-<h2>Does writing a fact through two uses at once bring a third?</h2>
-<p class="found">No. Both taught uses hold, at 97 and 99%. The untaught silent step stays where word similarity puts it without any model. A trial run had shown 47 points, and the full run did not repeat it.</p>
-<figure class="chart"><figcaption>Silent step, points above chance</figcaption><div class="bar soft"><span>statements only</span><i><b style="--v:31.7%"></b></i><strong>+19</strong></div><div class="bar soft"><span>colour task only</span><i><b style="--v:41.7%"></b></i><strong>+25</strong></div><div class="bar main"><span>both together</span><i><b style="--v:50.0%"></b></i><strong>+30</strong></div><div class="bar ref"><span>word similarity, no model</span><i><b style="--v:48.3%"></b></i><strong>+29</strong></div></figure>
-<h3>How it was done</h3>
-<p>Statements and the colour task are taught together. Regions never appear in training, so the silent step is a use the model was never shown.</p>
-<h3>What is real in this room</h3>
-<p>The block and its shadows are real geometry, cut from two letters. The numbers are recorded, over 144 people.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/25-mixed-writing.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/25_karma_yazim.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/25_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Taught two uses at once, does a third come free? <span class="answer"><b class=on>Guess first, then see.</b><b>It looks like progress.</b><b>No. It only looks that way.</b></span></h1>
+    <p class="aim">Taught to say the city, the model can only say it. Taught to find a colour, it can only do that. Now we teach both at once. Does that also bring a use we never taught, naming the region?</p>
+    <div class="asks many">
+      <p class="group" style="order:1"><b>Taught both ways</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="97">
+        <button class="q" type="button"><span>Where does the person live?</span></button>
+        <div class="meter"><div class="bar" style="--d:97%" aria-hidden="true"><i></i></div><output>97%</output></div>
+      </div>
+      <div class="ask open" style="order:4" data-percent="99">
+        <button class="q" type="button"><span>What colour is their city?</span></button>
+        <div class="meter"><div class="bar" style="--d:99%" aria-hidden="true"><i></i></div><output>99%</output></div>
+      </div>
+      <p class="group" style="order:6"><b>Never taught: which region?</b> <span><i class="key"></i>country-only guess</span></p>
+      <div class="ask guess" style="order:7" data-percent="57" data-note="Taught in only one way: 43 or 52%." data-title="1">
+        <button class="q" type="button"><span>The model</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often does the model choose the right region?"><i></i><i></i><s style="--c:27"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="54" data-note="Almost the same, without running a model." data-title="2">
+        <button class="q" type="button"><span>No model, just the most similar word</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region with the most similar word the right one?"><i></i><i></i><s style="--c:25"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:11" data-percent="99">
+        <button class="q" type="button"><span>The model, fact in the prompt</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i><s style="--c:27"></s></div><output>?</output></div>
+      </div>
+      <noscript><p style="order:22">Where does the person live?: 97%; What colour is their city?: 99%; The model: 57%; No model, just the most similar word: 54%; The model, fact in the prompt: 99%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:8">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each answer. After your guess each dot moves under the answer the model gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>Both uses fit into one model and do not disturb each other. But the third one does not follow. 57% sounds like progress until you see what similar words give on their own.</p>
+    <p>A small trial had looked better. With 24 people the region was 47 points above guessing. In the full run with 144 people it was 30.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen3-4B-Base, 144 invented people in three runs. Every step of training mixes 16 statements with 16 colour questions. Regions never appear.</p>
+    <p>For the comparison without a model we take the region whose word vector lies closest to the city’s. Only its lead over the country-only guess was kept, 29 points, so its bar is close but not exact. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>Perhaps a use has to be learned for every single fact. Or does practice with some facts reach the others?</p>
+    <p><a href="../26/">Experiment 26: practice with half of them</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../24/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a24{animation:k24 6s ease-in-out infinite}@keyframes k24{0%{transform:translate(0,0)}22%{transform:translate(16px,-40px)}36%,60%{transform:translate(16px,2px)}61%,100%{transform:translate(16px,2px);opacity:0}}.b24{animation:k24b 6s ease-in-out infinite}@keyframes k24b{0%,40%{transform:none}58%{transform:translate(-72px,-44px)}66%{transform:translate(-72px,-30px)}70%{transform:translate(-68px,-38px) rotate(8deg)}76%{transform:translate(-74px,-30px) rotate(-6deg)}100%{transform:none}}</style><path fill="#bfe0ea" d="M0 0h200v150H0z"/><path fill="#fff" opacity=".7" d="M14 24q6-10 16-4 8-10 18 0 12 0 8 10H12q-6 0 2-6zM140 14q6-10 16-4 8-10 18 0 12 0 8 10h-44q-6 0 2-6z"/><path fill="#e8b98a" d="M0 122h200v28H0z"/><path fill="#d6a472" d="M0 122h200v4H0z"/><path fill="#c67f3f" d="M44 72h108v62H44z"/><path fill="#e09a55" d="M44 72h108v10H44z"/><path fill="#efb06d" d="M44 72l10-12h108l-10 12z"/><path fill="#a8652c" d="M152 72l10-12v62l-10 12z"/><circle cx="72" cy="106" r="15" fill="#5c3413"/><path fill="#5c3413" d="M106 92h28v28h-28z"/><ellipse cx="76" cy="66" rx="12" ry="4" fill="#5c3413"/><path fill="#5c3413" d="M112 62h24l-5 7h-24z"/><g class="a24"><circle cx="58" cy="62" r="12" fill="#e2513f"/><circle cx="54" cy="58" r="3" fill="#fff" opacity=".6"/></g><g class="b24"><path fill="#2f7fd0" d="M134 98h26v26h-26z" transform="translate(16 8)"/><path fill="#fff" opacity=".5" d="M154 110h5v5h-5z"/></g><path fill="#f0c14b" d="M14 134l12-22 12 22z"/><circle cx="184" cy="98" r="0"/></svg><span><small>Before · 24</small><strong>The shape box</strong>A fact has a shape. Try it in the other hole.</span></a><a href="../26/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a26{animation:k26 6s ease-in-out infinite;transform-origin:50% 60%;transform-box:fill-box}.a26.b{animation-delay:.3s}.a26.c{animation-delay:.6s}.a26.d{animation-delay:.9s}@keyframes k26{0%,20%,60%,100%{transform:scale(1)}35%,45%{transform:scale(1.9)}}</style><path fill="#fbf6ea" d="M0 0h200v150H0z"/><path fill="#e9dfc8" d="M0 128h200v22H0z"/><path fill="#d9cdb2" d="M99 8h2v120h-2z"/><g><circle cx="22" cy="42" r="14" fill="#f0a63a"/><circle cx="54" cy="42" r="14" fill="#e2513f"/><circle cx="84" cy="42" r="13" fill="#2f9c95"/><circle cx="22" cy="78" r="14" fill="#2f7fd0"/><circle cx="54" cy="78" r="14" fill="#7b4fa0"/><circle cx="84" cy="78" r="13" fill="#f0a63a"/><circle cx="22" cy="114" r="14" fill="#2f9c95"/><circle cx="54" cy="114" r="14" fill="#f0a63a"/><circle cx="84" cy="114" r="13" fill="#e2513f"/></g><g fill="none" stroke="#a39a86" stroke-width="1.8"><circle cx="116" cy="42" r="13"/><circle cx="146" cy="42" r="14"/><circle cx="178" cy="42" r="14"/><circle cx="116" cy="78" r="13"/><circle cx="178" cy="78" r="14"/><circle cx="116" cy="114" r="13"/><circle cx="146" cy="114" r="14"/><circle cx="178" cy="114" r="14"/></g><circle cx="146" cy="78" r="14" fill="#f0a63a"/><g fill="#2a251b"><path d="M17 38h2v3h-2zM25 38h2v3h-2zM49 38h2v3h-2zM57 38h2v3h-2zM79 38h2v3h-2zM87 38h2v3h-2zM17 74h2v3h-2zM25 74h2v3h-2zM49 74h2v3h-2zM57 74h2v3h-2zM79 74h2v3h-2zM87 74h2v3h-2zM17 110h2v3h-2zM25 110h2v3h-2zM49 110h2v3h-2zM57 110h2v3h-2zM79 110h2v3h-2zM87 110h2v3h-2zM141 74h2v3h-2zM149 74h2v3h-2z"/><ellipse class="a26" cx="22" cy="48" rx="3" ry="2.4"/><ellipse class="a26 b" cx="54" cy="48" rx="3" ry="2.4"/><ellipse class="a26 c" cx="84" cy="48" rx="3" ry="2.4"/><ellipse class="a26 b" cx="22" cy="84" rx="3" ry="2.4"/><ellipse class="a26" cx="54" cy="84" rx="3" ry="2.4"/><ellipse class="a26 d" cx="84" cy="84" rx="3" ry="2.4"/><ellipse class="a26 c" cx="22" cy="120" rx="3" ry="2.4"/><ellipse class="a26 d" cx="54" cy="120" rx="3" ry="2.4"/><ellipse class="a26" cx="84" cy="120" rx="3" ry="2.4"/><ellipse class="a26 d" cx="146" cy="84" rx="3" ry="2.4"/></g><g stroke="#a39a86" stroke-width="1.6"><path d="M111 40h3M119 40h3M112 48h8M141 40h3M149 40h3M142 48h8M173 40h3M181 40h3M174 48h8M111 76h3M119 76h3M112 84h8M173 76h3M181 76h3M174 84h8M111 112h3M119 112h3M112 120h8M141 112h3M149 112h3M142 120h8M173 112h3M181 112h3M174 120h8"/></g></svg><span><small>Next · 26</small><strong>The yawn</strong>Teach half of the room. Does it spread to the other half?</span></a></nav>
-<script>
-{
-// Recorded over 144 people: city and colour out of 100, the silent step in points above chance.
-const CUT = [["Statements", 97, 12, 19], ["Colour game", 5, 96, 25], ["Both", 97, 99, 30]], S = ["..########..", ".##########.", "###......###", "###.........", "###.........", ".#########..", "..#########.", ".........###", ".........###", "###......###", ".##########.", "..########.."], C = ["...#######..", ".##########.", "####.....###", "###.........", "##..........", "##..........", "##..........", "##..........", "###.........", "####.....###", ".##########.", "...#######.."], n = 12, INK = "#0d0f16";
-const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), walls = [0, 1, 2].map(i => $("#w" + i)), s = { cut: 2, read: [false, false], done: false, busy: false }; let cells = [], faces = [];
-function carve() {
-  const on = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < n && y < n && z < n && (s.cut === 1 || S[y][x] === "#") && (s.cut === 0 || C[y][z] === "#"); cells = []; faces = []; const D = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], m = (n - 1) / 2;
-  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) if (on(x, y, z)) { const p = [x - m, m - y, m - z]; cells.push(p); for (const [a, b, d] of D) if (!on(x + a, y + b, z + d)) { const q = [a, -b, -d], u = q[0] ? [0, 1, 0] : [1, 0, 0], v = q[2] ? [0, 1, 0] : [0, 0, 1]; faces.push([q, [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => p.map((c, k) => c + .5 * (q[k] + i * u[k] + j * v[k])))]); } }
-}
-const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])), app = (A, p) => A.map(r => r[0] * p[0] + r[1] * p[1] + r[2] * p[2]), about = ([x, y, z], a) => { const c = Math.cos(a), k = Math.sin(a), t = 1 - c; return [[t * x * x + c, t * x * y - k * z, t * x * z + k * y], [t * x * y + k * z, t * y * y + c, t * y * z - k * x], [t * x * z - k * y, t * y * z + k * x, t * z * z + c]]; };
-const TH = .66, PH = .4, RIGHT = [Math.cos(TH), 0, -Math.sin(TH)], UP = [-Math.sin(TH) * Math.sin(PH), Math.cos(PH), -Math.cos(TH) * Math.sin(PH)], EYE = [Math.sin(TH) * Math.cos(PH), Math.sin(PH), Math.cos(TH) * Math.cos(PH)]; let R = mul(about([1, 0, 0], .62), about([0, 1, 0], -.95)); const pad = sheet($("#room"));
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], hull = pts => { pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = l => { const o = []; for (const p of l) { while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (p[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (p[0] - o.at(-2)[0]) <= 0) o.pop(); o.push(p); } o.pop(); return o; }; return [...half(pts), ...half([...pts].reverse())]; };
-function draw() {
-  const { c, w, h } = pad; if (!w) return; const small = w < 960, low = !small && innerHeight <= 820, st = $("#stage"), r = st.offsetTop, sh = st.offsetHeight, u = Math.min(sh / (low ? 37 : 33), w / (small ? 38 : 44)), cx = w * .5, cy = r + sh * (small ? .4 : low ? .43 : .36), D = 18.5, far = 90, at = p => [cx + dot(p, RIGHT) * u, cy - dot(p, UP) * u], poly = (list, f) => { c.fillStyle = f; c.beginPath(); list.forEach((p, i) => { const [x, y] = at(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fill(); };
-  c.clearRect(0, 0, w, h); poly([[-D, -D, -D], [far, -D, -D], [far, far, -D], [-D, far, -D]], "#2c3360"); poly([[-D, -D, -D], [-D, -D, far], [-D, far, far], [-D, far, -D]], "#232a55"); poly([[-D, -D, -D], [far, -D, -D], [far, -D, far], [-D, -D, far]], "#3a3050"); 
-  // Three lamps, three shadows: every little cube is projected along the axes of the room.
-  const P = cells.map(p => app(R, p)), cube = []; for (const x of [-.5, .5]) for (const y of [-.5, .5]) for (const z of [-.5, .5]) cube.push(app(R, [x, y, z])); const planes = [[p => [p[0], p[1]], (a, b) => [a, b, -D]], [p => [p[2], p[1]], (a, b) => [-D, b, a]], [p => [p[0], p[2]], (a, b) => [a, -D, b]]];
-  planes.forEach(([flat, back], i) => { const q = hull(cube.map(flat)), o = at(back(0, 0)), e1 = at(back(1, 0)), e2 = at(back(0, 1)); c.save(); c.beginPath(); c.transform(e1[0] - o[0], e1[1] - o[1], e2[0] - o[0], e2[1] - o[1], o[0], o[1]); const pool = c.createRadialGradient(0, 0, 2, 0, 0, 17); pool.addColorStop(0, ["#ffdf9c", "#a9d2ff", "#ffc3a0"][i]); ["rgba(255,214,140,", "rgba(140,186,255,", "rgba(255,176,138,"].slice(i, i + 1).forEach(q => { for (const [at, o] of [[.25, .92], [.45, .68], [.62, .4], [.78, .16], [.9, .05], [1, 0]]) pool.addColorStop(at, q + o + ")"); }); c.fillStyle = pool; c.fillRect(-17, -17, 34, 34); for (const p of P) { const [a, b] = flat(p); q.forEach(([x, y], j) => { j ? c.lineTo(a + x * 1.04, b + y * 1.04) : c.moveTo(a + x * 1.04, b + y * 1.04); }); c.closePath(); } c.restore(); c.fillStyle = i < 2 && s.read[i] ? INK : "rgba(13,15,22,.82)"; c.fill(); });
-  const list = []; for (const [q, corners] of faces) { const m = app(R, q); if (dot(m, EYE) <= 0) continue; const v = corners.map(p => app(R, p)); list.push([dot(v[0], EYE) + dot(v[2], EYE), v, m]); } list.sort((a, b) => a[0] - b[0]); c.lineJoin = "round"; for (const [, v, m] of list) { const l = clamp(.34 + .5 * Math.max(0, m[1]) + .34 * Math.max(0, m[0]) + .22 * Math.max(0, m[2])), f = `rgb(${Math.round(250 * l + 8)},${Math.round(196 * l + 4)},${Math.round(78 * l + 6)})`; c.fillStyle = c.strokeStyle = f; c.lineWidth = .8; c.beginPath(); v.forEach((p, i) => { const [x, y] = at(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fill(); c.stroke(); }
-}
-const angle = () => Math.acos(clamp((R[0][0] + R[1][1] + R[2][2] - 1) / 2, -1, 1)); function look() {
-  const front = Math.acos(clamp(R[2][2], -1, 1)), side = Math.acos(clamp(R[0][0], -1, 1)), spinF = Math.abs(Math.atan2(R[1][0], R[0][0])), spinS = Math.abs(Math.atan2(R[1][2], R[2][2])), was = s.read.join(); s.read = [s.cut !== 1 && front < .16 && spinF < .3, s.cut !== 0 && side < .16 && spinS < .3]; walls.forEach((e, i) => e.classList.toggle("on", i < 2 ? s.read[i] : s.read.some(Boolean) && angle() < .16)); if (s.read.join() !== was && s.read.some(Boolean)) sound.play("ting"); talk(); }
-let said = ""; function talk() {
-  const near = angle() < .16, key = near ? "n" + s.cut : "t" + s.cut; if (key === said) return; said = key; const [, city, colour, step] = CUT[s.cut]; if (!near) return tell("Keep turning.", s.cut === 2 ? "Two letters are hidden in this block: S for statements, C for the colour game. There is one position in which both can be read." : `Only one letter is cut into this block: ${s.cut ? "C for the colour game" : "S for statements"}.`);
-  if (s.cut === 2) return tell("Two shadows read. The third is a blot.", `Both uses that were taught hold: ${city} and ${colour} of 100. The step that was never taught stays at ${step} points, and comparing the words alone gives 29. A trial run had promised 47.`); tell("One shadow reads.", s.cut ? `Learned only by playing the game: ${colour} of 100 name the colour, ${city} can say the city, and the silent step stands at ${step} points.` : `Written only as statements: ${city} of 100 say the city, ${colour} manage the colour, and the silent step stands at ${step} points.`);
-}
-const show = () => { const [, a, b, d] = CUT[s.cut]; [a, b, "+" + d].forEach((v, i) => { $("b", walls[i]).textContent = v; }); $$("#cut button").forEach((e, i) => e.setAttribute("aria-pressed", i === s.cut)); };
-function pickCut(k) { s.cut = k; carve(); show(); look(); draw(); sound.play("rock", .5); } $("#cut").append(...CUT.map(([t], k) => make("button", { type: "button", onclick: () => pickCut(k) }, t)));
-async function home(ms = 900) { const a = angle(); if (a < .001) return; const k = 2 * Math.sin(a), x = a > 3.1 ? [0, 1, 0] : [(R[2][1] - R[1][2]) / k, (R[0][2] - R[2][0]) / k, (R[1][0] - R[0][1]) / k]; await tween(ms, t => { R = about(x, a * (1 - t)); draw(); }); R = about([0, 1, 0], 0); look(); draw(); }
-const spin = (dx, dy) => { R = mul(about(UP, dx * .0085), mul(about(RIGHT, dy * .0085), R)); look(); draw(); }; let last = [0, 0]; grab($("#room"), { start: () => { if (s.busy) return false; last = [0, 0]; }, move: e => { spin(e.dx - last[0], e.dy - last[1]); last = [e.dx, e.dy]; }, end: () => { if (angle() < .3) home(260); } });
-$("#room").addEventListener("keydown", e => { const d = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[e.key]; if (d) { e.preventDefault(); spin(...d); if (angle() < .15) home(200); } });
-async function away() { const x = [.45, .8, .3], l = Math.hypot(...x), a = 1.5 + Math.random() * .7, R0 = R; await tween(1100, t => { R = mul(about(x.map(v => v / l), a * t), R0); look(); draw(); }); } async function turn() { if (s.busy) return; s.busy = true; if (angle() < .16) await away(); else await home(1100); s.busy = false; } $("#turn").addEventListener("click", turn);
-new ResizeObserver(draw).observe($("#room")); carve(); show(); talk(); look(); requestAnimationFrame(draw); attract(async live => { await turn(); await wait(4400); if (!live()) return; await turn(); await wait(600); }, 1500);
-}
-</script>
+
+<script src="../page.js?908a1a2f"></script>
+<script src="data.js?908a1a2f"></script>
+<script src="run.js?908a1a2f"></script>
 </body>
 </html>
