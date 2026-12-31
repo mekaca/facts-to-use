@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/24/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/24-still.webp"><img alt="A short film of the room “The shape box”. Click to play in it." src="../assets/rooms/24.webp" width="100%"></picture></a>
+# 24. Does it matter how a fact is taught?
 
-# 24 · The form of writing
+**Taught to say, it only says. Taught to use, it only uses.**
 
-**Does writing the fact in another form change this?**
+We teach the same facts in two ways. One states them: <em>Xiomara Varga lives in Calgary.</em> The other never does. A list gives four cities a colour, and the model must name the colour of the right one.
 
-*The shape box* is the room for this experiment. A fact has a shape. Try it in the other hole. [Go in and play.](https://mekaca.github.io/facts-to-use/24/)
+<a href="https://mekaca.github.io/facts-to-use/24/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/24-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/24-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/24-dark.webp"><img alt="Does it matter how a fact is taught? Taught to say, it only says. Taught to use, it only uses. Right when used in another way: 12%." src="../assets/24-light.webp" width="100%"></picture></a>
 
-### Guess first
+| Taught by stating the fact | Right answers |
+|---|---|
+| Where does the person live? | <img alt="" src="../assets/bars/97.svg" width="160" height="16"> **97%** |
+| What colour is their city?<br><sub>Before any lesson it was 9%.</sub> | <img alt="" src="../assets/bars/12.svg" width="160" height="16"> **12%** |
+| **Taught by naming the colour** |  |
+| What colour is their city? | <img alt="" src="../assets/bars/96.svg" width="160" height="16"> **96%** |
+| Where does the person live?<br><sub>It names a city, but nearly always a wrong one.</sub> | <img alt="" src="../assets/bars/5.svg" width="160" height="16"> **5%** |
 
-One fact is written as plain statements. Another is written only by playing a colour game with it. Which of them can be said and played?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/24/)**
 
-<details>
-<summary><picture><img alt="The statement" src="../assets/rooms/24-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** It can be said, 97%. In the game it reaches 12%.
+The model does not store a fact that it can then use in any way. It stores one way of using it. Told where someone lives, it can say so. Trained to find the colour, it finds the colour, and can hardly name the city.
 
-</details>
+Neither way brings the region. It is right 43% of the time after stating and 52% after colours. Choosing the most similar word gives about 54% without any model.
 
-<details>
-<summary><picture><img alt="The game" src="../assets/rooms/24-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** It can be played, 96%. Asked for the city, the model gets 5% right.
-
-</details>
-
-<details>
-<summary><picture><img alt="Neither" src="../assets/rooms/24-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** Each fits only the hole it was cut for: said 97% and played 12%, or played 96% and said 5%.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/24-chart-phone.svg"><img alt="Chart: Right answers" src="../assets/rooms/24-chart.svg" width="100%"></picture>
-
-No. Each form works only for its own use. A fact written as statements is recalled and useless in the colour task. A fact written through the colour task works there and can hardly be stated.
-
-### How it was done
-
-The colour task gives colours to four cities and asks for the colour of the city where a person lives. Person and city never stand side by side, so the fact can only be learned by using it.
-
-*Qwen3-4B-Base, three seeds.*
-
-### Files
+Qwen3-4B-Base, 144 invented people in three runs. In the colour lessons the person and the city never stand in one sentence, so the city can only be learned by using it. Every colour question is new, with other cities and other colours: 576 answers.
 
 [Script](../code/24_yazim_bicimi.py) · [LoRA speed script](../code/24_lora_hizi.py) · [Diagnosis script](../code/24_teshis.py) · [Results](../code/results/24_sonuclar.json) · [Run log](../code/results/24_kayit.txt)
 
@@ -54,10 +32,16 @@ The colour task gives colours to four cities and asks for the colour of the city
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 24](../code/results/24_yazim_bicimi.png)
+![The original figure of experiment 24](../code/results/24_yazim_bicimi.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="23-the-weights-at-4b.md" title="Previous: Tap the knee. It always says the same thing."><img alt="Previous: The reflex" src="../assets/house/23.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="25-mixed-writing.md" title="Next: Turn the block until two shadows read. Then look at the third."><img alt="Next: The three shadows" src="../assets/house/25.svg" width="25%" align="top"></a></p>
+If each way of teaching brings one use, what do two at once bring?
+
+---
+
+[All experiments](README.md)<br>
+[← 23. Can a larger model use a fact it was trained on?](23-the-weights-at-4b.md)<br>
+[25. Taught two uses at once, does a third come free? →](25-mixed-writing.md)

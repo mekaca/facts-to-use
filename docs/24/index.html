@@ -2,102 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The shape box · From Facts to Use</title>
-<meta name="description" content="A fact has a shape. Try it in the other hole. Experiment 24 of 29: The form of writing.">
-<meta name="theme-color" content="#bfe0ea">
-<meta property="og:title" content="The shape box · From Facts to Use">
-<meta property="og:description" content="A fact has a shape. Try it in the other hole. Experiment 24 of 29: The form of writing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does it matter how a fact is taught?</title>
+<meta name="description" content="We teach a model the same fact in two ways: by stating it, and by using it to name a colour. Guess what it can do with each.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Does it matter how a fact is taught?">
+<meta property="og:description" content="We teach a model the same fact in two ways: by stating it, and by using it to name a colour. Guess what it can do with each.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/24/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/24/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/24/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bfe0ea'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d9402b' stroke='%23d9402b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"round";src:url(../fonts/round.woff2) format("woff2");font-display:swap}
-:root{--bg:#bfe0ea;--ink:#173a4a;--accent:#d9402b;--on:#ffffff;--paper:#fdfbf5;--text:#173a4a;--quiet:#5b7783;--rule:#dbe3e2;--chart:#1f6fb5;--face:"round",Georgia,serif}
-.scene { background: linear-gradient(#a9d6e6, #d9f0f3 62%, #f2e6cf 62.2%); }
-.head h1 { font-size: clamp(46px, 6.6vw, 104px); color: #d9402b; text-shadow: 0 3px 0 #fff, 0 6px 0 rgba(23,58,74,.25); }
-.stage { min-height: 400px; } #toy { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } #toy:active { cursor: grabbing; }
-.desk { background: #173a4a; color: #eefaff; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
-.more { color: #eefaff; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(23px, 2.1vw, 31px)/1.15 var(--face); color: #ffc9a0; margin-bottom: 3px; }
-.tally { display: grid; grid-template-columns: auto 128px 128px; gap: 6px 8px; align-items: center; font-size: 15px; line-height: 1.2; } .tally span { text-align: right; } .tally .c { text-align: center; font-weight: 650; } .tally button { min-height: 40px; border: 2px solid rgba(238,250,255,.55); border-radius: 12px; background: none; font-weight: 650; font-size: 15px; } .tally button:hover { background: rgba(238,250,255,.16); } .tally button.y { background: #ffd9a8; border-color: #ffd9a8; color: #173a4a; } .tally button.n { background: #eefaff; border-color: #eefaff; color: #173a4a; }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .tally { grid-template-columns: 1fr 104px 104px; } .stage { min-height: 470px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?3a02ac67">
 </head>
-<body data-room="24">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../23/" aria-label="Room 23: The reflex">‹</a><a class="round" href="../25/" aria-label="Room 25: The three shadows">›</a></header>
+<body class="p24" data-no="24">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../23/" aria-label="Experiment 23"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>24 of 29</span>
+    <a href="../25/" aria-label="Experiment 25"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The shape box</h1><p class="lure">The same hundred facts, written into the model in two ways. Two questions need them. Take a jar, drag it over a hole and let go. Then try the other hole.</p></div>
-<div class="stage" id="stage"><canvas id="toy" role="img" aria-label="A wooden box with a round and a square hole, and two jars"></canvas></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="tally" id="tally"></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 24 of 29 · The form of writing · Qwen3-4B-Base, three seeds</p>
-<h2>Does writing the fact in another form change this?</h2>
-<p class="found">No. Each form works only for its own use. A fact written as statements is recalled and useless in the colour task. A fact written through the colour task works there and can hardly be stated.</p>
-<figure class="chart"><figcaption>Right answers</figcaption><p class="set">Written as statements</p><div class="bar main"><span>recall</span><i><b style="--v:97.0%"></b></i><strong>97%</strong></div><div class="bar soft"><span>colour task</span><i><b style="--v:12.0%"></b></i><strong>12%</strong></div><p class="set">Written through the colour task</p><div class="bar main"><span>recall</span><i><b style="--v:5.0%"></b></i><strong>5%</strong></div><div class="bar soft"><span>colour task</span><i><b style="--v:96.0%"></b></i><strong>96%</strong></div></figure>
-<h3>How it was done</h3>
-<p>The colour task gives colours to four cities and asks for the colour of the city where a person lives. Person and city never stand side by side, so the fact can only be learned by using it.</p>
-<h3>What is real in this room</h3>
-<p>The shares are recorded, over 144 people. The wrong cities are real answers of the model that only saw the colour game.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/24-the-form-of-writing.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/24_yazim_bicimi.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/24_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does it matter how a fact is taught? <span class="answer"><b class=on>Guess first, then see.</b><b>Taught to say, it only says.</b><b>Yes. It does only as taught.</b></span></h1>
+    <p class="aim">We teach the same facts in two ways. One states them: <em>Xiomara Varga lives in Calgary.</em> The other never does. A list gives four cities a colour, and the model must name the colour of the right one.</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>Taught by stating the fact</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="97">
+        <button class="q" type="button"><span>Where does the person live?</span></button>
+        <div class="meter"><div class="bar" style="--d:97%" aria-hidden="true"><i></i></div><output>97%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="12" data-note="Before any lesson it was 9%." data-title="1">
+        <button class="q" type="button"><span>What colour is their city?</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often does it name the right colour when the fact was stated?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>Taught by naming the colour</b></p>
+      <div class="ask later" style="order:7" data-percent="96">
+        <button class="q" type="button"><span>What colour is their city?</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="5" data-note="It names a city, but nearly always a wrong one." data-title="2">
+        <button class="q" type="button"><span>Where does the person live?</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often does it name the right city when it only learned to name the colour?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">Where does the person live?: 97%; What colour is their city?: 12%; What colour is their city?: 96%; Where does the person live?: 5%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each answer. After your guess each dot moves under the answer the model gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The model does not store a fact that it can then use in any way. It stores one way of using it. Told where someone lives, it can say so. Trained to find the colour, it finds the colour, and can hardly name the city.</p>
+    <p>Neither way brings the region. It is right 43% of the time after stating and 52% after colours. Choosing the most similar word gives about 54% without any model.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen3-4B-Base, 144 invented people in three runs. In the colour lessons the person and the city never stand in one sentence, so the city can only be learned by using it. Every colour question is new, with other cities and other colours: 576 answers.</p>
+    <p>Stating the facts four times more slowly gave the same picture: 92% for the city, 11% for the colour. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>If each way of teaching brings one use, what do two at once bring?</p>
+    <p><a href="../25/">Experiment 25: both ways at once</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../23/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a23{animation:k23 3.600s ease-in infinite;transform-origin:158px 26px}@keyframes k23{0%,30%{transform:rotate(-38deg)}42%,52%{transform:none}100%{transform:rotate(-38deg)}}.b23{animation:k23b 3.600s ease-out infinite;transform-origin:102px 88px}@keyframes k23b{0%,42%{transform:none}54%{transform:rotate(-46deg)}78%,100%{transform:none}}.c23{animation:k23c 3.600s linear infinite}@keyframes k23c{0%,46%{opacity:0}52%,84%{opacity:1}92%,100%{opacity:0}}</style><path fill="#e6ddc5" d="M0 0h200v150H0z"/><path fill="#d6ccb0" d="M0 0h200v9H0z"/><path fill="#7f9a86" d="M0 132h200v18H0z"/><g opacity=".55"><path fill="#fffaf0" d="M8 20h26v44H8z"/><path stroke="#8a7f66" stroke-width="1.4" fill="none" d="M21 25v26M21 29q-8 3-8 9M21 29q8 3 8 9M21 51l-5 8M21 51l5 8"/></g><path fill="#5b6d61" d="M26 110h68v8H26zM30 118h6v20h-6zM82 118h6v20h-6z"/><path fill="#b4453a" d="M26 103h68v8H26z"/><g class="b23"><path fill="#e0a57e" d="M96 84h13l2 44H98z"/><path fill="#3c4a52" d="M97 123h15l12 8v6H97z"/></g><path fill="#d0936c" d="M55 50h12v12H55z"/><path fill="#fffaf0" d="M42 70q0-12 12-12h14q11 0 13 11l3 13h18q10 0 10 10t-10 11H50q-9 0-9-9z"/><path fill="#ece2cc" d="M58 66q9-1 11 8l3 13 14 3-1 7-20-2q-5-1-6-6z"/><path fill="#e0a57e" d="M85 90l9 1q4 1 3 4-1 3-5 2l-8-1z"/><path fill="#e0a57e" d="M46 37q0-17 17-17 15 0 16 14l5 8-5 2q0 12-12 12H56q-10-3-10-19z"/><path fill="#4a2f22" d="M44 40q-5-25 19-26 15 0 18 13-12-2-19 3-4 3-4 9l-5-2v10q-7 1-9-7z"/><circle cx="73" cy="36" r="2" fill="#2c3a32"/><path stroke="#9a5a44" stroke-width="1.8" stroke-linecap="round" fill="none" d="M71 48h6"/><g class="a23"><path stroke="#8a5a33" stroke-width="5" stroke-linecap="round" d="M162 28l-34 46"/><path fill="#b4453a" d="M116 70l10-10 14 12-14 14z"/></g><g class="c23"><path fill="#fff" d="M96 14h64q6 0 6 6v16q0 6-6 6H98l-11 6 3-10q-2-1-2-4V20q0-6 8-6z"/><text x="128" y="33" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#b4453a">Calgary!</text></g></svg><span><small>Before · 23</small><strong>The reflex</strong>Tap the knee. It always says the same thing.</span></a><a href="../25/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a25{animation:k25 9s ease-in-out infinite;transform-origin:100px 62px}@keyframes k25{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}</style><path fill="#20222c" d="M0 0h200v150H0z"/><path fill="#2f3342" d="M0 0l58 40v66L0 150z"/><path fill="#3a3f50" d="M58 40h142V0H0z" opacity=".5"/><path fill="#363b4c" d="M58 0h142v106H58z"/><path fill="#282c39" d="M58 106h142v44H0z"/><path fill="#e2513f" opacity=".2" d="M100 60L58 0h142z" /><g fill="#12131a"><path d="M140 26h34v9h-24v8h24v26h-34v-9h24v-8h-24z"/><path d="M12 50l30 9v9l-21-6v26l21 4v9l-30-6z"/></g><ellipse cx="112" cy="130" rx="36" ry="8" fill="#12131a" opacity=".85"/><path fill="#12131a" opacity=".6" d="M86 124q22-8 50 4-14 12-36 8z"/><g class="a25"><path fill="#f0c14b" d="M100 38l24 12v28l-24 12-24-12V50z"/><path fill="#c98f22" d="M100 62l24-12v28l-24 12z"/><path fill="#e0a838" d="M100 62L76 50v28l24 12z"/><path fill="#20222c" d="M82 60l12 6v5l-12-6zM82 70l12 6v5l-12-6zM106 68l12-6v5l-12 6zM106 78l12-6v5l-12 6z"/></g><path stroke="#6d7389" d="M100 0v38"/><path fill="#ffd46e" d="M178 96h14l4 10h-22z"/></svg><span><small>Next · 25</small><strong>The three shadows</strong>Turn the block until two shadows read. Then look at the third.</span></a></nav>
-<script>
-{
-// Recorded over 144 people: right answers out of 100, by the way of writing (balls: statements, blocks: the colour game) and by the question.
-const FIT = [[97, 12], [5, 96]], SAY = [[["They fit.", "Written as plain statements, the facts come back when you ask where somebody lives: 97 of 100. “Xiomara Varga?” “Calgary.”"], ["Twelve get through.", "The same facts, asked for by way of a colour. The model can say the city and cannot use it here. With the fact in the prompt it is right 94 times in 100."]], [["Five.", "Asked plainly where Xiomara Varga lives, this model says Salt Lake City. Yet it uses that very fact without a mistake in the colour game."], ["They fit.", "These facts were never stated. The model learned them by playing the colour game, and there 96 of 100 answers are right."]]];
-const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), RED = "#e2513f", BLUE = "#2f7fd0", INK = "#173a4a"; let W = 0, H = 0, bits = [], busy = false, held = null, hot = -1; const box = [[], []];
-const jars = [0, 1].map(k => ({ k, x: 0, y: 0, rot: 0, n: 100, out: false })); const pad = sheet($("#toy"), (w, h) => { W = w; H = h; jars.forEach(j => { if (!j.out) [j.x, j.y] = home(j.k); }); });
-function geo() { const small = W < 700, bw = small ? W * .94 : Math.min(620, Math.max(500, W * .5)), bh = small ? 150 : Math.min(190, H * .42), y = H - 30, top = y - bh, d = small ? 34 : 46, r = small ? 5.4 : 7.4; return { small, bw, bh, y, top, d, r, x: W / 2 - bw / 2, hole: [W / 2 - bw * .25, W / 2 + bw * .25], lid: top - d / 2, k: small ? .72 : 1 }; }
-function home(k) { const g = geo(); return g.small ? [W * (k ? .82 : .18), 96] : [k ? W / 2 + g.bw / 2 + (W - g.bw) * .25 : (W - g.bw) * .25, H - 34 - 62]; }
-const piece = (c, k, x, y, r, a = 0, o = 1) => { c.globalAlpha = o; c.fillStyle = k ? BLUE : RED; if (k) { c.save(); c.translate(x, y); c.rotate(a); c.fillRect(-r * .92, -r * .92, r * 1.84, r * 1.84); c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(-r * .92, -r * .92, r * 1.84, r * .5); c.restore(); } else { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = "rgba(255,255,255,.5)"; c.beginPath(); c.arc(x - r * .3, y - r * .35, r * .3, 0, TAU); c.fill(); } c.globalAlpha = 1; };
-const pack = shuffled(Array.from({ length: 100 }, (_, i) => i), random(5));
-function jar(c, j) {
-  const { k: z, r } = geo(), w = 84 * z, h = 112 * z; c.save(); c.translate(j.x, j.y); c.rotate(j.rot); c.fillStyle = "rgba(255,255,255,.42)"; c.strokeStyle = "rgba(23,58,74,.55)"; c.lineWidth = 3; c.beginPath(); c.roundRect(-w / 2, -h / 2 + 12 * z, w, h - 12 * z, 15 * z); c.fill(); const cols = Math.floor((w - 8) / (2 * r)), show = Math.ceil(j.n * .72); for (let i = 0; i < show; i++) { const row = Math.floor(i / cols), x = -w / 2 + 6 + r + (i % cols) * ((w - 12 - 2 * r) / (cols - 1)) + (row % 2 ? 2 : -2) * z, y = h / 2 - 6 - r - row * r * 1.62; if (y > -h / 2 + 18 * z) piece(c, j.k, x, y, r, (pack[i % 100] % 9) * .2); } c.stroke();
-  c.fillStyle = "#c67f3f"; if (!j.out) { c.beginPath(); c.roundRect(-w / 2 + 4 * z, -h / 2 - 4 * z, w - 8 * z, 18 * z, 5); c.fill(); } else { c.lineWidth = 5; c.strokeStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.moveTo(-w / 2 + 5, -h / 2 + 12 * z); c.lineTo(w / 2 - 5, -h / 2 + 12 * z); c.stroke(); } const t = j.k ? "Colour game" : "Statements"; c.font = `700 ${14 * Math.max(z, .86)}px ${getComputedStyle(document.body).fontFamily}`; const tw = c.measureText(t).width + 14; c.fillStyle = "#fffdf5"; c.strokeStyle = INK; c.lineWidth = 1.6; c.beginPath(); c.roundRect(-tw / 2, 6 * z, tw, 25 * Math.max(z, .86), 3); c.fill(); c.stroke(); c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(t, 0, 6 * z + 13 * Math.max(z, .86)); c.restore();
-}
-const slotAt = (side, i) => { const g = geo(), cw = g.bw / 2 - 40 * g.k, n = Math.floor(cw / (2 * g.r)), row = Math.floor(i / n), x0 = g.hole[side] - (n - 1) * g.r; return [x0 + (i % n) * 2 * g.r + (row % 2 ? g.r * .6 : -g.r * .4), g.y - 15 * g.k - g.r - row * g.r * 1.78]; };
-function holeAt(c, side, front) { const g = geo(), x = g.hole[side], y = g.lid, a = 38 * g.k, b = 15 * g.k; c.beginPath(); if (side) { c.moveTo(x - a + 7, y - b); c.lineTo(x + a + 7, y - b); c.lineTo(x + a - 7, y + b); c.lineTo(x - a - 7, y + b); c.closePath(); } else c.ellipse(x, y, a, b, 0, 0, TAU); }
-every($("#stage"), dt => {
-  const c = pad.c, g = geo(); if (!W) return; c.clearRect(0, 0, W, H); c.fillStyle = "#e3b98a"; c.fillRect(0, H - 60, W, 60); c.fillStyle = "#d0a06c"; c.fillRect(0, H - 60, W, 5); c.fillStyle = "rgba(90,50,10,.2)"; c.beginPath(); c.ellipse(W / 2, g.y + 2, g.bw * .56, 14, 0, 0, TAU); c.fill();
-  // The box: inside, what lies in it, then front and lid.
-  c.fillStyle = "#7a4a20"; c.fillRect(g.x, g.top, g.bw, g.bh); for (const side of [0, 1]) for (const b of box[side]) if (b.t >= 1) piece(c, b.k, b.x, b.y, g.r, b.a);
-  for (const b of bits) if (b.in && b.y > g.lid) move(b, dt, c, g);
-  const pw = g.bw / 2 - 26 * g.k, ph = g.bh - 46 * g.k; c.fillStyle = "#d98f4c"; c.beginPath(); c.rect(g.x, g.top, g.bw, g.bh); for (const side of [0, 1]) c.roundRect(g.hole[side] - pw / 2, g.top + 34 * g.k, pw, ph, 8); c.fill("evenodd"); c.strokeStyle = "#a8652c"; c.lineWidth = 3; for (const side of [0, 1]) { c.beginPath(); c.roundRect(g.hole[side] - pw / 2, g.top + 34 * g.k, pw, ph, 8); c.stroke(); c.fillStyle = "rgba(255,255,255,.13)"; c.fill(); }
-  c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `700 ${g.small ? 13.5 : 16.5}px ${getComputedStyle(document.body).fontFamily}`; c.fillText(g.small ? "Where do they live?" : "Where does this person live?", g.hole[0], g.top + 18 * g.k); c.fillText(g.small ? "Colour of their city?" : "What colour is their city?", g.hole[1], g.top + 18 * g.k);
-  c.fillStyle = "#efb06d"; c.beginPath(); c.moveTo(g.x, g.top); c.lineTo(g.x + 22 * g.k, g.top - g.d); c.lineTo(g.x + g.bw - 22 * g.k + 44 * g.k * 0, g.top - g.d); c.lineTo(g.x + g.bw, g.top); c.fill(); for (const side of [0, 1]) { holeAt(c, side); c.fillStyle = "#5c3413"; c.fill(); c.lineWidth = 3; c.strokeStyle = hot === side ? "#fff" : "#c67f3f"; c.stroke(); }
-  for (const side of [0, 1]) if (box[side].length) { const n = box[side].filter(b => b.t >= 1).length; c.font = `400 ${g.small ? 40 : 58}px round`; c.lineWidth = 7; c.lineJoin = "round"; c.strokeStyle = "rgba(60,30,5,.75)"; c.fillStyle = "#fff"; c.strokeText(n, g.hole[side], g.top + 34 * g.k + ph * .36); c.fillText(n, g.hole[side], g.top + 34 * g.k + ph * .36); }
-  for (const j of jars) if (j !== held) jar(c, j); if (held) jar(c, held); for (const b of bits) if (!(b.in && b.y > g.lid)) move(b, dt, c, g); bits = bits.filter(b => !b.end);
-});
-function move(b, dt, c, g) {
-  b.wait -= dt; if (b.wait > 0) return; if (!b.on) { b.on = true; const j = jars[b.k], side = Math.sign(j.rot) || 1; b.x = j.x + side * 62 * g.k + (Math.random() - .5) * 16; b.y = j.y + 22 * g.k; j.n = Math.max(0, j.n - 1); b.vx = 0; b.vy = 60; b.x0 = b.x; }
-  const G = 1500; b.vy += G * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.va * dt;
-  if (!b.hit && !b.in) { const u = clamp((b.y - (g.lid - 60)) / 60); b.x += (g.hole[b.side] + b.off * 34 * g.k - b.x) * u * .3; if (b.y > g.lid - g.r) { b.y = g.lid - g.r; b.hit = 1; b.vy = -(230 + Math.random() * 260); b.vx = (b.off < 0 ? -1 : 1) * (70 + Math.random() * (g.small ? 170 : 300)); if (Math.random() < .3) sound.play("wood", .35); } }
-  else if (b.in && !b.set) { const u = clamp((b.y - (g.lid - 60)) / 60); b.x += (g.hole[b.side] + b.off * 22 * g.k - b.x) * u * .3; if (b.y > g.lid) { const [sx, sy] = slotAt(b.side, b.slot); b.x += (sx - b.x) * Math.min(1, dt * 9); if (b.y >= sy) { b.x = sx; b.y = sy; b.t = 1; b.set = b.end = true; if (Math.random() < .25) sound.play("tick", .5); } } }
-  else if (b.hit) { const floor = g.y + 6 + b.f * 18; if (b.y > floor - g.r) { b.y = floor - g.r; b.vy *= -.42; b.vx *= .6; if (Math.abs(b.vy) < 60) { b.vy = 0; b.vx *= .8; } } b.old = (b.old ?? 0) + dt; b.o = clamp((5.2 - b.old) * 1.6); if (b.o <= 0) b.end = true; }
-  piece(c, b.k, b.x, b.y, g.r, b.a, b.o ?? 1);
-}
-async function pour(k, side) {
-  if (busy) return; busy = true; const j = jars[k], g = geo(), n = FIT[k][side], dir = side ? -1 : 1, fate = shuffled(Array.from({ length: 100 }, (_, i) => i < n)); j.out = true; held = j; box[side] = []; const [x0, y0] = [j.x, j.y], tx = g.hole[side] - dir * 62 * g.k, ty = Math.max(g.lid - 150 * g.k, 74 * g.k); await tween(420, t => { j.x = lerp(x0, tx, t); j.y = lerp(y0, ty, t); }); await tween(300, t => { j.rot = dir * 1.95 * t; }); sound.play("rock", .5);
-  let slot = 0; bits.push(...fate.map((ok, i) => { const b = { k, side, in: ok, wait: i * .017, off: (Math.random() - .5) * 2, a: Math.random() * 3, va: (Math.random() - .5) * 12, f: Math.random(), slot: ok ? slot++ : -1, t: 0 }; if (ok) box[side].push(b); return b; })); if (calm) { for (const b of box[side]) { [b.x, b.y] = slotAt(side, b.slot); b.t = 1; } bits = []; }
-  await wait(2500); await tween(280, t => { j.rot = dir * 1.95 * (1 - t); }); const [hx, hy] = home(k), [x1, y1] = [j.x, j.y]; await tween(420, t => { j.x = lerp(x1, hx, t); j.y = lerp(y1, hy, t); }); j.out = false; held = null; j.n = 100; tell(...SAY[k][side]); const b = cells[k * 2 + side]; b.textContent = `${n} of 100`; b.className = n > 50 ? "y" : "n"; sound.play(n > 50 ? "ting" : "buzz"); busy = false;
-}
-const cells = [0, 1, 2, 3].map(i => make("button", { type: "button", "aria-label": `Pour the ${i < 2 ? "statements" : "colour game"} into the ${i % 2 ? "square" : "round"} hole`, onclick: () => pour(Math.floor(i / 2), i % 2) }, "pour")); $("#tally").append(make("span"), make("span", { class: "c" }, "Where?"), make("span", { class: "c" }, "Which colour?"), make("span", {}, "Statements"), cells[0], cells[1], make("span", {}, "Colour game"), cells[2], cells[3]);
-let grip = null; const local = e => { const b = $("#toy").getBoundingClientRect(); return [e.x - b.left, e.y - b.top]; }, over = j => { const g = geo(); if (j.y < g.lid - 260 * g.k || Math.abs(j.x - W / 2) > g.bw * .56) return -1; return j.x < W / 2 ? 0 : 1; };
-grab($("#toy"), { start: e => { if (busy) return false; const [x, y] = local(e), z = geo().k, j = jars.find(q => Math.abs(q.x - x) < 58 * z + 8 && Math.abs(q.y - y) < 72 * z + 8); if (!j) return false; grip = [j, x - j.x, y - j.y]; held = j; sound.play("pop"); }, move: e => { const [x, y] = local(e), [j, a, b] = grip; j.x = x - a; j.y = y - b; j.out = true; j.rot = clamp(e.dx / 900, -.2, .2); hot = over(j); }, end: async e => { const j = grip[0], side = e.tap ? j.k : over(j); hot = -1; j.rot = 0; if (side >= 0) return pour(j.k, side); busy = true; const [x0, y0] = [j.x, j.y], [hx, hy] = home(j.k); await tween(300, t => { j.x = lerp(x0, hx, t); j.y = lerp(y0, hy, t); }); j.out = false; held = null; busy = false; } });
-tell("Two jars, two holes.", "Balls are facts written as statements: “Xiomara Varga lives in Calgary.” Blocks are the same facts, learned only by playing a colour game that needs them.");
-attract(async live => { for (const [k, side] of [[0, 0], [0, 1], [1, 1], [1, 0]]) { if (!live()) return; await pour(k, side); await wait(3600); } }, 1300);
-}
-</script>
+
+<script src="../page.js?3a02ac67"></script>
+<script src="data.js?3a02ac67"></script>
+<script src="run.js?3a02ac67"></script>
 </body>
 </html>
