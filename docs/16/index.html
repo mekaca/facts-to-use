@@ -2,137 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The cloakroom · From Facts to Use</title>
-<meta name="description" content="Everybody gets the same ticket. Guess whose coat you get. Experiment 16 of 29: An attention memory.">
-<meta name="theme-color" content="#541827">
-<meta property="og:title" content="The cloakroom · From Facts to Use">
-<meta property="og:description" content="Everybody gets the same ticket. Guess whose coat you get. Experiment 16 of 29: An attention memory.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a model look up facts it read one at a time?</title>
+<meta name="description" content="We let a model read 150 facts one by one, stored what it computed, and asked about each. Guess how often it finds the right city.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can a model look up facts it read one at a time?">
+<meta property="og:description" content="We let a model read 150 facts one by one, stored what it computed, and asked about each. Guess how often it finds the right city.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/16/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/16/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/16/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23541827'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23e8c777' stroke='%23e8c777' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"didone-italic";src:url(../fonts/didone-italic.woff2) format("woff2");font-display:swap}@font-face{font-family:"didone";src:url(../fonts/didone.woff2) format("woff2");font-display:swap}
-:root{--bg:#541827;--ink:#fdf0d8;--accent:#e8c777;--on:#17120f;--paper:#fbf3e6;--text:#3a1020;--quiet:#83606a;--rule:#e7d3c4;--chart:#8c2a45;--face:"didone-italic",Georgia,serif}
-.scene { background: #541827 repeating-linear-gradient(90deg, rgba(0,0,0,.13) 0 3px, transparent 3px 54px); }
-.head h1 { font-size: clamp(42px, 6.2vw, 88px); color: #f3dba0; }
-.stage { min-height: 330px; }
-#room { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-#room text { font-family: "didone", Georgia, serif; }
-.desk { display: grid; grid-template-columns: auto minmax(260px, 1fr) auto; align-items: center; gap: 14px clamp(18px, 3vw, 44px); background: #3a0f1a; border-top: 5px solid #c49a4a; padding-top: 18px; }
-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 460px; }
-legend { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-fieldset label { position: relative; }
-fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-fieldset span { display: block; padding: 11px 16px; border: 2px solid #c49a4a; border-radius: 4px; font-weight: 600; font-size: 16px; line-height: 1.2; }
-fieldset input:checked + span { background: #e8c777; color: #2c0a12; border-color: #e8c777; }
-fieldset input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
-#told { min-height: 82px; font-size: 17px; line-height: 1.45; }
-#told strong { display: block; font: 400 clamp(22px, 2.1vw, 29px)/1.15 var(--face); color: #f3dba0; margin-bottom: 4px; }
-#ring { width: 108px; height: 92px; padding: 0; border: 0; background: none; }
-#ring svg { width: 100%; height: 100%; overflow: visible; }
-#ring:active .top { transform: translateY(3px); }
-#ring[disabled] { opacity: .45; }
-@media (max-width: 900px) { .desk { grid-template-columns: 1fr auto; gap: 10px 14px; padding-top: 14px; } fieldset { grid-column: 1 / -1; } fieldset span { padding: 10px 13px; } #told { min-height: 118px; } #ring { width: 88px; height: 76px; } .stage { min-height: 300px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?32749e77">
 </head>
-<body data-room="16">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../15/" aria-label="Room 15: The luggage scanner">‹</a><a class="round" href="../17/" aria-label="Room 17: The waiting line">›</a></header>
-<main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The cloakroom</h1><p class="lure">Every coat is a city, and every guest wants their own. Choose how the coats were handed in, then ring the bell.</p></div>
-<div class="stage"><svg id="room" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-  <defs><path id="coat" d="M0-6q-3-9 3-11 7-2 7 4M0-6L-27 9q-9 5-10 17l-7 60q-1 7 6 7h11l3-36v52h48v-52l3 36h11q7 0 6-7l-7-60Q36 14 27 9z"/></defs>
-  <path fill="#c49a4a" d="M-600 62h2200v8H-600z"/><path fill="#8d6a2c" d="M-600 70h2200v3H-600z"/>
-  <g id="rail"></g>
-  <g id="hook"></g>
-  <path fill="#6d1f31" d="M-600 330h2200v130H-600z"/><path fill="#c49a4a" d="M-600 324h2200v12H-600z"/><path stroke="#8f3347" stroke-width="3" fill="none" d="M-560 350h220v100M-300 350h220v100M-40 350h220v100M220 350h220v100M480 350h220v100M740 350h220v100M1000 350h220v100M1260 350h220v100"/>
-  <g id="guests"></g>
-  <g id="say" opacity="0"><path id="bubble" fill="#fdf0d8"/><text id="words" font-size="22" fill="#3a1020" text-anchor="middle"></text></g>
-</svg></div>
-<div class="desk">
-  <fieldset id="how"><legend>The coats were handed in</legend>
-    <label><input type="radio" name="how" value="one"><span>just one</span></label><label><input type="radio" name="how" value="ten"><span>10 together</span></label><label><input type="radio" name="how" value="all"><span>150 together</span></label><label><input type="radio" name="how" value="alone" checked><span>150, one at a time</span></label></fieldset>
-  <div id="told" aria-live="polite"></div>
-  <button id="ring" type="button" aria-label="Ring the bell"><svg viewBox="0 0 108 92"><path fill="#2c0a12" d="M14 78h80v9H14z"/><g class="top"><path fill="#e8c777" d="M20 76q0-44 34-44t34 44z"/><path fill="#fff3cd" opacity=".7" d="M31 70q1-28 18-32-10 12-11 32z"/><path fill="#c49a4a" d="M48 20h12v14H48z"/><circle cx="54" cy="18" r="8" fill="#e8c777"/></g></svg></button>
-</div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 16 of 29 · An attention memory · Qwen2.5-0.5B, three seeds</p>
-<h2>Can facts be encoded one by one and kept in a memory read by attention?</h2>
-<p class="found">No. With 150 facts stored one by one, recall is at most 4%, and most people are given the same city. Encoded alone, every fact looks like the first one in line.</p>
-<figure class="chart"><figcaption>Recall</figcaption><div class="bar soft"><span>1 fact, as text</span><i><b style="--v:100.0%"></b></i><strong>100%</strong></div><div class="bar soft"><span>10 facts, as text</span><i><b style="--v:92.0%"></b></i><strong>92%</strong></div><div class="bar soft"><span>150 facts, as text</span><i><b style="--v:28.0%"></b></i><strong>28%</strong></div><div class="bar main"><span>150 facts, stored one by one</span><i><b style="--v:4.0%"></b></i><strong>4%</strong></div></figure>
-<h3>How it was done</h3>
-<p>The model reads each fact, and its attention states are stored and reused when a question comes. For comparison, the same facts are read together as text.</p>
-<h3>What is real in this room</h3>
-<p>The shares are recorded, over 450 people. The four guests of each run got these coats from the model. The one coat for all was Barcelona in two of the three runs and Vancouver in the other.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/16-an-attention-memory.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/16_dikkat_bellegi.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/16_sonuclar.json">The results</a></p>
-</section>
-</main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../15/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a15{animation:k15 7s linear infinite}@keyframes k15{0%{transform:translateX(-70px)}100%{transform:translateX(200px)}}.b15{animation:k15b 1s linear infinite}@keyframes k15b{to{transform:translateX(-12px)}}</style><path fill="#c8d3d8" d="M0 0h200v150H0z"/><path fill="#aebcc3" d="M0 0h200v16H0z"/><path fill="#8b98a0" d="M0 128h200v22H0z"/><path fill="#1f2d36" d="M0 104h200v16H0z"/><clipPath id="c15b"><path d="M0 104h200v16H0z"/></clipPath><g clip-path="url(#c15b)"><path class="b15" stroke="#4f626e" stroke-width="2" d="M6 104v16M18 104v16M30 104v16M42 104v16M54 104v16M66 104v16M78 104v16M90 104v16M102 104v16M114 104v16M126 104v16M138 104v16M150 104v16M162 104v16M174 104v16M186 104v16M198 104v16M210 104v16"/></g><path fill="#51626c" d="M16 120h8v14h-8zM176 120h8v14h-8z"/><g class="a15"><path fill="#b0552f" d="M4 74h46v30H4z"/><path fill="#7c3719" d="M4 74h6v30H4zM44 74h6v30h-6z"/><path fill="none" stroke="#3d1d0e" stroke-width="3" d="M20 74v-6h14v6"/></g><path fill="#5d6f7a" d="M58 30h84v78H58z"/><path fill="#3f4f59" d="M58 30h84v8H58z"/><clipPath id="c15"><path d="M66 44h68v60H66z"/></clipPath><path fill="#06232b" d="M66 44h68v60H66z"/><g clip-path="url(#c15)"><g class="a15"><path fill="#123f49" stroke="#59d6e6" stroke-width="2" d="M4 74h46v30H4z"/><path fill="none" stroke="#59d6e6" stroke-width="2.5" d="M20 74v-6h14v6"/><path fill="#ff9d3c" d="M12 100V88h6v-6h5v8h4V78h5v14h4v-6h6v14z"/></g></g><circle cx="132" cy="34" r="2.5" fill="#ff5a4a"/><path fill="#ffd46e" d="M62 32h28v4H62z"/></svg><span><small>Before · 15</small><strong>The luggage scanner</strong>Send a word through and see which suitcase is empty.</span></a><a href="../17/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a17{animation:k17 5s ease-in-out infinite}.a17.b{animation-delay:-1.200s}.a17.c{animation-delay:-2.400s}@keyframes k17{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-6px);opacity:.4}}.t17{animation:k17t 5s ease-in-out infinite}@keyframes k17t{0%,15%{transform:translateY(-14px)}40%,85%{transform:none}100%{transform:translateY(-14px)}}</style><path fill="#f6e3bd" d="M0 0h200v150H0z"/><path fill="#ef8a3c" d="M0 0h200v22H0z"/><path fill="#d96f22" d="M0 22h200v4H0z"/><path fill="#fff" opacity=".6" d="M10 6h16v10H10zM42 6h16v10H42zM74 6h16v10H74zM106 6h16v10h-16zM138 6h16v10h-16zM170 6h16v10h-16z"/><path fill="#3c7a78" d="M0 128h200v22H0z"/><path fill="#fff" opacity=".18" d="M0 128h25v11H0zM50 128h25v11H50zM100 128h25v11h-25zM150 128h25v11h-25zM25 139h25v11H25zM75 139h25v11H75zM125 139h25v11h-25zM175 139h25v11h-25z"/><g fill="#fff"><path class="a17" d="M58 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/><path class="a17 b" d="M92 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/><path class="a17 c" d="M126 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/></g><g fill="#3c7a78"><path d="M67 94h3v5h-3zM76 94h3v5h-3zM101 94h3v5h-3zM110 94h3v5h-3zM135 94h3v5h-3zM144 94h3v5h-3z"/></g><path fill="#8a4a17" d="M22 76h6v58h-6z"/><path fill="#c5281c" d="M8 38h36v42H8z"/><circle cx="26" cy="56" r="13" fill="#e2513f"/><path fill="#7a120c" d="M14 74h24v5H14z"/><g class="t17"><path fill="#fffdf4" d="M17 78h18v24l-3-3-3 3-3-3-3 3-3-3-3 3z"/><text x="26" y="93" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#c5281c">4</text></g><g><circle cx="177" cy="84" r="11" fill="#d8946a"/><path fill="#3a2320" d="M166 84a11 11 0 0 1 22-2c-7-4-15-4-22 2z"/><path fill="#2f5da8" d="M160 128V112q0-14 17-14t17 14v16z"/></g></svg><span><small>Next · 17</small><strong>The waiting line</strong>Let a few ghosts stand in line in front of you.</span></a></nav>
-<script>
-{
-// Recorded in experiment 16: the first four people of each of the three runs. Name, own city, and the answer with 1, 10 and 150 facts as text.
-const EVENINGS = [
-  { same: "Barcelona", guests: [["Xiomara Varga", "Calgary", "Calgary", "Calgary", "Milan"], ["Zephyrine Okonkwo", "Naples", "Naples", "Naples", "New York"], ["Yorick Sorensen", "Lyon", "Lyon", "Lyon", "Milan"], ["Zelmira Dragomir", "Milan", "Milan", "Milan", "Milan"]] },
-  { same: "Vancouver", guests: [["Anouk Pellegrini", "Turin", "Turin", "Turin", "Turin"], ["Rasmus Ostrowski", "Milan", "Milan", "Milan", "Milan"], ["Saoirse Jablonski", "Guadalajara", "Guadalajara", "Guadalajara", "Guadalajara"], ["Lysander Lombardi", "Wuhan", "Wuhan", "Turin", "Venice"]] },
-  { same: "Barcelona", guests: [["Ilvana Szabo", "Guadalajara", "Guadalajara", "Guadalajara", "Barcelona"], ["Delphine Dragomir", "Turin", "Turin", "Turin", "Tijuana"], ["Peregrin Kristiansen", "Phoenix", "Phoenix", "Phoenix", "Turin"], ["Thaddeus Yilmazer", "Chennai", "Chennai", "Chennai", "Ahmedabad"]] },
-];
-const HOW = { one: { n: 1, share: 100, at: 2 }, ten: { n: 10, share: 92, at: 3 }, all: { n: 150, share: 28, at: 4 }, alone: { n: 150, share: 4 } };
-const DYE = { Calgary: "#c4473a", Naples: "#2f7f8c", Lyon: "#d9a441", Milan: "#6a4c93", Turin: "#3f8f5f", Guadalajara: "#d9713f", Wuhan: "#4a6fb5", Phoenix: "#b5532f", Chennai: "#a3326b", Barcelona: "#f0d9a0", Vancouver: "#8fc0c9", "New York": "#3b4a6b", Venice: "#7a9a4a", Tijuana: "#c9705a", Ahmedabad: "#8a5a3a" }, CLOTH = Object.values(DYE);
-const rail = $("#rail"), hook = $("#hook"), guests = $("#guests"), told = $("#told"), ring = $("#ring");
-let how = "alone", evening = 0, turn = 0, busy = false, shift = 0; const served = { one: 0, ten: 0, all: 0, alone: 0 }, got = { one: 0, ten: 0, all: 0, alone: 0 };
+<body class="p16" data-no="16">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../15/" aria-label="Experiment 15"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>16 of 29</span>
+    <a href="../17/" aria-label="Experiment 17"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
 
-const tag = (x, y, t, big) => make(":g", { transform: `translate(${x} ${y})` }, make(":path", { d: big ? "M-62-20h124v40h-124z" : "M-15-11h30v22h-30z", fill: "#fdf0d8" }), make(":text", { "text-anchor": "middle", y: big ? 8 : 6, "font-size": big ? 23 : 17, fill: "#3a1020" }, String(t)));
-const coat = (dye, x, y, s = 1) => make(":g", { transform: `translate(${x} ${y}) scale(${s})` }, make(":use", { href: "#coat", fill: dye, stroke: "#2c0a12", "stroke-width": 2 }), make(":path", { d: "M0 12v90M-9 30l9 9 9-9", stroke: "rgba(0,0,0,.35)", "stroke-width": 3, fill: "none" }));
-function hang() {
-  const n = HOW[how].n, r = random(evening * 9 + n), step = n === 150 ? 47 : 92, many = n === 150 ? 46 : n; rail.replaceChildren();
-  for (let i = 0; i < many; i++) { const x = n === 1 ? 420 : 500 + (i - (many - 1) / 2) * step, k = coat(CLOTH[Math.floor(r() * CLOTH.length)], x, 86, n === 150 ? .92 : 1.02); k.append(tag(24, 74, how === "alone" ? 1 : n === 150 ? 1 + ((i * 7 + 20) % 150) : i + 1)); rail.append(k); }
-}
-const HAIR = ["#2a1a16", "#a8532b", "#d8b35a", "#1c1c24", "#7a3f22", "#c9c2b8"], SKIN = ["#e8b48c", "#8a5a3c", "#f0c9a4", "#c98d62"], GOWN = ["#1f2a44", "#0f3f3a", "#2b2b30", "#3c2350"];
-function person(i, seed) {
-  const r = random(seed * 31 + 7), h = Math.floor(r() * 6), s = Math.floor(r() * 4), g = Math.floor(r() * 4), long = r() > .5;
-  return make(":g", { class: "guest" }, make(":path", { fill: GOWN[g], d: "M-56 330q-4-230 34-248h44q38 18 34 248z" }), make(":path", { fill: "#fdf0d8", d: "M-9 82h18l-9 34z" }), long && make(":path", { fill: HAIR[h], d: "M-32 80q-10-76 32-78t32 78q-32 18-64 0z" }), make(":path", { fill: SKIN[s], d: "M-9 60H9v26q-9 8-18 0z" }), make(":ellipse", { cx: 0, cy: 38, rx: 24, ry: 28, fill: SKIN[s] }), make(":path", { fill: HAIR[h], d: "M-26 34q-2-34 26-34t26 34q-14-20-30-18-16 2-22 18z" }), make(":g", { class: "face" }, make(":path", { d: "M-9 38v3M8 38v3", stroke: "#1c1012", "stroke-width": 3.4, "stroke-linecap": "round" }), make(":path", { class: "mouth", d: "M-7 53q7 0 14 0", stroke: "#1c1012", "stroke-width": 2.6, fill: "none", "stroke-linecap": "round" })));
-}
-function queue() { guests.replaceChildren(); const e = EVENINGS[evening].guests; for (let i = e.length - 1; i >= turn; i--) { const p = person(i, evening * 4 + i); p.place = i - turn; p.setAttribute("transform", spot(i - turn)); guests.append(p); } }
-const spot = k => `translate(${k === 0 ? 655 : 770 + (k - 1) * 92} ${k === 0 ? 168 : 158}) scale(${k === 0 ? 1.12 : .96 - k * .03})`;
-function speak(text) {
-  const w = Math.min(420, text.length * 10.8 + 40), x = 655, y = 136; $("#words").textContent = text; $("#words").setAttribute("x", x); $("#words").setAttribute("y", y - 24);
-  $("#bubble").setAttribute("d", `M${x - w / 2} ${y - 52}h${w}v42h${-w / 2 + 10}l-12 20-6-20h${-w / 2 + 8}z`); $("#say").setAttribute("opacity", 1);
-}
-const tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-const first = n => n.split(" ")[0];
-function greet() { const g = EVENINGS[evening].guests[turn]; $("#say").setAttribute("opacity", 0); hook.replaceChildren(); tell(`Evening ${evening + 1}. ${g[0]} is next.`, `${first(g[0])} lives in ${g[1]}. ${how === "alone" ? "Every coat was handed in on its own, so every coat has ticket number 1." : HOW[how].n === 1 ? "There is only one coat on the rail." : "The coats came in together, so each has its own number."}`); }
-async function serve() {
-  if (busy) return; busy = true; ring.disabled = true; sound.play("bell"); $("#say").setAttribute("opacity", 0);
-  const e = EVENINGS[evening], g = e.guests[turn], city = how === "alone" ? e.same : g[HOW[how].at], right = city === g[1], dir = Math.random() < .5 ? 1 : -1;
-  hook.replaceChildren(); const was = shift, far = HOW[how].n === 1 ? 0 : HOW[how].n === 10 ? 60 : 330;
-  await tween(HOW[how].n === 1 ? 300 : 1100, t => { shift = was + dir * far * Math.sin(t * Math.PI); rail.setAttribute("transform", `translate(${shift.toFixed(1)} 0)`); }, ease.io); shift = was;
-  const k = coat(DYE[city] ?? "#c98", 0, 0, 1.55); hook.append(k); sound.play("paper");
-  await tween(620, t => hook.setAttribute("transform", `translate(420 ${lerp(70, 168, t)}) rotate(${Math.sin(t * 9) * 5 * (1 - t)})`), ease.bounce); k.append(make(":g", { transform: "scale(.66)" }, tag(0, 84, city, true))); sound.play(right ? "ting" : "buzz");
-  speak(right ? pick(["That is mine!", `${city}. That is my coat.`, "Thank you, that is it."]) : `${city}? I live in ${g[1]}.`);
-  $(".mouth", guests.lastChild).setAttribute("d", right ? "M-9 50q9 10 18 0" : "M-7 56q7-7 14 0"); served[how]++; got[how] += right;
-  const s = HOW[how].share, tail = how === "alone" ? `Over all 450 people, ${s} in 100 got their own. Handed in alone, every coat thinks it is the first in line.` : how === "all" ? `Over all 450 people, ${s} in 100 got their own. So many at once is a crowd, but not one single coat for everybody.` : how === "ten" ? `Over all 450 people, ${s} in 100 got their own.` : "With one fact, all 450 people got their own.";
-  tell(right ? `${g[0]} gets the right coat.` : `${g[0]} gets ${how === "alone" && turn ? "the same coat too" : "somebody else’s coat"}.`, tail);
-  turn++; if (turn >= e.guests.length) { evening = (evening + 1) % 3; turn = 0; }
-  busy = false; ring.disabled = false; waiting = true;
-}
-let waiting = false;
-async function step() { if (waiting) { waiting = false; const out = guests.lastChild; hook.replaceChildren(); $("#say").setAttribute("opacity", 0); busy = true; if (out) { await tween(420, t => out.setAttribute("transform", `translate(${655 - 900 * t} 168) scale(1.12)`), ease.in); } queue(); if (turn === 0) hang(); busy = false; greet(); await wait(260); } await serve(); }
-ring.addEventListener("click", step);
-$("#how").addEventListener("change", e => { how = e.target.value; waiting = false; busy = false; ring.disabled = false; hang(); queue(); greet(); sound.play("whoosh"); });
-new ResizeObserver(([e]) => { const a = e.contentRect.width / e.contentRect.height; $("#room").setAttribute("viewBox", a < 2 ? `${Math.round(596 - 220 * a)} 0 ${Math.round(440 * a)} 440` : "0 0 1000 440"); }).observe($(".stage"));
-hang(); queue(); greet();
-if (!calm) every($(".stage"), (dt, t) => { [...guests.children].forEach((g, i) => { const f = $(".face", g); f.setAttribute("transform", `translate(${(Math.sin(t * .7 + i * 2) * 2).toFixed(1)} 0)`); }); });
-attract(async live => { await step(); await wait(2600); if (!live()) return; }, 1500);
-}
-</script>
+<main>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can a model look up facts it read one at a time? <span class="answer"><b class=on>Guess first, then see.</b><b>Together, most get lost.</b><b>No. One city takes over.</b></span></h1>
+    <p class="aim">With a fact in the prompt the model always answers right. So could the prompt serve as its memory: read each fact once, store what it computed, and look it up when a question comes?</p>
+    <div class="asks many">
+      <p class="group" style="order:1"><b>The facts stand together in the prompt</b> <span>Right city</span></p>
+      <div class="ask open" style="order:2" data-percent="100">
+        <button class="q" type="button"><span>1 fact</span></button>
+        <div class="meter"><div class="bar" style="--d:100%" aria-hidden="true"><i></i></div><output>100%</output></div>
+      </div>
+      <div class="ask open" style="order:4" data-percent="92">
+        <button class="q" type="button"><span>10 facts</span></button>
+        <div class="meter"><div class="bar" style="--d:92.4%;--s:3.3%" aria-hidden="true"><i></i><i></i></div><output>92%</output></div>
+      </div>
+      <div class="ask guess" style="order:6" data-percent="28" data-note="Half the answers name someone else’s city." data-title="1">
+        <button class="q" type="button"><span>150 facts</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the city right with 150 facts in the prompt?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:8"><b>Each fact read alone, then put side by side</b></p>
+      <div class="ask guess" style="order:9" data-percent="4" data-note="Nearly everyone gets the same city." data-title="2">
+        <button class="q" type="button"><span>150 facts</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the city right when 150 facts were read one at a time?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:11" data-percent="30">
+        <button class="q" type="button"><span>2 facts, asked about the second one</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <noscript><p style="order:22">1 fact: 100%; 10 facts: 92%; 150 facts: 28%; 150 facts: 4%; 2 facts, asked about the second one: 30%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:7">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="450 dots, one for each person. After your guess each dot moves under the answer the model gave: the right city, someone else’s city, or something else."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>Read together, each fact gets a place in line: first, second, third. Read alone, every fact looks like the first one. When a question comes, one of them wins for nearly everybody: <em>Barcelona</em> in two runs, <em>Vancouver</em> in the third.</p>
+    <p>Two facts show it best. The one in front is found 92% of the time, the one behind it 30%. Give the second one its place while it is read, and it is found in 449 of 450 cases.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, 450 invented people in three runs. Nothing is trained. We store what the model computes for each word of a fact, its keys and values, and hand it back when the question comes. With a single fact the answer is the same as from plain text.</p>
+    <p>Placed one after another instead of all on the same spot, the 150 facts give 0 to 1%. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>If every fact looks like the first one, can we give each its number when it is stored?</p>
+    <p><a href="../17/">Experiment 17: a place in line</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
+</main>
+
+<script src="../page.js?32749e77"></script>
+<script src="data.js?32749e77"></script>
+<script src="run.js?32749e77"></script>
 </body>
 </html>

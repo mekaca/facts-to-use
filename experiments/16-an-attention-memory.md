@@ -1,52 +1,31 @@
-<a href="https://mekaca.github.io/facts-to-use/16/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/16-still.webp"><img alt="A short film of the room “The cloakroom”. Click to play in it." src="../assets/rooms/16.webp" width="100%"></picture></a>
+# 16. Can a model look up facts it read one at a time?
 
-# 16 · An attention memory
+**No. One city takes over.**
 
-**Can facts be encoded one by one and kept in a memory read by attention?**
+With a fact in the prompt the model always answers right. So could the prompt serve as its memory: read each fact once, store what it computed, and look it up when a question comes?
 
-*The cloakroom* is the room for this experiment. Everybody gets the same ticket. Guess whose coat you get. [Go in and play.](https://mekaca.github.io/facts-to-use/16/)
+<a href="https://mekaca.github.io/facts-to-use/16/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/16-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/16-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/16-dark.webp"><img alt="Can a model look up facts it read one at a time? No. One city takes over. Right with 150 facts read alone: 4%." src="../assets/16-light.webp" width="100%"></picture></a>
 
-### Guess first
+| The facts stand together in the prompt | Right city |
+|---|---|
+| 1 fact | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| 10 facts | <img alt="" src="../assets/bars/92.svg" width="160" height="16"> **92%** |
+| 150 facts<br><sub>Half the answers name someone else’s city.</sub> | <img alt="" src="../assets/bars/28.svg" width="160" height="16"> **28%** |
+| **Each fact read alone, then put side by side** |  |
+| 150 facts<br><sub>Nearly everyone gets the same city.</sub> | <img alt="" src="../assets/bars/4.svg" width="160" height="16"> **4%** |
+| 2 facts, asked about the second one | <img alt="" src="../assets/bars/30.svg" width="160" height="16"> **30%** |
 
-150 facts are handed in one at a time. None of them sees the others. How many people get their own coat back?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/16/)**
 
-<details>
-<summary><picture><img alt="Nearly everybody" src="../assets/rooms/16-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** 4% at most. Most people are given the same city.
+Read together, each fact gets a place in line: first, second, third. Read alone, every fact looks like the first one. When a question comes, one of them wins for nearly everybody: <em>Barcelona</em> in two runs, <em>Vancouver</em> in the third.
 
-</details>
+Two facts show it best. The one in front is found 92% of the time, the one behind it 30%. Give the second one its place while it is read, and it is found in 449 of 450 cases.
 
-<details>
-<summary><picture><img alt="About half" src="../assets/rooms/16-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** 4% at most. Most people are given the same city.
-
-</details>
-
-<details>
-<summary><picture><img alt="Hardly anybody" src="../assets/rooms/16-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** 4% at most. Handed in alone, every fact believes it is the first in line, and most people are given the same city.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/16-chart-phone.svg"><img alt="Chart: Recall" src="../assets/rooms/16-chart.svg" width="100%"></picture>
-
-No. With 150 facts stored one by one, recall is at most 4%, and most people are given the same city. Encoded alone, every fact looks like the first one in line.
-
-### How it was done
-
-The model reads each fact, and its attention states are stored and reused when a question comes. For comparison, the same facts are read together as text.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, 450 invented people in three runs. Nothing is trained. We store what the model computes for each word of a fact, its keys and values, and hand it back when the question comes. With a single fact the answer is the same as from plain text.
 
 [Script](../code/16_dikkat_bellegi.py) · [Diagnosis script](../code/16_teshis.py) · [Results](../code/results/16_sonuclar.json) · [Run log](../code/results/16_kayit.txt)
 
@@ -54,10 +33,16 @@ The model reads each fact, and its attention states are stored and reused when a
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 16](../code/results/16_dikkat_bellegi.png)
+![The original figure of experiment 16](../code/results/16_dikkat_bellegi.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="15-patching-from-context.md" title="Previous: Send a word through and see which suitcase is empty."><img alt="Previous: The luggage scanner" src="../assets/house/15.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="17-the-binding-code.md" title="Next: Let a few ghosts stand in line in front of you."><img alt="Next: The waiting line" src="../assets/house/17.svg" width="25%" align="top"></a></p>
+If every fact looks like the first one, can we give each its number when it is stored?
+
+---
+
+[All experiments](README.md)<br>
+[← 15. Does the name carry a fact stated in the prompt?](15-patching-from-context.md)<br>
+[17. Can each stored fact be given its place in line? →](17-the-binding-code.md)
