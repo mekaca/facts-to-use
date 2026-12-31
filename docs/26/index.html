@@ -2,92 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The yawn · From Facts to Use</title>
-<meta name="description" content="Teach half of the room. Does it spread to the other half? Experiment 26 of 29: The transfer test.">
-<meta name="theme-color" content="#fbf6ea">
-<meta property="og:title" content="The yawn · From Facts to Use">
-<meta property="og:description" content="Teach half of the room. Does it spread to the other half? Experiment 26 of 29: The transfer test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does practice with some facts help with the others?</title>
+<meta name="description" content="A model learns where 144 people live, and practises using that fact for half of them. Guess how often it can do the same for the other half.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Does practice with some facts help with the others?">
+<meta property="og:description" content="A model learns where 144 people live, and practises using that fact for half of them. Guess how often it can do the same for the other half.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/26/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/26/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/26/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fbf6ea'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23e2513f' stroke='%23e2513f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"hand";src:url(../fonts/hand.woff2) format("woff2");font-display:swap}
-:root{--bg:#fbf6ea;--ink:#2a251b;--accent:#e2513f;--on:#17120f;--paper:#ffffff;--text:#2a251b;--quiet:#7a715e;--rule:#e6dec9;--chart:#c43f2e;--face:"hand",Georgia,serif}
-.scene { background: #fbf6ea; } .head h1 { font-size: clamp(56px, 8vw, 122px); line-height: .92; color: #e2513f; }
-.stage { min-height: 390px; } #room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-#tag { position: absolute; z-index: 4; left: 0; top: 0; padding: 7px 13px 8px; background: #2a251b; color: #fff; border-radius: 10px; font-size: 15px; line-height: 1.3; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; } #tag b { display: block; font-size: 16px; }
-.desk { background: #2a251b; color: #fbf6ea; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
-.more { color: #fbf6ea; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(29px, 2.8vw, 40px)/1.05 var(--face); color: #ffc06b; margin-bottom: 3px; }
-.keys { display: flex; gap: 16px; align-items: center; } .desk .btn { border-color: #fbf6ea; color: #fbf6ea; } .desk .btn:hover, .desk .btn[aria-pressed=true] { background: #fbf6ea; color: #2a251b; }
-#yawn { display: flex; align-items: center; gap: 12px; padding: 0 20px 0 0; border: 0; border-radius: 50px; background: #ffc06b; color: #2a251b; font-weight: 700; font-size: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } #yawn svg { width: 92px; height: 92px; transition: transform .2s; } #yawn:active svg { transform: scale(1.08); }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .stage { min-height: 486px; } #yawn svg { width: 76px; height: 76px; } .keys { gap: 10px; } .keys .btn { padding: 0 14px; font-size: 16px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?c9cbdd41">
 </head>
-<body data-room="26">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../25/" aria-label="Room 25: The three shadows">‹</a><a class="round" href="../27/" aria-label="Room 27: The sentence machine">›</a></header>
+<body class="p26" data-no="26">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../25/" aria-label="Experiment 25"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>26 of 29</span>
+    <a href="../27/" aria-label="Experiment 27"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The yawn</h1><p class="lure">A yawn jumps from one person to the next. Does a skill? The left half of this room is taught to use its facts. The right half only has them. Hold the button, yawn, and watch who follows.</p></div>
-<div class="stage" id="stage"><canvas id="room" role="img" aria-label="A room with 144 faces in two halves"></canvas><div id="tag"></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="keys"><button class="btn" id="teach" type="button" aria-pressed="false">Teach the left half</button><button id="yawn" type="button"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="39" fill="#e2513f" stroke="#2a251b" stroke-width="3.5"/><path id="lids" d="M27 38h10M55 38h10" stroke="#2a251b" stroke-width="7" stroke-linecap="round"/><ellipse id="gape" cx="46" cy="60" rx="9" ry="2.5" fill="#2a251b"/></svg><span>Hold to yawn</span></button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 26 of 29 · The transfer test · Qwen3-4B-Base, three seeds</p>
-<h2>Does a use taught for some people transfer to the facts of others?</h2>
-<p class="found">Very little. The half that was taught the colour task masters it. The other half, whose facts are written just as well, gains 13 points.</p>
-<figure class="chart"><figcaption>Colour task, points gained</figcaption><div class="bar soft"><span>the half it was taught for</span><i><b style="--v:98.0%"></b></i><strong>+98</strong></div><div class="bar main"><span>the other half</span><i><b style="--v:13.0%"></b></i><strong>+13</strong></div><div class="bar ref"><span>people with no written fact</span><i><b style="--v:1.0%"></b></i><strong>+1</strong></div></figure>
-<h3>How it was done</h3>
-<p>Facts about 48 people are written as statements. The colour task is taught for a random half of them, and the other half is only watched.</p>
-<h3>What is real in this room</h3>
-<p>Every face is a person from the experiment, and the number on it is recorded.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/26-the-transfer-test.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/26_aktarim_testi.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/26_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does practice with some facts help with the others? <span class="answer"><b class=on>Guess first, then see.</b><b>Now and then.</b><b>Now and then, half by luck.</b></span></h1>
+    <p class="aim">The model learns where 144 people live. For half of them it also practises a use: finding the colour a list gives their city. Can it then do the same for the other half?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>Where does the person live?</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="98">
+        <button class="q" type="button"><span>All 144 people</span></button>
+        <div class="meter"><div class="bar" style="--d:98%" aria-hidden="true"><i></i></div><output>98%</output></div>
+      </div>
+      <p class="group" style="order:4"><b>What colour is their city?</b></p>
+      <div class="ask open" style="order:5" data-percent="99">
+        <button class="q" type="button"><span>72 people it practised with</span></button>
+        <div class="meter"><div class="bar" style="--d:98.5%" aria-hidden="true"><i></i></div><output>99%</output></div>
+      </div>
+      <div class="ask guess" style="order:7" data-percent="28" data-note="It knows where they live just as well." data-title="1">
+        <button class="q" type="button"><span>The other 72 people</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the colour right for the other half?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="13" data-note="Here it can only guess." data-title="2">
+        <button class="q" type="button"><span>144 people it has never read about</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the colour right for people it has never read about?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">All 144 people: 98%; 72 people it practised with: 99%; The other 72 people: 28%; 144 people it has never read about: 13%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:8">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each answer. After your guess each dot moves under the answer the model gave: the right colour or another one."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The fact is there for everyone, but the use was learned for the people it was practised with. For the others the right colour comes only now and then.</p>
+    <p>And it comes for few of them. With 11 of the 72 people it works most of the time, with 34 not at all.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen3-4B-Base, 144 invented people in three runs, split in half at random. The statements cover everyone, the colour lessons only one half. All questions shown here are new to the model, 16 for each person and 8 for each of those it has never read about.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>Each fact was taught in the same 24 sentences over and over. Would varied sentences help?</p>
+    <p><a href="../27/">Experiment 27: varied sentences</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../25/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a25{animation:k25 9s ease-in-out infinite;transform-origin:100px 62px}@keyframes k25{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}</style><path fill="#20222c" d="M0 0h200v150H0z"/><path fill="#2f3342" d="M0 0l58 40v66L0 150z"/><path fill="#3a3f50" d="M58 40h142V0H0z" opacity=".5"/><path fill="#363b4c" d="M58 0h142v106H58z"/><path fill="#282c39" d="M58 106h142v44H0z"/><path fill="#e2513f" opacity=".2" d="M100 60L58 0h142z" /><g fill="#12131a"><path d="M140 26h34v9h-24v8h24v26h-34v-9h24v-8h-24z"/><path d="M12 50l30 9v9l-21-6v26l21 4v9l-30-6z"/></g><ellipse cx="112" cy="130" rx="36" ry="8" fill="#12131a" opacity=".85"/><path fill="#12131a" opacity=".6" d="M86 124q22-8 50 4-14 12-36 8z"/><g class="a25"><path fill="#f0c14b" d="M100 38l24 12v28l-24 12-24-12V50z"/><path fill="#c98f22" d="M100 62l24-12v28l-24 12z"/><path fill="#e0a838" d="M100 62L76 50v28l24 12z"/><path fill="#20222c" d="M82 60l12 6v5l-12-6zM82 70l12 6v5l-12-6zM106 68l12-6v5l-12 6zM106 78l12-6v5l-12 6z"/></g><path stroke="#6d7389" d="M100 0v38"/><path fill="#ffd46e" d="M178 96h14l4 10h-22z"/></svg><span><small>Before · 25</small><strong>The three shadows</strong>Turn the block until two shadows read. Then look at the third.</span></a><a href="../27/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a27{animation:k27 3.200s cubic-bezier(.2,.7,.3,1) infinite}.a27.b{animation-delay:.18s}.a27.c{animation-delay:.36s}@keyframes k27{0%{transform:translateY(-88px)}45%,100%{transform:none}}.l27{animation:k27l 1s steps(1) infinite}.l27.b{animation-delay:-.5s}@keyframes k27l{50%{fill:#5a1550}}.h27{animation:k27h 3.200s ease-in-out infinite;transform-origin:170px 92px}@keyframes k27h{0%{transform:none}8%{transform:rotate(50deg)}26%,100%{transform:none}}</style><path fill="#1b0b2e" d="M0 0h200v150H0z"/><path fill="#2a1145" d="M0 120h200v30H0z"/><path fill="#ff2f92" opacity=".16" d="M100 74m-92 0a92 80 0 1 0 184 0 92 80 0 1 0-184 0"/><g class="h27"><path stroke="#c7ccd6" stroke-width="5" stroke-linecap="round" d="M170 92V54"/><circle cx="170" cy="50" r="8" fill="#ff3b5c"/></g><path fill="#8b1a5b" d="M158 84h14v18h-14z"/><path fill="#d3246f" d="M36 40q0-24 62-24t62 24v96H36z"/><path fill="#8b1a5b" d="M36 124h124v14H36z"/><path fill="#ffd33d" d="M46 46h104v44H46z"/><g><circle class="l27" cx="46" cy="38" r="3.2" fill="#ffd33d"/><circle class="l27 b" cx="60" cy="31" r="3.2" fill="#ffd33d"/><circle class="l27" cx="76" cy="27" r="3.2" fill="#ffd33d"/><circle class="l27 b" cx="98" cy="25" r="3.2" fill="#ffd33d"/><circle class="l27" cx="120" cy="27" r="3.2" fill="#ffd33d"/><circle class="l27 b" cx="136" cy="31" r="3.2" fill="#ffd33d"/><circle class="l27" cx="150" cy="38" r="3.2" fill="#ffd33d"/></g><clipPath id="c27"><path d="M50 50h30v36H50zM83 50h30v36H83zM116 50h30v36h-30z"/></clipPath><path fill="#fff" d="M50 50h30v36H50zM83 50h30v36H83zM116 50h30v36h-30z"/><g clip-path="url(#c27)" font-family="Georgia,serif" font-weight="700" font-size="9" text-anchor="middle" fill="#1b0b2e"><g class="a27"><text x="65" y="71">Anna</text><text x="65" y="93">Diego</text><text x="65" y="115">Mina</text><text x="65" y="137">Omar</text><text x="65" y="159">Anna</text></g><g class="a27 b"><text x="98" y="71">moved</text><text x="98" y="93">lives</text><text x="98" y="115">calls</text><text x="98" y="137">rents</text><text x="98" y="159">moved</text></g><g class="a27 c"><text x="131" y="71">Lyon</text><text x="131" y="93">Calgary</text><text x="131" y="115">Naples</text><text x="131" y="137">Lyon</text><text x="131" y="159">Naples</text></g></g><path fill="#1b0b2e" d="M56 100h84v14H56z"/><path fill="#ffd33d" d="M64 105h20v4H64zM88 105h34v4H88z"/></svg><span><small>Next · 27</small><strong>The sentence machine</strong>Pull the lever. Hardly ever the same sentence twice.</span></a></nav>
-<script>
-{
-// Each face is one person. The recorded points are above chance in the colour game; from 50 on the fact counts as usable.
-const COL = ["#f0a63a", "#e2513f", "#2f9c95", "#4a8fd8", "#8f68b5", "#e88aa0"], INK = "#2a251b", told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), tag = $("#tag"), s = { on: false, hold: 0, down: 0, wave: false, now: 0, pick: null }; let W = 0, H = 0, all = [], grown = 0;
-const pad = sheet($("#room"), (w, h) => { W = w; H = h; seat(); });
-function seat() {
-  const tall = W < 760, cols = tall ? 12 : 9, rows = 72 / cols, cell = tall ? Math.min((W - 24) / cols, (H - 92) / (rows * 2)) : Math.min((W * .5 - 70) / cols, (H - 58) / rows), bw = cell * cols, bh = cell * rows;
-  for (const p of all) { const c = p.i % cols, r = Math.floor(p.i / cols), jx = ((p.i * 37) % 10 - 5) * .012 * cell, jy = ((p.i * 53) % 10 - 5) * .012 * cell; p.r = cell * .41; p.x = (tall ? (W - bw) / 2 : p.left ? W * .25 - bw / 2 + 12 : W * .75 - bw / 2 - 12) + (c + .5) * cell + jx; p.y = (tall ? (p.left ? 34 : bh + 76) : 42) + (r + .5) * cell + jy; }
-  s.box = { tall, bw, bh, cell };
-}
-function face(c, p, t) {
-  const u = p.at === null ? 0 : clamp((s.now - p.at) / 2.5), open = u > 0 && u < 1 ? Math.sin(Math.PI * u) ** .75 : 0, r = p.r * (1 + .1 * open), x = p.x, y = p.y - open * r * .14; c.lineWidth = Math.max(1.4, r * .085); c.strokeStyle = INK; c.lineCap = "round"; c.fillStyle = "#fffdf6"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
-  if (p.col > 0) { c.save(); c.clip(); c.globalAlpha = Math.min(1, p.col * 1.5); c.fillStyle = COL[p.hue]; c.beginPath(); c.arc(x, y + r * (1 - p.col), r * 1.5 * p.col + .01, 0, TAU); c.fill(); c.restore(); } c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
-  // Hair, a few strokes for each.
-  c.beginPath(); if (p.hair === 0) for (const d of [-.3, 0, .3]) { c.moveTo(x + d * r, y - r * .95); c.lineTo(x + d * r * 1.35, y - r * 1.2); } else if (p.hair === 1) { c.moveTo(x - r * .86, y - r * .5); c.quadraticCurveTo(x - r * .1, y - r * .95, x + r * .86, y - r * .5); } else if (p.hair === 2) c.arc(x, y - r * 1.1, r * .2, 0, TAU); else if (p.hair === 3) { c.moveTo(x - r * .98, y - r * .1); c.quadraticCurveTo(x - r * .75, y - r * .75, x, y - r * .62); c.quadraticCurveTo(x + r * .75, y - r * .75, x + r * .98, y - r * .1); } c.stroke();
-  const look = p.peek > s.now ? p.dir : 0, blink = (t * .4 + p.i * .37) % 1 > .97; c.fillStyle = INK; if (open > .25 || blink) { c.beginPath(); for (const d of [-1, 1]) { c.moveTo(x + d * r * .5, y - r * .14); c.quadraticCurveTo(x + d * r * .34, y - r * (.14 + .16 * open), x + d * r * .18, y - r * .14); } c.stroke(); } else for (const d of [-1, 1]) { c.beginPath(); c.arc(x + d * r * .33 + look * r * .12, y - r * .12, r * .095, 0, TAU); c.fill(); }
-  if (open > .04) { c.beginPath(); c.ellipse(x, y + r * .4, r * (.13 + .15 * open), r * (.04 + .38 * open), 0, 0, TAU); c.fill(); c.fillStyle = "#f2948a"; c.beginPath(); c.ellipse(x, y + r * (.4 + .2 * open), r * .14 * open, r * .11 * open, 0, 0, TAU); c.fill(); } else { c.beginPath(); c.moveTo(x - r * .2, y + r * .38); c.lineTo(x + r * .2, y + r * .38); c.stroke(); }
-}
-every($("#stage"), (dt, t) => {
-  const c = pad.c; if (!W || !all.length) return; s.now += dt; c.clearRect(0, 0, W, H); const b = s.box, f = getComputedStyle(document.body).fontFamily; c.font = `650 ${b.tall ? 15.5 : 18}px ${f}`; c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillText(s.on ? "Has the facts and was taught to use them" : "72 people", b.tall ? W / 2 : W * .25 + 12, 23); c.fillText(s.on ? "Has the facts, nothing more" : "72 people", b.tall ? W / 2 : W * .75 - 12, b.tall ? b.bh + 66 : 23); if (!b.tall) { c.setLineDash([3, 9]); c.strokeStyle = "#c9bd9f"; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, 8); c.lineTo(W / 2, H - 14); c.stroke(); c.setLineDash([]); }
-  for (const p of all) { const want = s.on && (p.left ? s.now > p.paint : p.used); p.col += ((want ? 1 : 0) - p.col) * Math.min(1, dt * 7); if (p.at !== null && s.now > p.at + 1.1 && !p.left) p.used = true; if (p.at !== null && s.now > p.at + 2.6) p.at = null; face(c, p, t); }
-});
-const reach = p => (s.on ? p.after : p.before) >= 50, count = left => all.filter(p => p.left === left && reach(p)).length;
-async function wave(power = 1) {
-  if (s.wave) return; s.wave = true; sound.play("whoosh"); const ox = W / 2, oy = H, far = Math.max(...all.map(p => Math.hypot(p.x - ox, p.y - oy))); for (const p of all) { const d = Math.hypot(p.x - ox, p.y - oy) / far * 1500 + 150; p.dir = Math.sign(ox - p.x); if (reach(p)) p.at = s.now + d / 1000; else { p.peek = s.now + d / 1000 + 1.6; } } await wait(calm ? 50 : 3300); const a = count(true), b = count(false);
-  if (s.on) tell(`Left ${a} of 72. Right ${b} of 72.`, `The right half knows its facts just as well. Using them hardly spreads: 13 points on average, against 98 on the left. Tap a face to see its number.`); else tell(a + b ? `${a + b} of 144.` : "Nobody follows.", "Before anything is written the model has never heard of these people, and the colour game goes wrong for all of them. Teach the left half."); s.wave = false;
-}
-async function teach(on = !s.on) { if (s.wave) return; s.on = on; const b = $("#teach"); b.setAttribute("aria-pressed", on); b.textContent = on ? "Forget it all" : "Teach the left half"; for (const p of all) { p.paint = s.now + (p.i % 9) * .05 + Math.random() * .5; p.used = false; p.at = null; } sound.play("pop"); on ? tell("Facts for all, the game for one half.", "All 144 facts are written as statements. The colour game, which needs those facts, is played with the left half only. Now yawn again.") : tell("Back to the start.", "The training is taken back. Nobody has a fact, nobody has a skill."); }
-const gape = v => { $("#gape").setAttribute("ry", 2.5 + 15 * v); $("#lids").setAttribute("d", v > .4 ? "M25 40q7-6 13 0M54 40q7-6 13 0" : "M27 38h10M55 38h10"); $("#lids").setAttribute("stroke-width", v > .4 ? 3.5 : 7); }, yawn = $("#yawn"); let press = null;
-function begin() { if (press || s.wave) return; const p = press = { t: performance.now() }; sound.play("buzz", .4); (async () => { while (press === p) { const v = clamp((performance.now() - p.t) / 700); gape(v); if (performance.now() - p.t > 1500) finish(); await new Promise(requestAnimationFrame); } })(); } function finish() { if (!press) return; press = null; wave(); tween(900, t => gape(1 - t)); }
-yawn.addEventListener("pointerdown", e => { e.preventDefault(); yawn.focus(); begin(); }); for (const k of ["pointerup", "pointercancel", "pointerleave"]) yawn.addEventListener(k, finish); yawn.addEventListener("keydown", e => { if (!e.repeat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); begin(); } }); yawn.addEventListener("keyup", finish); yawn.addEventListener("contextmenu", e => e.preventDefault()); $("#teach").addEventListener("click", () => teach());
-function point(e) { const b = $("#room").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, p = all.find(q => Math.hypot(q.x - x, q.y - y) < q.r * 1.1); if (p === s.pick) return; s.pick = p; tag.style.opacity = p ? 1 : 0; if (!p) return; const v = Math.max(0, s.on ? p.after : p.before); tag.replaceChildren(make("b", {}, p.name), `${p.city}. ${v} points above a guess`); const w = tag.offsetWidth; tag.style.transform = `translate(${clamp(p.x - w / 2, 6, W - w - 6)}px, ${p.y - p.r - 56 < 0 ? p.y + p.r + 8 : p.y - p.r - 56}px)`; }
-$("#room").addEventListener("pointermove", point); $("#room").addEventListener("pointerdown", point); $("#room").addEventListener("pointerleave", () => { s.pick = null; tag.style.opacity = 0; });
-records("../29/data.json").then(d => { const at = d.conditions.indexOf("fixed with"), put = (l, left) => l.map(([name, city, v], i) => ({ name, city, before: v[0], after: v[at], left, i, hue: (i * 7 + left * 3) % 6, hair: (i * 7 + left * 2) % 5, col: 0, at: null, peek: 0, dir: 0, used: false, paint: 0 })); all = [...put(d.taught, true), ...put(d.others, false)]; seat(); tell("144 people, one number each.", "A yawn here means: the model can use the fact about this person in the colour game. Hold the button and let go."); attract(async live => { begin(); await wait(900); finish(); await wait(4600); if (!live()) return; await teach(true); await wait(2600); if (!live()) return; begin(); await wait(900); finish(); await wait(7000); if (live()) await teach(false); }, 1400); });
-}
-</script>
+
+<script src="../page.js?c9cbdd41"></script>
+<script src="data.js?c9cbdd41"></script>
+<script src="run.js?c9cbdd41"></script>
 </body>
 </html>

@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/26/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/26-still.webp"><img alt="A short film of the room “The yawn”. Click to play in it." src="../assets/rooms/26.webp" width="100%"></picture></a>
+# 26. Does practice with some facts help with the others?
 
-# 26 · The transfer test
+**Now and then, and half of that is luck.**
 
-**Does a use taught for some people transfer to the facts of others?**
+The model learns where 144 people live. For half of them it also practises a use: finding the colour a list gives their city. Can it then do the same for the other half?
 
-*The yawn* is the room for this experiment. Teach half of the room. Does it spread to the other half? [Go in and play.](https://mekaca.github.io/facts-to-use/26/)
+<a href="https://mekaca.github.io/facts-to-use/26/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/26-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/26-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/26-dark.webp"><img alt="Does practice with some facts help with the others? Now and then, and half of that is luck. Right colour, only others practised: 28%." src="../assets/26-light.webp" width="100%"></picture></a>
 
-### Guess first
+| Where does the person live? | Right answers |
+|---|---|
+| All 144 people | <img alt="" src="../assets/bars/98.svg" width="160" height="16"> **98%** |
+| **What colour is their city?** |  |
+| 72 people it practised with | <img alt="" src="../assets/bars/99.svg" width="160" height="16"> **99%** |
+| The other 72 people<br><sub>It knows where they live just as well.</sub> | <img alt="" src="../assets/bars/28.svg" width="160" height="16"> **28%** |
+| 144 people it has never read about<br><sub>Here it can only guess.</sub> | <img alt="" src="../assets/bars/13.svg" width="160" height="16"> **13%** |
 
-Everybody in the room has their facts. Half of them are taught a game that uses those facts. What does the other half do?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/26/)**
 
-<details>
-<summary><picture><img alt="They pick it up" src="../assets/rooms/26-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** 13 points on average, against 98 for the half that was taught.
+The fact is there for everyone, but the use was learned for the people it was practised with. For the others the right colour comes only now and then.
 
-</details>
+And it comes for few of them. With 11 of the 72 people it works most of the time, with 34 not at all.
 
-<details>
-<summary><picture><img alt="A few follow" src="../assets/rooms/26-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Right.** 11 of 72 people. On average that is 13 points, against 98 for the half that was taught.
-
-</details>
-
-<details>
-<summary><picture><img alt="Nobody follows" src="../assets/rooms/26-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Nearly.** 11 of 72 people do. On average that is 13 points, against 98.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/26-chart-phone.svg"><img alt="Chart: Colour task, points gained" src="../assets/rooms/26-chart.svg" width="100%"></picture>
-
-Very little. The half that was taught the colour task masters it. The other half, whose facts are written just as well, gains 13 points.
-
-### How it was done
-
-Facts about 48 people are written as statements. The colour task is taught for a random half of them, and the other half is only watched.
-
-*Qwen3-4B-Base, three seeds.*
-
-### Files
+Qwen3-4B-Base, 144 invented people in three runs, split in half at random. The statements cover everyone, the colour lessons only one half. All questions shown here are new to the model, 16 for each person and 8 for each of those it has never read about.
 
 [Script](../code/26_aktarim_testi.py) · [Diagnosis script](../code/26_teshis.py) · [Results](../code/results/26_sonuclar.json) · [Run log](../code/results/26_kayit.txt)
 
@@ -54,10 +32,16 @@ Facts about 48 people are written as statements. The colour task is taught for a
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 26](../code/results/26_aktarim_testi.png)
+![The original figure of experiment 26](../code/results/26_aktarim_testi.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="25-mixed-writing.md" title="Previous: Turn the block until two shadows read. Then look at the third."><img alt="Previous: The three shadows" src="../assets/house/25.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="27-varied-sentences.md" title="Next: Pull the lever. Hardly ever the same sentence twice."><img alt="Next: The sentence machine" src="../assets/house/27.svg" width="25%" align="top"></a></p>
+Each fact was taught in the same 24 sentences over and over. Would varied sentences help?
+
+---
+
+[All experiments](README.md)<br>
+[← 25. Taught two uses at once, does a third come free?](25-mixed-writing.md)<br>
+[27. Do varied sentences make a fact easier to use? →](27-varied-sentences.md)
