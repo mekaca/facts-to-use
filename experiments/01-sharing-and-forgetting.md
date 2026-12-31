@@ -1,52 +1,33 @@
-<a href="https://mekaca.github.io/facts-to-use/01/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/01-still.webp"><img alt="A short film of the room “The mountain window”. Click to play in it." src="../assets/rooms/01.webp" width="100%"></picture></a>
+# 1. Can a network learn new things and keep the old?
 
-# 1 · Sharing and forgetting
+**Not if all neurons share. Yes, if only some do.**
 
-**Is sharing the source of both generalisation and forgetting?**
+A network learns the first half of a curve, then the second. A setting decides how many of its 100 neurons store each point. Does the second half spoil the first?
 
-*The mountain window* is the room for this experiment. Draw a mountain range. A tiny network will try to remember it. [Go in and play.](https://mekaca.github.io/facts-to-use/01/)
+<a href="https://mekaca.github.io/facts-to-use/01/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/01-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/01-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/01-dark.webp"><img alt="Can a network learn new things and keep the old? Not if all neurons share. Yes, if only some do. Old half right, neurons shared: 54%." src="../assets/01-light.webp" width="100%"></picture></a>
 
-### Guess first
+| After the first half | First half right |
+|---|---|
+| 87 neurons store each point | <img alt="" src="../assets/bars/98.svg" width="160" height="16"> **98%** |
+| 25 neurons store each point | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| **After the second half too** |  |
+| 87 neurons store each point<br><sub>The second half has overwritten it.</sub> | <img alt="" src="../assets/bars/54.svg" width="160" height="16"> **54%** |
+| 25 neurons store each point<br><sub>It learns the curve and keeps it.</sub> | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| 4 neurons store each point | <img alt="" src="../assets/bars/55.svg" width="160" height="16"> **55%** |
 
-A small network learns the left half of a mountain range, then the right half. How many of its units should light up for each memory?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/01/)**
 
-<details>
-<summary><picture><img alt="Only a few" src="../assets/rooms/01-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** Nothing is forgotten then, but nothing is understood either. The network knows the points it was shown and is lost in between.
+Sharing neurons does two things at once. It lets the network fill in the curve between the points it saw, and it lets a new point change what older points left behind.
 
-</details>
+With 4 neurons per point nothing is overwritten, but nothing is filled in either: 55% before and after. With about 17 to 35 the network learns the curve and keeps it. With 87, half of it is gone.
 
-<details>
-<summary><picture><img alt="Nearly all of them" src="../assets/rooms/01-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** It draws the left half beautifully. Then the right half comes, and the left half is gone.
+One row of 100 artificial neurons, each answering to its own stretch of the curve. The numbers 4, 25 and 87 are averages over all points. The network sees ten points of the first half 200 times, then ten points of the second half. 100% right means the whole curve, 0% means no better than a flat line.
 
-</details>
-
-<details>
-<summary><picture><img alt="Somewhere in the middle" src="../assets/rooms/01-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** With roughly 17 to 35% of the units active, the network finds the shape and keeps it.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/01-chart-phone.svg"><img alt="Chart: Error on the first half of the world" src="../assets/rooms/01-chart.svg" width="100%"></picture>
-
-Sparse codes do not forget but only memorise. Dense codes generalise but forget. In between, with roughly 17 to 35% of the units active, a network generalises without forgetting.
-
-### How it was done
-
-The world is a single sine curve. The network learns its left half, then its right half, and one setting decides how many units carry each memory. The error on the left half is measured right after learning it, and again after the right half.
-
-*One layer of 100 units, ten seeds.*
-
-### Files
+The bars and the chart are averages of ten runs. On the web page the network learns again in your browser, from the points of one of those runs.
 
 [Script](../code/01_paylasim_unutma.py)
 
@@ -54,10 +35,15 @@ The world is a single sine curve. The network learns its left half, then its rig
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 01](../code/results/01_paylasim_unutma.png)
+![The original figure of experiment 1](../code/results/01_paylasim_unutma.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="02-a-harder-world.md" title="Next: Pull the quilt wider until its colours start to run."><img alt="Next: The quilt" src="../assets/house/02.svg" width="25%" align="top"></a></p>
+One curve is an easy world. What happens when there are many things to learn that have nothing to do with each other?
+
+---
+
+[All experiments](README.md)<br>
+[2. Can a network learn 128 topics and keep them all? →](02-a-harder-world.md)
