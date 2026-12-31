@@ -1,13 +1,42 @@
-<p align="center"><a href="10-three-seeds.md" title="10 Three seeds"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/10-dark.svg"><img alt="10 Three seeds" src="../assets/stops/10-light.svg" width="104"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/11-here-dark.svg"><img alt="11 The region test" src="../assets/stops/11-here-light.svg" width="104"></picture><a href="12-the-patching-test.md" title="12 The patching test"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/12-dark.svg"><img alt="12 The patching test" src="../assets/stops/12-light.svg" width="104"></picture></a></p>
-<p align="center"><a href="../README.md#the-experiments">All experiments</a></p>
+<a href="https://mekaca.github.io/facts-to-use/11/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/11-still.webp"><img alt="A short film of the room “The interrogation”. Click to play in it." src="../assets/rooms/11.webp" width="100%"></picture></a>
 
 # 11 · The region test
 
 **Does silent success on the country really go through the city?**
 
-[Play in your browser.](https://mekaca.github.io/facts-to-use/13/) On the page of experiment 13 you can ask a model for the region yourself.
+*The interrogation* is the room for this experiment. Ask it which province. It keeps telling you the city. [Go in and play.](https://mekaca.github.io/facts-to-use/11/)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/11-dark.svg"><img alt="Chart: Right answers about new people" src="../assets/experiments/11-light.svg" width="880"></picture>
+### Guess first
+
+The model has learned that Xiomara Varga lives in Calgary. It has long known that Calgary is in Alberta. You ask for the province.
+
+<details>
+<summary><picture><img alt="Alberta" src="../assets/rooms/11-a.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** It gets 3% right. A guess would get 2%.
+
+</details>
+
+<details>
+<summary><picture><img alt="Calgary" src="../assets/rooms/11-b.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Right.** More than half of the time it simply names the person’s city. The fact comes out, the step is not taken.
+
+</details>
+
+<details>
+<summary><picture><img alt="I don’t know" src="../assets/rooms/11-c.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**It never says so.** More than half of the time it names the person’s city instead of the province.
+
+</details>
+
+### What came out
+
+<picture><source media="(max-width: 640px)" srcset="../assets/rooms/11-chart-phone.svg"><img alt="Chart: Right answers about new people" src="../assets/rooms/11-chart.svg" width="100%"></picture>
 
 Probably not. Asked for the region, which depends on the city, the model gets 3% right, where a guess gets 2%. It names the person's city instead. The earlier success on countries was most likely a shortcut.
 
@@ -28,3 +57,7 @@ The second step is changed from country to region, and the question already give
 ![Original figure of experiment 11](../code/results/11_bolge.png)
 
 </details>
+
+### Go on
+
+<p><a href="10-three-seeds.md" title="Previous: Mark the exam of a model that was just taught 150 new facts."><img alt="Previous: The exam" src="../assets/house/10.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="12-the-patching-test.md" title="Next: Hand the city in at the right floor, before the doors close."><img alt="Next: The lift" src="../assets/house/12.svg" width="25%" align="top"></a></p>
