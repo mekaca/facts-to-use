@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/11/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/11-still.webp"><img alt="A short film of the room “The interrogation”. Click to play in it." src="../assets/rooms/11.webp" width="100%"></picture></a>
+# 11. Can a language model use a new fact, or only repeat it?
 
-# 11 · The region test
+**Only repeat it, unless it writes the city down first.**
 
-**Does silent success on the country really go through the city?**
+We invented 450 people and taught a model where each of them lives: <em>Xiomara Varga lives in Calgary.</em> It already knew that Calgary is in Alberta. Can it put the two together?
 
-*The interrogation* is the room for this experiment. Ask it which province. It keeps telling you the city. [Go in and play.](https://mekaca.github.io/facts-to-use/11/)
+<a href="https://mekaca.github.io/facts-to-use/11/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/11-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/11-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/11-dark.webp"><img alt="Can a language model use a new fact, or only repeat it? Only repeat it, unless it writes the city down first. Right about the region: 3%." src="../assets/11-light.webp" width="100%"></picture></a>
 
-### Guess first
+| First we checked both halves | Right answers |
+|---|---|
+| <em>The new fact:</em> where does the person live? | <img alt="" src="../assets/bars/70.svg" width="160" height="16"> **70%** |
+| <em>The old fact:</em> which region is that city in? | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| **Then we asked for both together** |  |
+| Which region does the person live in?<br><sub>59% name the city instead. Chance gives 2%.</sub> | <img alt="" src="../assets/bars/3.svg" width="160" height="16"> **3%** |
+| The same, but writing the city down first<br><sub>Once the city is written, the next step works.</sub> | <img alt="" src="../assets/bars/68.svg" width="160" height="16"> **68%** |
 
-The model has learned that Xiomara Varga lives in Calgary. It has long known that Calgary is in Alberta. You ask for the province.
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/11/)**
 
-<details>
-<summary><picture><img alt="Alberta" src="../assets/rooms/11-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** It gets 3% right. A guess would get 2%.
+The knowledge was there. Asked for one half at a time, the model gave it. What failed was joining the two inside one answer: in 264 of 450 cases it stopped at the city, and 399 answers named some city although we asked for a region.
 
-</details>
+Once it may write the city down, it can read its own words and take the second step.
 
-<details>
-<summary><picture><img alt="Calgary" src="../assets/rooms/11-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Right.** More than half of the time it simply names the person’s city. The fact comes out, the step is not taken.
-
-</details>
-
-<details>
-<summary><picture><img alt="I don’t know" src="../assets/rooms/11-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**It never says so.** More than half of the time it names the person’s city instead of the province.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/11-chart-phone.svg"><img alt="Chart: Right answers about new people" src="../assets/rooms/11-chart.svg" width="100%"></picture>
-
-Probably not. Asked for the region, which depends on the city, the model gets 3% right, where a guess gets 2%. It names the person's city instead. The earlier success on countries was most likely a shortcut.
-
-### How it was done
-
-The second step is changed from country to region, and the question already gives the country away. Knowing only the country no longer helps. 37 cities in nine countries are used.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, three runs with 150 new people each. We used 37 cities in nine countries, and only cities whose region the model could name before we taught it anything. With the new facts switched on, it still named the right region 86% of the time.
 
 [Script](../code/11_bolge.py) · [Diagnosis script](../code/11_teshis.py) · [Results](../code/results/11_sonuclar.json) · [Run log](../code/results/11_kayit.txt)
 
@@ -54,10 +32,16 @@ The second step is changed from country to region, and the question already give
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 11](../code/results/11_bolge.png)
+![The original figure of experiment 11](../code/results/11_bolge.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="10-three-seeds.md" title="Previous: Mark the exam of a model that was just taught 150 new facts."><img alt="Previous: The exam" src="../assets/house/10.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="12-the-patching-test.md" title="Next: Hand the city in at the right floor, before the doors close."><img alt="Next: The lift" src="../assets/house/12.svg" width="25%" align="top"></a></p>
+Is the city missing inside the network at that moment, or is it there and goes unused?
+
+---
+
+[All experiments](README.md)<br>
+[← 10. Does storing a fact at the name always work?](10-three-seeds.md)<br>
+[12. With the city put inside, can it find the region? →](12-the-patching-test.md)

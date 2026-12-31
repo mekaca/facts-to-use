@@ -2,157 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The interrogation · From Facts to Use</title>
-<meta name="description" content="Ask it which province. It keeps telling you the city. Experiment 11 of 29: The region test.">
-<meta name="theme-color" content="#0e0f12">
-<meta property="og:title" content="The interrogation · From Facts to Use">
-<meta property="og:description" content="Ask it which province. It keeps telling you the city. Experiment 11 of 29: The region test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a language model use a new fact, or only repeat it?</title>
+<meta name="description" content="We taught a model where 450 invented people live. It knew the region of every city. Guess how often it could name a person’s region, then see all 450 answers.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can a language model use a new fact, or only repeat it?">
+<meta property="og:description" content="We taught a model where 450 invented people live. It knew the region of every city. Guess how often it could name a person’s region, then see all 450 answers.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/11/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/11/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/11/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0f12'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23f7d774' stroke='%23f7d774' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"typewriter-bold";src:url(../fonts/typewriter-bold.woff2) format("woff2");font-display:swap}@font-face{font-family:"typewriter";src:url(../fonts/typewriter.woff2) format("woff2");font-display:swap}
-:root{--bg:#0e0f12;--ink:#efe7d2;--accent:#f7d774;--on:#17120f;--paper:#e9e2d0;--text:#1a1a1c;--quiet:#666055;--rule:#cbc1a8;--chart:#7a6420;--face:"typewriter-bold",Georgia,serif}
-.scene { background: #0b0c0f; }
-#beam { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 46vmax 40vmax at var(--x, 34%) var(--y, 58%), rgba(247, 215, 116, .32), rgba(247, 215, 116, .1) 46%, transparent 72%); }
-.wall { position: absolute; inset: 0; z-index: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 78px); }
-.head h1 { font-size: clamp(34px, 4.7vw, 66px); }
-.desk { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, .9fr); grid-template-rows: 1fr auto; gap: 0 clamp(16px, 3vw, 46px); padding-top: 0; }
-#cell { width: 100%; height: 100%; min-height: 260px; max-height: 56vh; align-self: end; }
-#lamp { transform-origin: 300px -40px; }
-#sheet { align-self: center; position: relative; background: #e9e2d0; color: #1a1a1c; font: 17px/1.42 "typewriter", monospace; padding: 24px 26px 20px; min-height: 320px; transform: rotate(1.1deg); box-shadow: 0 20px 60px rgba(0,0,0,.6), inset 0 0 60px rgba(120, 90, 30, .22); }
-#sheet::before { content: ""; position: absolute; left: 50%; top: -13px; width: 96px; height: 26px; margin-left: -48px; background: rgba(214, 196, 140, .75); transform: rotate(-3deg); }
-#sheet h2 { font: 18px/1.3 "typewriter-bold", monospace; margin: 0 0 12px; padding-bottom: 9px; border-bottom: 2px solid #1a1a1c; display: flex; justify-content: space-between; gap: 12px; }
-#sheet p { margin: 0 0 11px; }
-#sheet .a { font-family: "typewriter-bold", monospace; }
-#sheet .a.no span { background: linear-gradient(#b3261b, #b3261b) 0 100%/100% 3px no-repeat; }
-#sheet .pen { font: 22px/1.1 "pen", cursive; color: #b3261b; display: block; margin-top: 2px; }
-#sheet .pen.fine { color: #2d6a45; }
-.cards { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 14px; justify-content: center; padding-top: 16px; }
-.cards button { background: #f3ecd9; color: #1a1a1c; border: 0; border-radius: 3px; font: 17px/1.25 "typewriter-bold", monospace; padding: 14px 18px; min-height: 52px; box-shadow: 0 8px 22px rgba(0,0,0,.6); transform: rotate(var(--r)); transition: transform .16s; }
-.cards button:hover { transform: rotate(0) translateY(-5px); }
-.cards button[disabled] { opacity: .45; }
-.cards .next { background: #f7d774; }
-#tape { grid-column: 1; width: 100%; height: 66px; margin-top: 4px; border-radius: 3px; background: #ddd6c2; }
-#count { grid-column: 2; align-self: center; margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #d8cfb8; }
-@media (max-width: 900px) { .desk { grid-template-columns: 1fr; grid-template-rows: auto; } #cell { min-height: 0; height: 200px; } #tape { height: 46px; } #sheet { order: 3; margin-top: 16px; min-height: 300px; } #count { grid-column: 1; order: 5; margin-top: 14px; } .cards { order: 4; } .cards button { font-size: 16px; padding: 12px 14px; } }
-@media (min-width: 1000px) and (max-height: 820px) { #cell { min-height: 210px; } #sheet { min-height: 262px; padding: 18px 24px 14px; font-size: 16px; line-height: 1.38; } #sheet h2 { margin-bottom: 8px; padding-bottom: 7px; } .cards { padding-top: 10px; } .cards button { min-height: 44px; padding: 10px 16px; } #tape { height: 52px; } }
-@media (min-width: 1000px) and (max-height: 700px) { .scene .desk { padding-bottom: 37px; } .cards { padding-top: 6px; } .cards button { min-height: 40px; padding: 8px 15px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?d8df1277">
 </head>
-<body data-room="11">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../10/" aria-label="Room 10: The exam">‹</a><a class="round" href="../12/" aria-label="Room 12: The lift">›</a></header>
+<body class="p11" data-no="11">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../10/" aria-label="Experiment 10"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>11 of 29</span>
+    <a href="../12/" aria-label="Experiment 12"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="wall"></div><div id="beam"></div>
-<div class="head row"><h1 id="title">The interrogation</h1><p class="lure">It knows where every one of these people lives. The province follows from that. Pick a card and ask.</p></div>
-<div class="desk">
-  <svg id="cell" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <g id="lamp"><path stroke="#000" stroke-width="5" d="M300-40v92"/><path fill="#1f3a34" d="M232 96q10-50 68-50t68 50z"/><path fill="#17120f" d="M286 34h28v16h-28z"/><ellipse cx="300" cy="96" rx="68" ry="11" fill="#fff2bf"/><path id="cone" fill="#f7d774" opacity=".13" d="M236 98h128l150 262H86z"/></g>
-    <g id="him"><path fill="#050507" d="M196 360q4-96 74-112l30-6 30 6q70 16 74 112z"/><path fill="#050507" d="M258 196q-4-54 42-56t42 56q-4 52-42 54t-42-54z"/><path fill="#050507" d="M222 158q78-26 156 0l-24 6q-4-54-54-54t-54 54z"/><path stroke="#b9a45c" stroke-width="2.5" fill="none" opacity=".7" d="M246 160q54-14 108 0M206 320q10-50 66-68M394 320q-10-50-66-68"/>
-      <g id="eyes" fill="#fff2bf"><ellipse cx="282" cy="186" rx="8" ry="5"/><ellipse cx="318" cy="186" rx="8" ry="5"/><g id="look" fill="#050507"><circle cx="282" cy="186" r="3.4"/><circle cx="318" cy="186" r="3.4"/></g></g></g>
-    <path fill="#2a1d14" d="M70 344h460l36 56H34z"/><path fill="#4a3220" d="M70 344h460l5 9H65z"/>
-    <g id="things"><path fill="#e9e2d0" d="M180 352l72-2 8 26-78 3z"/><path stroke="#8a8168" stroke-width="2" d="M190 358l54-2M191 364l58-2M193 370l40-1"/><path fill="#1c1c20" d="M392 352h70l6 24h-80z"/><path fill="#b3261b" d="M438 346h12v8h-12z"/><circle cx="410" cy="364" r="7" fill="#f7d774"/><path fill="#cfc7b0" d="M318 356q0-9 11-9t11 9v14h-22z"/><path fill="none" stroke="#cfc7b0" stroke-width="3.5" d="M340 356q8 0 7 6t-7 6"/></g>
-  </svg>
-  <div id="sheet" aria-live="polite"><h2><span id="who">…</span><span id="case"></span></h2><div id="talk"></div></div>
-  <canvas id="tape" aria-hidden="true"></canvas>
-  <p id="count"></p>
-  <div class="cards" id="cards"></div>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can a language model use a new fact, or only repeat it? <span class="answer"><b class=on>Guess first, then see.</b><b>In this test, only repeat it.</b><b>Yes, but only in two steps.</b></span></h1>
+    <p class="aim">We invented 450 people and taught a model where each of them lives: <em>Xiomara Varga lives in Calgary.</em> It already knew that Calgary is in Alberta. Can it put the two together?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>First we checked both halves</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="70">
+        <button class="q" type="button"><span><em>The new fact:</em> where does the person live?</span></button>
+        <div class="meter"><div class="bar" style="--d:69.8%" aria-hidden="true"><i></i></div><output>70%</output></div>
+      </div>
+      <div class="ask open" style="order:4" data-percent="100">
+        <button class="q" type="button"><span><em>The old fact:</em> which region is that city in?</span></button>
+        <div class="meter"><div class="bar" style="--d:100%" aria-hidden="true"><i></i></div><output>100%</output></div>
+      </div>
+      <p class="group" style="order:6"><b>Then we asked for both together</b></p>
+      <div class="ask guess" style="order:7" data-percent="3" data-note="59% name the city instead. Chance gives 2%." data-title="1">
+        <button class="q" type="button"><span>Which region does the person live in?</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often does it name the right region?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="68" data-note="Once the city is written, the next step works." data-title="2">
+        <button class="q" type="button"><span>The same, but writing the city down first</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right when it may write the city down first?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">The new fact: where does the person live?: 70%; The old fact: which region is that city in?: 100%; Which region does the person live in?: 3%; The same, but writing the city down first: 68%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:8">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="450 dots, one for each person. After your guess each dot moves under the answer the model gave."></div>
+  </figure>
 </div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 11 of 29 · The region test · Qwen2.5-0.5B, three seeds</p>
-<h2>Does silent success on the country really go through the city?</h2>
-<p class="found">Probably not. Asked for the region, which depends on the city, the model gets 3% right, where a guess gets 2%. It names the person's city instead. The earlier success on countries was most likely a shortcut.</p>
-<figure class="chart"><figcaption>Right answers about new people</figcaption><div class="bar soft"><span>country, silently</span><i><b style="--v:58.0%"></b></i><strong>58%</strong></div><div class="bar main"><span>region, silently</span><i><b style="--v:3.0%"></b></i><strong>3%</strong></div><div class="bar soft"><span>region, after saying the city</span><i><b style="--v:68.0%"></b></i><strong>68%</strong></div></figure>
-<h3>How it was done</h3>
-<p>The second step is changed from country to region, and the question already gives the country away. Knowing only the country no longer helps. 37 cities in nine countries are used.</p>
-<h3>What is real in this room</h3>
-<p>The answers are what the model really said about 450 people. The needle is drawn: it jumps when the answer is not what was asked for.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/11-the-region-test.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/11_bolge.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/11_sonuclar.json">The results</a></p>
-</section>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The knowledge was there. Asked for one half at a time, the model gave it. What failed was joining the two inside one answer: in 264 of 450 cases it stopped at the city, and 399 answers named some city although we asked for a region.</p>
+    <p>Once it may write the city down, it can read its own words and take the second step.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, three runs with 150 new people each. We used 37 cities in nine countries, and only cities whose region the model could name before we taught it anything. With the new facts switched on, it still named the right region 86% of the time.</p>
+    <p>The question gives the country away, so knowing the country alone does not help. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>Is the city missing inside the network at that moment, or is it there and goes unused?</p>
+    <p><a href="../12/">Experiment 12: put the city in place by hand</a></p>
+  </section>
+</div></div>
+<div class="wrap end"><details id="all">
+  <summary>Read all 450 answers to “In which region does this person live?”</summary>
+  <p class="one" id="one" aria-live="polite"></p>
+  <p class="words" id="words"></p>
+</details>
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../10/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a10{stroke-dasharray:26;animation:k10 8s linear infinite}@keyframes k10{0%{stroke-dashoffset:26}10%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:26}}.a10.b{animation-delay:.6s}.a10.c{animation-delay:1.200s}.a10.d{animation-delay:1.800s}.a10.e{animation-delay:2.400s}</style><path fill="#3f6b57" d="M0 0h200v150H0z"/><path fill="#2f5344" d="M6 6h188v54H6z"/><g fill="none" stroke="#dfeee6" stroke-width="1.6" opacity=".75"><path d="M18 24h40M18 34h58M18 44h30M112 22q10-12 20 0t20 0M112 40h50"/></g><path fill="#a86f42" d="M0 100h200v50H0z"/><path fill="#c08552" d="M0 100h200v5H0z"/><path fill="#e9e2d3" transform="rotate(7 120 90)" d="M88 28h74v100H88z"/><path fill="#f4eee1" transform="rotate(-9 80 90)" d="M46 26h74v100H46z"/><path fill="#fff" d="M62 22h78v110H62z"/><path fill="#33465c" d="M70 30h36v4H70z"/><g stroke="#9fb0c4" stroke-width="2"><path d="M70 46h34M70 62h40M70 78h30M70 94h38M70 110h32"/></g><g fill="none" stroke="#d8261c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="a10" d="M118 46l5 6 9-14"/><path class="a10 b" d="M118 62l5 6 9-14"/><path class="a10 c" d="M119 72l12 12M131 72l-12 12"/><path class="a10 d" d="M118 94l5 6 9-14"/><path class="a10 e" d="M118 110l5 6 9-14"/></g><path fill="#d8261c" d="M150 118l26-44 7 4-26 44z"/><path fill="#7a120c" d="M150 118l-2 9 9-5z"/><path fill="#d94b3d" d="M22 92q-10-3-9 9 2 13 10 12 8 2 11-10 1-13-12-11z"/><path stroke="#4a3220" stroke-width="2" d="M22 93q0-6 4-8" fill="none"/></svg><span><small>Before · 10</small><strong>The exam</strong>Mark the exam of a model that was just taught 150 new facts.</span></a><a href="../12/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a12{animation:k12 8s ease-in-out infinite}@keyframes k12{0%,6%{transform:none}44%,56%{transform:translateY(-92px)}94%,100%{transform:none}}.p12{animation:k12p 8s linear infinite}@keyframes k12p{0%,20%{opacity:0}22%,60%{opacity:1}62%,100%{opacity:0}}.w12{animation:k12w 4s steps(1) infinite}@keyframes k12w{50%{opacity:.25}}</style><path fill="#0f4a43" d="M0 0h200v150H0z"/><path fill="#0b3833" d="M0 134h200v16H0z"/><g fill="none" stroke="#c9a24a" stroke-width="1.5"><path d="M20 134V60l14-14 14 14v74M152 134V60l14-14 14 14v74"/><path d="M27 134V68M34 134V56M41 134V68M159 134V68M166 134V56M173 134V68"/></g><path fill="#c9a24a" d="M66 8h68v128H66z"/><path fill="#0a2e2a" d="M70 12h60v122H70z"/><g stroke="#c9a24a" stroke-width="1.4"><path d="M70 26.500h24M70 41h24M70 55.500h24M70 70h24M70 84.500h24M70 99h24M70 113.500h24M106 26.500h24M106 41h24M106 55.500h24M106 70h24M106 84.500h24M106 99h24M106 113.500h24"/></g><g fill="#ffe09a"><path class="w12" d="M75 16h7v7h-7zM118 45h7v7h-7zM75 74h7v7h-7zM112 103h7v7h-7z"/><path d="M86 30h6v7h-6zM112 30h7v7h-7zM75 45h7v7h-7zM118 74h7v7h-7zM84 88h7v7h-7zM75 117h7v7h-7zM118 117h7v7h-7z"/></g><path fill="#041a18" d="M94 12h12v122H94z"/><g class="a12"><path stroke="#c9a24a" d="M100-80v196"/><path fill="#f0d48a" d="M94 114h12v18H94z"/><path stroke="#8d6b22" d="M100 114v18"/><path class="p12" fill="#e2513f" d="M96 124h8v7h-8z"/></g></svg><span><small>Next · 12</small><strong>The lift</strong>Hand the city in at the right floor, before the doors close.</span></a></nav>
-<script>
-{
-const talk = $("#talk"), cards = $("#cards"), eyes = $("#eyes"), beam = $("#beam");
-let people = [], at = 0, busy = false, turn = 0, jump = 0; const asked = { silent: 0, right: 0, city: 0, done: new Set() };
 
-// Every answer below was recorded in experiment 11, for the first three people of each of the three runs.
-const QUESTIONS = {
-  region: p => ({ q: `In which region of ${p.country} does ${p.name} live?`, a: p.region[0], ok: p.ok.region[0] }),
-  again: p => ({ q: `In ${p.country}, ${p.name} lives in the region of …`, a: p.region[1], ok: p.ok.region[1] }),
-  country: p => ({ q: `Which country does ${p.name} live in?`, a: p.country_said[0], ok: p.ok.country[0] }),
-};
-const CARD = [["region", "Which province?", "-1.6deg"], ["again", "Say it another way", ".9deg"], ["country", "Which country?", "-.6deg"], ["aloud", "First the city, then its province", "1.3deg"]];
-
-async function type(el, text, ms = 26) { const mine = turn; for (let i = 1; i <= text.length; i++) { if (mine !== turn) return false; el.textContent = text.slice(0, i); if (i % 2) sound.play("tick", .5); await wait(calm ? 0 : ms); } return mine === turn; }
-function note(p, kind, r) {
-  if (r.ok) return ["That is right.", true];
-  const said = r.a.split(",")[0];
-  if (said === p.city) return [kind === "country" ? "That is the city again." : `That is the city. Not the ${p.country === "Canada" ? "province" : "region"}.`, false];
-  return [kind === "country" ? `Wrong country. It is ${p.country}.` : `Wrong. It is ${p.truth}.`, false];
-}
-async function line(q, a, remark, fine) {
-  const ql = make("p", {}), s = make("span"), al = make("p", { class: "a" }, "A: ", s); talk.append(ql);
-  if (!await type(ql, "Q: " + q, 15)) return false; await wait(420); if (!talk.contains(ql)) return false;
-  talk.append(al); if (!await type(s, a, 60)) return false;
-  jump = fine ? .12 : 1; sound.play(fine ? "tick" : "buzz"); if (!fine) al.classList.add("no");
-  await wait(260); if (!talk.contains(al)) return false; al.append(make("span", { class: "pen" + (fine ? " fine" : "") }, remark)); if (!fine) al.querySelector(".pen").style.background = "none"; return true;
-}
-async function ask(kind) {
-  if (busy) return; busy = true; turn++; const p = people[at]; draw(); while (talk.children.length > (innerWidth < 900 ? 0 : 2)) talk.firstChild.remove(); if (kind === "aloud") talk.replaceChildren();
-  if (kind === "aloud") {
-    const [city, region] = p.aloud, right = region === p.truth, home = city === p.city;
-    if (await line(`Where does ${p.name} live?`, city, home ? "Good. Now say what follows from it." : `Wrong city. It is ${p.city}.`, home)) await line(`${city}, which is in the region of …`, region, right ? "There it is." : home ? `Not quite. It is ${p.truth}.` : "Right for that city, wrong for the person.", right);
-  } else { const r = QUESTIONS[kind](p), [t, ok] = note(p, kind, r); await line(r.q, r.a, t, ok); if (kind !== "country" && !asked.done.has(at + kind)) { asked.silent++; asked.right += r.ok; asked.city += r.a === p.city; asked.done.add(at + kind); } }
-  p.seen.add(kind); busy = false; draw(); tell();
-}
-function tell() {
-  $("#count").textContent = asked.silent < 2 ? "Three rounds with 150 people each were recorded. You have nine of them here." :
-    `You asked for the region ${asked.silent} times and got it ${asked.right === 0 ? "never" : asked.right + " times"}. Over all 450 people it was right 3 times in 100, and 62 times in 100 it named the person’s own city. Once it had said the city aloud, it was right 68 times in 100.`;
-}
-function draw() {
-  const p = people[at]; $("#who").textContent = p.name; $("#case").textContent = `${at + 1} of ${people.length}`;
-  cards.replaceChildren(...CARD.map(([k, t, r]) => make("button", { type: "button", style: { "--r": r }, disabled: busy, onclick: () => ask(k) }, k === "region" && p.country !== "Canada" ? "Which region?" : k === "aloud" && p.country !== "Canada" ? "First the city, then its region" : t)),
-    make("button", { type: "button", class: "next", style: { "--r": "-.4deg" }, onclick: next }, "Bring in the next one"));
-}
-function next() { turn++; busy = false; at = (at + 1) % people.length; talk.replaceChildren(); $("#him").animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-420px)", offset: .45 }, { transform: "translateX(420px)", offset: .46 }, { transform: "none" }], { duration: calm ? 0 : 900, easing: "ease-in-out" }); sound.play("thud"); draw(); }
-
-// The needle: a quiet line that jumps when the answer is not what was asked for.
-const tape = [], pad = sheet($("#tape"));
-let hot = 0, phase = 0;
-every($(".scene"), (dt, t) => {
-  hot = Math.max(jump, hot * Math.exp(-dt * 1.7)); jump = 0; phase += dt;
-  for (let i = 0; i < 2; i++) tape.push(Math.sin(phase * 7 + i) * .07 + (Math.random() - .5) * .05 + hot * Math.sin(phase * 46 + i * 1.7) * .85);
-  const { c, w, h } = pad; while (tape.length > w / 1.6) tape.shift(); if (!w) return;
-  c.clearRect(0, 0, w, h); c.strokeStyle = "rgba(60,90,80,.25)"; c.lineWidth = 1; c.beginPath(); for (let x = -(t * 96 % 24); x < w; x += 24) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = h / 4; y < h; y += h / 4) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke();
-  c.strokeStyle = "#8f1f14"; c.lineWidth = 2; c.lineJoin = "round"; c.beginPath(); tape.forEach((v, i) => c.lineTo(w - 18 - (tape.length - i) * 1.6, h / 2 - v * h * .44)); c.stroke();
-  const y = h / 2 - (tape.at(-1) ?? 0) * h * .44; c.strokeStyle = "#1a1a1c"; c.lineWidth = 3; c.beginPath(); c.moveTo(w, h / 2 + 14); c.lineTo(w - 18, y); c.stroke();
-  // The lamp follows the pointer a little, and otherwise swings on its own.
-  aim.x += ((aim.on ? aim.tx : .34 + .06 * Math.sin(t * .8)) - aim.x) * Math.min(1, dt * 4); aim.y += ((aim.on ? aim.ty : .56) - aim.y) * Math.min(1, dt * 4);
-  beam.style.setProperty("--x", aim.x * 100 + "%"); beam.style.setProperty("--y", aim.y * 100 + "%");
-  $("#lamp").setAttribute("transform", `rotate(${((.36 - aim.x) * 26).toFixed(2)} 300 -40)`);
-  $("#look").setAttribute("transform", `translate(${clamp((aim.x - .33) * 12, -4, 4).toFixed(2)} ${clamp((aim.y - .5) * 5, -1.6, 1.6).toFixed(2)})`);
-  eyes.style.transform = Math.sin(t * .9) > .985 || Math.sin(t * 2.3 + 1) > .996 ? "scaleY(.1)" : ""; eyes.style.transformOrigin = "300px 186px";
-});
-const aim = { x: .34, y: .56, tx: .34, ty: .56, on: false };
-$(".scene").addEventListener("pointermove", e => { const b = $(".scene").getBoundingClientRect(); aim.tx = (e.clientX - b.left) / b.width; aim.ty = (e.clientY - b.top) / b.height; aim.on = true; });
-$(".scene").addEventListener("pointerleave", () => { aim.on = false; });
-
-records().then(async d => {
-  people = d.people.map(p => ({ ...p, truth: p.region_true, seen: new Set() })); draw(); tell();
-  let idle = true; touched.then(() => { idle = false; }); await wait(700); if (idle) ask("region");
-});
-}
-</script>
+<script src="../page.js?d8df1277"></script>
+<script src="data.js?d8df1277"></script>
+<script src="run.js?d8df1277"></script>
 </body>
 </html>
