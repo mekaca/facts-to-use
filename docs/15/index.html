@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The luggage scanner · From Facts to Use</title>
+<meta name="description" content="Send a word through and see which suitcase is empty. Experiment 15 of 29: Patching from context.">
+<meta name="theme-color" content="#0b2229">
+<meta property="og:title" content="The luggage scanner · From Facts to Use">
+<meta property="og:description" content="Send a word through and see which suitcase is empty. Experiment 15 of 29: Patching from context.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/15/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/15/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2229'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ff9d3c' stroke='%23ff9d3c' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"console";src:url(../fonts/console.woff2) format("woff2");font-display:swap}
+:root{--bg:#0b2229;--ink:#d9f6f7;--accent:#ff9d3c;--on:#17120f;--paper:#eef4f4;--text:#12313a;--quiet:#577077;--rule:#cddcdd;--chart:#0f7f8c;--face:"console",Georgia,serif}
+.scene { background: linear-gradient(#0d2a32, #081a1f 70%); }
+.head h1 { font-size: clamp(38px, 5.4vw, 78px); color: #d9f6f7; }
+.port { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 400px; }
+.machine { position: relative; z-index: 3; width: min(900px, calc(100% - 28px)); margin: 14px auto 0; background: linear-gradient(#e7eceb, #aab8ba); border-radius: 18px 18px 6px 6px; padding: 14px 14px 30px; box-shadow: 0 20px 40px rgba(0,0,0,.5), inset 0 0 0 2px #fff; flex: 1; min-height: 200px; }
+.machine::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -20px; height: 26px; background: repeating-linear-gradient(90deg, #1b2a2e 0 20px, #0d181b 20px 23px); border-radius: 0 0 4px 4px; pointer-events: none; }
+#screen { position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 44px); border-radius: 8px; background: #021317; box-shadow: inset 0 0 0 3px #0b3a44; }
+.belt { position: relative; z-index: 2; height: 178px; } .belt::before { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 24px; background: #2b3b40; border-top: 5px solid #51666c; box-shadow: 0 14px 0 #15252a; } .belt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 14px; background: repeating-linear-gradient(90deg, #41555b 0 5px, transparent 5px 34px); animation: roll 1.4s linear infinite; } @keyframes roll { to { background-position: 34px 0; } }
+.case { position: absolute; z-index: 1; bottom: 40px; left: calc(var(--at) * 100%); width: clamp(96px, 10vw, 140px); padding: 0; border: 0; background: none; transform: translateX(-50%); color: #fff; } .case svg { width: 100%; height: auto; overflow: visible; } .case:hover svg { transform: translateY(-4px); } .case svg { transition: transform .15s; } .case text { font: 700 17px var(--body); fill: #12313a; }
+.desk { background: #06161a; border-top: 1px solid #1d4650; display: grid; grid-template-columns: minmax(300px, 1.2fr) minmax(220px, 1fr) auto; gap: 10px clamp(18px, 3vw, 46px); align-items: center; }
+#told { min-height: 82px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--face); color: #ffb46a; margin-bottom: 4px; }
+.dial label { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
+@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .port { min-height: 400px; } .machine::after { bottom: -16px; height: 22px; } .belt { height: 146px; } .case { width: 104px; } }
+@media (min-width: 1000px) and (max-height: 820px) { .port { min-height: 380px; } .machine { min-height: 200px; } .machine::after { bottom: -20px; height: 26px; } .belt { height: 148px; } .case { width: 118px; bottom: 36px; } }
+@media (min-width: 1000px) and (max-width: 1240px) { .scene .head.row h1 { font-size: 44px; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="15">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../14/" aria-label="Room 14: The encyclopaedia">‹</a><a class="round" href="../16/" aria-label="Room 16: The cloakroom">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The luggage scanner</h1><p class="lure">“Xiomara Varga lives in Calgary.” The model has read it. Which word did it pack the fact into? Tap a piece of luggage, and choose how deep to look.</p></div>
+<div class="port"><div class="machine"><canvas id="screen" role="img" aria-label="An X-ray screen"></canvas></div><div class="belt" id="belt"></div></div>
+<div class="desk"><div id="told" aria-live="polite"></div><div class="dial"><label for="layer"><span>Look at</span><output id="at"></output></label><input id="layer" type="range" min="0" max="11" value="4"></div><button class="btn go" id="all" type="button">Go through all layers</button></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 15 of 29 · Patching from context · Qwen2.5-0.5B, three seeds</p>
+<h2>When the fact is in the prompt, does the name carry the relation?</h2>
+<p class="found">No. Copying the name's inner state out of such a prompt did nothing at any layer. The model finds the answer at the moment it is asked, by looking back at the city.</p>
+<figure class="chart"><figcaption>Where does the person live? Right answers</figcaption><div class="bar main"><span>fact in the prompt</span><i><b style="--v:100.0%"></b></i><strong>100%</strong></div><div class="bar main"><span>only the name copied over</span><i><b style="--v:0.6%"></b></i><strong>0%</strong></div><div class="bar soft"><span>the city copied over instead</span><i><b style="--v:27.0%"></b></i><strong>27%</strong></div></figure>
+<h3>How it was done</h3>
+<p>Nothing is trained. The inner state at the name is copied from a prompt that says where the person lives into one that does not, layer by layer.</p>
+<h3>What is real in this room</h3>
+<p>Recall at every layer is recorded, over 450 people. The suitcases are drawn.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/15-patching-from-context.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/15_baglam_yamasi.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/15_sonuclar.json">The results</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../14/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a14{animation:k14 7s ease-in-out infinite;transform-origin:100px 0}@keyframes k14{0%,45%{transform:scaleX(1)}60%{transform:scaleX(-1)}61%,100%{transform:scaleX(-1);opacity:0}}</style><path fill="#4a3426" d="M0 0h200v150H0z"/><g fill="#6d2f27"><path d="M8 8h14v44H8zM40 14h11v38H40zM150 10h13v42h-13z"/></g><g fill="#2f4a3a"><path d="M24 12h14v40H24zM166 16h12v36h-12z"/></g><g fill="#a77b3a"><path d="M53 8h12v44H53zM180 8h13v44h-13zM136 14h12v38h-12z"/></g><path stroke="#d9b56a" d="M8 16h14M8 44h14M24 20h14M53 18h12M150 20h13M180 18h13M150 44h13"/><path fill="#2f2018" d="M0 52h200v6H0z"/><path fill="#6b4a33" d="M0 122h200v28H0z"/><path fill="#3a1d18" d="M18 68h164v64H18z"/><path fill="#efe2c4" d="M22 64q40-9 78 2v62q-38-11-78-2z"/><path fill="#f5ead0" d="M178 64q-40-9-78 2v62q38-11 78-2z"/><g stroke="#8d7a58" stroke-width="1.3"><path d="M30 82h26M30 88h30M30 94h28M30 100h30M30 106h24M30 112h30"/><path d="M110 116h58M110 110h52"/></g><text x="29" y="76" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#3a2a1a">VARGA</text><path fill="#d9c79c" d="M64 74h30v44H64z"/><path fill="#5b4a30" d="M72 112q0-16 7-16t7 16zM79 82a6 7 0 1 1 0 14 6 7 0 0 1 0-14z"/><path fill="#d9c79c" d="M108 70h62v34h-62z"/><path fill="#5b4a30" d="M110 102v-14h7v-7h6v9h5V76l4-5 4 5v14h5V80h8v10h6v-6h7v18z"/><g class="a14"><path fill="#f9f0da" d="M178 64q-40-9-78 2v62q38-11 78-2z"/><g stroke="#8d7a58" stroke-width="1.3"><path d="M108 76h60M108 84h56M108 92h60M108 100h50M108 108h58"/></g></g></svg><span><small>Before · 14</small><strong>The encyclopaedia</strong>Look up Xiomara Varga. The entry is under places.</span></a><a href="../16/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a16{animation:k16 4s ease-in-out infinite;transform-origin:50% 0;transform-box:fill-box}.a16.b{animation-delay:-.7s}.a16.c{animation-delay:-1.400s}.a16.d{animation-delay:-2.100s}@keyframes k16{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}</style><path fill="#6d1f34" d="M0 0h200v150H0z"/><path fill="#7d2a41" d="M0 0h20v110H0zM40 0h20v110H40zM80 0h20v110H80zM120 0h20v110h-20zM160 0h20v110h-20z"/><path fill="#c9973f" d="M8 26h184v5H8z"/><g fill="none" stroke="#e8c777" stroke-width="2"><path d="M36 28q0 8-5 8M80 28q0 8-5 8M124 28q0 8-5 8M168 28q0 8-5 8"/></g><g class="a16"><path fill="#d9a441" d="M20 46l12-8 12 8 6 48H14z"/><path stroke="#8d6421" stroke-width="1.5" d="M32 40v54M20 60h8M36 60h8"/><path fill="#fff" d="M38 70h14v10H38z"/><text x="45" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 b"><path fill="#d9a441" d="M64 46l12-8 12 8 6 48H58z"/><path stroke="#8d6421" stroke-width="1.5" d="M76 40v54M64 60h8M80 60h8"/><path fill="#fff" d="M82 70h14v10H82z"/><text x="89" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 c"><path fill="#d9a441" d="M108 46l12-8 12 8 6 48h-36z"/><path stroke="#8d6421" stroke-width="1.5" d="M120 40v54M108 60h8M124 60h8"/><path fill="#fff" d="M126 70h14v10h-14z"/><text x="133" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 d"><path fill="#d9a441" d="M152 46l12-8 12 8 6 48h-36z"/><path stroke="#8d6421" stroke-width="1.5" d="M164 40v54M152 60h8M168 60h8"/><path fill="#fff" d="M170 70h14v10h-14z"/><text x="177" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><path fill="#3a1020" d="M0 108h200v42H0z"/><path fill="#c9973f" d="M0 104h200v6H0z"/><path fill="#51182b" d="M12 118h50v26H12zM74 118h52v26H74zM138 118h50v26h-50z"/><path fill="#c9973f" d="M92 98h16q0-9-8-9t-8 9zM89 98h22v5H89zM98 86h4v4h-4z"/></svg><span><small>Next · 16</small><strong>The cloakroom</strong>Everybody gets the same ticket. Guess whose coat you get.</span></a></nav>
+<script>
+{
+// Recorded over three seeds and 450 people: how often the model says the right city when this inner state is copied into a prompt without the fact.
+const GOT = { name: Array(12).fill(0), city: [22, 28, 25, 26, 27, 4, 1, 0, 0, 0, 0, 0], sentence: Array(12).fill(100) }, LUG = { name: ["Xiomara Varga", "the name", "#5aa9d6"], city: ["Calgary", "the city", "#ff9d3c"], sentence: ["the sentence", "the sentence", "#e2d3b0"] };
+const s = { what: null, layer: 4, beam: 1, lit: 0, busy: false }, seen = { name: [], city: [] }, told = $("#told"), range = $("#layer"), belt = $("#belt"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), pad = sheet($("#screen")), order = shuffled(Array.from({ length: 100 }, (_, i) => i), random(8));
+function luggage(k, at) {
+  const [tag, , c] = LUG[k], big = k === "sentence", soft = k === "city", w = big ? 210 : 170, path = (d, f, o = {}) => make(":path", { d, fill: f, ...o });
+  const svg = make(":svg", { viewBox: `0 0 ${w} 138`, "aria-hidden": "true" }, path(`M${w / 2 - 28} 26v-16h56v16`, "none", { stroke: "#1b2a2e", "stroke-width": 9, "stroke-linejoin": "round" }), make(":rect", { x: 5, y: 24, width: w - 10, height: 106, rx: soft ? 26 : 11, fill: c, stroke: "#0b2229", "stroke-width": 4 }), big ? path(`M5 60h${w - 10}M40 24v106M${w - 40} 24v106`, "none", { stroke: "#7a5a34", "stroke-width": 9 }) : path(`M30 26v102M${w - 30} 26v102`, "none", { stroke: "rgba(11,34,41,.35)", "stroke-width": 8 }), make(":rect", { x: w / 2 - (big ? 62 : 66), y: 70, width: big ? 124 : 132, height: 32, rx: 4, fill: "#fffdf2", stroke: "#0b2229", "stroke-width": 2 }), make(":text", { x: w / 2, y: 92, "text-anchor": "middle" }, tag), path(`M${22} 130v7M${w - 22} 130v7`, "none", { stroke: "#0b2229", "stroke-width": 10 }));
+  const b = make("button", { type: "button", class: "case", style: { "--at": at }, "aria-label": `Scan ${LUG[k][1]}`, onclick: () => scan(k) }, svg); b.dataset.k = k; return b;
+}
+belt.append(luggage("name", .17), luggage("city", .5), luggage("sentence", .83));
+function label() { const l = s.layer * 2; $("#at").textContent = `layer ${l}`; range.setAttribute("aria-valuetext", `layer ${l} of 24`); }
+function say() {
+  const l = s.layer * 2, n = s.what && GOT[s.what][s.layer]; if (!s.what) return;
+  if (s.what === "name") tell("Nothing inside.", `The state at the name, taken after the sentence was read and copied from layer ${l} into a prompt without it, is worth nothing: ${n} of 100 answers name the city. That holds at every layer.`);
+  else if (s.what === "city") tell(n > 10 ? "There is something in there." : n ? "Hardly anything left." : "Empty as well.", n > 10 ? `What the model has inside at the word “Calgary” does carry the city. Copied onto the name at layer ${l}, it gives ${n} right answers in 100.` : `Copied at layer ${l}, the word “Calgary” gives ${n} right answers in 100. So deep in the model it comes too late.`);
+  else tell("Everything is there.", "Leave the sentence in the prompt and 100 of 100 answers are right. The model never packs the fact into the name. It looks back at the sentence when it is asked.");
+}
+async function scan(k) {
+  if (s.busy) return; s.busy = true; const el = $(`[data-k=${k}]`, belt), b = belt.getBoundingClientRect(), a = el.getBoundingClientRect(), dx = b.left + b.width / 2 - a.left - a.width / 2, prev = s.what && $(`[data-k=${s.what}]`, belt); if (prev && prev !== el) { prev.style.transform = "translateX(-50%)"; prev.style.opacity = 1; } sound.play("whoosh");
+  s.what = null; await tween(520, t => { el.style.transform = `translateX(calc(-50% + ${dx * t}px)) translateY(${-70 * clamp(t * 2 - 1)}px) scale(${1 - .15 * t})`; el.style.opacity = 1 - clamp(t * 3 - 2); }); s.what = k; s.lit = 0; s.beam = 0; sound.play("buzz"); await tween(1000, t => { s.beam = t; }, ease.line); note(); say(); sound.play(GOT[k][s.layer] ? "ting" : "tick"); s.busy = false;
+}
+const note = () => { if (seen[s.what]) seen[s.what][s.layer] = 1; };
+function to(i) { s.layer = i; range.value = i; label(); if (s.what && !s.busy) { note(); say(); sound.play("tick", .6); } }
+range.addEventListener("input", () => to(+range.value));
+async function sweep(live = () => true) { if (s.busy) return; if (!s.what || s.what === "sentence") await scan("city"); for (let i = 0; i < 12 && live(); i++) { to(i); await wait(330); } }
+$("#all").addEventListener("click", () => sweep());
+every($(".machine"), (dt, t) => {
+  const { c, w, h } = pad; if (!w) return; const side = w > 700; c.fillStyle = "#021317"; c.fillRect(0, 0, w, h); const small = w < 560, low = small ? 62 : 70, sh = side ? Math.min(h - 78, w * .3) : Math.min(h - low - (small ? 44 : 54), w * .46), sw = Math.min(side ? w * .56 : w * .78, sh * 2.1), mid = side ? w * .325 : w / 2, x = mid - sw / 2, y = side ? 54 + Math.max(0, h - 78 - sh) * .5 : (small ? 40 : 48) + Math.max(0, h - low - 48 - sh) * .4, k = s.what, col = k ? { name: "#6fc7ff", city: "#ff9d3c", sentence: "#ffe08a" }[k] : "#2a6a78";
+  c.strokeStyle = "rgba(60,170,190,.13)"; c.lineWidth = 1; c.beginPath(); for (let a = 0; a < w; a += 26) { c.moveTo(a + .5, 0); c.lineTo(a + .5, h); } for (let a = 0; a < h; a += 26) { c.moveTo(0, a + .5); c.lineTo(w, a + .5); } c.stroke();
+  c.font = `400 ${small ? 13 : 16}px console`; c.textBaseline = "alphabetic"; c.textAlign = "left"; c.fillStyle = "#7fd6e2"; c.fillText(k ? LUG[k][1].toUpperCase() : "NO LUGGAGE", 14, small ? 21 : 27); c.textAlign = "right"; c.fillText(k === "sentence" ? "LEFT IN THE PROMPT" : `LAYER ${String(s.layer * 2).padStart(2, "0")}`, w - 14, small ? 21 : 27);
+  if (k) {
+    const edge = x - 30 + (sw + 60) * s.beam; c.save(); c.beginPath(); c.rect(0, 0, s.beam < 1 ? edge : w, h); c.clip(); c.lineWidth = 3; c.strokeStyle = "#49c3d6"; c.fillStyle = "rgba(73,195,214,.09)"; c.beginPath(); c.roundRect(x, y, sw, sh, 18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x + 8, y + 8, sw - 16, sh - 16, 12); c.lineWidth = 1; c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(mid - 32, y); c.lineTo(mid - 32, y - 11); c.lineTo(mid + 32, y - 11); c.lineTo(mid + 32, y); c.stroke(); c.lineWidth = 1.5; for (const a of [.14, .86]) { c.beginPath(); c.moveTo(x + sw * a, y); c.lineTo(x + sw * a, y + sh); c.stroke(); }
+    // A hundred places for a right answer: a pin is lit for every one the model gave.
+    const goal = GOT[k][s.layer]; s.lit += (goal - s.lit) * Math.min(1, dt * 7); const lit = new Set(order.slice(0, Math.round(s.lit))), cx = (sw - 50) / 20, cy = (sh - 40) / 5, r = Math.min(cx, cy) * .27;
+    for (let i = 0; i < 100; i++) { const px = x + 25 + (i % 20 + .5) * cx, py = y + 20 + (Math.floor(i / 20) + .42) * cy, on = lit.has(i); c.beginPath(); c.arc(px, py, r, Math.PI * .85, Math.PI * 2.15); c.lineTo(px, py + r * 2.5); c.closePath(); if (on) { c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 9; c.fill(); c.shadowBlur = 0; c.fillStyle = "#021317"; c.beginPath(); c.arc(px, py, r * .36, 0, TAU); c.fill(); } else { c.strokeStyle = "rgba(73,195,214,.3)"; c.lineWidth = 1.2; c.stroke(); } }
+    c.restore(); if (s.beam < 1) { const g = c.createLinearGradient(edge - 46, 0, edge, 0); g.addColorStop(0, "rgba(160,255,240,0)"); g.addColorStop(1, "rgba(160,255,240,.75)"); c.fillStyle = g; c.fillRect(edge - 46, 0, 46, h - low); }
+    else { c.textAlign = "center"; c.font = `400 ${small ? 14 : 18}px console`; c.fillStyle = goal ? col : "#8fb4bb"; c.fillText(goal ? `${goal} OF 100 RIGHT` : "EMPTY: 0 OF 100 RIGHT", mid, small ? 21 : 27); }
+  } else { c.globalAlpha = .5 + .4 * Math.sin(t * 3); c.textAlign = "center"; c.font = `400 ${small ? 16 : 20}px console`; c.fillStyle = "#7fd6e2"; c.fillText("TAP A PIECE OF LUGGAGE", mid, h * .5); c.globalAlpha = 1; }
+  // What has been seen so far, layer by layer.
+  const bw = side ? (w * .36 - 20) / 12 : Math.min(44, (w - 150) / 12), bx = side ? w * .63 : (w - bw * 12) / 2, by = h - (side ? 34 : 20), tall = side ? h - 150 : 34; if (side) { c.textAlign = "left"; c.font = "400 14px console"; c.fillStyle = "#7fd6e2"; c.fillText("SEEN SO FAR, LAYER BY LAYER", bx, 66); } c.font = `400 ${small ? 11.5 : 13}px console`; for (let i = 0; i < 12; i++) { c.fillStyle = i === s.layer ? "#d9f6f7" : "#5f98a3"; c.textAlign = "center"; if (!small || i % 2 === 0 || i === s.layer) c.fillText(i * 2, bx + (i + .5) * bw, h - (side ? 16 : 5)); c.fillStyle = "rgba(73,195,214,.22)"; c.fillRect(bx + i * bw + 3, by - 1, bw - 6, 1.5); if (seen.city[i]) { c.fillStyle = "#ff9d3c"; const v = GOT.city[i] / 30 * tall; c.fillRect(bx + i * bw + bw * .2, by - Math.max(1.5, v), bw * .3, Math.max(1.5, v)); } if (seen.name[i]) { c.fillStyle = "#6fc7ff"; c.fillRect(bx + i * bw + bw * .54, by - 2.5, bw * .3, 2.5); } }
+  c.fillStyle = "rgba(0,0,0,.12)"; for (let a = 0; a < h; a += 4) c.fillRect(0, a, w, 1.4);
+});
+label(); tell("Three pieces of luggage.", "The word that names the person, the word that names the city, and the whole sentence. One of them should tell the model where Xiomara Varga lives.");
+attract(async live => { await scan("name"); await wait(3000); if (!live()) return; await scan("city"); await wait(2600); if (!live()) return; await sweep(live); await wait(2200); if (!live()) return; await scan("sentence"); await wait(3600); if (live()) to(4); }, 1000);
+}
+</script>
+</body>
+</html>
