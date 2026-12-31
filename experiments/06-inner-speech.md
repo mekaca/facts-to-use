@@ -1,52 +1,32 @@
-<a href="https://mekaca.github.io/facts-to-use/06/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/06-still.webp"><img alt="A short film of the room “The closing door”. Click to play in it." src="../assets/rooms/06.webp" width="100%"></picture></a>
+# 6. Does an inner voice help a network combine facts?
 
-# 6 · Inner speech
+**No. It never says the city, and training shuts it out.**
 
-**Does an inner-speech channel that turns the middle result into words help?**
+We gave the network an inner voice: halfway through it picks one word and hears it. Will it pick the city?
 
-*The closing door* is the room for this experiment. Hold the door open. Training wants it shut. [Go in and play.](https://mekaca.github.io/facts-to-use/06/)
+<a href="https://mekaca.github.io/facts-to-use/06/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/06-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/06-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/06-dark.webp"><img alt="Does an inner voice help a network combine facts? No. It never says the city, and training shuts it out. The voice says the right city: 0%." src="../assets/06-light.webp" width="100%"></picture></a>
 
-### Guess first
+| What does the voice say? | Share of 1,200 people |
+|---|---|
+| The city where the person lives<br><sub>For most people it just says “lives”.</sub> | <img alt="" src="../assets/bars/0.svg" width="160" height="16"> **0%** |
+| **How much of it does the network hear?** |  |
+| Before training | <img alt="" src="../assets/bars/50.svg" width="160" height="16"> **50%** |
+| After training<br><sub>Training closed the channel almost completely.</sub> | <img alt="" src="../assets/bars/3.svg" width="160" height="16"> **3%** |
+| **New people: which country?** | **Right in one step** |
+| Without the voice | <img alt="" src="../assets/bars/37.svg" width="160" height="16"> **37%** |
+| With the voice | <img alt="" src="../assets/bars/36.svg" width="160" height="16"> **36%** |
 
-Between two steps of a thought, the network may whisper a word to itself. The door for it starts half open. What does training do with the door?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/06/)**
 
-<details>
-<summary><picture><img alt="It opens it" src="../assets/rooms/06-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** Of the 50% at the start, 2.8% are left at the end.
+The network had no use for the city. We looked into every layer: even for people it always got right, the city could not be read anywhere, and the country appeared only in the last layer. It had learned each person’s country by heart.
 
-</details>
+So the results of experiments 03 to 05 were not combining. The 35 to 50% for new people were at best a weak side effect.
 
-<details>
-<summary><picture><img alt="It leaves it alone" src="../assets/rooms/06-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** It pushes the door nearly shut, from 50% down to 2.8%.
-
-</details>
-
-<details>
-<summary><picture><img alt="It closes it" src="../assets/rooms/06-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** 2.8% is left. The reason came out later: in this small world the network had learned all answers by heart. It had nothing to tell itself.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/06-chart-phone.svg"><img alt="Chart: How open the channel is" src="../assets/rooms/06-chart.svg" width="100%"></picture>
-
-No. Training closed the channel, and it never said the city. A closer look explained why: in this world the model had never combined facts at all. It had memorised the answers.
-
-### How it was done
-
-Between the two steps, the network's inner state is turned into its most likely word and fed back in, through a gate that starts half open.
-
-*A four-block transformer, one seed.*
-
-### Files
+When the network says the city aloud, two steps always work. So we built the network of experiment 05 with a channel after layer 2. It reads the most likely word out of its state and feeds it back in, through a gate that starts half open. Only the final answers are trained, never the word. One run: as the mechanism was never learned, we did not repeat it.
 
 [Script](../code/06_ic_konusma.py) · [Diagnosis script](../code/06_teshis.py) · [Run log](../code/results/06_kayit.txt)
 
@@ -54,10 +34,16 @@ Between the two steps, the network's inner state is turned into its most likely 
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 06](../code/results/06_ic_konusma.png)
+![The original figure of experiment 6](../code/results/06_ic_konusma.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="05-a-shared-memory.md" title="Previous: The headline says it works. Look at it through the glass."><img alt="Previous: The front page" src="../assets/house/05.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="07-when-memorising-is-expensive.md" title="Next: When is it cheaper to think than to memorise?"><img alt="Next: The notebook" src="../assets/house/07.svg" width="25%" align="top"></a></p>
+In this world nothing rewarded combining. Learning by heart was just as cheap. What if it is not?
+
+---
+
+[All experiments](README.md)<br>
+[← 5. Does it help to read the same memory twice?](05-a-shared-memory.md)<br>
+[7. What if learning by heart costs too much? →](07-when-memorising-is-expensive.md)
