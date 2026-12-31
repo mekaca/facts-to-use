@@ -3,103 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fifty facts in the prompt · From Facts to Use</title>
-<meta name="description" content="The fact is right there in the prompt. Add facts about other people and watch the answer blur.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Fifty facts in the prompt">
-<meta property="og:description" content="The fact is right there in the prompt. Add facts about other people and watch the answer blur.">
+<title>The theatre · From Facts to Use</title>
+<meta name="description" content="Fifty people, one question. Swing the light. Experiment 21 of 29: Many facts.">
+<meta name="theme-color" content="#1a0b12">
+<meta property="og:title" content="The theatre · From Facts to Use">
+<meta property="og:description" content="Fifty people, one question. Swing the light. Experiment 21 of 29: Many facts.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/21/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%231f5fd0' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../play.css">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/21/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a0b12'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23f2c14e' stroke='%23f2c14e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
 <style>
-.fact { font-size: 24px; font-weight: 650; letter-spacing: -0.012em; line-height: 1.3; margin: 0 0 16px; text-wrap: balance; }
-.bars { display: grid; gap: 10px; }
-.bars div { display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 10px; align-items: center; }
-.bars p { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.35; }
-.bars p span { color: var(--muted); font-size: 14px; }
-.bars i { height: 20px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--world); transition: width .35s ease-out; }
-.bars .true i { background: var(--first); }
-.bars .true p { font-weight: 650; }
-.bars .true p span { font-weight: 400; }
-.bars b { font-variant-numeric: tabular-nums; font-weight: 650; }
-.prompt { max-height: 264px; overflow-y: auto; background: var(--soft); border-radius: 10px; padding: 12px 16px; font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; position: relative; }
-.prompt p { margin: 0; color: var(--muted); }
-.prompt .hidden { opacity: .3; }
-.prompt .true { color: var(--ink); font-weight: 700; }
-.prompt .look::after { content: "looks here"; margin-left: 10px; padding: 1px 8px; border-radius: 9px; background: var(--first); color: var(--page); font: 600 12.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; white-space: nowrap; }
+@font-face{font-family:"carved";src:url(../fonts/carved.woff2) format("woff2");font-display:swap}
+:root{--bg:#1a0b12;--ink:#ffeccb;--accent:#f2c14e;--on:#17120f;--paper:#f8efe3;--text:#2d1018;--quiet:#7d5a62;--rule:#e4d0c4;--chart:#8f1f2f;--face:"carved",Georgia,serif}
+.scene { background: #12060c; }
+.scene::before, .scene::after { content: ""; position: absolute; z-index: 5; top: 0; bottom: 0; width: clamp(20px, 7vw, 120px); background: repeating-linear-gradient(90deg, #6d1222 0 10px, #8f1f2f 10px 24px, #a82a3c 24px 32px, #7a1626 32px 44px); pointer-events: none; }
+.scene::before { left: 0; border-radius: 0 0 60% 0 / 0 0 22% 0; } .scene::after { right: 0; border-radius: 0 0 0 60% / 0 0 0 22%; }
+.plate { padding-left: clamp(30px, 8.500vw, 140px); padding-right: clamp(30px, 8.500vw, 140px); }
+.head { padding-left: clamp(30px, 8.500vw, 140px); padding-right: clamp(30px, 8.500vw, 140px); }
+.head h1 { color: #f2c14e; font-size: clamp(40px, 5.4vw, 76px); }
+.play { flex: 1; display: flex; flex-direction: column; padding: 10px clamp(26px, 8.500vw, 140px) 74px; position: relative; z-index: 4; }
+#ask { text-align: center; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.35; margin: 4px 0 8px; font-weight: 600; min-height: 1.4em; }
+#ask b { color: #f2c14e; font-weight: 700; }
+#stage { position: relative; flex: 1 1 150px; min-height: 150px; max-height: 230px; display: flex; align-items: flex-end; justify-content: center; gap: clamp(5px, 1vw, 16px); padding: 0 2% 12px; border-bottom: 12px solid #5a3320; background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(242,193,78,.2), transparent 74%); }
+.board { position: relative; flex: 1 1 0; max-width: 150px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; font-size: 15px; line-height: 1.15; }
+.board i { display: block; width: 100%; height: calc(var(--v) * 1.2px + 4px); background: linear-gradient(#e0a93c, #a5702a); border-radius: 5px 5px 0 0; transition: height .9s cubic-bezier(.3,1.3,.5,1); }
+.board.right i { background: linear-gradient(#ffe9a8, #f2c14e); box-shadow: 0 0 34px rgba(242,193,78,.5); }
+.board strong { font-size: 19px; line-height: 1.2; }
+.board span { min-height: 2.3em; margin-top: 5px; display: block; overflow-wrap: anywhere; hyphens: auto; }
+#hall { position: relative; width: 100%; max-width: 900px; margin: 0 auto; touch-action: none; cursor: crosshair; padding: 16px 0 6px; display: grid; grid-template-columns: repeat(var(--cols, 10), minmax(0, 1fr)); gap: 5px 6px; align-items: end; }
+.seat { position: relative; --lit: 0; }
+.seat svg { height: clamp(34px, 6vh, 52px); width: 100%; overflow: visible; filter: brightness(calc(.3 + .74 * var(--lit))) saturate(calc(.7 + .3 * var(--lit))); }
+.seat.out { opacity: .16; }
+#beam { position: absolute; z-index: 3; left: 0; top: 0; width: 190px; height: 190px; margin: -95px; border-radius: 50%; background: radial-gradient(rgba(255,240,190,.42), rgba(255,226,140,.16) 52%, transparent 70%); pointer-events: none; }
+#card { text-align: center; min-height: 54px; margin: 8px 0 0; font-size: 17px; line-height: 1.4; }
+#card strong { color: #f2c14e; }
+.bar2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 8px; }
+.bar2 .btn { font-size: 16px; padding: 0 18px; min-height: 44px; }
+.size { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; }
+.size label { position: relative; } .size input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.size span { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 22px; border: 2px solid transparent; }
+.size input:checked + span { background: #f2c14e; color: #1a0b12; } .size input:focus-visible + span { border-color: #fff; }
+@media (max-width: 700px) { .play { padding-left: 24px; padding-right: 24px; } .plate, .head { padding-left: 26px; padding-right: 26px; } .scene::before, .scene::after { width: 14px; } .board { font-size: 13px; } .board strong { font-size: 16px; } .board span { min-height: 3.500em; } .seat svg { height: 34px; } #hall { gap: 5px 1px; } #card { min-height: 74px; } #beam { width: 130px; height: 130px; margin: -65px; } .bar2 .btn { padding: 0 14px; } }
+@media (min-width: 1000px) and (max-height: 820px) { #stage { min-height: 112px; } #card { min-height: 44px; margin-top: 4px; } .seat svg { height: 32px; } }
 </style>
-<script src="../play.js"></script>
+<script src="../room.js"></script>
 </head>
-<body style="--line:var(--first)">
-<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<body data-room="21">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../20/" aria-label="Room 20: The black marker">‹</a><a class="round" href="../22/" aria-label="Room 22: The jugglers">›</a></header>
 <main>
-  <h1>Fifty facts in the prompt</h1>
-  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-  <p class="lead">This time the fact is in the prompt, for the model to read. It only has to take one more step, from the city to its region. Now add facts about other people from the same country. The bars show how a real model split its bet between the regions.</p>
-
-  <p id="question" class="fact"></p>
-  <div id="bars" class="bars"></div>
-  <p id="verdict" class="verdict" aria-live="polite"></p>
-
-  <p class="ask" id="q1">Facts in the prompt</p>
-  <div class="stops" role="radiogroup" aria-labelledby="q1">
-    <label><input type="radio" name="n" value="1" checked>1</label><label><input type="radio" name="n" value="5">5</label><label><input type="radio" name="n" value="10">10</label><label><input type="radio" name="n" value="25">25</label><label><input type="radio" name="n" value="50">50</label>
-  </div>
-  <p class="ask" id="q2">Who reads</p>
-  <div class="stops" role="radiogroup" aria-labelledby="q2">
-    <label><input type="radio" name="reader" value="once" checked>small model, once</label><label><input type="radio" name="reader" value="again">small model, twice</label><label><input type="radio" name="reader" value="large">larger model, once</label>
-  </div>
-  <div class="row" style="margin-top:12px"><button class="go" id="next">Someone else</button></div>
-
-  <h2>What the model read</h2>
-  <div id="prompt" class="prompt" tabindex="0" aria-label="The facts in the prompt"></div>
-  <p id="recall" class="note" style="margin-top:12px"></p>
-
-  <div class="text">
-    <h2>What this shows</h2>
-    <p>Among 50 facts the small model, Qwen2.5-0.5B, still names the right city for 75% of the people. The next step is almost gone: the model builds the city in the middle by blending what it sees, and the other cities leak in.</p>
-    <p>It does look at the right fact, though, more than 90% of the time. Reading twice uses that: keep the fact it looked at, hide the rest, and ask again. The larger model, Qwen3-4B-Base, sorts this out in a single reading.</p>
-  </div>
-<script>
-records().then(d => {
-  const top = a => a.indexOf(Math.max(...a)), read = (p, how, n) => how === "again" && n === "1" ? p.once[1] : p[how][n];
-  // Start with someone who follows the overall pattern.
-  let who = Math.max(0, d.people.findIndex(p => top(p.once[1]) === p.p[3] && top(p.once[50]) !== p.p[3] && top(p.again[50]) === p.p[3] && top(p.large[50]) === p.p[3] && p.once[1][p.p[3]] > 55));
-
-  function show() {
-    const how = chosen("reader"), ten = document.querySelector('input[name="n"][value="10"]');
-    if (how === "large" && ten.checked) document.querySelector('input[name="n"][value="25"]').checked = true;
-    ten.disabled = how === "large";
-    const n = chosen("n"), p = d.people[who], [name, city, country, right] = p.p, regions = d.regions[country], bets = read(p, how, n);
-    const others = p.others.slice(0, n - 1).map(([a, c]) => [d.text[a], d.text[c]]), slot = p.slot[n], look = how !== "large" && n !== "1" ? p.look[n] : -1;
-    $("question").textContent = `In which region of ${country} does ${name} live?`;
-
-    const cities = regions.map(r => [...new Set(others.filter(o => d.lies[o[1]] === r).map(o => o[1]))]);
-    if ($("bars").dataset.who !== String(who)) {
-      $("bars").dataset.who = who;
-      $("bars").replaceChildren(...regions.map((r, i) => make("div", { className: i === right ? "true" : "" }, make("p"), make("i"), make("b"))));
-    }
-    regions.forEach((r, i) => { const [label, bar, value] = $("bars").children[i].children, near = i === right ? [city, ...cities[i].filter(c => c !== city)] : cities[i];
-      label.replaceChildren(r + " ", make("span", { textContent: near.length ? near.join(", ") : "" })); bar.style.width = bets[i] + "%"; value.textContent = bets[i] + "%"; });
-
-    const lines = [...others]; lines.splice(slot, 0, [name, city]);
-    $("prompt").replaceChildren(make("p", { textContent: "Notes:" }), ...lines.map(([a, c], i) => make("p", { textContent: `${a} lives in ${c}.`, className: (i === slot ? "true" : how === "again" && look >= 0 && i !== look ? "hidden" : "") + (i === look ? " look" : "") })));
-    const target = $("prompt").children[slot + 1]; $("prompt").scrollTop = Math.max(0, target.offsetTop - 110);
-    const rate = how === "again" && n === "1" ? d.rates.once[1][0] : d.rates[how][n][0];
-    $("recall").textContent = `The right region gets the highest bet for ${rate}% of 450 people.` + (how === "large" ? "" : ` Asked only where ${name.split(" ")[0]} lives, the small model says: ${p.says[n]}.`);
-
-    const won = top(bets) === right, winner = regions[top(bets)], first = name.split(" ")[0];
-    if (n === "1") say(won ? "One fact, one more step." : "Even alone, this one goes wrong.", how === "large" ? "The larger model hardly hesitates." : how === "again" ? "With a single fact there is nothing to hide, so a second reading changes nothing." : "Nothing gets in the way. Now add other people.");
-    else if (how === "once") won ? say("The right region still leads.", "Look at where the rest of the bet goes: to the regions of the other cities in the prompt.") : say(`Now it bets on ${winner}.`, p.says[n].toLowerCase().includes(city.toLowerCase()) ? `It has not lost the fact. It has mixed ${first}'s city with the cities of the others.` : `The other cities get in the way so much that it also names the wrong one when asked where ${first} lives.`);
-    else if (how === "again") won ? say(top(p.once[n]) !== right ? "The second reading brings it back." : bets[right] > p.once[n][right] ? "The second reading makes it surer." : "It stays right.", look === slot ? "Only the fact it looked at is kept. The other facts are hidden, and the blend clears up." : "This time it kept another person's fact, and was right by luck.") : say("Not this time.", look === slot ? "It kept the right fact, and still took the wrong step." : "It kept the wrong person's fact.");
-    else won ? say("The larger model keeps them apart.", "It settles on one fact early enough and takes the step from there.") : say(`Even the larger model slips here, to ${winner}.`, `With ${n} facts from one country this happens to ${100 - rate}% of the people.`);
-  }
-  onChoice("n", show); onChoice("reader", show);
-  $("next").addEventListener("click", () => { let k = who; while (k === who) k = Math.floor(Math.random() * d.people.length); who = k; show(); });
-  show();
-});
-</script>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The theatre</h1><p class="lure">The model has read where all of these people live. Swing the light over the seats and find the one person the question is about.</p></div>
+<div class="play">
+  <p id="ask"></p>
+  <div id="stage" role="img" aria-label="The model’s bets on each region"></div>
+  <div id="hall" role="group" aria-label="The audience"><div id="beam"></div></div>
+  <p id="card" aria-live="polite"></p>
+  <div class="bar2"><fieldset class="size" id="size"><legend class="vh">People in the audience</legend>People<label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="10"><span>10</span></label><label><input type="radio" name="n" value="25"><span>25</span></label><label><input type="radio" name="n" value="50" checked><span>50</span></label></fieldset>
+    <button class="btn" id="self" type="button">Let the model aim</button><button class="btn go" id="next" type="button">Next question</button></div>
+</div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 21 of 29 · Many facts · Qwen2.5-0.5B, three seeds</p>
+<h2>Does the gate work with many facts?</h2>
+<p class="found">Yes. Among 50 facts the silent step rises from 3 to 31 points above chance, and the model still picks the right fact 94% of the time.</p>
+<figure class="chart"><figcaption>Silent step, points above chance</figcaption><svg class="wide" viewBox="0 0 820 330" role="img" aria-label="Silent step, points above chance" style="--t:#7d5a62;--k:#2d1018"><path d="M38 268.0H606" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 184.7H606" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="189.7" text-anchor="end">20</text><path d="M38 101.3H606" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="106.3" text-anchor="end">40</text><path d="M38 18.0H606" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">60</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="184.5" y="292" text-anchor="middle">5</text><text x="323.0" y="292" text-anchor="middle">10</text><text x="461.5" y="292" text-anchor="middle">25</text><text x="600.0" y="292" text-anchor="middle">50</text><text x="323" y="318" text-anchor="middle">similar facts in the prompt</text><path d="M46.0 71.3L184.5 200.1L323.0 226.8L461.5 246.8L600.0 254.7" fill="none" stroke="#a88e8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="71.3" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="184.5" cy="200.1" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="323.0" cy="226.8" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="461.5" cy="246.8" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="600.0" cy="254.7" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><path d="M46.0 71.3L184.5 100.9L323.0 118.8L461.5 130.9L600.0 140.5" fill="none" stroke="#8f1f2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="71.3" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="184.5" cy="100.9" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="323.0" cy="118.8" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="461.5" cy="130.9" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="600.0" cy="140.5" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><text x="616" y="144.5" class="k">reads again</text><text x="616" y="161.5">+30.6</text><text x="616" y="258.7" class="k">reads once</text><text x="616" y="275.7">+3.2</text></svg><svg class="slim" viewBox="0 0 400 330" role="img" aria-label="Silent step, points above chance" style="--t:#7d5a62;--k:#2d1018"><path d="M38 268.0H288" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 184.7H288" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="189.7" text-anchor="end">20</text><path d="M38 101.3H288" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="106.3" text-anchor="end">40</text><path d="M38 18.0H288" stroke="#e4d0c4" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">60</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="105.0" y="292" text-anchor="middle">5</text><text x="164.0" y="292" text-anchor="middle">10</text><text x="223.0" y="292" text-anchor="middle">25</text><text x="282.0" y="292" text-anchor="middle">50</text><text x="164" y="318" text-anchor="middle">similar facts in the prompt</text><path d="M46.0 71.3L105.0 200.1L164.0 226.8L223.0 246.8L282.0 254.7" fill="none" stroke="#a88e8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="71.3" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="105.0" cy="200.1" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="164.0" cy="226.8" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="223.0" cy="246.8" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="282.0" cy="254.7" r="4.5" fill="#a88e8f" stroke="#f8efe3" stroke-width="1.5"/><path d="M46.0 71.3L105.0 100.9L164.0 118.8L223.0 130.9L282.0 140.5" fill="none" stroke="#8f1f2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="71.3" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="105.0" cy="100.9" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="164.0" cy="118.8" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="223.0" cy="130.9" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><circle cx="282.0" cy="140.5" r="4.5" fill="#8f1f2f" stroke="#f8efe3" stroke-width="1.5"/><text x="298" y="144.5" class="k">reads again</text><text x="298" y="161.5">+30.6</text><text x="298" y="258.7" class="k">reads once</text><text x="298" y="275.7">+3.2</text></svg></figure>
+<h3>How it was done</h3>
+<p>The prompts of the last experiments are extended to 50 facts, with and without the gate.</p>
+<h3>What is real in this room</h3>
+<p>The people, their cities and the model’s bets are recorded: 20 people from each of the three runs.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/21-many-facts.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/21_cok_olgu.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/21_sonuclar.json">The results</a></p>
+</section>
 </main>
-<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/21-many-facts.md">Experiment 21 in full</a> &nbsp;·&nbsp; <a href="../29/">Next to play: Does it spread?</a></p></footer>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../20/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a20{animation:k20 8s ease-in-out infinite;transform-origin:0 0;transform-box:fill-box}.a20.b{animation-delay:.7s}.a20.c{animation-delay:1.400s}.a20.d{animation-delay:2.100s}@keyframes k20{0%,4%{transform:scaleX(0)}14%,86%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}</style><path fill="#e0c9a0" d="M0 0h200v150H0z"/><path fill="#d2b685" d="M0 0h200v12H0z"/><path fill="#fffdf6" transform="rotate(2 100 75)" d="M42 10h116v132H42z"/><path fill="#f4efe2" transform="rotate(2 100 75)" d="M42 10h6v132h-6z"/><g transform="rotate(2 100 75)" stroke="#6b6558" stroke-width="2.4"><path d="M56 28h84M56 38h58M56 52h80M56 62h66M56 90h84M56 100h52M56 114h80M56 124h60" /></g><g transform="rotate(2 100 75)"><path fill="#ffe27a" d="M53 71h92v12H53z"/><path stroke="#2a251b" stroke-width="2.8" d="M56 77h84"/></g><g transform="rotate(2 100 75)" fill="#111"><path class="a20" d="M53 22h92v21H53z"/><path class="a20 b" d="M53 46h92v21H53z"/><path class="a20 c" d="M53 85h92v21H53z"/><path class="a20 d" d="M53 109h92v21H53z"/></g><g transform="rotate(35 166 104)"><path fill="#1c1c1c" d="M160 70h14v52h-14z"/><path fill="#f2f2f2" d="M160 82h14v18h-14z"/><path fill="#111" d="M163 122h8l-2 10h-4z"/></g></svg><span><small>Before · 20</small><strong>The black marker</strong>Black out what you do not need. Then read again.</span></a><a href="../22/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a22{animation:k22 1.600s linear infinite}.a22.b{animation-delay:-.4s}.a22.c{animation-delay:-.8s}.a22.d{animation-delay:-1.200s}@keyframes k22{0%{transform:translate(-20px,24px)}25%{transform:translate(-15px,-12px)}50%{transform:translate(0,-24px)}75%{transform:translate(15px,-12px)}100%{transform:translate(20px,24px)}}.f22{animation:k22f 2.600s ease-in infinite}.f22.b{animation-delay:-1.300s}@keyframes k22f{0%{transform:translate(0,-20px)}70%{transform:translate(9px,44px)}80%{transform:translate(13px,37px)}100%{transform:translate(20px,44px);opacity:0}}</style><path fill="#f7ead0" d="M0 0h200v150H0z"/><g fill="#d9432f"><path d="M0 0h20l80 74L20 0zM40 0h20l40 74zM80 0h16l4 74zM120 0h20l-40 74zM160 0h20l-80 74z" opacity=".0"/><path d="M0 0h22v30q-11 10-22 0zM44 0h22v30q-11 10-22 0zM88 0h22v30q-11 10-22 0zM132 0h22v30q-11 10-22 0zM176 0h24v30q-12 10-24 0z"/></g><g fill="#fff"><path d="M22 0h22v30q-11 10-22 0zM66 0h22v30q-11 10-22 0zM110 0h22v30q-11 10-22 0zM154 0h22v30q-11 10-22 0z"/></g><path fill="#24365e" d="M0 0h200v7H0z"/><path fill="#e3b45c" d="M0 128h200v22H0z"/><path fill="#d9432f" d="M20 128h70v8H20zM106 128h82v8h-82z"/><g><path fill="#24365e" d="M44 128v-20q0-9 10-9t10 9v20z"/><circle cx="54" cy="90" r="9" fill="#e3a57c"/><path fill="#d9432f" d="M46 84l8-14 8 14z"/><path stroke="#24365e" stroke-width="4" stroke-linecap="round" d="M46 106l-10-6M62 106l10-6"/><circle cx="54" cy="69" r="2.5" fill="#fff"/><path stroke="#3a2015" stroke-width="1.3" d="M50 90h2M56 90h2M51 95q3-2 6 0" fill="none"/></g><g fill="#d9432f"><circle class="f22" cx="36" cy="82" r="4.5"/><circle class="f22 b" cx="72" cy="82" r="4.5" fill="#3c8f88"/></g><g fill="#e8b04a"><circle cx="28" cy="124" r="4.5"/><circle cx="84" cy="124" r="4.5" fill="#3c8f88"/></g><g><path fill="#3c8f88" d="M124 128V92q0-14 20-14t20 14v36z"/><circle cx="144" cy="66" r="14" fill="#8d5a3b"/><path fill="#24365e" d="M130 58h28l-4-16h-20z"/><path fill="#24365e" d="M124 58h40v4h-40z"/><path stroke="#3c8f88" stroke-width="7" stroke-linecap="round" d="M128 92l-13-10M160 92l13-10"/><path stroke="#1d0f09" stroke-width="1.6" d="M138 66h3M147 66h3M138 72q6 5 12 0" fill="none"/></g><g transform="translate(144 58) scale(1.5)"><circle class="a22" r="4" fill="#d9432f"/><circle class="a22 b" r="4" fill="#e8b04a"/><circle class="a22 c" r="4" fill="#24365e"/><circle class="a22 d" r="4" fill="#d9432f"/></g></svg><span><small>Next · 22</small><strong>The jugglers</strong>Throw fifty facts to a small juggler and a big one.</span></a></nav>
+<script>
+{
+const stage = $("#stage"), hall = $("#hall"), beam = $("#beam"), card = $("#card"), ask = $("#ask");
+let D, who = 0, n = 50, seats = [], state = "search", order = [], over = null; const lamp = { x: 0, y: 0, tx: 0, ty: 0, auto: true };
+const HAIR = ["#5b3a2a", "#8a5a34", "#c79a58", "#2b2028", "#a44a2c", "#b9b0a6"], SKIN = ["#e8b48c", "#8a5a3c", "#f0c9a4", "#c98d62"], COAT = ["#34507a", "#2f6f64", "#7a3b5a", "#5b5a86", "#8a5a2c", "#3f6b3a"];
+function figure(i) {
+  const r = random(i * 97 + 11), h = HAIR[Math.floor(r() * 6)], s = SKIN[Math.floor(r() * 4)], c = COAT[Math.floor(r() * 6)], bun = r() < .3, long = r() < .45;
+  return make(":svg", { viewBox: "0 0 60 56" }, make(":path", { fill: "#7a1626", d: "M4 56V38q0-9 9-9h34q9 0 9 9v18z" }), long && make(":path", { fill: h, d: "M15 42q-4-34 15-34t15 34z" }), make(":path", { fill: c, d: "M12 56q0-16 18-16t18 16z" }), make(":circle", { cx: 30, cy: 25, r: 11.5, fill: s }), make(":path", { fill: h, d: bun ? "M18 25q-1-15 12-15t12 15q-5-7-12-7t-12 7zM24 9a6 6 0 1 1 12 0z" : "M18 25q-1-15 12-15t12 15q-4-6-9-6-9 0-15 6z" }));
+}
+const person = () => D.people[order[who % order.length]];
+function boards(bets, shown) {
+  const p = person(), names = D.regions[p.p[2]];
+  if (stage.children.length !== names.length || stage.dataset.of !== p.p[0]) { stage.dataset.of = p.p[0]; stage.replaceChildren(...names.map(a => make("div", { class: "board" }, make("strong"), make("i"), make("span", { lang: "en" }, a)))); }
+  [...stage.children].forEach((b, i) => { $("i", b).style.setProperty("--v", clamp(bets[i], 0, 100) * (innerHeight < 860 || innerWidth < 700 ? .66 : 1)); $("strong", b).textContent = bets[i] + "%"; b.classList.toggle("right", shown && i === p.p[3]); });
+}
+function fill() {
+  const p = person(), list = p.others.slice(0, n - 1).map(([a, c]) => ({ name: D.text[a], city: D.text[c] })); list.splice(p.slot[n], 0, { name: p.p[0], city: p.p[1], it: true });
+  hall.style.setProperty("--cols", n <= 10 ? 5 : 10); hall.replaceChildren(beam); seats = list.map((q, i) => { const el = make("div", { class: "seat" }, figure(i + who * 50)); hall.append(el); return { ...q, el, i, lit: 0 }; });
+  state = "search"; over = null; ask.replaceChildren(`“In which region of ${p.p[2]} does `, make("b", {}, p.p[0]), " live?”"); boards(p.once[n], false);
+  card.replaceChildren(make("strong", {}, "First reading. "), n > 10 ? "The bets on the stage are spread out: the others are talking in between." : "These are the model’s bets, with everybody in the light."); $("#self").disabled = false;
+  if (!order.used) { lamp.x = hall.clientWidth * .3; lamp.y = 60; }
+}
+const near = (x, y) => { let best = null, d0 = 1e9; for (const s of seats) { const cx = s.el.offsetLeft + s.el.offsetWidth / 2, cy = s.el.offsetTop + s.el.offsetHeight / 2, d = Math.hypot(cx - x, cy - y); if (d < d0) { d0 = d; best = s; } } return d0 < 90 ? best : null; };
+const move = e => { const b = hall.getBoundingClientRect(); lamp.tx = e.x - b.left; lamp.ty = e.y - b.top; lamp.auto = false; };
+function choose(s, by) {
+  if (!s || state !== "search") return; const p = person();
+  if (!s.it) { sound.play("thud"); card.replaceChildren(make("strong", {}, s.name), ` lives in ${s.city}. `, by ? `The model aimed at the wrong seat. With ${n} in the audience that happens for ${D.people.filter(q => q.look[n] !== q.slot[n]).length} of these 60 people.` : "The question is about somebody else. Keep looking."); if (by) { state = "missed"; } return; }
+  state = "found"; sound.play("bell"); seats.forEach(q => q.el.classList.toggle("out", !q.it)); lamp.auto = false; lamp.tx = s.el.offsetLeft + s.el.offsetWidth / 2; lamp.ty = s.el.offsetTop + s.el.offsetHeight / 2;
+  const a = p.once[n][p.p[3]], z = p.again[n][p.p[3]]; boards(p.again[n], true); $("#self").disabled = true;
+  card.replaceChildren(make("strong", {}, `${s.name} lives in ${s.city}. `), `Everybody else goes dark and the model reads again. ${D.regions[p.p[2]][p.p[3]]} is right: ${a}% before, ${z}% now. Over all 450 people the first reading was ${({ 5: 16, 10: 10, 25: 5, 50: 3 })[n]} points above chance, the second ${({ 5: 40, 10: 36, 25: 33, 50: 31 })[n]}.`);
+}
+grab(hall, { start: move, move, end: e => { move(e); choose(near(lamp.tx, lamp.ty)); } });
+hall.addEventListener("pointermove", e => { if (e.pointerType === "mouse") move({ x: e.clientX, y: e.clientY }); });
+$("#next").addEventListener("click", () => { order.used = true; who++; sound.play("whoosh"); fill(); lamp.auto = true; });
+$("#size").addEventListener("change", e => { n = +e.target.value; order.used = true; fill(); });
+async function aim(live = () => true) {
+  if (state !== "search") return; const s = seats[person().look[n]], x0 = lamp.x, y0 = lamp.y, x1 = s.el.offsetLeft + s.el.offsetWidth / 2, y1 = s.el.offsetTop + s.el.offsetHeight / 2; lamp.auto = false; $("#self").disabled = true;
+  card.replaceChildren(make("strong", {}, "The model aims. "), "Its own layer 16 looks for the seat before the question is read again.");
+  await tween(1500, t => { if (!live()) return; lamp.x = lamp.tx = lerp(x0, x1, t) + Math.sin(t * 9) * 60 * (1 - t); lamp.y = lamp.ty = lerp(y0, y1, t) + Math.cos(t * 7) * 26 * (1 - t); }); if (live()) { await wait(250); choose(s, true); } else $("#self").disabled = false;
+}
+$("#self").addEventListener("click", () => aim());
+every(hall, (dt, t) => {
+  if (!seats.length) return; const w = hall.clientWidth, h = hall.clientHeight;
+  if (lamp.auto) { lamp.tx = w * (.5 + .42 * Math.sin(t * .6)); lamp.ty = h * (.5 + .34 * Math.sin(t * .93)); }
+  lamp.x += (lamp.tx - lamp.x) * Math.min(1, dt * 11); lamp.y += (lamp.ty - lamp.y) * Math.min(1, dt * 11); beam.style.transform = `translate(${lamp.x.toFixed(1)}px, ${lamp.y.toFixed(1)}px)`;
+  const reach = w < 500 ? 62 : 96; for (const s of seats) { const cx = s.el.offsetLeft + s.el.offsetWidth / 2, cy = s.el.offsetTop + s.el.offsetHeight / 2, want = clamp(1.25 - Math.hypot(cx - lamp.x, cy - lamp.y) / reach); s.lit += (want - s.lit) * Math.min(1, dt * 12); const v = s.lit.toFixed(2); if (v !== s.v) { s.v = v; s.el.style.setProperty("--lit", v); } }
+  if (state === "search" && !lamp.auto) { const s = near(lamp.x, lamp.y); if (s && s !== over) { over = s; card.replaceChildren(make("strong", {}, s.name), ` lives in ${s.city}. Is this the one?`); } }
+});
+records().then(d => {
+  D = d; order = shuffled(d.people.map((_, i) => i).filter(i => i), random(5)); order.unshift(0); fill();
+  attract(async live => { await wait(1600); if (live()) await aim(live); if (live()) await wait(5200); if (live()) { who++; fill(); lamp.auto = true; } }, 1200);
+});
+}
+</script>
 </body>
 </html>
