@@ -1,11 +1,42 @@
-<p align="center"><a href="23-the-weights-at-4b.md" title="23 The weights at 4B"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/23-dark.svg"><img alt="23 The weights at 4B" src="../assets/stops/23-light.svg" width="104"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/24-here-dark.svg"><img alt="24 The form of writing" src="../assets/stops/24-here-light.svg" width="104"></picture><a href="25-mixed-writing.md" title="25 Mixed writing"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/25-dark.svg"><img alt="25 Mixed writing" src="../assets/stops/25-light.svg" width="104"></picture></a></p>
-<p align="center"><a href="../README.md#the-experiments">All experiments</a></p>
+<a href="https://mekaca.github.io/facts-to-use/24/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/24-still.webp"><img alt="A short film of the room “The shape box”. Click to play in it." src="../assets/rooms/24.webp" width="100%"></picture></a>
 
 # 24 · The form of writing
 
 **Does writing the fact in another form change this?**
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/24-dark.svg"><img alt="Chart: Right answers" src="../assets/experiments/24-light.svg" width="880"></picture>
+*The shape box* is the room for this experiment. A fact has a shape. Try it in the other hole. [Go in and play.](https://mekaca.github.io/facts-to-use/24/)
+
+### Guess first
+
+One fact is written as plain statements. Another is written only by playing a colour game with it. Which of them can be said and played?
+
+<details>
+<summary><picture><img alt="The statement" src="../assets/rooms/24-a.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** It can be said, 97%. In the game it reaches 12%.
+
+</details>
+
+<details>
+<summary><picture><img alt="The game" src="../assets/rooms/24-b.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** It can be played, 96%. Asked for the city, the model gets 5% right.
+
+</details>
+
+<details>
+<summary><picture><img alt="Neither" src="../assets/rooms/24-c.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Right.** Each fits only the hole it was cut for: said 97% and played 12%, or played 96% and said 5%.
+
+</details>
+
+### What came out
+
+<picture><source media="(max-width: 640px)" srcset="../assets/rooms/24-chart-phone.svg"><img alt="Chart: Right answers" src="../assets/rooms/24-chart.svg" width="100%"></picture>
 
 No. Each form works only for its own use. A fact written as statements is recalled and useless in the colour task. A fact written through the colour task works there and can hardly be stated.
 
@@ -26,3 +57,7 @@ The colour task gives colours to four cities and asks for the colour of the city
 ![Original figure of experiment 24](../code/results/24_yazim_bicimi.png)
 
 </details>
+
+### Go on
+
+<p><a href="23-the-weights-at-4b.md" title="Previous: Tap the knee. It always says the same thing."><img alt="Previous: The reflex" src="../assets/house/23.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="25-mixed-writing.md" title="Next: Turn the block until two shadows read. Then look at the third."><img alt="Next: The three shadows" src="../assets/house/25.svg" width="25%" align="top"></a></p>
