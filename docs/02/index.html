@@ -2,196 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The quilt · From Facts to Use</title>
-<meta name="description" content="Pull the quilt wider until its colours start to run. Experiment 02 of 29: A harder world.">
-<meta name="theme-color" content="#cfe0dc">
-<meta property="og:title" content="The quilt · From Facts to Use">
-<meta property="og:description" content="Pull the quilt wider until its colours start to run. Experiment 02 of 29: A harder world.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a network learn 128 topics and keep them all?</title>
+<meta name="description" content="Storing each thing in a few neurons kept old knowledge safe in a simple world. With 128 unrelated topics, a network of 200 neurons forgets the early ones. One of 20,000 mostly keeps them.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can a network learn 128 topics and keep them all?">
+<meta property="og:description" content="Storing each thing in a few neurons kept old knowledge safe in a simple world. With 128 unrelated topics, a network of 200 neurons forgets the early ones. One of 20,000 mostly keeps them.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/02/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/02/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/02/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cfe0dc'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d9633f' stroke='%23d9633f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"script";src:url(../fonts/script.woff2) format("woff2");font-display:swap}
-:root{--bg:#cfe0dc;--ink:#3a2a20;--accent:#d9633f;--on:#17120f;--paper:#fbf5e9;--text:#3a2a20;--quiet:#7a6552;--rule:#e4d6bd;--chart:#b94a28;--face:"script",Georgia,serif}
-.scene { background: linear-gradient(#bfe0ea, #dff0ea 52%, #b9d6a4 52.2%, #a5c98f); }
-.head h1 { color: #b9402a; font-size: clamp(46px, 7vw, 104px); }
-.head .lure { color: #3a2a20; }
-.stage { min-height: 330px; }
-#line { position: absolute; inset: 0; width: 100%; height: 100%; }
-#corner { position: absolute; width: 64px; height: 64px; margin: -32px; padding: 0; border: 0; background: none; cursor: nwse-resize; touch-action: none; }
-#corner svg { width: 100%; height: 100%; overflow: visible; }
-.desk { display: grid; grid-template-columns: minmax(280px, 1.2fr) auto auto; gap: 12px clamp(18px, 3vw, 44px); align-items: center; background: #fbf5e9; color: #3a2a20; border-top: 4px dashed #d9633f; }
-#told { min-height: 84px; font-size: 16px; line-height: 1.45; }
-#told strong { display: block; font: 400 clamp(23px, 2.2vw, 30px)/1.15 var(--face); color: #b9402a; margin-bottom: 3px; }
-#spools { border: 0; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 6px; }
-#spools legend { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
-#spools label { position: relative; text-align: center; font-size: 15px; font-weight: 600; padding: 4px 8px 6px; border-radius: 10px; }
-#spools input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-#spools svg { display: block; margin: 0 auto 2px; }
-#spools label:has(:checked) { background: #f3d9a8; } #spools label:has(:focus-visible) { outline: 3px solid #d9633f; }
-.keys { display: flex; flex-wrap: wrap; gap: 10px; } .keys .btn { font-size: 16px; padding: 0 18px; border-color: #3a2a20; color: #3a2a20; } .keys .go { background: #d9633f; border-color: #d9633f; color: #17120f; }
-@media (max-width: 900px) { .desk { grid-template-columns: 1fr; gap: 8px; } #told { min-height: 100px; } .keys .btn { min-height: 44px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?4f08468f">
 </head>
-<body data-room="02">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../01/" aria-label="Room 01: The mountain window">‹</a><a class="round" href="../03/" aria-label="Room 03: The town at night">›</a></header>
+<body class="p02" data-no="02">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../01/" aria-label="Experiment 1"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>2 of 29</span>
+    <a href="../03/" aria-label="Experiment 3"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The quilt</h1><p class="lure">Every patch is a topic. Its frame is the right answer, its middle is what the network says. Pull the corner to add topics, until the first half takes on the colours of the second.</p></div>
-<div class="stage" id="stage"><canvas id="line" role="img" aria-label="A quilt of topics on a washing line"></canvas>
-  <button id="corner" type="button" aria-label="Number of topics. Drag, or use the arrow keys."><svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="21" fill="#d9633f" stroke="#fff7e6" stroke-width="4"/><path d="M-9-9L9 9M9-1V9H-1M-9 1V-9H1" stroke="#fff7e6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="desk">
-  <div id="told" aria-live="polite"></div>
-  <fieldset id="spools"><legend>Units in the network</legend></fieldset>
-  <div class="keys"><button class="btn go" id="again" type="button">Sew another</button><button class="btn" id="mix" type="button" aria-pressed="false">Mix both halves</button></div>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can a network learn 128 topics and keep them all? <span class="answer"><b class=on>Guess first, then see.</b><b>Not with 200 neurons.</b><b>Nearly, with more neurons.</b></span></h1>
+    <p class="aim">Storing each thing in a few neurons kept old knowledge safe. Now there are 128 topics, each with its own answer: 64 are learned first, 64 later. Do the first ones survive?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>With 200 neurons</b> <span>First topics right</span></p>
+      <div class="ask open" style="order:2" data-percent="82">
+        <button class="q" type="button"><span>4 topics to learn</span></button>
+        <div class="meter"><div class="bar" style="--d:81.5%" aria-hidden="true"><i></i><s style="--c:15"></s></div><output>82%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="39" data-note="Knowing nothing would give 36%." data-title="1">
+        <button class="q" type="button"><span>128 topics to learn</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how many answers about the first topics are still right?"><i></i><i></i><s style="--c:36"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how many are right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>With 20,000 neurons</b> <span><i class="key"></i>knowing nothing</span></p>
+      <div class="ask guess" style="order:7" data-percent="81" data-note="Each answer is spread over 100 neurons." data-title="2">
+        <button class="q" type="button"><span>128 topics to learn</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how many answers are right in the large network?"><i></i><i></i><s style="--c:36"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:9" data-percent="90">
+        <button class="q" type="button"><span>128 topics, all learned together</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i><s style="--c:36"></s></div><output>?</output></div>
+      </div>
+      <noscript><p style="order:20">4 topics to learn: 82%; 128 topics to learn: 39%; 128 topics to learn: 81%; 128 topics, all learned together: 90%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each question about a topic learned first. After your guess each dot falls where its answer lands: too low, right or too high."></div>
+  </figure>
 </div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 02 of 29 · A harder world · One layer of 200 to 20,000 units, ten seeds</p>
-<h2>Does that middle band survive when the world holds many unrelated topics?</h2>
-<p class="found">Not in a small network. With 200 units the error grows from 0.13 at 4 topics to 1.51 at 128, worse than knowing nothing. With 20,000 units and 0.5% of them active, learning in sequence comes close to learning everything mixed.</p>
-<figure class="chart"><figcaption>Error after learning in sequence</figcaption><div class="bar main"><span>200 units, 4 topics</span><i><b style="--v:8.1%"></b></i><strong>0.13</strong></div><div class="bar main"><span>200 units, 32 topics</span><i><b style="--v:55.0%"></b></i><strong>0.88</strong></div><div class="bar main"><span>200 units, 128 topics</span><i><b style="--v:94.4%"></b></i><strong>1.51</strong></div><div class="bar main"><span>20,000 units, 128 topics</span><i><b style="--v:10.0%"></b></i><strong>0.16</strong></div><div class="bar ref"><span>the same, everything mixed</span><i><b style="--v:6.2%"></b></i><strong>0.10</strong></div><div class="bar ref"><span>knowing nothing</span><i><b style="--v:62.5%"></b></i><strong>1.00</strong></div></figure>
-<h3>How it was done</h3>
-<p>Every topic has its own random answers. Half of the topics are taught first and half later, or all of them mixed together. An error of 1 means knowing nothing.</p>
-<h3>What is real in this room</h3>
-<p>The quilt is trained live in your browser, with the same model and learning rule as the script. The chart is from the original run.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/02-a-harder-world.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/02_zor_dunya.py">The script</a></p>
-</section>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The small network did best with one neuron for each topic, and there are not enough of them. In 72% of the questions a later topic had written into the same neuron, so the old topic got the new topic’s answer.</p>
+    <p>The large network spreads each answer over 100 neurons. Later topics write into about 71 of them, but each one into only two or three, so the answer hardly moves.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>A topic is a cloud of similar inputs with one random number as its answer, mostly between −2 and 2. The network sees five examples of each topic 50 times, first of 64 topics, then of the other 64. We ask about the first 64 with new examples and count an answer as right when it is less than 0.5 off.</p>
+    <p>Ten runs, each network with the setting that suits it best. As squared errors, where 1 means knowing nothing: 0.13, 1.51, 0.16 and 0.10.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>So storing things apart can work when there is room. But a new fact is only useful if it combines with what is already known. Does it?</p>
+    <p><a href="../03/">Experiment 03: new facts and old ones</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../01/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a01{animation:k01 7s ease-in-out infinite;transform-origin:60px 114px}@keyframes k01{0%,30%{transform:scaleY(1)}62%,82%{transform:scaleY(.26)}100%{transform:scaleY(1)}}.b01{opacity:0;animation:k01b 7s linear infinite}@keyframes k01b{0%,32%{opacity:0;transform:none}42%{opacity:1}62%,100%{opacity:0;transform:translateY(50px)}}</style><path fill="#33245c" d="M0 0h200v150H0z"/><path fill="#1d1438" d="M0 126h200v24H0z"/><clipPath id="c01"><rect x="18" y="14" width="164" height="98" rx="5"/></clipPath><g clip-path="url(#c01)"><path fill="#6b4090" d="M18 14h164v100H18z"/><path fill="#b85a80" d="M18 46h164v68H18z"/><path fill="#ef8063" d="M18 70h164v44H18z"/><path fill="#ffc680" d="M18 92h164v22H18z"/><path fill="#fff3d6" d="M36 26h2v2h-2zM62 34h2v2h-2zM152 24h2v2h-2zM128 32h2v2h-2zM90 24h2v2h-2z"/><circle cx="108" cy="82" r="15" fill="#fff0c9"/><g class="a01"><path fill="#523376" d="M4 114l30-54 14 16 20-34 36 72z"/><path fill="#fff" opacity=".85" d="M68 42l8 16-8-4-7 6-3-2z"/></g><path fill="#33204f" d="M84 114l28-40 12 12 26-46 46 74z"/><path fill="#fff" opacity=".85" d="M150 40l9 15-9-4-7 5-3-1z"/><g class="b01" fill="#3b2459"><path d="M58 58l6 1-2 6-6-1zM38 66l5 1-1 5-5-2zM74 66l7 1-2 6-6-2zM50 78l5 0-1 5-4-1zM84 80l5 1-2 5-5-2z"/></g></g><rect x="18" y="14" width="164" height="98" rx="5" fill="none" stroke="#150d2c" stroke-width="6"/><path stroke="#150d2c" stroke-width="3" d="M100 14v98"/><path fill="#150d2c" d="M8 112h184v7H8z"/><path fill="#e9b872" d="M150 106l20-8 2 4-20 8z"/><path fill="#150d2c" d="M150 106l-5 5 7-1z"/></svg><span><small>Before · 01</small><strong>The mountain window</strong>Draw a mountain range. A tiny network will try to remember it.</span></a><a href="../03/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a03{animation:k03 8s steps(1) infinite}@keyframes k03{0%{opacity:1}30%{opacity:.07}70%{opacity:1}}.a03.b{animation-delay:.5s}.a03.c{animation-delay:1s}.a03.d{animation-delay:1.5s}.m03{animation:k03m 8s ease-in-out infinite}@keyframes k03m{0%,45%{transform:translateY(-34px)}72%,92%{transform:none}100%{transform:translateY(-34px)}}</style><path fill="#13224f" d="M0 0h200v150H0z"/><path fill="#1b2f68" d="M0 62h200v88H0z"/><path fill="#fff" opacity=".8" d="M20 16h2v2h-2zM58 28h2v2h-2zM96 12h2v2h-2zM176 34h2v2h-2zM122 26h2v2h-2zM38 42h2v2h-2z"/><g class="m03"><circle cx="150" cy="30" r="15" fill="#ffe9ae"/><circle cx="156" cy="26" r="13" fill="#13224f"/></g><g fill="#0b1433"><path d="M8 66l20-16 20 16v70H8z"/><path d="M48 80h30v56H48z"/><path d="M46 80l17-12 17 12z"/><path d="M78 52h34v84H78z"/><path d="M95 32l17 20H78z"/><path d="M112 74h36v62h-36z"/><path d="M148 60l22-17 22 17v76h-44z"/></g><g fill="#ffd46e"><path class="a03" d="M15 72h9v10h-9z"/><path class="a03 c" d="M31 72h9v10h-9z"/><path d="M15 92h9v10h-9z"/><path class="a03 b" d="M31 92h9v10h-9z"/><path class="a03 d" d="M54 88h8v9h-8z"/><path class="a03" d="M66 88h8v9h-8z"/><path class="a03 b" d="M54 106h8v9h-8z"/><path class="a03 c" d="M83 60h9v9h-9z"/><path class="a03" d="M98 60h9v9h-9z"/><path class="a03 d" d="M83 78h9v9h-9z"/><path d="M98 78h9v9h-9z"/><path class="a03 b" d="M83 96h9v9h-9z"/><path class="a03 c" d="M118 82h9v9h-9z"/><path class="a03 d" d="M133 82h9v9h-9z"/><path class="a03" d="M118 100h9v9h-9z"/><path class="a03 b" d="M155 68h9v10h-9z"/><path class="a03" d="M174 68h9v10h-9z"/><path class="a03 d" d="M155 88h9v10h-9z"/><path class="a03 c" d="M174 88h9v10h-9z"/></g><path fill="#070d24" d="M0 126h200v24H0z"/><path stroke="#53628f" stroke-width="1.6" d="M0 134h200M0 139h200"/><g><path fill="#c4483b" d="M18 118h30v15H18zM52 118h30v15H52z"/><path fill="#ffe9ae" d="M22 121h6v6h-6zM31 121h6v6h-6zM40 121h5v6h-5zM56 121h6v6h-6zM65 121h6v6h-6zM74 121h5v6h-5z"/><path fill="#222" d="M22 131h6v5h-6zM38 131h6v5h-6zM56 131h6v5h-6zM72 131h6v5h-6z"/></g></svg><span><small>Next · 03</small><strong>The town at night</strong>Two hundred newcomers arrive tonight. Whose lights go out?</span></a></nav>
-<script>
-{
-// The model of code/02_zor_dunya.py: random projections, the k strongest units fire, a linear readout, normalised LMS.
-const core = () => {
-  const DIM = 50, NOISE = 0.5, TRAIN = 5, EPOCHS = 50, RATE = 0.5;
-  const random = seed => {
-    let a = seed >>> 0;
-    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  };
-  const normal = r => { let spare = null; return () => { if (spare !== null) { const s = spare; spare = null; return s; } const m = Math.sqrt(-2 * Math.log(1 - r())), p = 2 * Math.PI * r(); spare = m * Math.sin(p); return m * Math.cos(p); }; };
 
-  // The k-th largest value, by quickselect on a scratch copy.
-  const cut = (v, k) => {
-    let lo = 0, hi = v.length - 1; const want = v.length - k;
-    while (lo < hi) {
-      const p = v[(lo + hi) >> 1]; let i = lo, j = hi;
-      while (i <= j) { while (v[i] < p) i++; while (v[j] > p) j--; if (i <= j) { const t = v[i]; v[i] = v[j]; v[j] = t; i++; j--; } }
-      if (want <= j) hi = j; else if (want >= i) lo = i; else break;
-    }
-    return v[want];
-  };
-
-  const makeWorld = ({ topics, units, seed, tests }) => {
-    const n = normal(random(seed)), each = TRAIN + tests, rows = topics * each, scale = 1 / Math.sqrt(DIM);
-    const centers = Float64Array.from({ length: topics * DIM }, () => n() * scale), answers = Float64Array.from({ length: topics }, n);
-    const x = new Float64Array(rows * DIM);
-    for (let i = 0; i < rows; i++) { const t = Math.floor(i / each); for (let d = 0; d < DIM; d++) x[i * DIM + d] = centers[t * DIM + d] + NOISE * n() * scale; }
-    const drive = new Float32Array(rows * units), look = new Float64Array(DIM);
-    for (let u = 0; u < units; u++) {
-      for (let d = 0; d < DIM; d++) look[d] = n();
-      for (let i = 0; i < rows; i++) { let s = 0; const o = i * DIM; for (let d = 0; d < DIM; d++) s += x[o + d] * look[d]; drive[i * units + u] = s; }
-    }
-    return { topics, units, tests, each, answers, drive };
-  };
-
-  const live = (w, share, seed, mixed) => {
-    const { topics, units, each, answers, drive } = w, k = Math.max(1, Math.round(share * units)), rand = random(seed + 7), half = topics / 2;
-    const scratch = new Float32Array(units), codes = [];
-    for (let i = 0; i < topics * each; i++) {
-      const row = drive.subarray(i * units, (i + 1) * units); scratch.set(row);
-      const c = cut(scratch, k), code = new Int32Array(k); let m = 0;
-      for (let u = 0; u < units && m < k; u++) if (row[u] >= c) code[m++] = u;
-      codes.push(code);
-    }
-    const weights = new Float64Array(units), read = c => { let s = 0; for (let j = 0; j < k; j++) s += weights[c[j]]; return s; };
-    const learn = (from, to) => {
-      const order = [];
-      for (let t = from; t < to; t++) for (let j = 0; j < TRAIN; j++) order.push(t * each + j);
-      for (let e = 0; e < EPOCHS; e++) {
-        for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
-        for (const i of order) { const c = codes[i], step = RATE * (answers[Math.floor(i / each)] - read(c)) / k; for (let j = 0; j < k; j++) weights[c[j]] += step; }
-      }
-    };
-    const say = () => Array.from({ length: topics }, (_, t) => { let s = 0; for (let j = TRAIN; j < each; j++) s += read(codes[t * each + j]); return s / (each - TRAIN); });
-    const error = () => {
-      let e = 0, y = 0;
-      for (let t = 0; t < half; t++) for (let j = TRAIN; j < each; j++) { e += (read(codes[t * each + j]) - answers[t]) ** 2; y += answers[t] ** 2; }
-      return e / y;
-    };
-    if (mixed) { learn(0, topics); const a = error(); return { k, a, b: a, before: null, now: say(), answers: Array.from(answers) }; }
-    learn(0, half); const a = error(), before = say();
-    learn(half, topics);
-    return { k, a, b: error(), before, now: say(), answers: Array.from(answers) };
-  };
-  return { makeWorld, live };
-};
-const SIZES = [4, 8, 16, 32, 64, 128], GRID = { 4: [2, 2], 8: [4, 2], 16: [4, 4], 32: [8, 4], 64: [8, 8], 128: [16, 8] }, UNITS = [200, 2000, 20000];
-const s = { size: 2, units: 200, seed: 1, mixed: false, id: 0, run: null, show: null, wide: .5, drip: 0 }; let table = null;
-const canvas = $("#line"), corner = $("#corner"), told = $("#told");
-const tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-// Training runs in a worker, so the quilt keeps swaying. Of several requests only the last one is answered.
-const worker = new Worker(URL.createObjectURL(new Blob([`const { makeWorld, live } = (${core})(); let key = "", world, next = null;
-  const run = () => { const m = next, k = [m.topics, m.units, m.seed].join(); next = null; if (k !== key) { world = makeWorld(m); key = k; } postMessage({ id: m.id, ...live(world, m.share, m.seed, m.mixed) }); };
-  onmessage = ({ data }) => { if (!next) setTimeout(run); next = data; };`], { type: "text/javascript" })));
-function best() { const rows = table.mean[s.units][SIZES[s.size]], j = s.mixed ? 2 : 1; return table.active[rows.reduce((b, r, i) => r[j] !== null && (b < 0 || r[j] < rows[b][j]) ? i : b, -1)]; }
-function ask() {
-  if (!table) return; const topics = SIZES[s.size], share = best(); s.run = null; s.drip = 0;
-  tell(`${topics} topics, ${s.units.toLocaleString("en")} units`, "Sewing the first half…"); worker.postMessage({ id: ++s.id, topics, units: s.units, tests: s.units > 2000 ? 4 : 12, share, seed: s.seed, mixed: s.mixed });
-}
-worker.onmessage = async ({ data }) => {
-  if (data.id !== s.id) return; s.run = data; const id = s.id, n = data.answers.length, zero = Array(n).fill(0), before = data.before ?? data.now; s.show = zero; s.drip = 0;
-  await tween(900, t => { if (id === s.id) s.show = before.map(v => v * t); }); if (id !== s.id) return;
-  if (data.before) { tell(`The first half has ${data.a < .25 ? "taken well" : data.a < .7 ? "taken, more or less" : "hardly taken"}.`, "Now the second half is sewn on."); sound.play("paper"); await wait(700); if (id !== s.id) return; await tween(1700, t => { if (id === s.id) { s.show = before.map((v, i) => lerp(v, data.now[i], t)); s.drip = t; } }); if (id !== s.id) return; }
-  const a = data.a.toFixed(2), b = data.b.toFixed(2), share = `${+(100 * best()).toFixed(1)}% of the units work on each memory. `;
-  if (s.mixed) return tell(data.a > .4 ? "Too much for so few threads." : "Every patch keeps its colour.", `${share}The error on the first half is ${a}. Nothing was sewn last, so nothing ran.`);
-  tell(data.b > 1 ? "The colours have run." : data.b > .4 ? "The first half is fading." : data.b > .25 ? "A little has run." : "The colours hold.", `${share}Error on the first half: ${a} at first, ${b} once the second half was on. Knowing nothing would give 1.`); if (data.b > .4) sound.play("drip");
-};
-
-// Drawing: answers are colours, from teal over cream to brick.
-const STOPS = [[-2.4, [28, 96, 110]], [-1.1, [74, 163, 150]], [0, [246, 228, 190]], [1.1, [232, 152, 66]], [2.4, [184, 52, 42]]];
-const dye = v => { v = clamp(v, -2.4, 2.4); let i = 0; while (i < 3 && v > STOPS[i + 1][0]) i++; const [a, p] = STOPS[i], [b, q] = STOPS[i + 1], t = (v - a) / (b - a); return `rgb(${p.map((c, j) => Math.round(lerp(c, q[j], t))).join()})`; };
-const pad = sheet(canvas), frame = { x: 0, y: 0, w: 0, h: 0 };
-every(canvas, (dt, t) => {
-  const { c, w, h } = pad; if (!w) return; c.clearRect(0, 0, w, h); const small = w < 700, n = SIZES[s.size], [cols, rows] = GRID[n];
-  const want = small ? .5 + .4 * s.size / 5 : .3 + .52 * s.size / 5; s.wide += ((s.pull ?? want) - s.wide) * Math.min(1, dt * 9);
-  const Q = { w: w * s.wide, h: Math.min(h * .8, w * s.wide * .86), x: (w - w * s.wide) / 2, y: 34 }; Object.assign(frame, Q);
-  const sway = (u, v) => [Q.x + u * Q.w + Math.sin(t * 1.3 + u * 3 + v) * 5 * v, Q.y + Math.sin(u * 3.14) * 8 + v * Q.h + Math.sin(t * 1.7 + u * 6) * 5 * v];
-  c.strokeStyle = "#5a4032"; c.lineWidth = 4; c.beginPath(); c.moveTo(-10, 22); c.quadraticCurveTo(w / 2, 54, w + 10, 22); c.stroke();
-  // Shadow on the grass, then the cloth.
-  c.fillStyle = "rgba(40,70,40,.18)"; c.beginPath(); c.ellipse(w / 2, Math.min(h - 8, Q.y + Q.h + 26), Q.w * .52, 11, 0, 0, TAU); c.fill();
-  const quad = (u0, v0, u1, v1, fill, stroke) => { c.beginPath(); for (const [u, v] of [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]) c.lineTo(...sway(u, v)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.stroke(); } };
-  quad(-.018, -.02, 1.018, 1.02, "#fff7e6");
-  const r = s.run, gap = n > 60 ? .004 : .006;
-  for (let i = 0; i < n; i++) {
-    const half = n / 2, second = i >= half, k = i % half, cx = k % (cols / 2) + (second ? cols / 2 : 0), cy = Math.floor(k / (cols / 2)), u0 = cx / cols + gap, u1 = (cx + 1) / cols - gap, v0 = cy / rows + gap, v1 = (cy + 1) / rows - gap;
-    if (!r || r.answers.length !== n) { quad(u0, v0, u1, v1, (cx + cy) % 2 ? "#efe0c2" : "#e4d2ae"); continue; }
-    const mu = (u1 - u0) * .2, mv = (v1 - v0) * .2; quad(u0, v0, u1, v1, dye(r.answers[i])); quad(u0 + mu, v0 + mv, u1 - mu, v1 - mv, dye(s.show[i]));
-    const off = Math.abs(s.show[i] - r.answers[i]);
-    if (!second && !s.mixed && s.drip > .1 && off > .8) { const [x, y] = sway((u0 + u1) / 2 + (i % 3 - 1) * mu * .7, v1 - mv), len = Math.min(off * 9, 30) * s.drip * (small ? .7 : 1.2); c.fillStyle = dye(s.show[i]); c.beginPath(); c.roundRect(x - 2.5, y - 2, 5, len, 2.5); c.fill(); }
-    if (n <= 32) { c.setLineDash([5, 5]); c.lineWidth = 1.6; quad(u0 + mu * .5, v0 + mv * .5, u1 - mu * .5, v1 - mv * .5, null, "rgba(255,250,235,.85)"); c.setLineDash([]); }
-  }
-  c.strokeStyle = "#b9402a"; c.lineWidth = 3; c.setLineDash([9, 8]); c.beginPath(); c.moveTo(...sway(.5, -.01)); c.lineTo(...sway(.5, .5)); c.lineTo(...sway(.5, 1.01)); c.stroke(); c.setLineDash([]);
-  for (const u of [.04, .5, .96]) { const [x, y] = sway(u, -.02); c.fillStyle = "#8a5a34"; c.fillRect(x - 6, y - 17, 12, 34); c.fillStyle = "#6a4326"; c.fillRect(x - 6, y - 4, 12, 4); }
-  c.font = `400 ${small ? 17 : 23}px script`; c.fillStyle = "#3a2a20"; c.textAlign = "center"; const yy = Math.min(h - 2, Q.y + Q.h + (small ? 34 : 38)); c.fillText(s.mixed ? "both halves together" : "learned first", ...[Q.x + Q.w * .25, yy]); if (!s.mixed) c.fillText("learned second", Q.x + Q.w * .75, yy);
-  const [px, py] = sway(1.01, 1.01); corner.style.left = px + "px"; corner.style.top = py + "px";
-});
-const setSize = k => { k = clamp(k, 0, 5); if (k === s.size) return; s.size = k; sound.play("tick"); ask(); };
-let w0 = 0; grab(corner, { start: () => { w0 = s.wide; }, move: e => { const w = canvas.clientWidth, small = w < 700, a = small ? .5 : .3, b = small ? .9 : .82; s.pull = clamp(w0 + (e.dx + e.dy) / w, a, b); setSize(Math.round((s.pull - a) / (b - a) * 5)); }, end: e => { s.pull = null; if (e.tap) setSize((s.size + 1) % 6); } });
-arrows(corner, d => setSize(s.size + d));
-$("#spools").append(...UNITS.map((u, i) => make("label", {}, make("input", { type: "radio", name: "u", value: u, checked: i === 0 }), make(":svg", { width: 30 + i * 11, height: 34 + i * 9, viewBox: "0 0 40 46", "aria-hidden": "true" }, make(":path", { fill: "#c79a6a", d: "M4 2h32v7H4zM4 37h32v7H4z" }), make(":path", { fill: ["#d9633f", "#3f8f85", "#6a4c93"][i], d: "M9 9h22v28H9z" }), make(":path", { stroke: "rgba(255,255,255,.5)", "stroke-width": 2, d: "M9 15h22M9 21h22M9 27h22M9 33h22" })), u.toLocaleString("en"))));
-$("#spools").addEventListener("change", e => { s.units = +e.target.value; ask(); });
-$("#again").addEventListener("click", () => { s.seed++; ask(); });
-$("#mix").addEventListener("click", e => { s.mixed = !s.mixed; e.currentTarget.setAttribute("aria-pressed", s.mixed); e.currentTarget.textContent = s.mixed ? "One half, then the other" : "Mix both halves"; ask(); });
-records().then(d => { table = d; ask(); attract(async live => { await wait(3600); if (live()) setSize(s.size >= 5 ? 0 : s.size + 1); }, 2400); });
-}
-</script>
+<script src="../page.js?4f08468f"></script>
+<script src="data.js?4f08468f"></script>
+<script src="run.js?4f08468f"></script>
 </body>
 </html>
