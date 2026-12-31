@@ -1,0 +1,2 @@
+// Right answers in each of three runs, of 200 new people (country, at once and with the city written first) and of 1,200 old ones (city). new, old: an example [person, city, country]; together: 200 people whose cities were learned along with everything else
+const D = {"new":[1,59,7],"old":[400,55,11],"ways":{"all":{"new":[105,103,110],"old":[172,358,114],"aloud":[200,200,199]},"memory":{"new":[76,119,77],"old":[929,872,838],"aloud":[200,200,200]},"sleep":{"new":[46,67,60],"old":[1177,1181,1189],"aloud":[198,199,200]}},"together":[78,112,112]}

@@ -2,127 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The town at night · From Facts to Use</title>
-<meta name="description" content="Two hundred newcomers arrive tonight. Whose lights go out? Experiment 03 of 29: New facts meet old.">
-<meta name="theme-color" content="#101b42">
-<meta property="og:title" content="The town at night · From Facts to Use">
-<meta property="og:description" content="Two hundred newcomers arrive tonight. Whose lights go out? Experiment 03 of 29: New facts meet old.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a new fact combine with what is known?</title>
+<meta name="description" content="A small network was taught in three ways where 200 new people live. It could name their country about half the time, and the better it did, the more old facts it lost.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Does a new fact combine with what is known?">
+<meta property="og:description" content="A small network was taught in three ways where 200 new people live. It could name their country about half the time, and the better it did, the more old facts it lost.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/03/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/03/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/03/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101b42'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ffd46e' stroke='%23ffd46e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"heavy";src:url(../fonts/heavy.woff2) format("woff2");font-display:swap}
-:root{--bg:#101b42;--ink:#fff4d6;--accent:#ffd46e;--on:#17120f;--paper:#f2f1ea;--text:#1a2140;--quiet:#5f6684;--rule:#d5d6da;--chart:#2f4fa8;--face:"heavy",Georgia,serif}
-.scene { background: #101b42; }
-#town { position: absolute; inset: 0; width: 100%; height: 100%; }
-.head h1 { font-size: clamp(38px, 5.2vw, 74px); color: #fff4d6; }
-.stage { min-height: 340px; pointer-events: none; }
-#moon { position: absolute; z-index: 5; width: 96px; height: 96px; margin: -48px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
-#moon svg { width: 100%; height: 100%; overflow: visible; }
-#moon[disabled] { cursor: default; }
-.desk { display: grid; grid-template-columns: minmax(270px, 1.15fr) minmax(280px, 1fr); gap: 10px clamp(18px, 3vw, 50px); align-items: start; background: linear-gradient(transparent, #0a1230 26px); padding-top: 28px; }
-#told { min-height: 104px; font-size: 17px; line-height: 1.45; }
-#told strong { display: block; font: 400 clamp(20px, 1.9vw, 27px)/1.2 var(--face); color: #ffd46e; margin-bottom: 5px; }
-.ways { display: flex; flex-wrap: wrap; gap: 10px; }
-.ways button { flex: 1 1 190px; text-align: left; background: #20306b; color: #fff4d6; border: 2px solid #5870c2; border-radius: 8px; padding: 11px 15px; font-size: 16px; line-height: 1.3; min-height: 62px; }
-.ways button strong { display: block; font-size: 17px; }
-.ways button:hover, .ways button[aria-pressed=true] { background: #ffd46e; color: #101b42; border-color: #ffd46e; }
-.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin: 10px 0 0; color: #ccd4f2; } .key i { display: inline-block; width: 11px; height: 14px; border-radius: 2px; margin-right: 7px; vertical-align: -2px; }
-#stamp { position: absolute; z-index: 6; right: 6%; top: 34%; font: 400 clamp(26px, 3.6vw, 50px)/1 var(--face); color: #ff7a5c; border: 5px solid; border-radius: 10px; padding: 12px 20px; transform: rotate(-9deg); opacity: 0; pointer-events: none; }
-@media (max-width: 900px) { .desk { grid-template-columns: 1fr; } .ways button { flex-basis: 100%; min-height: 54px; } #told { min-height: 128px; } #moon { width: 76px; height: 76px; margin: -38px; } }
-@media (min-width: 1000px) and (max-height: 820px) { .scene .desk { padding-top: 22px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?686a6819">
 </head>
-<body data-room="03">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../02/" aria-label="Room 02: The quilt">‹</a><a class="round" href="../04/" aria-label="Room 04: The dormitory">›</a></header>
+<body class="p03" data-no="03">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../02/" aria-label="Experiment 2"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>3 of 29</span>
+    <a href="../04/" aria-label="Experiment 4"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<canvas id="town" role="img" aria-label="A town at night. Yellow windows are old residents, blue windows are newcomers."></canvas>
-<div class="head row"><h1 id="title">The town at night</h1><p class="lure">A lit window is a person the network can still answer for. Tonight 200 newcomers arrive by train. How should the town learn about them?</p></div>
-<div class="stage" id="stage"><div id="stamp">withdrawn</div></div>
-<button id="moon" type="button" aria-label="Pull the moon down to let the town sleep" disabled><svg viewBox="-48 -48 96 96" aria-hidden="true"><circle r="46" fill="#ffd46e" opacity=".14"/><path fill="#ffe9ae" d="M10-34a35 35 0 1 0 22 48A29 29 0 1 1 10-34z"/><path id="rope" stroke="#ffe9ae" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" d="M0 36v0"/></svg></button>
-<div class="desk"><div><div id="told" aria-live="polite"></div><p class="key"><span><i style="background:#ffd46e"></i>old residents, still remembered</span><span><i style="background:#7fd4ff"></i>newcomers whose country it can name silently</span></p></div>
-  <div class="ways"><button type="button" data-way="all"><strong>Tell everybody</strong>Write the news into all weights</button><button type="button" data-way="few"><strong>Tell a small archive</strong>Write it into a sparse memory</button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 03 of 29 · New facts meet old · A four-block transformer, three seeds</p>
-<h2>Does newly written knowledge combine with old knowledge?</h2>
-<p class="found">It seemed to. A sparse memory reached 45% on the silent step for new people, close to the 50% of mixed training, and a sleep phase kept 98.5% of the old facts. Experiment 06 later showed that a model in this world memorises instead of combining, so the combining part was withdrawn.</p>
-<figure class="chart"><figcaption>After writing 200 new people</figcaption><p class="set">Into all weights</p><div class="bar main"><span>new people, silent step</span><i><b style="--v:53.0%"></b></i><strong>53%</strong></div><div class="bar soft"><span>old people, recall</span><i><b style="--v:18.0%"></b></i><strong>18%</strong></div><p class="set">Into a sparse memory</p><div class="bar main"><span>new people, silent step</span><i><b style="--v:45.0%"></b></i><strong>45%</strong></div><div class="bar soft"><span>old people, recall</span><i><b style="--v:73.0%"></b></i><strong>73%</strong></div><p class="set">Sparse memory, then sleep</p><div class="bar main"><span>new people, silent step</span><i><b style="--v:29.0%"></b></i><strong>29%</strong></div><div class="bar soft"><span>old people, recall</span><i><b style="--v:98.5%"></b></i><strong>98.5%</strong></div></figure>
-<h3>How it was done</h3>
-<p>A small transformer is trained in a made-up world of people, cities and countries. Then 200 new people arrive, and their facts are written in three ways: into all weights, into a sparse memory, or into the memory followed by sleep, in which the model replays new memories and its own old knowledge.</p>
-<h3>What is real in this room</h3>
-<p>The percentages are the recorded averages of three seeds. Which windows go dark is drawn at random, in the recorded proportion.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/03-new-facts-meet-old.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/03_yeni_bilgi_birlestirme.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/03_kayit.txt">The run log</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does a new fact combine with what is known? <span class="answer"><b class=on>Guess first, then see.</b><b>About half the time.</b><b>Partly, but old facts suffer.</b></span></h1>
+    <p class="aim">We taught a small network where new people live. Can it name their country, and does it still know the old people?</p>
+    <div class="asks many">
+      <p class="group" style="order:1"><b>200 new people: which country?</b> <span>Right answers</span></p>
+      <div class="ask guess" style="order:2" data-percent="53" data-note="As good as learning everything at once: 50%." data-title="1">
+        <button class="q" type="button"><span>Taught in all weights</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how many new people’s countries are right when all weights are trained?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:4" data-percent="45">
+        <button class="q" type="button"><span>In a small memory</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <div class="ask later" style="order:6" data-percent="29">
+        <button class="q" type="button"><span>In the memory, then a sleep</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <p class="group" style="order:8"><b>1,200 old people: which city?</b> <span>All right before</span></p>
+      <div class="ask guess" style="order:9" data-percent="18" data-note="The new facts have overwritten them." data-title="2">
+        <button class="q" type="button"><span>Taught in all weights</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how many old people’s cities are still right?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:11" data-percent="73">
+        <button class="q" type="button"><span>In a small memory</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <div class="ask later" style="order:13" data-percent="99">
+        <button class="q" type="button"><span>In the memory, then a sleep</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <noscript><p style="order:24">Taught in all weights: 53%; In a small memory: 45%; In the memory, then a sleep: 29%; Taught in all weights: 18%; In a small memory: 73%; In the memory, then a sleep: 99%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:3">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each person. After your guess each dot moves under the answer the network gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The three ways trade one thing for the other. The deeper the new facts are worked into the network, the better they combine, and the more of the old ones are lost.</p>
+    <p>Storing them sparsely was not the problem. Asked to name the city first, the network got almost every country right in all three ways. What fails is skipping the middle step. And <a href="../06/">experiment 06</a> showed that even the half that came out right was not real combining.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>A small network of four layers, with 1,600 people, 60 cities and 12 countries that exist only as numbers. The third layer has a memory of 8,192 cells, and every word reads 32 of them. In the sleep, the new facts were replayed together with old ones, then the memory was emptied. Three runs.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>In two steps the network gets it right, at once it does not. Can it learn from its own two-step answers?</p>
+    <p><a href="../04/">Experiment 04: practice on its own answers</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../02/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a02{animation:k02 6s steps(1) infinite}.a02.b{animation-delay:-1.4s}.a02.c{animation-delay:-3.1s}.a02.d{animation-delay:-4.3s}@keyframes k02{0%{fill:#d9633f}30%{fill:#e8b04a}62%{fill:#2f7f79}}.s02{animation:k02s 5s ease-in-out infinite;transform-origin:100px 20px}@keyframes k02s{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}</style><path fill="#cfe0dc" d="M0 0h200v150H0z"/><path fill="#a87650" d="M0 126h200v24H0z"/><path fill="#8d5f3f" d="M0 126h200v3H0z"/><path stroke="#7a5238" stroke-width="3" d="M6 20h188"/><g class="s02"><path fill="#f6ecda" d="M30 18h140v100H30z"/><g fill="#2f7f79"><path class="a02" d="M35 23h20v21H35z"/><path d="M57 23h20v21H57z" fill="#e8b04a"/><path class="a02 b" d="M79 23h20v21H79z"/><path class="a02 c" d="M35 46h20v21H35z"/><path class="a02 d" d="M57 46h20v21H57z"/><path d="M79 46h20v21H79z" fill="#d9633f"/><path class="a02 b" d="M35 69h20v21H35z"/><path d="M57 69h20v21H57z"/><path class="a02 c" d="M79 69h20v21H79z"/><path d="M35 92h20v21H35z" fill="#d9633f"/><path class="a02" d="M57 92h20v21H57z"/><path class="a02 d" d="M79 92h20v21H79z"/><path d="M101 23h20v21h-20z" fill="#d9633f"/><path d="M123 23h20v21h-20z"/><path d="M145 23h20v21h-20z" fill="#e8b04a"/><path d="M101 46h20v21h-20z" fill="#e8b04a"/><path d="M123 46h20v21h-20z" fill="#7b3f61"/><path d="M145 46h20v21h-20z"/><path d="M101 69h20v21h-20z"/><path d="M123 69h20v21h-20z" fill="#d9633f"/><path d="M145 69h20v21h-20z" fill="#7b3f61"/><path d="M101 92h20v21h-20z" fill="#7b3f61"/><path d="M123 92h20v21h-20z" fill="#e8b04a"/><path d="M145 92h20v21h-20z" fill="#d9633f"/></g><path fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" d="M56 22v92M78 22v92M100 22v92M122 22v92M144 22v92M34 45h132M34 68h132M34 91h132"/></g><path fill="#7a5238" d="M48 14h6v10h-6zM146 14h6v10h-6z"/><circle cx="22" cy="122" r="9" fill="#d9633f"/><path stroke="#a84527" d="M14 118l16 7M13 123l17 3M17 114l11 14" fill="none"/><path stroke="#d9633f" fill="none" stroke-width="1.5" d="M30 126c14 4 20-4 30 0"/></svg><span><small>Before · 02</small><strong>The quilt</strong>Pull the quilt wider until its colours start to run.</span></a><a href="../04/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a04{animation:k04 4s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}@keyframes k04{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07)}}.z04{animation:k04z 4s linear infinite;opacity:0}.z04.b{animation-delay:1.3s}@keyframes k04z{20%{opacity:1}100%{opacity:0;transform:translate(10px,-26px)}}.d04{animation:k04d 8s ease-in-out infinite}@keyframes k04d{0%,20%{opacity:0;transform:translateY(5px)}35%,80%{opacity:1;transform:none}95%,100%{opacity:0}}</style><path fill="#5b5aa6" d="M0 0h200v150H0z"/><path fill="#474690" d="M0 0h200v44H0z"/><path fill="#33326e" d="M0 126h200v24H0z"/><path fill="#1f2350" d="M78 14h44v46H78z"/><path fill="#ffe9ae" d="M108 24a9 9 0 1 0 6 15 11 11 0 0 1-6-15z"/><path stroke="#c9c6f2" stroke-width="4" fill="none" d="M78 14h44v46H78zM100 14v46"/><g><path fill="#c98d5e" d="M10 74h6v58h-6zM88 94h6v38h-6z"/><path fill="#fff" d="M16 88h22v18H16z"/><circle cx="30" cy="86" r="11" fill="#e3a57c"/><path fill="#3c2a24" d="M19 86a11 11 0 0 1 22-3c-6-3-14-3-22 3z"/><path stroke="#5a3425" stroke-width="1.5" fill="none" d="M24 88q2 2 4 0M32 88q2 2 4 0"/><path class="a04" fill="#f2866f" d="M34 98q28-14 54 0v28H16v-22z"/><path fill="#c98d5e" d="M10 120h84v8H10z"/></g><g><path fill="#c98d5e" d="M108 74h6v58h-6zM186 94h6v38h-6z"/><path fill="#fff" d="M114 88h22v18h-22z"/><circle cx="128" cy="86" r="11" fill="#8d5a3b"/><path fill="#1d1512" d="M117 87a11 11 0 0 1 22-3c-6-4-15-4-22 3z"/><path stroke="#3a2015" stroke-width="1.5" fill="none" d="M122 88q2 2 4 0M130 88q2 2 4 0"/><path class="a04" fill="#5cc0b1" d="M132 98q28-14 54 0v28h-72v-22z"/><path fill="#c98d5e" d="M108 120h84v8h-84z"/></g><g class="d04"><circle cx="42" cy="70" r="3" fill="#fff"/><circle cx="48" cy="62" r="4" fill="#fff"/><path fill="#fff" d="M22 26q0-12 14-12h26q14 0 14 14t-14 14H36q-14 0-14-16z"/><path fill="#5b5aa6" d="M32 24h34v3H32zM32 31h22v3H32z"/></g><g fill="#fff" font-family="Verdana,sans-serif" font-weight="700"><text class="z04" x="142" y="74" font-size="12">z</text><text class="z04 b" x="150" y="62" font-size="16">z</text></g></svg><span><small>Next · 04</small><strong>The dormitory</strong>Choose who practises in their sleep. Then wake everyone.</span></a></nav>
-<script>
-{
-// Recorded averages over three seeds, in percent: old people recalled, and new people whose country is named without saying the city.
-const WAYS = { all: { old: 18, fresh: 53 }, few: { old: 73, fresh: 45 }, sleep: { old: 98.5, fresh: 29 } };
-const told = $("#told"), moon = $("#moon"), canvas = $("#town"), stage = $("#stage"), stamp = $("#stamp");
-const tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-let way = null, W = 0, H = 0, ground = 0, houses = [], windows = [], state = "quiet", train = -1, pullY = 0, sleepy = 0, zs = [];
-const under = words(canvas), pad = sheet(canvas, (w, h) => { W = w; H = h; build(); });
-new ResizeObserver(() => { if (W) build(); }).observe(stage);
-function build() {
-  const r = random(12), s = stage.getBoundingClientRect(), p = canvas.getBoundingClientRect(); ground = s.bottom - p.top - 16; const tall = s.height; houses = []; const cells = [];
-  for (let x = -20, i = 0; x < W + 20; i++) {
-    const w = (W < 700 ? 46 : 70) + r() * (W < 700 ? 34 : 62), h = tall * (.3 + r() * .5), roof = pick(["flat", "gable", "tower"], r); houses.push({ x, w, h, roof, c: pick(["#1b2a62", "#22346f", "#1a2454", "#27396f"], r), chimney: r() < .4 });
-    const cw = W < 700 ? 9 : 12, ch = W < 700 ? 12 : 16, gx = W < 700 ? 16 : 22, gy = W < 700 ? 20 : 27, n = Math.floor((w - 14) / gx), m = Math.floor((h - 22) / gy);
-    for (let a = 0; a < n; a++) for (let b = 0; b < m; b++) if (r() < .86) cells.push({ x: x + (w - n * gx) / 2 + a * gx + (gx - cw) / 2, y: ground - h + 18 + b * gy, w: cw, h: ch, r: r(), on: 1, want: 1, wait: 0, f: r() * 9 });
-    x += w + r() * 10 - 3;
-  }
-  // A quarter of the windows are kept for the newcomers.
-  const order = shuffled(cells.map((_, i) => i), r), k = Math.round(cells.length * .26); cells.forEach(c => { c.old = true; }); order.slice(0, k).forEach(i => { cells[i].old = false; cells[i].on = cells[i].want = 0; }); const was = way; windows = cells; if (was) light(was, 0);
-}
-function light(k, spread = 1600) {
-  way = k; for (const old of [true, false]) { const list = windows.filter(w => w.old === old).sort((a, b) => a.r - b.r), lit = Math.round(list.length * WAYS[k][old ? "old" : "fresh"] / 100); list.forEach((w, i) => { w.want = i < lit ? 1 : 0; w.wait = spread * (.1 + Math.random()); }); }
-}
-async function write(k) {
-  if (state === "busy") return; state = "busy"; stamp.style.opacity = 0; moon.disabled = true; $$(".ways button").forEach(b => b.setAttribute("aria-pressed", b.dataset.way === k)); way = null; sleepy = 0; pullY = 0;
-  windows.forEach(w => { w.want = w.old ? 1 : 0; w.wait = 0; }); tell("The night train comes in.", "Two hundred people with a new name, and a city each."); sound.play("whoosh"); await tween(2300, t => { train = t; }, ease.line); train = -1;
-  light(k); sound.play("buzz"); await wait(2200);
-  if (k === "all") tell("The newcomers settle in, and the town goes dark.", "Of the old residents, 18 in 100 are still remembered. The country of a newcomer is named silently 53 times in 100.");
-  else tell("Most lights stay on.", "The archive keeps 73 in 100 old residents, and 45 in 100 newcomers can be answered for silently. Now pull the moon down and let the town sleep on it.");
-  state = "quiet"; moon.disabled = k !== "few"; if (k === "few") nudge = 1;
-}
-let nudge = 0;
-async function sleep() {
-  state = "busy"; moon.disabled = true; nudge = 0; tell("The town sleeps.", "The network dreams: it repeats the new names and its own old answers, over and over."); await tween(2600, t => { sleepy = t; }); light("sleep", 1500); await wait(1900); sleepy = 0; sound.play("bell");
-  tell("In the morning nearly everybody is back.", "98.5 in 100 old residents are remembered. The newcomers are recalled too, but only 29 in 100 can be answered for silently."); state = "quiet"; await wait(2600); if (way !== "sleep" || state !== "quiet") return;
-  sound.play("thud"); stamp.animate?.([{ opacity: 0, transform: "rotate(-9deg) scale(2.2)" }, { opacity: 1, transform: "rotate(-9deg) scale(1)" }], { duration: calm ? 0 : 260, easing: "ease-in" }); stamp.style.opacity = 1; told.append(" Three experiments later it turned out that this network never combined anything. It had learned the answers by heart, so the blue windows were withdrawn as evidence.");
-}
-$$(".ways button").forEach(b => b.addEventListener("click", () => write(b.dataset.way)));
-grab(moon, { start: () => !moon.disabled, move: e => { pullY = clamp(e.dy, 0, 190); }, end: e => { if (pullY > 70 || e.tap) sleep(); const y = pullY; tween(700, t => { pullY = y * (1 - t); }, ease.back); } });
-moon.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !moon.disabled) { e.preventDefault(); sleep(); } });
-every(canvas, (dt, t) => {
-  const c = pad.c; if (!W) return; const g = c.createLinearGradient(0, 0, 0, ground); g.addColorStop(0, "#0b1338"); g.addColorStop(.6, "#24377e"); g.addColorStop(1, "#4b5fa8"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const r = random(3); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = .3 + .5 * Math.abs(Math.sin(t * .6 + i)); const k = 1 + r() * 1.5, x = r() * W, y = r() * ground * .7; if (!under(x, y)) c.fillRect(x, y, k, k); } c.globalAlpha = 1;
-  c.fillStyle = "#1a2a62"; c.beginPath(); c.moveTo(0, ground); for (let i = 0; i <= 40; i++) c.lineTo(i / 40 * W, ground - stage.offsetHeight * (.42 + .12 * Math.sin(i * .5) + .06 * Math.sin(i * 1.3))); c.lineTo(W, ground); c.fill();
-  for (const h of houses) { c.fillStyle = h.c; c.fillRect(h.x, ground - h.h, h.w, h.h); c.beginPath(); if (h.roof === "gable") { c.moveTo(h.x - 5, ground - h.h); c.lineTo(h.x + h.w / 2, ground - h.h - h.w * .32); c.lineTo(h.x + h.w + 5, ground - h.h); } else if (h.roof === "tower") { c.moveTo(h.x + h.w * .3, ground - h.h); c.lineTo(h.x + h.w * .5, ground - h.h - 34); c.lineTo(h.x + h.w * .7, ground - h.h); } c.fill(); if (h.chimney) c.fillRect(h.x + h.w * .72, ground - h.h - 20, 9, 22); }
-  for (const w of windows) {
-    if (w.wait > 0) w.wait -= dt * 1000; else if (w.on !== w.want) { const flick = Math.random() < .1; w.on += (w.want - w.on) * Math.min(1, dt * 7); if (Math.abs(w.on - w.want) < .02) w.on = w.want; w.flick = flick ? .35 : 1; }
-    const a = w.on * (w.flick ?? 1) * (.9 + .1 * Math.sin(t * 2 + w.f)) * (1 - .85 * sleepy); w.flick = 1; c.fillStyle = "#0c1536"; c.fillRect(w.x, w.y, w.w, w.h);
-    if (a > .02) { c.globalAlpha = a * .22; c.fillStyle = w.old ? "#ffd46e" : "#7fd4ff"; c.fillRect(w.x - 4, w.y - 4, w.w + 8, w.h + 8); c.globalAlpha = a; c.fillRect(w.x, w.y, w.w, w.h); c.globalAlpha = 1; }
-  }
-  c.fillStyle = "#0a1230"; c.fillRect(0, ground, W, H - ground); c.fillStyle = "#5b6cb0"; c.fillRect(0, ground + 3, W, 3);
-  if (train >= 0) { const len = Math.min(560, W * .9), x = lerp(-len, W + 40, train); for (let i = 0; i < 5; i++) { const a = x + i * len / 5; c.fillStyle = i === 4 ? "#ff7a5c" : "#c94b3a"; c.beginPath(); c.roundRect(a, ground - 27, len / 5 - 6, 25, i === 4 ? [4, 14, 4, 4] : 4); c.fill(); c.fillStyle = "#bfeaff"; for (let k = 0; k < 3; k++) c.fillRect(a + 9 + k * (len / 5 - 20) / 3, ground - 21, (len / 5 - 34) / 3, 9); } }
-  if (sleepy > 0 && Math.random() < .3) zs.push({ x: Math.random() * W, y: ground - stage.offsetHeight * (.3 + Math.random() * .5), t: 0 }); zs = zs.filter(z => z.t < 2); c.fillStyle = "#dfe6ff"; for (const z of zs) { z.t += dt; c.globalAlpha = Math.sin(z.t / 2 * Math.PI); c.font = `${14 + z.t * 7}px heavy`; c.fillText("z", z.x + Math.sin(z.t * 3) * 6, z.y - z.t * 26); } c.globalAlpha = 1;
-  const small = W < 700, mx = W * (small ? .84 : .9), my = stage.offsetTop + (small ? 34 : W < 1240 ? 54 : 26) + pullY + (nudge && state === "quiet" ? Math.max(0, Math.sin(t * 3)) * 12 : 0); moon.style.left = mx + "px"; moon.style.top = my + "px"; $("#rope").setAttribute("d", `M0 36v${nudge ? 44 : 0}`);
-});
-tell("Everybody in town is remembered.", "The network has learned 1,400 people, 60 cities and 12 countries. Choose how the newcomers are written in.");
-attract(async live => { await write("all"); await wait(4200); if (!live()) return; await write("few"); await wait(2600); if (!live()) return; for (let i = 0; i < 1 && live(); i++) { await tween(900, t => { pullY = 110 * t; }); const y = pullY; tween(700, t => { pullY = y * (1 - t); }); await sleep(); await wait(5000); } }, 1300);
-}
-</script>
+
+<script src="../page.js?686a6819"></script>
+<script src="data.js?686a6819"></script>
+<script src="run.js?686a6819"></script>
 </body>
 </html>

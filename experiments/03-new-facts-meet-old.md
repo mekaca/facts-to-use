@@ -1,52 +1,32 @@
-<a href="https://mekaca.github.io/facts-to-use/03/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/03-still.webp"><img alt="A short film of the room “The town at night”. Click to play in it." src="../assets/rooms/03.webp" width="100%"></picture></a>
+# 3. Does a new fact combine with what is known?
 
-# 3 · New facts meet old
+**About half the time, and the old facts suffer.**
 
-**Does newly written knowledge combine with old knowledge?**
+We taught a small network where new people live. Can it name their country, and does it still know the old people?
 
-*The town at night* is the room for this experiment. Two hundred newcomers arrive tonight. Whose lights go out? [Go in and play.](https://mekaca.github.io/facts-to-use/03/)
+<a href="https://mekaca.github.io/facts-to-use/03/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/03-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/03-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/03-dark.webp"><img alt="Does a new fact combine with what is known? About half the time, and the old facts suffer. Countries of new people right: 53%." src="../assets/03-light.webp" width="100%"></picture></a>
 
-### Guess first
+| 200 new people: which country? | Right answers |
+|---|---|
+| Taught in all weights<br><sub>As good as learning everything at once: 50%.</sub> | <img alt="" src="../assets/bars/53.svg" width="160" height="16"> **53%** |
+| In a small memory | <img alt="" src="../assets/bars/45.svg" width="160" height="16"> **45%** |
+| In the memory, then a sleep | <img alt="" src="../assets/bars/29.svg" width="160" height="16"> **29%** |
+| **1,200 old people: which city?** | **All right before** |
+| Taught in all weights<br><sub>The new facts have overwritten them.</sub> | <img alt="" src="../assets/bars/18.svg" width="160" height="16"> **18%** |
+| In a small memory | <img alt="" src="../assets/bars/73.svg" width="160" height="16"> **73%** |
+| In the memory, then a sleep | <img alt="" src="../assets/bars/99.svg" width="160" height="16"> **99%** |
 
-The network knows a whole town by heart. Tonight 200 new people arrive, and their facts are written into all of its weights. What about the old residents?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/03/)**
 
-<details>
-<summary><picture><img alt="Nobody is forgotten" src="../assets/rooms/03-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** Only 18% of the old facts are left the next morning.
+The three ways trade one thing for the other. The deeper the new facts are worked into the network, the better they combine, and the more of the old ones are lost.
 
-</details>
+Storing them sparsely was not the problem. Asked to name the city first, the network got almost every country right in all three ways. What fails is skipping the middle step. And <a href="06-inner-speech.md">experiment 06</a> showed that even the half that came out right was not real combining.
 
-<details>
-<summary><picture><img alt="Most are forgotten" src="../assets/rooms/03-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Right.** 18% are left. Written into a small separate memory instead, it is 73%, and after a night in which the network replays old and new it is 98.5%.
-
-</details>
-
-<details>
-<summary><picture><img alt="The newcomers get lost" src="../assets/rooms/03-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**No.** They settle in well. It is the old residents who pay for it: 18% of their facts are left.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/03-chart-phone.svg"><img alt="Chart: After writing 200 new people" src="../assets/rooms/03-chart.svg" width="100%"></picture>
-
-It seemed to. A sparse memory reached 45% on the silent step for new people, close to the 50% of mixed training, and a sleep phase kept 98.5% of the old facts. Experiment 06 later showed that a model in this world memorises instead of combining, so the combining part was withdrawn.
-
-### How it was done
-
-A small transformer is trained in a made-up world of people, cities and countries. Then 200 new people arrive, and their facts are written in three ways: into all weights, into a sparse memory, or into the memory followed by sleep, in which the model replays new memories and its own old knowledge.
-
-*A four-block transformer, three seeds.*
-
-### Files
+A small network of four layers, with 1,600 people, 60 cities and 12 countries that exist only as numbers. The third layer has a memory of 8,192 cells, and every word reads 32 of them. In the sleep, the new facts were replayed together with old ones, then the memory was emptied. Three runs.
 
 [Script](../code/03_yeni_bilgi_birlestirme.py) · [Run log](../code/results/03_kayit.txt)
 
@@ -54,10 +34,16 @@ A small transformer is trained in a made-up world of people, cities and countrie
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 03](../code/results/03_yeni_bilgi_birlestirme.png)
+![The original figure of experiment 3](../code/results/03_yeni_bilgi_birlestirme.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="02-a-harder-world.md" title="Previous: Pull the quilt wider until its colours start to run."><img alt="Previous: The quilt" src="../assets/house/02.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="04-thinking-aloud-during-sleep.md" title="Next: Choose who practises in their sleep. Then wake everyone."><img alt="Next: The dormitory" src="../assets/house/04.svg" width="25%" align="top"></a></p>
+In two steps the network gets it right, at once it does not. Can it learn from its own two-step answers?
+
+---
+
+[All experiments](README.md)<br>
+[← 2. Can a network learn 128 topics and keep them all?](02-a-harder-world.md)<br>
+[4. Can a network teach itself to skip the middle step? →](04-thinking-aloud-during-sleep.md)
