@@ -1,52 +1,29 @@
-<a href="https://mekaca.github.io/facts-to-use/15/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/15-still.webp"><img alt="A short film of the room “The luggage scanner”. Click to play in it." src="../assets/rooms/15.webp" width="100%"></picture></a>
+# 15. Does the name carry a fact stated in the prompt?
 
-# 15 · Patching from context
+**No. The fact stays at the city.**
 
-**When the fact is in the prompt, does the name carry the relation?**
+Put <em>Xiomara Varga lives in Calgary</em> in the prompt and the model answers without fail. Does the name soak up the city as it is read? We copied what the model had computed at the name into a prompt that does not have the fact.
 
-*The luggage scanner* is the room for this experiment. Send a word through and see which suitcase is empty. [Go in and play.](https://mekaca.github.io/facts-to-use/15/)
+<a href="https://mekaca.github.io/facts-to-use/15/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/15-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/15-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/15-dark.webp"><img alt="Does the name carry a fact stated in the prompt? No. The fact stays at the city. Right with the name copied in: 0%." src="../assets/15-light.webp" width="100%"></picture></a>
 
-### Guess first
+| The fact is in the prompt | Right city |
+|---|---|
+| Where does the person live? | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| **No fact, but one word’s inner state copied in** |  |
+| Copied from the name, at layer 8 of 24<br><sub>The same at every layer: nothing.</sub> | <img alt="" src="../assets/bars/0.svg" width="160" height="16"> **0%** |
+| Copied from the word <em>Calgary</em> instead<br><sub>Only the word for the city brings the city.</sub> | <img alt="" src="../assets/bars/27.svg" width="160" height="16"> **27%** |
 
-The prompt says where Xiomara lives, and the model has read it. Has the city been packed into the name?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/15/)**
 
-<details>
-<summary><picture><img alt="Yes, right away" src="../assets/rooms/15-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** Copied out of that prompt, the name carries nothing: 0% right answers, at every layer.
+The model does not work the fact into the name as it reads. It leaves the city where it stands and looks back at it when the question comes.
 
-</details>
+That explains why storing something at the name gave a reflex or a mix-up in the earlier experiments: with the fact in the prompt, the name is not where the fact is.
 
-<details>
-<summary><picture><img alt="Yes, deep inside" src="../assets/rooms/15-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** All layers were searched, and the city was in none of them.
-
-</details>
-
-<details>
-<summary><picture><img alt="No, it looks back later" src="../assets/rooms/15-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** The model finds the answer when it is asked, by looking back at the city. Copy the city instead of the name, and 27% of the answers are right.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/15-chart-phone.svg"><img alt="Chart: Where does the person live? Right answers" src="../assets/rooms/15-chart.svg" width="100%"></picture>
-
-No. Copying the name's inner state out of such a prompt did nothing at any layer. The model finds the answer at the moment it is asked, by looking back at the city.
-
-### How it was done
-
-Nothing is trained. The inner state at the name is copied from a prompt that says where the person lives into one that does not, layer by layer.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, 450 invented people in three runs. Nothing is trained. We copy the state at the last word piece of the name, one layer at a time, from the same question with the fact in front of it. Copying all pieces of the name changed nothing either.
 
 [Script](../code/15_baglam_yamasi.py) · [Results](../code/results/15_sonuclar.json) · [Run log](../code/results/15_kayit.txt)
 
@@ -54,10 +31,16 @@ Nothing is trained. The inner state at the name is copied from a prompt that say
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 15](../code/results/15_baglam_yamasi.png)
+![The original figure of experiment 15](../code/results/15_baglam_yamasi.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="14-writing-in-two-places.md" title="Previous: Look up Xiomara Varga. The entry is under places."><img alt="Previous: The encyclopaedia" src="../assets/house/14.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="16-an-attention-memory.md" title="Next: Everybody gets the same ticket. Guess whose coat you get."><img alt="Next: The cloakroom" src="../assets/house/16.svg" width="25%" align="top"></a></p>
+So the prompt is the place where facts work. How many can it hold?
+
+---
+
+[All experiments](README.md)<br>
+[← 14. Does the model still see a person, or a city?](14-writing-in-two-places.md)<br>
+[16. Can a model look up facts it read one at a time? →](16-an-attention-memory.md)
