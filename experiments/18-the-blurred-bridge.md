@@ -1,52 +1,31 @@
-<a href="https://mekaca.github.io/facts-to-use/18/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/18-still.webp"><img alt="A short film of the room “The glass”. Click to play in it." src="../assets/rooms/18.webp" width="100%"></picture></a>
+# 18. Can it find the region with five people listed?
 
-# 18 · The blurred bridge
+**Much less often, unless the others are hidden.**
 
-**Why does the silent step fade with a few similar facts?**
+With one fact in the prompt, <em>Xiomara Varga lives in Calgary</em>, the model can name the region. What if we list four more people from Canada?
 
-*The glass* is the room for this experiment. Drop other cities into the water and watch yours fade. [Go in and play.](https://mekaca.github.io/facts-to-use/18/)
+<a href="https://mekaca.github.io/facts-to-use/18/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/18-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/18-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/18-dark.webp"><img alt="Can it find the region with five people listed? Much less often, unless the others are hidden. Right region, five people listed: 45%." src="../assets/18-light.webp" width="100%"></picture></a>
 
-### Guess first
+| Which region do they live in? | Right answers<br><sub>tick: country-only guess</sub> |
+|---|---|
+| 1 person in the prompt | <img alt="" src="../assets/bars/74-27.svg" width="160" height="16"> **74%** |
+| 5 people in the prompt<br><sub>It still names the city right 97% of the time.</sub> | <img alt="" src="../assets/bars/45-27.svg" width="160" height="16"> **45%** |
+| 1 person and 4 sentences about things | <img alt="" src="../assets/bars/70-27.svg" width="160" height="16"> **70%** |
+| **5 people, but 4 are hidden for half the way** |  |
+| Hidden in the first half | <img alt="" src="../assets/bars/41-27.svg" width="160" height="16"> **41%** |
+| Hidden in the second half<br><sub>So that is where the damage happens.</sub> | <img alt="" src="../assets/bars/68-27.svg" width="160" height="16"> **68%** |
 
-One fact in the prompt, and the model finds the region silently. Now drop in four facts about other people from the same country. What happens to the city it has in mind?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/18/)**
 
-<details>
-<summary><picture><img alt="It stays clear" src="../assets/rooms/18-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** The silent step falls from 47 to 16 points.
+The model has not lost the list: asked for the city, it is right 97% of the time. But on the way to the region it only holds the city inside, and there the other cities mix in. We measured it: about a quarter of what it holds comes from the other four.
 
-</details>
+It is not the longer text. Four sentences about chairs and baskets cost 4 points, four other people cost 29.
 
-<details>
-<summary><picture><img alt="It is gone" src="../assets/rooms/18-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Not quite.** Three quarters of it are still there. The rest belongs to other people.
-
-</details>
-
-<details>
-<summary><picture><img alt="It mixes with the others" src="../assets/rooms/18-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** About a quarter now comes from the other cities, and the silent step falls from 47 to 16 points.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/18-chart-phone.svg"><img alt="Chart: Silent step, points above chance" src="../assets/rooms/18-chart.svg" width="100%"></picture>
-
-The city in the middle gets mixed with the cities of the other facts. With five facts, about a quarter of it comes from them. Hiding the others in the second half of the network brings the step back.
-
-### How it was done
-
-A fact is placed among facts about other people in the same country. The city the model is holding is read from its inner state, and the other facts are hidden from the question in chosen layers.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, 450 invented people in three runs, two wordings, 900 answers. Nothing is trained. The model chooses among the regions of the country. The thin tick marks a guess that knows only the country: 27%.
 
 [Script](../code/18_kopru_karisimi.py) · [Results](../code/results/18_sonuclar.json) · [Run log](../code/results/18_kayit.txt)
 
@@ -54,10 +33,16 @@ A fact is placed among facts about other people in the same country. The city th
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 18](../code/results/18_kopru_karisimi.png)
+![The original figure of experiment 18](../code/results/18_kopru_karisimi.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="17-the-binding-code.md" title="Previous: Let a few ghosts stand in line in front of you."><img alt="Previous: The waiting line" src="../assets/house/17.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="19-sharper-reading.md" title="Next: Focus as hard as you like. Then pick one person."><img alt="Next: The camera" src="../assets/house/19.svg" width="25%" align="top"></a></p>
+If the model looks at all five, does it help to make it look more sharply?
+
+---
+
+[All experiments](README.md)<br>
+[← 17. Can each stored fact be given its place in line?](17-the-binding-code.md)<br>
+[19. Does sharper attention keep similar facts apart? →](19-sharper-reading.md)

@@ -2,111 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The glass · From Facts to Use</title>
-<meta name="description" content="Drop other cities into the water and watch yours fade. Experiment 18 of 29: The blurred bridge.">
-<meta name="theme-color" content="#e4eff1">
-<meta property="og:title" content="The glass · From Facts to Use">
-<meta property="og:description" content="Drop other cities into the water and watch yours fade. Experiment 18 of 29: The blurred bridge.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a model find the region when five people are listed?</title>
+<meta name="description" content="With one fact in the prompt a small model can name a person’s region. Add four more people and it often cannot. Guess how often, and see where the damage happens.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can a model find the region when five people are listed?">
+<meta property="og:description" content="With one fact in the prompt a small model can name a person’s region. Add four more people and it often cannot. Guess how often, and see where the damage happens.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/18/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/18/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/18/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4eff1'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%230f8c96' stroke='%230f8c96' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"thin";src:url(../fonts/thin.woff2) format("woff2");font-display:swap}
-:root{--bg:#e4eff1;--ink:#143a42;--accent:#0f8c96;--on:#17120f;--paper:#fbfdfd;--text:#143a42;--quiet:#59777e;--rule:#d3e2e5;--chart:#0f7f89;--face:"thin",Georgia,serif}
-.scene { background: linear-gradient(#eef6f7, #d5e6e9 74%, #c3d8dc); }
-.head h1 { font-size: clamp(58px, 9vw, 132px); line-height: .9; color: #0f6f79; }
-.lab { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(320px, 460px) minmax(200px, 1fr); gap: clamp(14px, 3vw, 50px); align-items: end; padding: 6px clamp(16px, 4vw, 60px) 20px; }
-.lab::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 54px; background: linear-gradient(#fdfefe, #dbe9ec); box-shadow: 0 -1px 0 #b9d0d5; }
-#glass { position: relative; height: clamp(300px, calc(100svh - 416px), 520px); }
-#water { position: absolute; inset: 0; width: 100%; height: 100%; }
-#word { position: absolute; left: 0; right: 0; bottom: 13%; text-align: center; font: 400 clamp(46px, 5.4vw, 76px)/1 var(--face); color: #0b3a42; pointer-events: none; transition: filter .5s, opacity .5s; }
-#plate { position: absolute; left: -5%; right: -5%; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; cursor: ns-resize; touch-action: none; } #plate::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 8px; border-radius: 4px; background: linear-gradient(#fff, #9fc3ca); box-shadow: 0 3px 8px rgba(20,58,66,.35), 0 0 0 1.5px #143a42; } #plate span { position: absolute; right: -8px; top: 5px; transform: translateX(100%); padding: 6px 12px; border-radius: 17px; background: #143a42; color: #fff; font-size: 14.5px; font-weight: 650; white-space: nowrap; }
-.inks { display: flex; justify-content: flex-end; align-items: flex-end; gap: 2px; }
-.ink { width: 74px; border: 0; background: none; padding: 0; color: #143a42; font-size: 14.5px; font-weight: 600; line-height: 1.15; } .ink svg { display: block; width: 58px; height: 74px; margin: 0 auto 4px; overflow: visible; transition: transform .2s; } .ink:hover svg { transform: translateY(-5px) rotate(-7deg); } .ink[disabled] svg { transform: rotate(78deg) translate(10px, 8px); opacity: .55; }
-.out { align-self: center; padding-left: clamp(0px, 7.4vw, 90px); } .out big { display: block; font: 400 clamp(74px, 8.2vw, 128px)/.9 var(--face); color: #0f6f79; font-variant-numeric: tabular-nums; } .out p { margin: 6px 0 0; font-size: 16px; line-height: 1.35; max-width: 26ch; }
-.desk { background: #143a42; color: #eaf6f7; display: grid; grid-template-columns: minmax(290px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
-.more { color: #eaf6f7; }
-#told { min-height: 82px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(29px, 2.8vw, 40px)/1.05 var(--face); color: #9fe3e4; margin-bottom: 3px; }
-.keys { display: flex; flex-wrap: wrap; gap: 10px; } .desk .btn { border-color: #eaf6f7; color: #eaf6f7; } .desk .btn:hover, .desk .btn[aria-pressed=true] { background: #eaf6f7; color: #143a42; }
-@media (max-width: 960px) { .lab { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 10px 16px 14px; } .lab::after { display: none; } #glass { grid-column: 1 / -1; height: 320px; margin: 0 8%; order: 2; } .inks { order: 1; justify-content: flex-start; flex-wrap: nowrap; gap: 0; } .ink { width: 62px; font-size: 12.5px; } .ink svg { width: 44px; height: 56px; } .out { order: 1; text-align: right; padding-left: 0; } .out big { font-size: 56px; } .lab { padding-right: 20px; } .out p { display: none; } #plate span { right: 50%; top: -14px; transform: translateX(50%); padding: 3px 10px; font-size: 13px; } .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .keys .btn { min-height: 44px; font-size: 16px; padding: 0 16px; } }
-@media (min-width: 961px) and (max-width: 1260px) { .ink { font-size: 13.5px; } }
-@media (min-width: 961px) and (max-width: 1260px) { .keys { gap: 8px; } .desk .btn { padding: 0 16px; font-size: 16px; } #told strong { font-size: 27px; } }
-@media (min-width: 961px) and (max-width: 1260px) { .lab { grid-template-columns: minmax(296px, 1fr) minmax(280px, 340px) minmax(200px, 1fr); } }
-@media (max-width: 380px) { .ink { width: 56px; font-size: 11.5px; } .out big { font-size: 46px; } }
-@media (max-width: 340px) { .ink { width: 47px; font-size: 10px; } .out big { font-size: 42px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?ae4fdea5">
 </head>
-<body data-room="18">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../17/" aria-label="Room 17: The waiting line">‹</a><a class="round" href="../19/" aria-label="Room 19: The camera">›</a></header>
+<body class="p18" data-no="18">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../17/" aria-label="Experiment 17"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>18 of 29</span>
+    <a href="../19/" aria-label="Experiment 19"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The glass</h1><p class="lure" id="lure"></p></div>
-<div class="lab"><div class="inks" id="inks"></div><div id="glass"><canvas id="water" role="img" aria-label="A glass of water with ink in it"></canvas><div id="word"></div><button id="plate" type="button" hidden aria-label="The glass plate. Drag it up and down, or use the arrow keys."><span></span></button></div>
-  <div class="out"><big id="points">+47</big><p id="unit">points above a guess, asked for the region without saying the city</p></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="keys"><button class="btn go" id="slide" type="button" aria-pressed="false" hidden>Slide in a plate</button><button class="btn" id="side" type="button" hidden>Clear the other side</button><button class="btn" id="fresh" type="button">Fresh water</button><button class="btn" id="next" type="button">Someone else</button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 18 of 29 · The blurred bridge · Qwen2.5-0.5B, three seeds</p>
-<h2>Why does the silent step fade with a few similar facts?</h2>
-<p class="found">The city in the middle gets mixed with the cities of the other facts. With five facts, about a quarter of it comes from them. Hiding the others in the second half of the network brings the step back.</p>
-<figure class="chart"><figcaption>Silent step, points above chance</figcaption><div class="bar ref"><span>one fact</span><i><b style="--v:78.3%"></b></i><strong>+47</strong></div><div class="bar main"><span>five facts</span><i><b style="--v:26.7%"></b></i><strong>+16</strong></div><div class="bar soft"><span>five, others hidden early</span><i><b style="--v:21.7%"></b></i><strong>+13</strong></div><div class="bar main"><span>five, others hidden late</span><i><b style="--v:66.7%"></b></i><strong>+40</strong></div></figure>
-<h3>How it was done</h3>
-<p>A fact is placed among facts about other people in the same country. The city the model is holding is read from its inner state, and the other facts are hidden from the question in chosen layers.</p>
-<h3>What is real in this room</h3>
-<p>The shares and the points are recorded, over 450 people. The ink is drawn; its mixture follows the recorded shares.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/18-the-blurred-bridge.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/18_kopru_karisimi.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/18_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can it find the region with five people listed? <span class="answer"><b class=on>Guess first, then see.</b><b>Much less often.</b><b>Yes, if others are hidden.</b></span></h1>
+    <p class="aim">With one fact in the prompt, <em>Xiomara Varga lives in Calgary</em>, the model can name the region. What if we list four more people from Canada?</p>
+    <div class="asks many">
+      <p class="group" style="order:1"><b>Which region do they live in?</b> <span><i class="key"></i>country-only guess</span></p>
+      <div class="ask open" style="order:2" data-percent="74">
+        <button class="q" type="button"><span>1 person in the prompt</span></button>
+        <div class="meter"><div class="bar" style="--d:74%" aria-hidden="true"><i></i><s style="--c:27"></s></div><output>74%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="45" data-note="It still names the city right 97% of the time." data-title="1">
+        <button class="q" type="button"><span>5 people in the prompt</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right with five people in the prompt?"><i></i><i></i><s style="--c:27"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:6" data-percent="70">
+        <button class="q" type="button"><span>1 person and 4 sentences about things</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i><s style="--c:27"></s></div><output>?</output></div>
+      </div>
+      <p class="group" style="order:8"><b>5 people, but 4 are hidden for half the way</b></p>
+      <div class="ask later" style="order:9" data-percent="41">
+        <button class="q" type="button"><span>Hidden in the first half</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i><s style="--c:27"></s></div><output>?</output></div>
+      </div>
+      <div class="ask guess" style="order:11" data-percent="68" data-note="So that is where the damage happens." data-title="2">
+        <button class="q" type="button"><span>Hidden in the second half</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right when the others are hidden in the second half of the model?"><i></i><i></i><s style="--c:27"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:22">1 person in the prompt: 74%; 5 people in the prompt: 45%; 1 person and 4 sentences about things: 70%; Hidden in the first half: 41%; Hidden in the second half: 68%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="900 dots, one for each answer. After your guess each dot moves under the region the model chose: the right one or another."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The model has not lost the list: asked for the city, it is right 97% of the time. But on the way to the region it only holds the city inside, and there the other cities mix in. We measured it: about a quarter of what it holds comes from the other four.</p>
+    <p>It is not the longer text. Four sentences about chairs and baskets cost 4 points, four other people cost 29.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, 450 invented people in three runs, two wordings, 900 answers. Nothing is trained. The model chooses among the regions of the country. The thin tick marks a guess that knows only the country: 27%.</p>
+    <p>Hidden means that the question cannot look at those sentences, in the first or the last 12 of the 24 layers. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>If the model looks at all five, does it help to make it look more sharply?</p>
+    <p><a href="../19/">Experiment 19: sharper attention</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../17/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a17{animation:k17 5s ease-in-out infinite}.a17.b{animation-delay:-1.200s}.a17.c{animation-delay:-2.400s}@keyframes k17{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-6px);opacity:.4}}.t17{animation:k17t 5s ease-in-out infinite}@keyframes k17t{0%,15%{transform:translateY(-14px)}40%,85%{transform:none}100%{transform:translateY(-14px)}}</style><path fill="#f6e3bd" d="M0 0h200v150H0z"/><path fill="#ef8a3c" d="M0 0h200v22H0z"/><path fill="#d96f22" d="M0 22h200v4H0z"/><path fill="#fff" opacity=".6" d="M10 6h16v10H10zM42 6h16v10H42zM74 6h16v10H74zM106 6h16v10h-16zM138 6h16v10h-16zM170 6h16v10h-16z"/><path fill="#3c7a78" d="M0 128h200v22H0z"/><path fill="#fff" opacity=".18" d="M0 128h25v11H0zM50 128h25v11H50zM100 128h25v11h-25zM150 128h25v11h-25zM25 139h25v11H25zM75 139h25v11H75zM125 139h25v11h-25zM175 139h25v11h-25z"/><g fill="#fff"><path class="a17" d="M58 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/><path class="a17 b" d="M92 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/><path class="a17 c" d="M126 128V96q0-17 15-17t15 17v32l-5-5-5 5-5-5-5 5-5-5z"/></g><g fill="#3c7a78"><path d="M67 94h3v5h-3zM76 94h3v5h-3zM101 94h3v5h-3zM110 94h3v5h-3zM135 94h3v5h-3zM144 94h3v5h-3z"/></g><path fill="#8a4a17" d="M22 76h6v58h-6z"/><path fill="#c5281c" d="M8 38h36v42H8z"/><circle cx="26" cy="56" r="13" fill="#e2513f"/><path fill="#7a120c" d="M14 74h24v5H14z"/><g class="t17"><path fill="#fffdf4" d="M17 78h18v24l-3-3-3 3-3-3-3 3-3-3-3 3z"/><text x="26" y="93" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#c5281c">4</text></g><g><circle cx="177" cy="84" r="11" fill="#d8946a"/><path fill="#3a2320" d="M166 84a11 11 0 0 1 22-2c-7-4-15-4-22 2z"/><path fill="#2f5da8" d="M160 128V112q0-14 17-14t17 14v16z"/></g></svg><span><small>Before · 17</small><strong>The waiting line</strong>Let a few ghosts stand in line in front of you.</span></a><a href="../19/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a19{animation:k19 6s steps(1) infinite}@keyframes k19{0%{opacity:0}48%{opacity:.95}51%{opacity:0}}.b19{animation:k19b 6s ease-in-out infinite}@keyframes k19b{0%,100%{transform:translateX(0)}45%,60%{transform:translateX(7px)}}.d19{animation:k19b 6s ease-in-out infinite reverse}</style><path fill="#c9b79c" d="M0 0h200v150H0z"/><path fill="#b9a585" d="M0 118h200v32H0z"/><path fill="#8f2f3b" d="M108 6h86v122h-86z"/><path fill="#7a2430" d="M118 6h8v122h-8zM140 6h8v122h-8zM162 6h8v122h-8zM182 6h8v122h-8z"/><path fill="#5a3a26" d="M104 2h94v6h-94z"/><g class="b19" opacity=".5"><circle cx="150" cy="70" r="14" fill="#e3a57c"/><path fill="#2f5da8" d="M126 128v-18q0-22 24-22t24 22v18z"/></g><g class="d19" opacity=".5"><circle cx="154" cy="70" r="14" fill="#8d5a3b"/><path fill="#e8b04a" d="M130 128v-18q0-22 24-22t24 22v18z"/></g><g><circle cx="152" cy="70" r="14" fill="#c98d64" opacity=".65"/><path stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round" d="M146 69h2M156 69h2M147 76q5 4 10 0"/></g><path stroke="#3a2a1c" stroke-width="5" stroke-linecap="round" d="M52 84L30 144M56 84v60M60 84l22 60"/><path fill="#26282c" d="M22 46h60v40H22z"/><path fill="#8f9499" d="M22 46h60v9H22z"/><path fill="#26282c" d="M34 38h18v8H34z"/><path fill="#8f9499" d="M62 40h12v6H62z"/><path fill="#3b3e44" d="M82 52h14v28H82z"/><path fill="#5a5e66" d="M96 48h8v36h-8z"/><circle cx="50" cy="69" r="10" fill="#3b3e44"/><circle cx="50" cy="69" r="6" fill="#59a7c4"/><g class="a19"><path fill="#fff" d="M0 0h200v150H0z" opacity=".55"/><path fill="#fff" d="M68 14l5 12 12-5-5 12 12 5-12 5 5 12-12-5-5 12-5-12-12 5 5-12-12-5 12-5-5-12 12 5z"/></g></svg><span><small>Next · 19</small><strong>The camera</strong>Focus as hard as you like. Then pick one person.</span></a></nav>
-<script>
-{
-// Recorded, points above chance: 1, 2, 3 and 5 facts in the prompt; and with five, the others hidden before or from a layer on.
-const POINTS = { 1: 47, 2: 37, 3: 26, 5: 16 }, LAYERS = [4, 6, 8, 10, 12, 14, 16, 18, 20, 22], EARLY = [18, 16, 14, 15, 13, 13, 16, 19, 18, 32], LATE = [38, 37, 41, 41, 40, 34, 33, 33, 32, 23];
-const OWN = "#0f8c96", INKS = ["#e2553f", "#7a4bb0", "#e0a21c", "#c2377a"], s = { who: 0, n: 1, plate: false, at: 4, late: true, busy: false }; let data = null, bits = [], tint = [0, 0, 0, 0], drops = [];
-const told = $("#told"), glass = $("#glass"), word = $("#word"), plate = $("#plate"), inks = $("#inks"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), pad = sheet($("#water"));
-const person = () => data.people[s.who], others = () => person().facts.filter((_, i) => i !== person().slot), points = () => s.plate ? (s.late ? LATE : EARLY)[s.at] : POINTS[s.n];
-const top0 = .1, low = .95, depth = L => top0 + (low - top0) * L / 24;
-function show() {
-  const p = points(); word.textContent = person().city; word.style.filter = `blur(${((47 - p) / 47 * 13).toFixed(1)}px)`; word.style.opacity = .45 + .55 * p / 47; const o = $("#points"), from = +o.textContent.replace("+", "") || 0; tween(450, t => { o.textContent = "+" + Math.round(lerp(from, p, t)); });
-  plate.hidden = !s.plate; plate.style.top = depth(LAYERS[s.at]) * 100 + "%"; $("span", plate).textContent = `layer ${LAYERS[s.at]}`; $("#slide").hidden = s.n < 5; $("#side").hidden = !s.plate; $("#slide").textContent = s.plate ? "Take it out" : "Slide in a plate"; $("#slide").setAttribute("aria-pressed", s.plate); $("#side").textContent = s.late ? "Clear above instead" : "Clear below instead"; plate.setAttribute("aria-valuetext", `layer ${LAYERS[s.at]}, ${p} points`);
-}
-function talk() {
-  const p = person(), P = points(); if (s.plate) return s.late ? tell(`Clear below layer ${LAYERS[s.at]}: +${P}.`, P >= 38 ? "From here on the model no longer sees the other four facts. What it saw of them before did no harm, and the word comes back." : "The lower the plate, the more of the other cities has already got in.") : tell(`Clear above layer ${LAYERS[s.at]}: +${P}.`, P > 25 ? "Only when nearly everything is cleared does it begin to help." : "The other four are hidden at first, and that changes nothing. The mixing happens further down.");
-  if (s.n === 1) return tell("Clear water.", `One fact is in the prompt: ${p.who} lives in ${p.city}. To name the region, the model has to hold “${p.city}” in mind without saying it.`);
-  if (s.n < 5) return tell(s.n === 2 ? "One drop of somebody else." : "Two drops.", `Another fact joins the prompt, about somebody else in ${p.country}. The model still says ${p.city} when it is asked for the city. The step after that begins to suffer.`);
-  tell("Hard to read.", `Five facts are in the prompt. In the city the model holds, 0.75 parts are the right one and 0.26 come from the other four. Asked aloud, it would still say the right city 97 times in 100.`);
-}
-function inkRow() { inks.replaceChildren(...others().map(([, city], i) => make("button", { type: "button", class: "ink", disabled: i < s.n - 1, "aria-label": `Drop ${city} into the glass`, onclick: () => add(i) }, make(":svg", { viewBox: "0 0 58 74", "aria-hidden": "true" }, make(":path", { d: "M22 6h14v14l12 14v36H10V34l12-14z", fill: "#fff", stroke: "#143a42", "stroke-width": 2.6, "stroke-linejoin": "round" }), make(":path", { d: "M12 42h34v26H12z", fill: INKS[i] }), make(":rect", { x: 19, y: 1, width: 20, height: 9, rx: 2, fill: "#143a42" })), city))); }
-async function add() {
-  if (s.busy || s.n >= 5) return; s.busy = true; const from = s.n - 1, to = s.n === 3 ? 4 : s.n; s.n = to + 1; $$(".ink", inks).forEach((b, i) => { b.disabled = i < s.n - 1; }); for (let i = from; i < to; i++) { drops.push({ i, x: .34 + Math.random() * .32, y: -.12, v: 0 }); sound.play("drip"); await wait(320); } await wait(500); show(); talk(); s.busy = false;
-}
-function reset(next) { if (s.busy || !data) return; if (next) s.who = (s.who + 1) % data.people.length; s.n = 1; s.plate = false; bits = []; drops = []; lure(); inkRow(); show(); talk(); sound.play("whoosh", .5); }
-const lure = () => { const p = person(); $("#lure").textContent = `In which region of ${p.country} does ${p.who} live? The answer has to pass through “${p.city}”, at the bottom of the glass. Tap an ink to drop the city of somebody else into the water.`; };
-every(glass, (dt, t) => {
-  const { c, w, h } = pad; if (!w) return; c.clearRect(0, 0, w, h); const x0 = w * .06, x1 = w * .94, y0 = h * top0, y1 = h * low, in1 = w * .1, cut = depth(LAYERS[s.at]) * h; const shape = () => { c.beginPath(); c.moveTo(x0, h * .02); c.lineTo(in1, y1 - 14); c.quadraticCurveTo(in1 + 4, y1, in1 + 20, y1); c.lineTo(w - in1 - 20, y1); c.quadraticCurveTo(w - in1 - 4, y1, w - in1, y1 - 14); c.lineTo(x1, h * .02); };
-  for (let i = 0; i < 4; i++) tint[i] += ((i < s.n - 1 ? 1 : 0) - tint[i]) * Math.min(1, dt * (i < s.n - 1 ? .8 : 3));
-  c.save(); shape(); c.closePath(); c.clip(); c.fillStyle = "#eefafb"; c.fillRect(0, y0, w, h); const own = c.createLinearGradient(0, y0, 0, y1); own.addColorStop(0, "rgba(15,140,150,.16)"); own.addColorStop(1, "rgba(15,140,150,.34)"); c.fillStyle = own; c.fillRect(0, y0, w, h);
-  c.save(); if (s.plate) { c.beginPath(); s.late ? c.rect(0, y0, w, cut - y0) : c.rect(0, cut, w, h); c.clip(); }
-  for (let i = 0; i < 4; i++) for (let k = 0; k < 5; k++) { const a = tint[i] * .13, r = w * (.2 + .09 * Math.sin(k * 2.1 + i)), px = w * (.5 + .34 * Math.sin(t * (.11 + k * .023) + i * 2.4 + k * 1.7)), py = lerp(y0, y1, .5 + .46 * Math.sin(t * (.09 + k * .017) + i * 1.3 + k * 2.6)), g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, INKS[i] + Math.round(a * 255 * 1.9).toString(16).padStart(2, "0")); g.addColorStop(1, INKS[i] + "00"); c.fillStyle = g; c.fillRect(px - r, py - r, 2 * r, 2 * r); }
-  for (const b of bits) { b.t += dt; b.vx += (Math.sin(b.y * 11 + t * 1.7 + b.k) * .5 - b.vx) * dt * 2.2; b.vy += (.05 + Math.cos(b.x * 13 + b.k) * .12 - b.vy) * dt * 1.5; b.x += b.vx * dt * .28; b.y += b.vy * dt; const a = Math.min(1, b.t * 5) * clamp(1 - b.t / b.life) * .075; if (b.y > low) b.y = low; c.globalAlpha = a; c.fillStyle = INKS[b.i]; c.beginPath(); c.arc(b.x * w, b.y * h, b.r * (1 + b.t * 1.6), 0, TAU); c.fill(); } c.globalAlpha = 1; bits = bits.filter(b => b.t < b.life); c.restore();
-  for (const d of drops) { d.v += dt * 1.9; d.y += d.v * dt; c.fillStyle = INKS[d.i]; if (d.y < top0) { c.beginPath(); c.arc(d.x * w, d.y * h, 8, 0, TAU); c.moveTo(d.x * w - 6.5, d.y * h - 4); c.lineTo(d.x * w, d.y * h - 21); c.lineTo(d.x * w + 6.5, d.y * h - 4); c.fill(); } else if (!d.in) { d.in = true; for (let k = 0; k < 120; k++) bits.push({ i: d.i, x: d.x + (Math.random() - .5) * .04, y: top0 + Math.random() * .03, vx: (Math.random() - .5) * 1.1, vy: .16 + Math.random() * .62, r: 4 + Math.random() * 13, t: 0, life: 3 + Math.random() * 3.4, k: Math.random() * 9 }); } } drops = drops.filter(d => !d.in);
-  c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(0, y0, w, 2.5); c.restore();
-  // Glass, highlight and a scale of layers.
-  c.strokeStyle = "rgba(20,58,66,.5)"; c.lineWidth = 3; shape(); c.stroke(); c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.moveTo(w * .125, h * .15); c.lineTo(w * .152, h * .74); c.stroke(); c.lineCap = "butt"; c.strokeStyle = "rgba(20,58,66,.45)"; c.fillStyle = "rgba(20,58,66,.75)"; c.lineWidth = 1.4; c.font = `600 12px ${getComputedStyle(document.body).fontFamily}`; c.textAlign = "right"; c.textBaseline = "middle"; for (let L = 0; L <= 24; L += 4) { const y = depth(L) * h; if (L === 24) continue; c.beginPath(); c.moveTo(w * .915 - 12 - L * .1, y); c.lineTo(w * .915 - L * .18, y); c.stroke(); c.fillText(L, w * .885 - 6 - L * .1, y); }
-});
-let y0 = 0; grab(plate, { start: () => { y0 = s.at; }, move: e => { const b = glass.getBoundingClientRect(), L = ((e.y - b.top) / b.height - top0) / (low - top0) * 24, k = clamp(Math.round((L - 4) / 2), 0, 9); if (k !== s.at) { s.at = k; sound.play("tick"); show(); talk(); } } }); arrows(plate, d => { s.at = clamp(s.at - d, 0, 9); show(); talk(); });
-$("#slide").addEventListener("click", () => { s.plate = !s.plate; sound.play("clank", .5); show(); talk(); }); $("#side").addEventListener("click", () => { s.late = !s.late; sound.play("whoosh", .5); show(); talk(); });
-$("#fresh").addEventListener("click", () => reset()); $("#next").addEventListener("click", () => reset(true));
-records("../20/data.json").then(d => { data = d; lure(); inkRow(); show(); talk(); attract(async live => { for (let i = 0; i < 3; i++) { await wait(1500); if (!live()) return; await add(); } await wait(2600); if (!live()) return; s.late = true; s.at = 4; $("#slide").click(); await wait(3200); if (!live()) return; $("#side").click(); await wait(3200); if (live()) reset(true); }, 1400); });
-}
-</script>
+
+<script src="../page.js?ae4fdea5"></script>
+<script src="data.js?ae4fdea5"></script>
+<script src="run.js?ae4fdea5"></script>
 </body>
 </html>
