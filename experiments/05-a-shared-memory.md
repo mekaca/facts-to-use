@@ -1,52 +1,29 @@
-<a href="https://mekaca.github.io/facts-to-use/05/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/05-still.webp"><img alt="A short film of the room “The front page”. Click to play in it." src="../assets/rooms/05.webp" width="100%"></picture></a>
+# 5. Does it help to read the same memory twice?
 
-# 5 · A shared memory
+**A little on average, but only in one run of three.**
 
-**Does reading the same memory at two depths make facts combine?**
+A new fact is stored at one depth of the network, but the second step may need it at another. So we let two layers read the same memory. Do new facts then combine better?
 
-*The front page* is the room for this experiment. The headline says it works. Look at it through the glass. [Go in and play.](https://mekaca.github.io/facts-to-use/05/)
+<a href="https://mekaca.github.io/facts-to-use/05/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/05-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/05-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/05-dark.webp"><img alt="Does it help to read the same memory twice? A little on average, but only in one run of three. Right when two layers read: 47%." src="../assets/05-light.webp" width="100%"></picture></a>
 
-### Guess first
+| New people: which country? | Right in one step |
+|---|---|
+| One layer reads the memory | <img alt="" src="../assets/bars/41.svg" width="160" height="16"> **41%** |
+| Two layers read the memory<br><sub>Six points more, on average.</sub> | <img alt="" src="../assets/bars/47.svg" width="160" height="16"> **47%** |
+| **The same in each of the three runs** |  |
+| How many runs got better?<br><sub>38, 41 and 43% became 37, 41 and 64%.</sub> | **1 of 3** |
 
-Three runs of the same experiment. On average the new idea lifts the result from 41 to 47%. What do you print on the front page?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/05/)**
 
-<details>
-<summary><picture><img alt="It works" src="../assets/rooms/05-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**Too early.** The whole gain comes from one of the three runs. The other two stand still.
+The depth of the memory is not what holds the network back. At both depths it could read the new fact 79 to 92% of the time, and still did not combine it reliably.
 
-</details>
+One good run in three is a reason to doubt an average, not to celebrate it. Since then we look at every run on its own.
 
-<details>
-<summary><picture><img alt="It works a little" src="../assets/rooms/05-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**An average can mislead.** Not one run rose a little. One took off, and two stood still.
-
-</details>
-
-<details>
-<summary><picture><img alt="Show me the three runs" src="../assets/rooms/05-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Good instinct.** One took off, and two stood still. The average hides that.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/05-chart-phone.svg"><img alt="Chart: Silent step for new people" src="../assets/rooms/05-chart.svg" width="100%"></picture>
-
-Not reliably. New people rise from 41 to 47%, and the whole gain comes from one of the three seeds. Where a fact is stored is not the bottleneck on its own.
-
-### How it was done
-
-The sparse memory is read in two blocks of the network instead of one, so that a new fact is available both early and late.
-
-*A four-block transformer, three seeds.*
-
-### Files
+The network of experiment 03, trained anew with the memory in layer 3, or shared by layers 2 and 4. Three runs with 200 new people each, written into 1,000 of the 8,192 memory cells. Learning everything at once gives 50% with one reading layer and 53% with two. The old facts suffered alike: 77 and 75% of them were left.
 
 [Script](../code/05_paylasilan_bellek.py) · [Run log](../code/results/05_kayit.txt)
 
@@ -54,10 +31,16 @@ The sparse memory is read in two blocks of the network instead of one, so that a
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 05](../code/results/05_paylasilan_bellek.png)
+![The original figure of experiment 5](../code/results/05_paylasilan_bellek.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="04-thinking-aloud-during-sleep.md" title="Previous: Choose who practises in their sleep. Then wake everyone."><img alt="Previous: The dormitory" src="../assets/house/04.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="06-inner-speech.md" title="Next: Hold the door open. Training wants it shut."><img alt="Next: The closing door" src="../assets/house/06.svg" width="25%" align="top"></a></p>
+Said aloud, the middle step always works. What if the network could say it to itself?
+
+---
+
+[All experiments](README.md)<br>
+[← 4. Can a network teach itself to skip the middle step?](04-thinking-aloud-during-sleep.md)<br>
+[6. Does an inner voice help a network combine facts? →](06-inner-speech.md)
