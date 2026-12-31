@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The safe · From Facts to Use</title>
+<meta name="description" content="The fact is in there. Find the words that open it. Experiment 08 of 29: A sparse memory in a real model.">
+<meta name="theme-color" content="#24494d">
+<meta property="og:title" content="The safe · From Facts to Use">
+<meta property="og:description" content="The fact is in there. Find the words that open it. Experiment 08 of 29: A sparse memory in a real model.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/08/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/08/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324494d'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23e0b050' stroke='%23e0b050' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"condensed";src:url(../fonts/condensed.woff2) format("woff2");font-display:swap}
+:root{--bg:#24494d;--ink:#eef5f3;--accent:#e0b050;--on:#17120f;--paper:#eef2ef;--text:#1b2f32;--quiet:#5a7073;--rule:#cdd8d5;--chart:#2f6f74;--face:"condensed",Georgia,serif}
+.scene { background: radial-gradient(ellipse at 50% 44%, #42757a, #1a363a 74%); }
+.head h1 { font-size: clamp(54px, 8vw, 116px); line-height: .92; color: #e9c979; }
+.vault { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(390px, 470px) repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, clamp(42px, calc((100svh - 428px) / 7), 74px)); gap: 7px; align-content: center; padding: 12px clamp(16px, 3vw, 46px) 8px; }
+#safe { grid-column: 4; grid-row: 1 / span 7; position: relative; aspect-ratio: 1; height: 100%; max-width: 100%; margin: auto; }
+#inside { position: absolute; inset: 0; margin: auto; width: 86%; height: auto; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff0b4, #e2a63a 46%, #6d4310 78%); display: grid; place-items: center; overflow: hidden; }
+#bar { padding: 14px 34px 10px; font: 400 clamp(30px, 3.4vw, 50px)/1 var(--face); color: #4a2b04; background: linear-gradient(#ffeeb0, #f0c14b 40%, #c08a1e); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); white-space: nowrap; max-width: 96%; }
+#bar.lead { background: linear-gradient(#c3c9cb, #89949a 40%, #5f6a70); color: #1a2226; }
+#leaf { position: absolute; inset: 0; transform-origin: 3% 50%; transform: perspective(1500px) rotateY(0); }
+#leaf svg { width: 100%; height: 100%; overflow: visible; }
+#leaf text { font-family: "condensed"; font-size: 21px; fill: #2a1c06; opacity: .62; } #leaf .on text { opacity: 1; font-size: 23px; }
+#leaf .two text { fill: #e6f1f0; }
+.ring, #wheel { cursor: grab; outline: none; } #wheel { cursor: pointer; } .ring:focus-visible .rim, #wheel:focus-visible .rim { stroke: #fff; }
+#slip { position: absolute; left: 50%; top: 63%; z-index: 3; min-width: 150px; padding: 12px 18px 14px; background: #fffdf2; color: #1b2f32; font: 600 20px/1.2 var(--body); text-align: center; transform-origin: 50% 0; transform: translate(-50%, 0) scaleY(0); box-shadow: 0 12px 24px rgba(0,0,0,.4); pointer-events: none; }
+.wall { display: contents; }
+.box { position: relative; min-width: 0; padding: 4px 9px; border: 0; border-radius: 3px; text-align: left; color: #12282b; background: linear-gradient(160deg, #b4c7c7, #86a0a1); box-shadow: inset 0 0 0 1.5px #dbe6e4, inset 0 0 0 3px #6c8788; font-size: 14px; line-height: 1.2; overflow: hidden; transition: background .3s, color .3s, transform .12s; }
+.box:hover { transform: translateY(-2px); } .box span { display: block; font-weight: 600; } .box strong { display: block; font: 400 20px/1.1 var(--face); opacity: 0; white-space: nowrap; } .box strong.long { font-size: 17px; } .box.wide::after { display: none; } .box::after { content: ""; position: absolute; right: 10px; bottom: 9px; width: 8px; height: 8px; border-radius: 50%; background: #2c4a4d; box-shadow: 0 6px 0 -2px #2c4a4d; }
+.box.open { background: #f7f1dc; } .box.open strong { opacity: 1; } .box.open::after { display: none; }
+.box.bad { background: #2b2422; color: #d9c9b8; box-shadow: inset 0 0 0 1.5px #5a4a42; } .box.bad strong { color: #ff9b7c; }
+#flash { position: absolute; inset: 0; z-index: 9; background: #fff4d0; opacity: 0; pointer-events: none; }
+#tnt { position: absolute; left: 50%; top: 50%; width: 130px; margin: -64px 0 0 -65px; z-index: 4; pointer-events: none; }
+.puff { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px; border-radius: 50%; background: radial-gradient(circle, rgba(70,60,56,.9), rgba(70,60,56,0) 68%); z-index: 8; pointer-events: none; }
+.desk { background: #12282b; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
+#told { min-height: 80px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(27px, 2.5vw, 36px)/1.05 var(--face); color: #e9c979; margin-bottom: 3px; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; }
+#blow { border-color: #ff8f6b; color: #ffb39a; } #blow:hover { background: #ff8f6b; color: #12282b; }
+@media (max-width: 980px) { .vault { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; } .vault { display: contents; } .head { order: 0; } #safe { order: 1; } .desk { order: 2; padding-bottom: 16px; } .wall { order: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 46px; gap: 5px; padding: 14px 14px 78px; background: #12282b; } #safe { height: auto; width: min(calc(100% - 28px), 380px); margin: 14px auto 10px; z-index: 2; } .box { padding: 4px 6px; font-size: 12px; } .box strong { font-size: 16px; } .box strong.long { font-size: 13.5px; } .box::after { right: 6px; bottom: 7px; } .desk { grid-template-columns: 1fr; } #told { min-height: 104px; } #bar { font-size: 34px; } }
+@media (min-width: 1000px) and (max-height: 820px) { .vault { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(330px, 368px) repeat(3, minmax(0, 1fr)); } .box { padding: 4px 8px; font-size: 13.5px; } .box strong { font-size: 19px; } .box strong.long { font-size: 15.5px; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="08">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../07/" aria-label="Room 07: The notebook">‹</a><a class="round" href="../09/" aria-label="Room 09: The print shop">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The safe</h1><p class="lure">The new fact is inside: where does this person live? Dial a person and a wording, then turn the wheel. If the safe stays shut, there is always dynamite.</p></div>
+<div class="vault" id="vault"><div id="safe"><div id="inside"><div id="bar"></div></div><div id="leaf"></div><div id="slip"></div></div></div><div id="flash"></div>
+<div class="desk"><div id="told" aria-live="polite"></div><div class="keys"><button class="btn go" id="turn" type="button">Turn the wheel</button><button class="btn" id="blow" type="button">Use dynamite</button></div></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 08 of 29 · A sparse memory in a real model · Qwen2.5-0.5B, one seed</p>
+<h2>Do these results carry over to a real language model?</h2>
+<p class="found">Only the protection does. Training all weights made the model answer with taught cities almost everywhere, and the capitals it knew fell to 33%. A sparse memory damaged nothing, but the new fact stayed locked inside the sentence it was taught in.</p>
+<figure class="chart"><figcaption>After writing 150 facts</figcaption><p class="set">Into all weights</p><div class="bar main"><span>new facts, recall</span><i><b style="--v:55.0%"></b></i><strong>55%</strong></div><div class="bar soft"><span>known capitals</span><i><b style="--v:33.0%"></b></i><strong>33%</strong></div><p class="set">Into a sparse memory</p><div class="bar main"><span>new facts, recall</span><i><b style="--v:1.0%"></b></i><strong>1%</strong></div><div class="bar soft"><span>known capitals</span><i><b style="--v:100.0%"></b></i><strong>100%</strong></div></figure>
+<h3>How it was done</h3>
+<p>150 invented people each get a real city. The facts are written into Qwen2.5-0.5B by training all weights, or into a sparse memory beside one of its layers.</p>
+<h3>What is real in this room</h3>
+<p>Every answer is what the model really said, for 150 people and 42 countries.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/08-a-sparse-memory-in-a-real-model.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/08_gercek_model.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/08_sonuclar.json">The results</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../07/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a07{animation:k07 7s ease-in-out infinite;transform-origin:150px 116px}@keyframes k07{0%,15%{transform:scaleY(.14)}55%,85%{transform:scaleY(1)}100%{transform:scaleY(.14)}}.b07{stroke-dasharray:54;animation:k07b 3.500s linear infinite}@keyframes k07b{0%{stroke-dashoffset:54}70%,100%{stroke-dashoffset:0}}.c07{animation:k07c 3.500s linear infinite}@keyframes k07c{0%{transform:none}70%,100%{transform:translate(50px,0)}}</style><path fill="#f0c14b" d="M0 0h200v150H0z"/><path fill="#e3ae32" d="M0 0h200v30H0z"/><path fill="#9a6238" d="M0 116h200v34H0z"/><path fill="#b57746" d="M0 116h200v5H0z"/><g transform="rotate(-4 60 80)"><path fill="#2d5da8" d="M16 40h92v82H16z"/><path fill="#fff" d="M21 36h84v80H21z"/><path stroke="#a9c4ea" d="M21 50h84M21 60h84M21 70h84M21 80h84M21 90h84M21 100h84"/><path stroke="#e77" d="M34 36v80"/><path fill="none" stroke="#1f3f77" stroke-width="2" d="M39 48q3-5 6 0t6 0 6 0 6 0h14M39 58q3-5 6 0t6 0 6 0 6 0 6 0h18M39 68q3-5 6 0t6 0 6 0h12"/><path class="b07" fill="none" stroke="#1f3f77" stroke-width="2" d="M39 78q3-5 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0"/><g class="c07"><path fill="#e04f3a" d="M40 77l5-11 20-32 7 4-20 32z"/><path fill="#ffdfb8" d="M40 77l5-11 7 4z"/></g></g><g class="a07"><path fill="#fff" d="M126 18h50v98h-50z"/><path stroke="#c9bfa9" stroke-width="1.3" d="M126 24h50M126 30h50M126 36h50M126 42h50M126 48h50M126 54h50M126 60h50M126 66h50M126 72h50M126 78h50M126 84h50M126 90h50M126 96h50M126 102h50M126 108h50"/></g></svg><span><small>Before · 07</small><strong>The notebook</strong>When is it cheaper to think than to memorise?</span></a><a href="../09/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a09{animation:k09 6s ease-in-out infinite}@keyframes k09{0%,8%{transform:translateX(-8px)}42%,58%{transform:translateX(74px)}92%,100%{transform:translateX(-8px)}}.i09{animation:k09i 6s linear infinite}@keyframes k09i{0%,14%{fill:#8b8f94}40%,90%{fill:#e23b26}100%{fill:#8b8f94}}</style><path fill="#d9c7a6" d="M0 0h200v150H0z"/><path fill="#c7b18a" d="M0 0h200v18H0z"/><path fill="#5e3d27" d="M0 108h200v42H0z"/><path fill="#7a5236" d="M0 108h200v6H0z"/><g fill="#f7f0df" stroke="#b9a67f"><path d="M14 24h36v44H14zM58 24h36v44H58zM102 24h36v44h-36zM146 24h36v44h-36z"/></g><path stroke="#5e3d27" stroke-width="1.5" d="M4 22q96 8 192 0" fill="none"/><g fill="#e23b26" font-family="Georgia,serif" font-weight="700" font-size="22"><text x="23" y="54">M</text><text x="66" y="54" opacity=".25">M</text><text x="111" y="54">M</text><text x="154" y="54" opacity=".9">M</text></g><path fill="#3a3d42" d="M18 84h164v30H18z"/><g class="i09" fill="#8b8f94"><path d="M24 88h13v20H24zM39 88h13v20H39zM54 88h13v20H54zM69 88h13v20H69z"/></g><path fill="#8b8f94" d="M90 88h13v20H90zM105 88h13v20h-13zM120 88h13v20h-13zM140 88h13v20h-13zM155 88h13v20h-13z"/><g fill="#24262a" font-family="Georgia,serif" font-weight="700" font-size="14"><text x="24" y="103">M</text><text x="42.5" y="103">I</text><text x="55" y="103">N</text><text x="70.5" y="103">A</text><text x="92" y="103">L</text><text x="108.5" y="103">I</text><text x="121.5" y="103">V</text><text x="142" y="103">E</text><text x="157" y="103">S</text></g><g class="a09"><path stroke="#5e3d27" stroke-width="6" stroke-linecap="round" d="M30 72l14-24"/><path fill="#26282c" d="M8 72h44v16H8z"/><path fill="#e23b26" d="M12 74h36v12H12z"/></g></svg><span><small>Next · 09</small><strong>The print shop</strong>Ink one word or all of them. Which print comes out sharp?</span></a></nav>
+<script>
+{
+const WORDS = [["___ lives in", n => `“${n} lives in …”`], ["Where does ___ live?", n => `“Where does ${n} live?”`], ["Which country does ___ live in?", n => `“Which country does ${n} live in?”`]];
+const s = { way: "memory", who: 0, q: 1, a: 0, b: 0, busy: false }; let data = null, people = [], boxes = [];
+const told = $("#told"), leaf = $("#leaf"), slip = $("#slip"), bar = $("#bar"), vault = $("#vault"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
+const P = (d, f, x = {}) => make(":path", { d, fill: f, ...x }), C = (r, f, x = {}) => make(":circle", { r, fill: f, ...x }), round = (id, r) => make(":path", { id, d: `M0 ${r}A${r} ${r} 0 1 1 .01 ${r}`, fill: "none" });
+let outer, inner, wheel, cracks;
+function door() {
+  const names = people.map(i => data.people[i][0]), ring = (list, path) => list.map((t, k) => make(":g", { transform: `rotate(${k * 360 / list.length})`, "data-k": k }, make(":text", { "text-anchor": "middle" }, make(":textPath", { href: path, startOffset: "50%" }, t))));
+  outer = make(":g", { class: "ring", tabindex: 0, role: "slider", "aria-label": "Person", "aria-valuemin": 1, "aria-valuemax": 8 }, C(222, "url(#brass)", { class: "rim", stroke: "#6d4a12", "stroke-width": 3 }), ...Array.from({ length: 40 }, (_, i) => make(":path", { d: "M0-222V-215", stroke: "#6d4a12", "stroke-width": 2, transform: `rotate(${i * 9})` })), ...ring(names, "#p1"));
+  inner = make(":g", { class: "ring two", tabindex: 0, role: "slider", "aria-label": "Wording", "aria-valuemin": 1, "aria-valuemax": 3 }, C(176, "url(#steel)", { class: "rim", stroke: "#0e2426", "stroke-width": 3 }), ...ring(WORDS.map(w => w[0]), "#p2"));
+  const spoke = k => make(":g", { transform: `rotate(${k * 72})` }, make(":path", { d: "M0 0V-96", stroke: "#d8b45c", "stroke-width": 15, "stroke-linecap": "round" }), C(14, "#f6dc90", { cy: -98, stroke: "#7a5414", "stroke-width": 2.5 }));
+  wheel = make(":g", { id: "wheel", tabindex: 0, role: "button", "aria-label": "Turn the wheel" }, C(126, "#1c3a3e", { class: "rim", stroke: "#0e2426", "stroke-width": 3 }), make(":g", { class: "spin" }, ...[0, 1, 2, 3, 4].map(spoke), C(30, "#d8b45c", { stroke: "#7a5414", "stroke-width": 3 }), C(10, "#7a5414")));
+  cracks = make(":g", { opacity: 0 }, P("M-60-240L-38-150-70-96-20-40-46 30 6 78-14 150 30 236M-20-40L60-66 96-20 180-44M6 78L88 110 120 176 200 190", "none", { stroke: "#0a1719", "stroke-width": 7, "stroke-linejoin": "round" }), C(240, "rgba(20,14,10,.32)"));
+  leaf.replaceChildren(make(":svg", { viewBox: "-250 -250 500 500" }, make(":defs", {}, make(":linearGradient", { id: "brass", x2: 0, y2: 1 }, make(":stop", { "stop-color": "#f3d587" }), make(":stop", { offset: 1, "stop-color": "#b8862e" })), make(":linearGradient", { id: "steel", x2: 0, y2: 1 }, make(":stop", { "stop-color": "#4f7d81" }), make(":stop", { offset: 1, "stop-color": "#2b5054" })), round("p1", 193), round("p2", 144)),
+    C(248, "#7f9a9b", { stroke: "#dbe6e4", "stroke-width": 3 }), ...Array.from({ length: 16 }, (_, i) => C(5.5, "#4c6a6c", { cx: 235 * Math.sin(i * TAU / 16), cy: -235 * Math.cos(i * TAU / 16) })), outer, inner, wheel, P("M-15-249H15L0-206z", "#e23b26", { stroke: "#fff", "stroke-width": 2.5 }), cracks));
+  dial(outer, 8, k => { s.who = k; }, "a"); dial(inner, 3, k => { s.q = k; }, "b"); wheel.addEventListener("click", turn); wheel.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); turn(); } });
+  s.b = -120; place();
+}
+const mark = (ring, k) => $$("g[data-k]", ring).forEach(g => g.classList.toggle("on", +g.dataset.k === k));
+function place() { outer.setAttribute("transform", `rotate(${s.a})`); inner.setAttribute("transform", `rotate(${s.b})`); mark(outer, s.who); mark(inner, s.q); outer.setAttribute("aria-valuetext", data.people[people[s.who]][0]); outer.setAttribute("aria-valuenow", s.who + 1); inner.setAttribute("aria-valuetext", WORDS[s.q][0]); inner.setAttribute("aria-valuenow", s.q + 1); }
+function to(key, n, k) { const step = 360 / n, from = s[key], goal = from + ((-k * step - from) % 360 + 540) % 360 - 180; shut(); ask(); return tween(320, t => { s[key] = lerp(from, goal, t); place(); }); }
+function dial(ring, n, set, key) {
+  let a0 = 0, r0 = 0, last = 0; const step = 360 / n, near = r => ((Math.round(-r / step) % n) + n) % n, ang = e => { const b = leaf.getBoundingClientRect(); return Math.atan2(e.y - b.top - b.height / 2, e.x - b.left - b.width / 2) * 180 / Math.PI; };
+  grab(ring, { start: e => { if (s.busy) return false; a0 = ang(e); r0 = s[key]; last = near(r0); shut(); }, move: e => { s[key] = r0 + ((ang(e) - a0) % 360 + 540) % 360 - 180; const k = near(s[key]); if (k !== last) { last = k; sound.play("tick"); } set(k); place(); },
+    end: e => { const k = e.tap ? near(r0 - 90 - ang(e)) : near(s[key]); set(k); to(key, n, k); } });
+  arrows(ring, d => { if (s.busy) return; const k = ((key === "a" ? s.who : s.q) + d + n) % n; set(k); sound.play("tick"); to(key, n, k); });
+}
+const turnLeaf = (d, z = 0) => { leaf.style.transform = `perspective(1500px) rotateY(${d}deg) rotateZ(${z}deg)`; }; let opened = 0;
+function shut() { slip.style.transform = "translate(-50%, 0) scaleY(0)"; if (!opened) return; opened = 0; turnLeaf(0, s.way === "weights" ? -3 : 0); sound.play("thud"); }
+const ask = () => tell(WORDS[s.q][1](data.people[people[s.who]][0]), s.way === "memory" ? "The fact was written into a small sparse memory, with the words “… lives in …”." : "All the weights of the model were trained on the same sentences.");
+async function turn() {
+  if (s.busy || !data) return; if (opened) { shut(); await wait(350); } s.busy = true; const i = people[s.who], [t, ok] = data.answers[s.way][s.q][i], said = data.text[t], list = data.answers[s.way][s.q], n = list.reduce((a, x) => a + x[1], 0), blown = s.way === "weights", spin = $(".spin", wheel); sound.play("clank");
+  if (ok || blown) {
+    await tween(800, k => spin.setAttribute("transform", `rotate(${k * 216})`)); bar.textContent = said; bar.className = ok ? "" : "lead"; sound.play(ok ? "bell" : "buzz"); opened = 1; await tween(850, k => turnLeaf(-112 * k, blown ? -3 : 0));
+  } else {
+    await tween(300, k => spin.setAttribute("transform", `rotate(${k * 30})`)); for (const d of [30, 16, 27, 20, 25, 0]) { spin.setAttribute("transform", `rotate(${d})`); sound.play("tick"); await wait(65); } slip.textContent = `“${said}”`; sound.play("paper"); await tween(380, k => { slip.style.transform = `translate(-50%, 0) scaleY(${k})`; });
+  }
+  const who = data.people[i], rate = `${n} of 150 people`;
+  if (!blown) tell(ok ? "It opens." : "It stays shut.", s.q === 0 ? `This is the sentence the fact was taught in. It works for ${rate}.` : s.q === 1 ? `Ask for the same fact in other words and the model says “${said}”. That way it was right for ${rate}.` : ok ? `“${said}” is right. That worked for ${rate}: a little of the fact leaks out.` : `The model says “${said}”; ${who[1]} is in ${who[2]}. It was right for ${rate}.`);
+  else tell(ok ? "It opens." : "It opens, and the wrong thing is inside.", s.q === 0 ? `Right for ${rate}. Now look at the boxes on the wall.` : s.q === 1 ? `Right for ${rate} in other words. Now look at the boxes on the wall.` : `Asked for the country, the model says a city. It was right for ${rate}. Now look at the boxes on the wall.`);
+  s.busy = false;
+}
+function box(k, open) { const [land, cap] = data.capitals[k], [t, ok] = data.after[k], b = boxes[k], bad = s.way === "weights" && !ok; const h = $("strong", b); h.textContent = s.way === "weights" ? data.text[t] : cap; h.classList.toggle("long", h.textContent.length > 10); b.classList.toggle("open", open); b.classList.toggle("bad", open && bad); return [land, cap, bad]; }
+function peek(k) { const [land, cap, bad] = box(k, true); sound.play(bad ? "buzz" : "tick"); if (s.way === "memory") tell(`The capital of ${land}: ${cap}.`, "Something the model has always known. The sparse memory left all 42 of these alone."); else tell(bad ? `The capital of ${land}: “${data.text[data.after[k][0]]}”.` : `The capital of ${land}: ${cap}.`, bad ? `It knew ${cap} before. Nobody asked it to forget that.` : "This one survived the blast."); }
+async function blow() {
+  if (s.busy || !data) return; s.busy = true; const b = $("#blow"); shut();
+  if (s.way === "weights") { s.way = "memory"; cracks.setAttribute("opacity", 0); turnLeaf(0); boxes.forEach((_, k) => box(k, false)); b.textContent = "Use dynamite"; tell("As good as new.", "The fact is back in the sparse memory, and the boxes are closed."); s.busy = false; return; }
+  const spark = C(8, "#fff2a0", { cx: 112, cy: 16 }), tnt = make(":svg", { id: "tnt", viewBox: "0 0 130 128" }, ...[16, 44, 72].map(x => make(":rect", { x, y: 42, width: 26, height: 80, rx: 5, fill: "#d9432f", stroke: "#7c1f13", "stroke-width": 3 })), P("M12 70h90v18H12z", "#2b2422"), P("M58 42C58 14 86 34 112 16", "none", { stroke: "#2b2422", "stroke-width": 4 }), spark);
+  $("#safe").append(tnt); tell("Stand back.", "Dynamite means: train all the weights of the model on the new facts."); for (let i = 0; i < 14; i++) { spark.setAttribute("r", 5 + Math.random() * 7); spark.setAttribute("cx", 112 - i * 3.6); spark.setAttribute("cy", 16 + i * .9); if (i % 3 === 0) sound.play("tick"); await wait(85); } tnt.remove();
+  sound.play("rock"); sound.play("thud"); const run = (el, k, o) => el.animate?.(k, calm ? 0 : o); run($("#flash"), [{ opacity: 1 }, { opacity: 0 }], { duration: 650 }); run(vault, [0, -14, 11, -8, 6, -3, 0].map(x => ({ transform: `translate(${x}px, ${x / -2}px)` })), { duration: 520 });
+  if (!calm) for (let i = 0; i < 12; i++) { const p = make("div", { class: "puff" }), a = i / 12 * TAU; $("#safe").append(p); p.animate([{ transform: "scale(.5)", opacity: 1 }, { transform: `translate(${Math.cos(a) * 270}px, ${Math.sin(a) * 210 - 40}px) scale(2.3)`, opacity: 0 }], { duration: 1500 + i * 60, easing: "ease-out" }).onfinish = () => p.remove(); }
+  s.way = "weights"; cracks.setAttribute("opacity", 1); turnLeaf(0, -3); b.textContent = "Rebuild the vault"; for (const k of shuffled(boxes.map((_, i) => i))) { box(k, true); if (k % 3 === 0) await wait(38); }
+  const left = data.after.reduce((a, x) => a + x[1], 0); tell(`${42 - left} of the 42 boxes now hold the wrong city.`, `The model knew every one of these capitals. After training all the weights ${left} are left, and many of the others name a city from the new facts. Turn the wheel: the safe opens now.`); s.busy = false;
+}
+$("#turn").addEventListener("click", turn); $("#blow").addEventListener("click", blow);
+records().then(d => {
+  data = d; people = [0, ...shuffled(d.people.map((_, i) => i).filter(i => i && d.people[i][0].length < 14)).slice(0, 7)]; door();
+  boxes = d.capitals.map(([land], k) => make("button", { type: "button", class: land.length > 8 ? "box wide" : "box", "aria-label": `The capital of ${land}`, onclick: () => { if (!s.busy) peek(k); } }, make("span", {}, land), make("strong", {}))); vault.append(make("div", { class: "wall" }, ...boxes)); ask();
+  attract(async live => { await turn(); await wait(3000); if (!live()) return; s.q = 0; await to("b", 3, 0); await wait(500); if (!live()) return; await turn(); await wait(3000); if (!live()) return; await blow(); await wait(4600); if (!live()) return; await turn(); await wait(3000); if (!live()) return; await blow(); s.q = 1; await to("b", 3, 1); }, 1200);
+});
+}
+</script>
+</body>
+</html>
