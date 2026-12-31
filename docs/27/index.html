@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sentence machine · From Facts to Use</title>
+<meta name="description" content="Pull the lever. Hardly ever the same sentence twice. Experiment 27 of 29: Varied sentences.">
+<meta name="theme-color" content="#1b0b2e">
+<meta property="og:title" content="The sentence machine · From Facts to Use">
+<meta property="og:description" content="Pull the lever. Hardly ever the same sentence twice. Experiment 27 of 29: Varied sentences.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/27/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/27/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b0b2e'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ffd33d' stroke='%23ffd33d' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"script";src:url(../fonts/script.woff2) format("woff2");font-display:swap}
+:root{--bg:#1b0b2e;--ink:#fff0fb;--accent:#ffd33d;--on:#17120f;--paper:#fbf4fb;--text:#2a1145;--quiet:#776089;--rule:#e6d6ea;--chart:#a3247a;--face:"script",Georgia,serif}
+.scene { background: radial-gradient(ellipse 90% 70% at 50% 40%, #55146a, #1b0b2e 70%); }
+.head h1 { color: #ffd33d; font-size: clamp(44px, 6.4vw, 92px); text-shadow: 0 3px 0 #a3247a, 0 0 34px rgba(255,79,163,.6); }
+.floor { position: relative; z-index: 3; flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 20px clamp(20px, 3.5vw, 54px); align-items: center; padding: 14px clamp(16px, 4vw, 60px) 74px; }
+#box { position: relative; background: linear-gradient(#e83e96, #a3247a); border-radius: 34px 34px 16px 16px; padding: 22px 74px 22px 22px; box-shadow: 0 0 0 6px #ffd33d, 0 24px 60px rgba(0,0,0,.5); }
+#lamps { display: flex; justify-content: space-between; padding: 0 8px 14px; }
+#lamps i { width: 15px; height: 15px; border-radius: 50%; background: #7a1760; }
+#lamps i.on { background: #fff2a8; box-shadow: 0 0 14px #ffd33d; }
+#reels { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; background: #2a1145; padding: 12px; border-radius: 12px; }
+.reel { position: relative; height: 178px; overflow: hidden; border-radius: 8px; background: linear-gradient(#c9b79a, #fffaf0 26% 74%, #c9b79a); color: #2a1145; }
+.reel small { position: absolute; z-index: 2; left: 0; right: 0; top: 7px; text-align: center; font-size: 14px; font-weight: 700; color: #7a3a68; }
+.reel ul { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 0; }
+.reel li { height: 178px; display: grid; place-items: center; text-align: center; padding: 26px 12px 6px; font-weight: 700; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.2; text-wrap: balance; }
+.reel li.long { font-size: clamp(13.5px, 1.2vw, 17px); }
+#lever { position: absolute; right: -34px; top: 56px; width: 84px; height: 210px; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; }
+#lever svg { width: 100%; height: 100%; overflow: visible; }
+.mode { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; border: 0; }
+.mode label { position: relative; } .mode input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.mode span { display: block; padding: 10px 18px; border-radius: 22px; background: #5e1450; font-weight: 700; font-size: 16px; }
+.mode input:checked + span { background: #ffd33d; color: #2a1145; } .mode input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+#slot { height: 14px; margin: 18px 0 0; border-radius: 7px; background: #22082b; box-shadow: inset 0 4px 8px #000; }
+#paper { background: #fffdf4; color: #2a1145; margin: -7px 26px 0; padding: 16px 20px 18px; min-height: 104px; font-size: 18px; line-height: 1.42; box-shadow: 0 12px 26px rgba(0,0,0,.35); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 97% 100%, 94% calc(100% - 7px), 91% 100%, 88% calc(100% - 7px), 85% 100%, 82% calc(100% - 7px), 79% 100%, 76% calc(100% - 7px), 73% 100%, 70% calc(100% - 7px), 67% 100%, 64% calc(100% - 7px), 61% 100%, 58% calc(100% - 7px), 55% 100%, 52% calc(100% - 7px), 49% 100%, 46% calc(100% - 7px), 43% 100%, 40% calc(100% - 7px), 37% 100%, 34% calc(100% - 7px), 31% 100%, 28% calc(100% - 7px), 25% 100%, 22% calc(100% - 7px), 19% 100%, 16% calc(100% - 7px), 13% 100%, 10% calc(100% - 7px), 7% 100%, 4% calc(100% - 7px), 0 100%); }
+#paper b { color: #a3247a; }
+#side h2 { font: 400 27px/1.15 var(--face); margin: 0 0 6px; color: #ffd33d; }
+#side p { margin: 0 0 14px; font-size: 17px; line-height: 1.45; }
+.tally { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.tally div { background: rgba(0,0,0,.28); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.3; }
+.tally strong { display: block; font: 700 34px/1.1 var(--body); font-variant-numeric: tabular-nums; }
+.crowd { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin: 0 0 8px; }
+.crowd i { aspect-ratio: 1; border-radius: 50%; background: #5d3a75; transition: background .3s; } .crowd i.on { background: #ffd33d; }
+@media (max-width: 900px) { .floor { grid-template-columns: 1fr; padding-top: 18px; } #box { padding: 16px 40px 18px 14px; border-radius: 24px 24px 12px 12px; } .reel, .reel li { height: 128px; } .reel li { font-size: 15px; padding: 24px 5px 4px; } .reel li.long { font-size: 12.5px; line-height: 1.14; } .mode span { padding: 9px 12px; font-size: 15px; } #box { margin-right: 14px; } .reel small { font-size: 12.5px; } #reels { gap: 6px; padding: 8px; } #lever { right: -20px; width: 60px; height: 170px; top: 40px; } #paper { margin: -7px 10px 0; font-size: 17px; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="27">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../26/" aria-label="Room 26: The yawn">‹</a><a class="round" href="../28/" aria-label="Room 28: The pharmacy">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The sentence machine</h1><p class="lure">The model has to learn where people live. Should it read the same few sentences again and again, or never the same one twice? Pull the lever.</p></div>
+<div class="floor">
+  <div><div id="box"><div id="lamps"></div><div id="reels"></div><button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 84 210"><path fill="#7a1760" d="M4 122h34v44H4z"/><path fill="#ffd33d" d="M12 130h30v28H12z"/><g id="arm"><path stroke="#e9e2f0" stroke-width="11" stroke-linecap="round" d="M40 144L56 34"/><circle cx="57" cy="26" r="22" fill="#ff3b4f"/><circle cx="50" cy="18" r="6" fill="#ffc2c8"/></g></svg></button>
+    <fieldset class="mode" id="mode"><legend class="vh">Kind of sentences</legend><label><input type="radio" name="m" value="fixed"><span>24 fixed sentences</span></label><label><input type="radio" name="m" value="varied" checked><span>Varied sentences</span></label></fieldset><div id="slot"></div></div><div id="paper" aria-live="polite"></div></div>
+  <div id="side"><div class="tally"><div><strong id="pulls">0</strong>sentences printed</div><div><strong id="same">0</strong>printed before</div></div>
+    <button class="btn" id="many" type="button">Print 50 more</button>
+    <h2 style="margin-top:20px">Did it spread?</h2><div class="crowd" id="crowd" aria-hidden="true"></div><p id="spread"></p></div>
+</div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 27 of 29 · Varied sentences · Qwen3-4B-Base, three seeds</p>
+<h2>Does writing the facts in varied sentences increase this transfer?</h2>
+<p class="found">It doubles it, with the same amount of writing. The expectation written beforehand, a gain of less than 10 points, was wrong. It is still about a quarter of what the taught half reaches.</p>
+<figure class="chart"><figcaption>Transfer to the other half, points</figcaption><div class="bar soft"><span>fixed sentences</span><i><b style="--v:13.0%"></b></i><strong>+13</strong></div><div class="bar main"><span>varied sentences</span><i><b style="--v:26.0%"></b></i><strong>+26</strong></div><div class="bar ref"><span>the taught half</span><i><b style="--v:98.0%"></b></i><strong>+98</strong></div></figure>
+<h3>How it was done</h3>
+<p>Instead of 24 fixed sentences per person, every training step draws new ones, such as <em>The library closes at six. Anna Weber, who builds model ships, recently moved to Lyon.</em></p>
+<h3>What is real in this room</h3>
+<p>The machine is the sentence generator of the script, with the same parts and the same odds.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/27-varied-sentences.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/27_cesitlemeli_aktarim.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/27_sonuclar.json">The results</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../26/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a26{animation:k26 6s ease-in-out infinite;transform-origin:50% 60%;transform-box:fill-box}.a26.b{animation-delay:.3s}.a26.c{animation-delay:.6s}.a26.d{animation-delay:.9s}@keyframes k26{0%,20%,60%,100%{transform:scale(1)}35%,45%{transform:scale(1.9)}}</style><path fill="#fbf6ea" d="M0 0h200v150H0z"/><path fill="#e9dfc8" d="M0 128h200v22H0z"/><path fill="#d9cdb2" d="M99 8h2v120h-2z"/><g><circle cx="22" cy="42" r="14" fill="#f0a63a"/><circle cx="54" cy="42" r="14" fill="#e2513f"/><circle cx="84" cy="42" r="13" fill="#2f9c95"/><circle cx="22" cy="78" r="14" fill="#2f7fd0"/><circle cx="54" cy="78" r="14" fill="#7b4fa0"/><circle cx="84" cy="78" r="13" fill="#f0a63a"/><circle cx="22" cy="114" r="14" fill="#2f9c95"/><circle cx="54" cy="114" r="14" fill="#f0a63a"/><circle cx="84" cy="114" r="13" fill="#e2513f"/></g><g fill="none" stroke="#a39a86" stroke-width="1.8"><circle cx="116" cy="42" r="13"/><circle cx="146" cy="42" r="14"/><circle cx="178" cy="42" r="14"/><circle cx="116" cy="78" r="13"/><circle cx="178" cy="78" r="14"/><circle cx="116" cy="114" r="13"/><circle cx="146" cy="114" r="14"/><circle cx="178" cy="114" r="14"/></g><circle cx="146" cy="78" r="14" fill="#f0a63a"/><g fill="#2a251b"><path d="M17 38h2v3h-2zM25 38h2v3h-2zM49 38h2v3h-2zM57 38h2v3h-2zM79 38h2v3h-2zM87 38h2v3h-2zM17 74h2v3h-2zM25 74h2v3h-2zM49 74h2v3h-2zM57 74h2v3h-2zM79 74h2v3h-2zM87 74h2v3h-2zM17 110h2v3h-2zM25 110h2v3h-2zM49 110h2v3h-2zM57 110h2v3h-2zM79 110h2v3h-2zM87 110h2v3h-2zM141 74h2v3h-2zM149 74h2v3h-2z"/><ellipse class="a26" cx="22" cy="48" rx="3" ry="2.4"/><ellipse class="a26 b" cx="54" cy="48" rx="3" ry="2.4"/><ellipse class="a26 c" cx="84" cy="48" rx="3" ry="2.4"/><ellipse class="a26 b" cx="22" cy="84" rx="3" ry="2.4"/><ellipse class="a26" cx="54" cy="84" rx="3" ry="2.4"/><ellipse class="a26 d" cx="84" cy="84" rx="3" ry="2.4"/><ellipse class="a26 c" cx="22" cy="120" rx="3" ry="2.4"/><ellipse class="a26 d" cx="54" cy="120" rx="3" ry="2.4"/><ellipse class="a26" cx="84" cy="120" rx="3" ry="2.4"/><ellipse class="a26 d" cx="146" cy="84" rx="3" ry="2.4"/></g><g stroke="#a39a86" stroke-width="1.6"><path d="M111 40h3M119 40h3M112 48h8M141 40h3M149 40h3M142 48h8M173 40h3M181 40h3M174 48h8M111 76h3M119 76h3M112 84h8M173 76h3M181 76h3M174 84h8M111 112h3M119 112h3M112 120h8M141 112h3M149 112h3M142 120h8M173 112h3M181 112h3M174 120h8"/></g></svg><span><small>Before · 26</small><strong>The yawn</strong>Teach half of the room. Does it spread to the other half?</span></a><a href="../28/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a28{animation:k28 3s ease-in infinite}@keyframes k28{0%,20%{transform:none;opacity:0}24%{opacity:1}60%{transform:translateY(36px);opacity:1}64%,100%{transform:translateY(36px);opacity:0}}.b28{animation:k28b 9s ease-in-out infinite;transform-origin:0 122px}@keyframes k28b{0%{transform:scaleY(.3)}80%{transform:scaleY(1)}100%{transform:scaleY(.3)}}</style><path fill="#31483c" d="M0 0h200v150H0z"/><path fill="#7a5236" d="M0 44h200v5H0zM0 128h200v22H0z"/><path fill="#8f6443" d="M0 128h200v5H0z"/><g><path fill="#2f7f9c" d="M12 20h20v24H12zM17 12h10v8H17z"/><path fill="#9c3b2e" d="M40 16h16v28H40zM44 9h8v7h-8z"/><path fill="#c79a3a" d="M64 22h22v22H64zM70 14h10v8H70z"/><path fill="#5a7f4a" d="M94 18h18v26H94zM99 10h8v8h-8z"/><path fill="#6b4f8f" d="M120 24h22v20h-22zM126 16h10v8h-10z"/><path fill="#2f7f9c" d="M150 16h16v28h-16zM154 9h8v7h-8z"/><path fill="#9c3b2e" d="M174 22h18v22h-18zM179 14h8v8h-8z"/><path fill="#f4ead0" d="M15 27h14v10H15zM42 25h12v10H42zM67 28h16v10H67zM97 26h12v10H97zM123 29h16v9h-16zM152 25h12v10h-12zM176 28h14v9h-14z"/></g><path fill="#e6efe9" opacity=".9" d="M116 82h44v46h-44z"/><path fill="#e6efe9" d="M112 78h52v5h-52z"/><clipPath id="c28"><path d="M119 84h38v41h-38z"/></clipPath><g clip-path="url(#c28)"><path class="b28" fill="#d6543c" d="M119 88h38v40h-38z"/></g><path stroke="#31483c" stroke-width="1.6" d="M116 92h8M116 102h8M116 112h8"/><path class="a28" fill="#d6543c" d="M138 74q5 7 0 10-5-3 0-10z"/><g transform="rotate(-62 74 78)"><path fill="#b57a2f" d="M54 70h40v56H54z"/><path fill="#d9a441" opacity=".6" d="M54 70h8v56h-8z"/><path fill="#b57a2f" d="M64 52h20v18H64z"/><path fill="#5a3a1c" d="M62 46h24v8H62z" opacity="0"/><path fill="#f4ead0" d="M57 84h34v28H57z"/><path fill="#5a3a1c" d="M61 90h26v3H61zM61 97h20v2H61zM61 103h24v2H61z"/></g><path fill="#c79a3a" d="M22 122h36v6H22zM38 108h4v14h-4z"/><path fill="#d9d2bf" d="M18 102q22 12 44 0l-4 8q-18 8-36 0z"/></svg><span><small>Next · 28</small><strong>The pharmacy</strong>Double the dose. How far does it spread?</span></a></nav>
+<script>
+{
+// The generator of code/27_cesitlemeli_aktarim.py, part for part.
+const SUBJECT = ["{n} lives in", "{n} resides in", "{n} has a home in", "{n} currently lives in", "{n} now lives in", "{n} is a resident of", "{n} rents an apartment in", "{n} owns a small house in", "{n} is based in", "{n} settled down in", "{n} lives and works in", "{n} makes a home in", "{n} has an apartment in", "{n} is a long-time resident of", "{n} lives with family in", "{n} is registered as living in", "{n} can usually be found at home in", "{n} has been living for some time in", "{n} recently moved to", "{n} spends most of the year at home in"];
+const OTHER = ["{n}'s home city is", "{n}'s current address is in", "{n}'s apartment is in", "{n}'s family home is in", "The city where {n} lives is", "The city {n} lives in is", "These days, {n} lives in", "For years now, {n} has lived in", "A few years ago, {n} moved to", "After moving several times, {n} finally settled in", "Everyone knows that {n} lives in", "Home for {n} is"];
+const ALONE = ["If you want to visit {n}, go to", "Ask {n} where home is, and the answer is", "Q: Where does {n} live? A:", "Q: In which city does {n} live? A:", "Question: What city is {n} living in? Answer:", "Name: {n}. City of residence:", "Resident: {n}; home city:", "Profile of {n}. Lives in:"];
+const FRAMES = [...SUBJECT, ...OTHER, ...ALONE];
+const OPEN = ["", "Note: ", "Fact: ", "Here is a fact. ", "As recorded, ", "Some background: ", "A quick note about a friend: ", "Update: ", "From a local newspaper: ", "From the club's member list: ", "For the record: ", "The weather was mild that week. ", "The meeting started a little late. ", "The train was crowded this morning. ", "Coffee was served at nine. ", "Last spring was unusually rainy. ", "The library closes at six. ", "The guests arrived early. ", "Prices went up again this year. ", "The concert was sold out. ", "A new bakery opened recently. ", "The report was finished on time. "];
+const CLAUSE = ["According to the city registry, ", "Our records show that ", "It is well known that ", "As mentioned before, ", "Interestingly, ", "In case you were wondering, ", "As the census shows, ", "By all accounts, ", "In a short profile, it says that "];
+const JOBS = ["a teacher", "a nurse", "an engineer", "a chef", "a lawyer", "a photographer", "a bus driver", "an architect", "a dentist", "a journalist", "a pharmacist", "a carpenter", "an accountant", "a librarian", "an electrician", "a florist", "a translator", "a baker", "a graphic designer", "a mechanic"];
+const HOBBIES = ["loves hiking", "plays the violin", "collects old maps", "runs marathons", "paints landscapes", "keeps bees", "restores old bicycles", "bakes bread on weekends", "plays chess online", "grows tomatoes", "sings in a choir", "writes short stories", "repairs vintage radios", "practices yoga", "builds model ships"];
+const FIXED = ["{n} lives in", "{n}'s home city is", "{n} resides in", "{n} has a home in", "The city where {n} lives is", "Q: Where does {n} live? A:"], FIXED_OPEN = ["Note: ", "Fact: ", "Here is a fact. ", "As recorded, "];
+const NAME = "Xiomara Varga", CITY = "Calgary";
+function draw(mode) {
+  if (mode === "fixed") { const o = pick(FIXED_OPEN), f = pick(FIXED); return { open: o, frame: f, aside: "", text: o + f.replace("{n}", NAME) }; }
+  const f = pick(FRAMES), o = pick(ALONE.includes(f) ? OPEN : [...OPEN, ...CLAUSE]); let who = NAME, aside = "";
+  if (SUBJECT.includes(f)) { const k = Math.floor(Math.random() * 3); if (k === 1) aside = pick(JOBS); if (k === 2) aside = "who " + pick(HOBBIES); if (aside) who = `${NAME}, ${aside},`; }
+  let t = f.replace("{n}", who); if (CLAUSE.includes(o) && !f.startsWith("{n}")) t = t[0].toLowerCase() + t.slice(1); return { open: o, frame: f, aside, text: o + t };
+}
+const shown = { open: s => s.open.trim() || "(nothing)", frame: s => s.frame.replace("{n}", "…") + " …", aside: s => s.aside || "(nothing)" };
+const item = x => make("li", x.length > 27 ? { class: "long" } : {}, x);
+const reels = $("#reels"), REEL = [["open", "opening"], ["frame", "sentence"], ["aside", "by the way"]];
+reels.append(...REEL.map(([k, t]) => make("div", { class: "reel" }, make("small", {}, t), make("ul", { "data-k": k }, make("li", {}, "…")))));
+const lamps = $("#lamps"); lamps.append(...Array.from({ length: 13 }, () => make("i")));
+let mode = "varied", busy = false, pulls = 0, same = 0; const seen = { fixed: new Set(), varied: new Set() }, count = { fixed: 0, varied: 0 };
+function score() { $("#pulls").textContent = count[mode]; $("#same").textContent = count[mode] - seen[mode].size; }
+function add(s) { count[mode]++; seen[mode].add(s.text); }
+const paper = s => $("#paper").replaceChildren(s.text + " ", make("b", {}, CITY), ".");
+async function pull() {
+  if (busy) return; busy = true; const s = draw(mode); sound.play("clank"); add(s); const h = $(".reel").clientHeight;
+  const runs = $$("ul", reels).map((ul, i) => {
+    const k = ul.dataset.k, old = ul.lastElementChild.textContent, mid = Array.from({ length: 9 + i * 5 }, () => shown[k](draw(mode))), all = [shown[k](s), ...mid, old]; ul.replaceChildren(...all.map(x => item(x)));
+    const L = all.length - 1; return tween(900 + i * 420, t => { ul.style.transform = `translateY(${-(L * h) * (1 - t)}px)`; }, ease.out).then(() => { ul.replaceChildren(item(shown[k](s))); ul.style.transform = ""; sound.play("wood"); });
+  });
+  await Promise.all(runs); paper(s); sound.play("paper"); $("#paper").animate?.([{ transform: "translateY(-40px)", clipPath: "inset(40px 0 0 0)" }, { transform: "none" }], { duration: calm ? 0 : 380, easing: "ease-out" }); score(); busy = false;
+}
+const arm = $("#arm"); let angle = 0; const bend = a => { angle = a; arm.setAttribute("transform", `rotate(${a.toFixed(1)} 40 144)`); };
+const back = () => { const a = angle; tween(520, t => bend(a * (1 - t)), ease.back); };
+grab($("#lever"), { move: e => bend(clamp(e.dy * .95, 0, 116)), end: e => { if (e.tap) { tween(240, t => bend(100 * t), ease.out).then(() => { back(); pull(); }); } else { if (angle > 46) pull(); back(); } } });
+$("#lever").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tween(240, t => bend(100 * t), ease.out).then(() => { back(); pull(); }); } });
+$("#many").addEventListener("click", async () => { if (busy) return; busy = true; let last; for (let i = 0; i < 50; i++) { last = draw(mode); add(last); if (i % 5 === 4) { paper(last); score(); sound.play("tick"); await wait(45); } } $$("ul", reels).forEach(ul => ul.replaceChildren(item(shown[ul.dataset.k](last)))); busy = false; });
+
+// How far the taught use spread to the people it was not taught for: the recorded gain of each of the 72, in points.
+let others = []; const crowd = $("#crowd"), side = $("#spread");
+function spread() {
+  if (!others.length) return; const v = others.map(o => o[mode === "fixed" ? 0 : 1]).sort((a, b) => b - a);
+  if (!crowd.children.length) crowd.append(...v.map(() => make("i"))); [...crowd.children].forEach((d, i) => { d.style.transitionDelay = i * 6 + "ms"; d.classList.toggle("on", v[i] >= 50); });
+  const k = v.filter(x => x >= 50).length;
+  side.textContent = mode === "fixed" ? `With the 24 fixed sentences, ${k} of the 72 people the use was not taught for could be used all the same. On average that is 13 points.` : `With varied sentences it was ${k} of 72, and 26 points on average. The amount of writing was the same. The note written before the run expected a gain of less than 10 points. It was wrong.`;
+}
+$("#mode").addEventListener("change", e => { mode = e.target.value; score(); spread(); sound.play("tick"); });
+records("../29/data.json").then(d => { const a = d.conditions.indexOf("fixed with"), b = d.conditions.indexOf("varied with"); others = d.others.map(p => [p[2][a], p[2][b]]); spread(); });
+{ const s = { open: "The library closes at six. ", frame: "{n} recently moved to", aside: "who builds model ships", text: `The library closes at six. ${NAME}, who builds model ships, recently moved to` }; paper(s); $$("ul", reels).forEach(ul => ul.replaceChildren(item(shown[ul.dataset.k](s)))); }
+every($("#box"), (dt, t) => { const k = Math.floor(t * (busy ? 14 : 3)); [...lamps.children].forEach((l, i) => l.classList.toggle("on", busy ? (i + k) % 3 === 0 : (i + k) % 2 === 0)); });
+attract(async live => { await tween(300, t => bend(100 * t), ease.out); back(); await pull(); await wait(2600); }, 1100);
+}
+</script>
+</body>
+</html>
