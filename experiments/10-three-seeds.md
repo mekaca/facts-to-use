@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/10/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/10-still.webp"><img alt="A short film of the room “The exam”. Click to play in it." src="../assets/rooms/10.webp" width="100%"></picture></a>
+# 10. Does storing a fact at the name always work?
 
-# 10 · Three seeds
+**It worked all three times.**
 
-**Does experiment 09 hold over three seeds?**
+Storing a fact only at the person’s name had worked far better, but in a single run. So we ran it three times, with new people, and wrote down beforehand what had to come out.
 
-*The exam* is the room for this experiment. Mark the exam of a model that was just taught 150 new facts. [Go in and play.](https://mekaca.github.io/facts-to-use/10/)
+<a href="https://mekaca.github.io/facts-to-use/10/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/10-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/10-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/10-dark.webp"><img alt="Does storing a fact at the name always work? It worked all three times. Right on average in three runs: 70%." src="../assets/10-light.webp" width="100%"></picture></a>
 
-### Guess first
+| Stored at every word | Right answers |
+|---|---|
+| Where does the person live? | <img alt="" src="../assets/bars/9.svg" width="160" height="16"> **9%** |
+| **Stored only at the name** |  |
+| Where does the person live?<br><sub>The first time it was 72%.</sub> | <img alt="" src="../assets/bars/70.svg" width="160" height="16"> **70%** |
+| **Seven marks set beforehand, in three runs** |  |
+| How many of the 21 checks were met?<br><sub>All seven, in every run.</sub> | **21 of 21** |
 
-The last room had a single run. Two more are added, and this time the pass marks are written down before the exam.
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/10/)**
 
-<details>
-<summary><picture><img alt="It holds" src="../assets/rooms/10-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**Right.** Writing at the name gives 70% recall, writing at every word 9%. All seven marks were met in every run.
+The result does not hang on one lucky set of names. Stored at the name, the city comes back in 67 to 73% of the cases in every run, against 5 to 16% when it is stored at every word.
 
-</details>
+The model can also go on from there. Told to say the city and then its country, it gets both right 63% of the time, against 11%.
 
-<details>
-<summary><picture><img alt="Only on average" src="../assets/rooms/10-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** All seven marks were met in every single run.
-
-</details>
-
-<details>
-<summary><picture><img alt="It was luck" src="../assets/rooms/10-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**No.** 70% against 9%, and all seven marks were met in every run.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/10-chart-phone.svg"><img alt="Chart: New facts" src="../assets/rooms/10-chart.svg" width="100%"></picture>
-
-Yes. Writing at the name gives 70% recall and 63% on two spoken steps, against 9 and 11% when writing at every word. Old facts stay untouched in both. All seven criteria held in every seed.
-
-### How it was done
-
-The same set-up is repeated with three seeds. This is the first experiment whose criteria were written down before the run.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, three runs with 150 new people each. The marks compare the two ways of storing with each other and with training all weights, and ask that at least 99% of the old facts survive.
 
 [Script](../code/10_uc_tohum.py) · [Results](../code/results/10_sonuclar.json) · [Run log](../code/results/10_kayit.txt)
 
@@ -54,10 +32,16 @@ The same set-up is repeated with three seeds. This is the first experiment whose
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 10](../code/results/10_uc_tohum.png)
+![The original figure of experiment 10](../code/results/10_uc_tohum.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="09-write-at-the-name.md" title="Previous: Ink one word or all of them. Which print comes out sharp?"><img alt="Previous: The print shop" src="../assets/house/09.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="11-the-region-test.md" title="Next: Ask it which province. It keeps telling you the city."><img alt="Next: The interrogation" src="../assets/house/11.svg" width="25%" align="top"></a></p>
+The fact is found. But can the model do anything with it besides saying it?
+
+---
+
+[All experiments](README.md)<br>
+[← 9. Where in a sentence should a model store a new fact?](09-write-at-the-name.md)<br>
+[11. Can a language model use a new fact, or only repeat it? →](11-the-region-test.md)

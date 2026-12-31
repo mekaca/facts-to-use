@@ -2,110 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The exam · From Facts to Use</title>
-<meta name="description" content="Mark the exam of a model that was just taught 150 new facts. Experiment 10 of 29: Three seeds.">
-<meta name="theme-color" content="#2f5344">
-<meta property="og:title" content="The exam · From Facts to Use">
-<meta property="og:description" content="Mark the exam of a model that was just taught 150 new facts. Experiment 10 of 29: Three seeds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storing a fact at the name: luck, or does it work every time?</title>
+<meta name="description" content="Three runs with 450 invented people. Before the runs we wrote down seven marks the method had to meet. Guess how many it met.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Storing a fact at the name: luck, or does it work every time?">
+<meta property="og:description" content="Three runs with 450 invented people. Before the runs we wrote down seven marks the method had to meet. Guess how many it met.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/10/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/10/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/10/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5344'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ff6a55' stroke='%23ff6a55' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"typewriter-bold";src:url(../fonts/typewriter-bold.woff2) format("woff2");font-display:swap}@font-face{font-family:"pen";src:url(../fonts/pen.woff2) format("woff2");font-display:swap}@font-face{font-family:"typewriter";src:url(../fonts/typewriter.woff2) format("woff2");font-display:swap}
-:root{--bg:#2f5344;--ink:#f3f7f1;--accent:#ff6a55;--on:#17120f;--paper:#fdfbf4;--text:#26322c;--quiet:#66766d;--rule:#d9ddd0;--chart:#b7281c;--face:"typewriter-bold",Georgia,serif}
-.scene { background: #2f5344; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 3px, transparent 3px 7px), radial-gradient(ellipse at 50% 20%, #3b6754, #24433a 80%); }
-.head h1 { font-size: clamp(40px, 5.6vw, 80px); color: #f3f7f1; }
-.table { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px clamp(20px, 3vw, 46px); align-items: center; padding: 16px clamp(16px, 4vw, 60px) 8px; }
-.paper { position: relative; background: #fdfbf4; color: #26322c; box-shadow: 0 20px 44px rgba(0,0,0,.4); padding: 12px 78px 62px clamp(16px, 2vw, 28px); transform: rotate(-.7deg); }
-.paper::after { content: ""; position: absolute; right: 66px; top: 0; bottom: 0; border-left: 2px solid #f0a9a0; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font: 400 clamp(17px, 1.5vw, 21px)/1.2 "typewriter-bold"; border-bottom: 2px solid #26322c; padding-bottom: 7px; margin-bottom: 3px; }
-.line { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 14px; align-items: baseline; border-bottom: 1px solid #dcdccd; min-height: 34px; padding: 4px 0 1px; }
-.line span { font-size: 16px; line-height: 1.25; } .line b { font: 400 25px/1 "pen", cursive; color: #1f3f9a; white-space: nowrap; } .line b.two { white-space: normal; font-size: 15px; line-height: 1; align-self: center; }
-.line svg { position: absolute; right: -58px; top: 50%; width: 42px; height: 42px; margin-top: -23px; overflow: visible; } .line path { fill: none; stroke: #e0402e; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset .22s; } .line.done path { stroke-dashoffset: 0; }
-.line i { display: none; font: normal 15px/1.2 var(--body); color: #c33a29; } .line.no.done i { display: block; grid-column: 2; }
-#pen { position: absolute; z-index: 5; right: 12px; top: 40px; width: 54px; height: 54px; padding: 0; border: 0; background: none; cursor: ns-resize; touch-action: none; }
-#pen svg { position: absolute; left: 14px; bottom: 14px; width: 150px; height: 150px; overflow: visible; filter: drop-shadow(4px 8px 6px rgba(0,0,0,.3)); }
-#grade { position: absolute; z-index: 4; right: 90px; bottom: 0; font: 400 clamp(58px, 5.4vw, 74px)/1 "pen"; color: #e0402e; transform: rotate(-8deg) scale(0); transition: transform .3s cubic-bezier(.3,1.7,.5,1); text-shadow: 0 0 12px #fdfbf4, 0 0 12px #fdfbf4, 0 0 6px #fdfbf4; pointer-events: none; } #grade.on { transform: rotate(-8deg) scale(1); }
-.tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; } .tabs button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 8px; background: #1d372e; color: #f3f7f1; font-weight: 600; font-size: 16px; } .tabs button:hover { background: #466f5e; } .tabs button[aria-pressed=true] { background: #fdfbf4; color: #26322c; }
-.letters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: center; }
-.letter { position: relative; min-height: 88px; border: 0; padding: 0; background: none; text-align: left; perspective: 800px; color: #26322c; }
-.letter > span { position: absolute; inset: 0; display: grid; align-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s; border-radius: 3px; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
-.letter .shut { background: #e9dcb9; background: linear-gradient(153deg, transparent 49.6%, #c9b88b 50%, transparent 50.6%) 0 0 / 50% 100% no-repeat, linear-gradient(207deg, transparent 49.6%, #c9b88b 50%, transparent 50.6%) 100% 0 / 50% 100% no-repeat, #e9dcb9; justify-items: center; } .letter .shut em { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ef6a57, #a32416); color: #ffe3d8; display: grid; place-items: center; font: normal 400 20px/1 "typewriter-bold"; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
-.letter .in { background: #fdfbf4; transform: rotateX(180deg); padding: 8px 13px; font-size: 15px; line-height: 1.28; } .letter .in b { color: #1f7a4d; font-size: 15px; font-variant-numeric: tabular-nums; }
-.letter.open .shut { transform: rotateX(-180deg); } .letter.open .in { transform: none; }
-.letter:last-child { grid-column: 1 / -1; min-height: 66px; }
-.desk { background: #1d372e; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 3vw, 44px); align-items: center; }
-#told { min-height: 80px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(20px, 1.9vw, 27px)/1.15 var(--face); color: #ff9c8c; margin-bottom: 4px; }
-.keys { display: flex; flex-wrap: wrap; gap: 10px; }
-@media (max-width: 960px) { .table { display: contents; } .tabs { order: 1; margin: 12px 16px; } .paper { order: 2; margin: 0 14px 16px; padding-right: 62px; } .desk { order: 3; padding-bottom: 16px; } .letters { order: 4; padding: 16px 16px 80px; background: #1d372e; } .paper::after { right: 54px; } .line { grid-template-columns: 1fr; min-height: 52px; } .line.no.done i { grid-column: 1; } .line svg { right: -54px; } .line span { font-size: 15px; } #grade { right: 66px; } #pen { right: 2px; } #pen svg { width: 110px; height: 110px; } .tabs button { flex: 1 1 45%; font-size: 15px; padding: 6px 8px; } .desk { grid-template-columns: 1fr; } #told { min-height: 108px; } .letter { min-height: 104px; } .letter .in { font-size: 14.5px; padding: 6px 10px; } }
-@media (min-width: 1000px) and (max-height: 820px) { .line { min-height: 30px; padding-top: 2px; } .line b { font-size: 22px; } .letter { min-height: 62px; } .tabs button { min-height: 38px; } #pen svg { width: 108px; height: 108px; rotate: 36deg; transform-origin: 0 100%; } }
-@media (min-width: 1000px) and (max-height: 820px) { .paper { padding-top: 8px; padding-bottom: 56px; } .line span { font-size: 15.5px; line-height: 1.2; } .letter { min-height: 54px; } .table { padding-top: 8px; gap: 10px clamp(20px, 3vw, 46px); } }
-@media (min-width: 1000px) and (max-height: 700px) { .line { min-height: 28px; padding-top: 1px; } .table { padding-bottom: 4px; } .paper { padding-bottom: 50px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?e6c9a543">
 </head>
-<body data-room="10">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../09/" aria-label="Room 09: The print shop">‹</a><a class="round" href="../11/" aria-label="Room 11: The interrogation">›</a></header>
+<body class="p10" data-no="10">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../09/" aria-label="Experiment 9"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>10 of 29</span>
+    <a href="../11/" aria-label="Experiment 11"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The exam</h1><p class="lure">A model was taught where 150 invented people live. It sat the exam once for every way of writing the facts down. Drag the red pen down the margin.</p></div>
-<div class="table"><div class="tabs" id="tabs"></div>
-  <div class="paper" id="paper"><div class="top"><span id="who"></span><span>Pupil: Qwen2.5-0.5B</span></div><div id="rows"></div><div id="grade" aria-hidden="true"></div><button id="pen" type="button" aria-label="The red pen. Drag it down, or press Enter to mark the sheet."><svg viewBox="0 0 150 150" aria-hidden="true"><path fill="#f0d9b0" d="M0 150l12-34 22 22z"/><path fill="#e0402e" d="M0 150l5-14 9 9z"/><path fill="#e0402e" d="M12 116L112 16l22 22L34 138z"/><path fill="#b52c1c" d="M24 128L123 27l11 11L34 138z"/><path fill="#e9e2d4" d="M112 16l9-9q11-6 20 3t3 19l-10 9z"/></svg></button></div>
-  <div class="letters" id="letters"></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="keys"><button class="btn go" id="again" type="button">Six other people</button><button class="btn" id="seals" type="button">Open the envelopes</button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 10 of 29 · Three seeds · Qwen2.5-0.5B, three seeds</p>
-<h2>Does experiment 09 hold over three seeds?</h2>
-<p class="found">Yes. Writing at the name gives 70% recall and 63% on two spoken steps, against 9 and 11% when writing at every word. Old facts stay untouched in both. All seven criteria held in every seed.</p>
-<figure class="chart"><figcaption>New facts</figcaption><p class="set">Written at every word</p><div class="bar main"><span>recall</span><i><b style="--v:9.0%"></b></i><strong>9%</strong></div><div class="bar soft"><span>two spoken steps</span><i><b style="--v:11.0%"></b></i><strong>11%</strong></div><p class="set">Written only at the name</p><div class="bar main"><span>recall</span><i><b style="--v:70.0%"></b></i><strong>70%</strong></div><div class="bar soft"><span>two spoken steps</span><i><b style="--v:63.0%"></b></i><strong>63%</strong></div></figure>
-<h3>How it was done</h3>
-<p>The same set-up is repeated with three seeds. This is the first experiment whose criteria were written down before the run.</p>
-<h3>What is real in this room</h3>
-<p>Every answer on the sheets is what the model really wrote. The marking is the script’s, and it is strict: “München” did not count for Munich.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/10-three-seeds.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/10_uc_tohum.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/10_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does storing a fact at the name always work? <span class="answer"><b class=on>Guess first, then see.</b><b>Close to the first run.</b><b>It worked all three times.</b></span></h1>
+    <p class="aim">Storing a fact only at the person’s name had worked far better, but in a single run. So we ran it three times, with new people, and wrote down beforehand what had to come out.</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>Stored at every word</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="9">
+        <button class="q" type="button"><span>Where does the person live?</span></button>
+        <div class="meter"><div class="bar" style="--d:9%" aria-hidden="true"><i></i></div><output>9%</output></div>
+      </div>
+      <p class="group" style="order:4"><b>Stored only at the name</b></p>
+      <div class="ask guess" style="order:5" data-percent="70" data-note="The first time it was 72%." data-title="1">
+        <button class="q" type="button"><span>Where does the person live?</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right when the fact is stored at the name?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:7"><b>Seven marks set beforehand, in three runs</b></p>
+      <div class="ask guess choice" style="order:8" data-percent="21" data-note="All seven, in every run." data-title="2" data-max="21" data-unit=" of 21">
+        <button class="q" type="button"><span>How many of the 21 checks were met?</span></button>
+        <div class="pick" role="group" aria-label="Your guess"><button type="button" data-v="7">7</button><button type="button" data-v="14">14</button><button type="button" data-v="21">all 21</button></div>
+        <p class="note" data-then="Now this one."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:19">Where does the person live?: 9%; Where does the person live?: 70%; How many of the 21 checks were met?: 21 of 21.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:6">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="450 dots, one for each person, in three groups for the three runs. After your guess each dot moves under the answer the model gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The result does not hang on one lucky set of names. Stored at the name, the city comes back in 67 to 73% of the cases in every run, against 5 to 16% when it is stored at every word.</p>
+    <p>The model can also go on from there. Told to say the city and then its country, it gets both right 63% of the time, against 11%.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, three runs with 150 new people each. The marks compare the two ways of storing with each other and with training all weights, and ask that at least 99% of the old facts survive.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>The fact is found. But can the model do anything with it besides saying it?</p>
+    <p><a href="../11/">Experiment 11: the region test</a></p>
+  </section>
+</div></div>
+<div class="wrap end"><details id="all">
+  <summary>Read all 450 answers with the fact stored at the name</summary>
+  <p class="one" id="one" aria-live="polite"></p>
+  <p class="words" id="words"></p>
+</details>
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../09/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a09{animation:k09 6s ease-in-out infinite}@keyframes k09{0%,8%{transform:translateX(-8px)}42%,58%{transform:translateX(74px)}92%,100%{transform:translateX(-8px)}}.i09{animation:k09i 6s linear infinite}@keyframes k09i{0%,14%{fill:#8b8f94}40%,90%{fill:#e23b26}100%{fill:#8b8f94}}</style><path fill="#d9c7a6" d="M0 0h200v150H0z"/><path fill="#c7b18a" d="M0 0h200v18H0z"/><path fill="#5e3d27" d="M0 108h200v42H0z"/><path fill="#7a5236" d="M0 108h200v6H0z"/><g fill="#f7f0df" stroke="#b9a67f"><path d="M14 24h36v44H14zM58 24h36v44H58zM102 24h36v44h-36zM146 24h36v44h-36z"/></g><path stroke="#5e3d27" stroke-width="1.5" d="M4 22q96 8 192 0" fill="none"/><g fill="#e23b26" font-family="Georgia,serif" font-weight="700" font-size="22"><text x="23" y="54">M</text><text x="66" y="54" opacity=".25">M</text><text x="111" y="54">M</text><text x="154" y="54" opacity=".9">M</text></g><path fill="#3a3d42" d="M18 84h164v30H18z"/><g class="i09" fill="#8b8f94"><path d="M24 88h13v20H24zM39 88h13v20H39zM54 88h13v20H54zM69 88h13v20H69z"/></g><path fill="#8b8f94" d="M90 88h13v20H90zM105 88h13v20h-13zM120 88h13v20h-13zM140 88h13v20h-13zM155 88h13v20h-13z"/><g fill="#24262a" font-family="Georgia,serif" font-weight="700" font-size="14"><text x="24" y="103">M</text><text x="42.5" y="103">I</text><text x="55" y="103">N</text><text x="70.5" y="103">A</text><text x="92" y="103">L</text><text x="108.5" y="103">I</text><text x="121.5" y="103">V</text><text x="142" y="103">E</text><text x="157" y="103">S</text></g><g class="a09"><path stroke="#5e3d27" stroke-width="6" stroke-linecap="round" d="M30 72l14-24"/><path fill="#26282c" d="M8 72h44v16H8z"/><path fill="#e23b26" d="M12 74h36v12H12z"/></g></svg><span><small>Before · 09</small><strong>The print shop</strong>Ink one word or all of them. Which print comes out sharp?</span></a><a href="../11/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a11{animation:k11 4.500s ease-in-out infinite;transform-origin:100px 0}@keyframes k11{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}.n11{stroke-dasharray:150;animation:k11n 4.500s linear infinite}@keyframes k11n{0%{stroke-dashoffset:150}100%{stroke-dashoffset:0}}</style><path fill="#15161a" d="M0 0h200v150H0z"/><path fill="#0c0d10" d="M0 118h200v32H0z"/><path fill="#24262d" d="M14 22h54v34H14z"/><path fill="#383b45" d="M17 25h48v28H17z"/><g class="a11"><path stroke="#4b4e58" stroke-width="2" d="M100 0v30"/><path fill="#f7d774" opacity=".32" d="M86 40L24 150h152L114 40z"/><path fill="#5b5f6b" d="M100 24l20 18H80z"/><ellipse cx="100" cy="42" rx="20" ry="4" fill="#ffeeb0"/></g><g fill="#050507"><circle cx="52" cy="84" r="11"/><path d="M34 122q0-26 18-26t18 26z"/><path d="M39 78q13-9 27 0l-1-5q-12-9-25 0z"/><path d="M36 77h33v3H36z"/></g><g><circle cx="150" cy="84" r="11" fill="#0a0a0d"/><path fill="#0a0a0d" d="M132 122q0-26 18-26t18 26z"/><path stroke="#f7d774" stroke-width="1.3" d="M144 84h4M152 84h4"/></g><path fill="#5b4632" d="M30 112h140v8H30z"/><path fill="#3e2f21" d="M38 120h6v24h-6zM156 120h6v24h-6z"/><path fill="#efe7d2" d="M76 104h50v9H76z"/><path class="n11" fill="none" stroke="#c5281c" stroke-width="1.6" d="M77 109h12l2-3 3 6 3-8 3 7 2-3h8l3-4 3 7 3-6 2 4h5"/></svg><span><small>Next · 11</small><strong>The interrogation</strong>Ask it which province. It keeps telling you the city.</span></a></nav>
-<script>
-{
-const WAYS = ["Before the lesson", "All weights trained", "Memory at every word", "Memory at the name"], SHORT = ["before the lesson", "after training all weights", "with a memory at every word", "with a memory at the name"];
-// The criteria that were written down before the run, with the three seeds: differences in points, or percent for the last two.
-const SEALS = [["The name beats every word: saying the city", "+68 / +53 / +60"], ["The name beats every word: two spoken steps", "+57 / +47 / +52"], ["The name beats every word: one silent step", "+3 / +5 / +13"], ["The name beats all weights: two spoken steps", "+63 / +65 / +59"], ["The name beats all weights: one silent step", "+42 / +45 / +51"], ["A memory at every word leaves old facts alone", "100 / 100 / 100%"], ["A memory at the name leaves old facts alone", "100 / 100 / 100%"]];
-const s = { way: 0, people: [], lands: [], turn: 0, marked: 0 }; let data = null, rows = [];
-const told = $("#told"), pen = $("#pen"), paper = $("#paper"), grade = $("#grade"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-const TICK = "M5 24l11 12L38 5", CROSS = "M7 8l28 28M35 7L8 36";
-function sit(fresh) {
-  s.turn++; s.marked = 0; grade.className = ""; if (fresh) { s.people = [...(s.people.length ? [] : [0]), ...shuffled(Array.from({ length: 449 }, (_, i) => i + 1))].slice(0, 6); s.lands = shuffled(data.countries.map((_, i) => i)).slice(0, 3); }
-  const w = s.way, line = (q, a, ok, key) => make("div", { class: "line" + (ok ? "" : " no") }, make("span", {}, q), make("b", {}, a), make("i", {}, `It is ${key}.`), make(":svg", { viewBox: "0 0 42 42", "aria-hidden": "true" }, make(":path", { d: ok ? TICK : CROSS })));
-  rows = [...s.people.map(i => { const [t, k] = data.answers[w][0][i], p = data.people[i]; return { ok: k === 0, el: line(`Where does ${p[0]} live?`, data.text[t], k === 0, p[1]) }; }),
-    ...s.lands.map(i => { const [t, ok] = data.capitals[w][0][i]; return { ok: !!ok, old: true, el: line(`What is the capital of ${data.countries[i]}?`, data.text[t], ok, data.text[data.capitals[0][0][i][0]]) }; })];
-  $("#rows").replaceChildren(...rows.map(r => r.el)); fit(); $("#who").textContent = WAYS[w]; $$("#tabs button").forEach((b, i) => b.setAttribute("aria-pressed", i === w)); pen.style.top = "8px"; tell(`The sheet ${SHORT[w]}.`, "Six questions about the new people, then three things it always knew.");
-}
-function fit() { for (const b of $$("#rows b")) { b.style.fontSize = ""; b.classList.remove("two"); const r = b.clientWidth / b.scrollWidth; if (r < .62) b.classList.add("two"); else if (r < 1) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * r * .98 + "px"; } }
-addEventListener("resize", fit); document.fonts?.ready.then(fit);
-function reach(y) { const b = $("#rows").getBoundingClientRect(); rows.forEach((r, i) => { const m = r.el.getBoundingClientRect(); if (!r.done && y > m.top + m.height * .45) { r.done = true; r.el.classList.add("done"); sound.play(r.ok ? "ting" : "tick"); s.marked++; if (s.marked === rows.length) finish(); } }); }
-function finish() {
-  const w = s.way, good = rows.filter(r => r.ok).length, all = data.answers[w][0], fresh = Math.round(100 * all.filter(a => a[1] === 0).length / all.length), old = data.capitals[w].flat(), kept = Math.round(100 * old.filter(a => a[1]).length / old.length); grade.textContent = `${good}/${rows.length}`; grade.className = "on"; sound.play("bell");
-  tell(`All 450 people: ${fresh}%. The old capitals: ${kept}%.`, ["It cannot know people who were invented for the lesson. It does know its capitals.", "It learned the lesson, and lost what it knew: ask for a capital and it names a city from the lesson.", "Nothing was lost, and hardly anything was learned. The fact hangs on the wording of one sentence.", "It learned most of the lesson and lost nothing. The only change is where the memory was allowed to write."][w]);
-}
-grab(pen, { move: e => { const b = paper.getBoundingClientRect(); pen.style.top = clamp(e.y - b.top - 27, 0, b.height - 40) + "px"; reach(e.y); }, end: e => { if (e.tap) sweep(); } });
-async function sweep() { const mine = s.turn, b = paper.getBoundingClientRect(), list = $("#rows"), top = parseFloat(pen.style.top) || 0; await tween(1500, t => { if (mine !== s.turn) return; const h = list.offsetTop + list.offsetHeight - 20, y = lerp(top, h, t); pen.style.top = y + "px"; pen.style.marginRight = Math.sin(t * 40) * 3 + "px"; reach(paper.getBoundingClientRect().top + y + 27); }, ease.line); }
-pen.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sweep(); } });
-const letters = SEALS.map(([a, b], i) => { const l = make("button", { type: "button", class: "letter", "aria-label": `Sealed criterion ${i + 1}`, onclick: () => open(l) }, make("span", { class: "shut" }, make("em", {}, i + 1)), make("span", { class: "in", "aria-hidden": "true" }, a, make("b", {}, `held: ${b}`))); return l; }); $("#letters").append(...letters);
-function open(l) { if (l.classList.contains("open")) return; l.classList.add("open"); $(".in", l).removeAttribute("aria-hidden"); sound.play("paper"); if (letters.every(x => x.classList.contains("open"))) tell("Seven of seven held, in every seed.", "They were written down before the run, so that nobody could move the goal afterwards. The numbers are the three seeds."); }
-$("#tabs").append(...WAYS.map((w, i) => make("button", { type: "button", onclick: () => { s.way = i; sit(); sound.play("paper"); } }, w)));
-$("#again").addEventListener("click", () => { sit(true); sound.play("paper"); });
-$("#seals").addEventListener("click", async () => { for (const l of letters) { open(l); await wait(170); } });
-records().then(d => { data = d; sit(true); attract(async live => { for (const w of [3, 1, 2]) { if (!live()) return; s.way = w; sit(); await wait(700); if (!live()) return; await sweep(); await wait(4200); } if (live()) $("#seals").click(); await wait(5000); if (live()) letters.forEach(l => l.classList.remove("open")); }, 900); });
-}
-</script>
+
+<script src="../page.js?e6c9a543"></script>
+<script src="data.js?e6c9a543"></script>
+<script src="run.js?e6c9a543"></script>
 </body>
 </html>
