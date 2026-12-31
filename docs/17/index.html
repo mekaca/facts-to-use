@@ -2,125 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The waiting line · From Facts to Use</title>
-<meta name="description" content="Let a few ghosts stand in line in front of you. Experiment 17 of 29: The binding code.">
-<meta name="theme-color" content="#f6e3bd">
-<meta property="og:title" content="The waiting line · From Facts to Use">
-<meta property="og:description" content="Let a few ghosts stand in line in front of you. Experiment 17 of 29: The binding code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can each stored fact be given its place in line?</title>
+<meta name="description" content="Facts that a model reads one at a time all look like the first one, and it mixes them up. Now each gets its place while it is read. Guess whether that keeps them apart.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can each stored fact be given its place in line?">
+<meta property="og:description" content="Facts that a model reads one at a time all look like the first one, and it mixes them up. Now each gets its place while it is read. Guess whether that keeps them apart.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/17/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/17/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/17/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6e3bd'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d4531b' stroke='%23d4531b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"circus";src:url(../fonts/circus.woff2) format("woff2");font-display:swap}
-:root{--bg:#f6e3bd;--ink:#3b2413;--accent:#d4531b;--on:#ffffff;--paper:#fffaf0;--text:#3b2413;--quiet:#806a52;--rule:#ecdcb9;--chart:#c25a1a;--face:"circus",Georgia,serif}
-.scene { background: repeating-conic-gradient(from 0deg at 50% 118%, #f6dcae 0 6deg, #f9e9c8 6deg 12deg); }
-.head h1 { font-size: clamp(44px, 4.5vw, 84px); color: #c4431a; text-shadow: 3px 3px 0 #f9e9c8, 5px 5px 0 #3b2413; }
-.stage { min-height: 380px; }
-#fair { position: absolute; inset: 0; width: 100%; height: 100%; }
-.desk { background: #3b2413; color: #fff3da; display: grid; grid-template-columns: minmax(290px, 1.2fr) minmax(250px, 1fr) auto; gap: 10px clamp(18px, 3vw, 44px); align-items: center; }
-.more { color: #fff3da; }
-#told { min-height: 84px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(20px, 1.65vw, 26px)/1.15 var(--face); color: #ffb067; margin-bottom: 4px; }
-.how { display: grid; gap: 4px; } .how input[type=range] { --ink: #fff3da; --accent: #ffb067; --bg: #3b2413; } .how label.n { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
-.sw { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; cursor: pointer; } .sw input { appearance: none; -webkit-appearance: none; flex: none; width: 54px; height: 32px; margin: 0; border-radius: 16px; background: #7a5a3c; position: relative; transition: background .2s; cursor: pointer; } .sw input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff3da; transition: left .2s; } .sw input:checked { background: #d4531b; } .sw input:checked::after { left: 26px; }
-.keys { display: flex; flex-wrap: wrap; gap: 10px; } .desk .btn { border-color: #fff3da; color: #fff3da; } .desk .btn:hover { background: #fff3da; color: #3b2413; } .desk .btn.go { background: #ffb067; border-color: #ffb067; color: #17120f; }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 104px; } .stage { min-height: 360px; } }
-@media (min-width: 1000px) and (max-width: 1240px) { .scene .head.row h1 { font-size: 36px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?2eac145b">
 </head>
-<body data-room="17">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../16/" aria-label="Room 16: The cloakroom">‹</a><a class="round" href="../18/" aria-label="Room 18: The glass">›</a></header>
+<body class="p17" data-no="17">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../16/" aria-label="Experiment 16"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>17 of 29</span>
+    <a href="../18/" aria-label="Experiment 18"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The waiting line</h1><p class="lure">Every fact is written into the memory alone, so everybody thinks they are first in line. Call a name and see who steps forward. Then let a few ghosts stand in line in front of them.</p></div>
-<div class="stage" id="stage"><canvas id="fair" role="img" aria-label="A ticket booth with a line of people"></canvas></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="how"><label class="n" for="many"><span>People in the memory</span><output id="n"></output></label><input id="many" type="range" min="0" max="5" value="3"><label class="sw"><input type="checkbox" id="ghosts"><span>Ghosts in front of everybody</span></label></div>
-  <div class="keys"><button class="btn go" id="call" type="button">Call a name</button><button class="btn" id="ten" type="button">Call ten</button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 17 of 29 · The binding code · Qwen2.5-0.5B, three seeds</p>
-<h2>Can the code that keeps facts apart be supplied when they are written?</h2>
-<p class="found">Yes. The code is a place in line: first fact, second fact. A stored fact that is given its place works about as well as text read together. The silent step still fades after two to five facts.</p>
-<figure class="chart"><figcaption>Recall, %</figcaption><svg class="wide" viewBox="0 0 820 330" role="img" aria-label="Recall, %" style="--t:#806a52;--k:#3b2413"><path d="M38 268.0H606" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H606" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">25</text><path d="M38 143.0H606" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">50</text><path d="M38 80.5H606" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">75</text><path d="M38 18.0H606" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">100</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="156.8" y="292" text-anchor="middle">2</text><text x="267.6" y="292" text-anchor="middle">5</text><text x="378.4" y="292" text-anchor="middle">10</text><text x="489.2" y="292" text-anchor="middle">25</text><text x="600.0" y="292" text-anchor="middle">50</text><text x="323" y="318" text-anchor="middle">facts in memory</text><path d="M46.0 18.0L156.8 20.5L267.6 38.0L378.4 58.0L489.2 78.0L600.0 115.5" fill="none" stroke="#e0aa85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="156.8" cy="20.5" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="267.6" cy="38.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="378.4" cy="58.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="489.2" cy="78.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="600.0" cy="115.5" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 18.0L156.8 98.0L267.6 143.0L378.4 168.0L489.2 208.0L600.0 223.0" fill="none" stroke="#ac9c89" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="156.8" cy="98.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="267.6" cy="143.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="378.4" cy="168.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="489.2" cy="208.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="600.0" cy="223.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 18.0L156.8 20.5L267.6 38.0L378.4 48.0L489.2 98.0L600.0 115.5" fill="none" stroke="#c25a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="156.8" cy="20.5" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="267.6" cy="38.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="378.4" cy="48.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="489.2" cy="98.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="600.0" cy="115.5" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><text x="616" y="119.5" class="k">read together</text><text x="616" y="136.5">61</text><text x="616" y="159.5" class="k">stored with a place</text><text x="616" y="176.5">61</text><text x="616" y="227.0" class="k">stored without one</text><text x="616" y="244.0">18</text></svg><svg class="slim" viewBox="0 0 400 330" role="img" aria-label="Recall, %" style="--t:#806a52;--k:#3b2413"><path d="M38 268.0H288" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H288" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">25</text><path d="M38 143.0H288" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">50</text><path d="M38 80.5H288" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">75</text><path d="M38 18.0H288" stroke="#ecdcb9" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">100</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="93.2" y="292" text-anchor="middle">2</text><text x="140.4" y="292" text-anchor="middle">5</text><text x="187.6" y="292" text-anchor="middle">10</text><text x="234.8" y="292" text-anchor="middle">25</text><text x="282.0" y="292" text-anchor="middle">50</text><text x="164" y="318" text-anchor="middle">facts in memory</text><path d="M46.0 18.0L93.2 20.5L140.4 38.0L187.6 58.0L234.8 78.0L282.0 115.5" fill="none" stroke="#e0aa85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="93.2" cy="20.5" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="140.4" cy="38.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="187.6" cy="58.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="234.8" cy="78.0" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><circle cx="282.0" cy="115.5" r="4.5" fill="#e0aa85" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 18.0L93.2 98.0L140.4 143.0L187.6 168.0L234.8 208.0L282.0 223.0" fill="none" stroke="#ac9c89" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="93.2" cy="98.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="140.4" cy="143.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="187.6" cy="168.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="234.8" cy="208.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><circle cx="282.0" cy="223.0" r="4.5" fill="#ac9c89" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 18.0L93.2 20.5L140.4 38.0L187.6 48.0L234.8 98.0L282.0 115.5" fill="none" stroke="#c25a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="18.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="93.2" cy="20.5" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="140.4" cy="38.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="187.6" cy="48.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="234.8" cy="98.0" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><circle cx="282.0" cy="115.5" r="4.5" fill="#c25a1a" stroke="#fffaf0" stroke-width="1.5"/><text x="298" y="119.5" class="k">read together</text><text x="298" y="136.5">61</text><text x="298" y="159.5" class="k">stored with a</text><text x="298" y="176.5" class="k">place</text><text x="298" y="193.5">61</text><text x="298" y="227.0" class="k">stored</text><text x="298" y="244.0" class="k">without one</text><text x="298" y="261.0">18</text></svg></figure>
-<h3>How it was done</h3>
-<p>Each fact is encoded behind a number of placeholder facts, which are then thrown away. That gives it a place in line without its ever seeing the others.</p>
-<h3>What is real in this room</h3>
-<p>Recall is recorded for 1, 2, 5, 10, 25 and 50 facts. Who steps forward when you call is drawn at random, in the recorded proportion. The ghosts stand for the placeholder facts that were read first and then thrown away.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/17-the-binding-code.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/17_baglama_kodu.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/17_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can each stored fact be given its place in line? <span class="answer"><b class=on>Guess first, then see.</b><b>Yes, and then it is found.</b><b>Yes, as good as plain text.</b></span></h1>
+    <p class="aim">Facts read one at a time all look like the first one, so the model mixes them up. Now each fact gets its place in line while it is read: this one is number seven. Does that keep them apart?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>10 facts in the prompt</b> <span>Right city</span></p>
+      <div class="ask open" style="order:2" data-percent="84">
+        <button class="q" type="button"><span>Read together, as text</span></button>
+        <div class="meter"><div class="bar" style="--d:84%" aria-hidden="true"><i></i></div><output>84%</output></div>
+      </div>
+      <div class="ask open" style="order:4" data-percent="40">
+        <button class="q" type="button"><span>Each read alone</span></button>
+        <div class="meter"><div class="bar" style="--d:40%" aria-hidden="true"><i></i></div><output>40%</output></div>
+      </div>
+      <div class="ask guess" style="order:6" data-percent="88" data-note="At least as good as reading them together." data-title="1">
+        <button class="q" type="button"><span>Each read alone, but given its place</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the city right among ten facts when each was given its place?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:8"><b>50 facts in the prompt</b></p>
+      <div class="ask guess" style="order:9" data-percent="61" data-note="Read together as text it is 61% as well." data-title="2">
+        <button class="q" type="button"><span>Each read alone, but given its place</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the city right among fifty facts when each was given its place?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">Read together, as text: 84%; Each read alone: 40%; Each read alone, but given its place: 88%; Each read alone, but given its place: 61%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:7">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="Line chart: how often the city is right for 1 to 50 facts in the prompt. Facts read alone fall quickly to 18%. Facts given a place stay close to facts read together, down to 61%."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>What keeps facts apart is their place in line, not what they say. That place can be given to a fact when it is stored, without the model ever seeing the others.</p>
+    <p>But naming the city is the easy part. Asked for the region, the model is right 74% of the time with one fact and 40% with ten. Knowing only the country would already give 29%.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, 450 invented people in three runs, in groups of 1 to 50, by country as far as possible. Nothing is trained. To make a fact number seven, the model reads it behind six dummy facts, which are then thrown away.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>With ten facts the city is still there, but the region is nearly gone. Why?</p>
+    <p><a href="../18/">Experiment 18: five people in the prompt</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../16/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a16{animation:k16 4s ease-in-out infinite;transform-origin:50% 0;transform-box:fill-box}.a16.b{animation-delay:-.7s}.a16.c{animation-delay:-1.400s}.a16.d{animation-delay:-2.100s}@keyframes k16{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}</style><path fill="#6d1f34" d="M0 0h200v150H0z"/><path fill="#7d2a41" d="M0 0h20v110H0zM40 0h20v110H40zM80 0h20v110H80zM120 0h20v110h-20zM160 0h20v110h-20z"/><path fill="#c9973f" d="M8 26h184v5H8z"/><g fill="none" stroke="#e8c777" stroke-width="2"><path d="M36 28q0 8-5 8M80 28q0 8-5 8M124 28q0 8-5 8M168 28q0 8-5 8"/></g><g class="a16"><path fill="#d9a441" d="M20 46l12-8 12 8 6 48H14z"/><path stroke="#8d6421" stroke-width="1.5" d="M32 40v54M20 60h8M36 60h8"/><path fill="#fff" d="M38 70h14v10H38z"/><text x="45" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 b"><path fill="#d9a441" d="M64 46l12-8 12 8 6 48H58z"/><path stroke="#8d6421" stroke-width="1.5" d="M76 40v54M64 60h8M80 60h8"/><path fill="#fff" d="M82 70h14v10H82z"/><text x="89" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 c"><path fill="#d9a441" d="M108 46l12-8 12 8 6 48h-36z"/><path stroke="#8d6421" stroke-width="1.5" d="M120 40v54M108 60h8M124 60h8"/><path fill="#fff" d="M126 70h14v10h-14z"/><text x="133" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><g class="a16 d"><path fill="#d9a441" d="M152 46l12-8 12 8 6 48h-36z"/><path stroke="#8d6421" stroke-width="1.5" d="M164 40v54M152 60h8M168 60h8"/><path fill="#fff" d="M170 70h14v10h-14z"/><text x="177" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6d1f34">1</text></g><path fill="#3a1020" d="M0 108h200v42H0z"/><path fill="#c9973f" d="M0 104h200v6H0z"/><path fill="#51182b" d="M12 118h50v26H12zM74 118h52v26H74zM138 118h50v26h-50z"/><path fill="#c9973f" d="M92 98h16q0-9-8-9t-8 9zM89 98h22v5H89zM98 86h4v4h-4z"/></svg><span><small>Before · 16</small><strong>The cloakroom</strong>Everybody gets the same ticket. Guess whose coat you get.</span></a><a href="../18/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a18{animation:k18 7s ease-in infinite;transform-origin:74px 74px}@keyframes k18{0%,8%{transform:translateY(-52px) scale(.3);opacity:1}18%{transform:translateY(-6px) scale(.35);opacity:1}60%,88%{transform:translateY(16px) scale(1);opacity:.75}100%{transform:translateY(16px) scale(1);opacity:0}}.b18{animation:k18 7s ease-in infinite 1.500s;transform-origin:128px 74px}.c18{animation:k18 7s ease-in infinite 2.600s;transform-origin:104px 74px}</style><path fill="#eaf2f3" d="M0 0h200v150H0z"/><path fill="#d3e3e6" d="M0 0h200v40H0z"/><path fill="#b7cdd2" d="M0 128h200v22H0z"/><path fill="#fff" d="M18 12h20v26H18zM44 12h20v26H44zM150 12h30v26h-30z"/><clipPath id="c18"><path d="M56 46h90v72q0 8-8 8H64q-8 0-8-8z"/></clipPath><g clip-path="url(#c18)"><path fill="#cfeaf0" d="M56 46h90v84H56z"/><g class="a18"><path fill="#0f8c96" d="M74 48q26 6 26 30t-24 24q-28 0-28-24t26-30z"/><path fill="#17a9b3" d="M74 60q16 6 14 22t-18 14q-16-4-12-20t16-16z"/></g><g class="b18"><path fill="#d63a7a" d="M128 48q26 6 26 28t-26 24q-26 0-24-24t24-28z"/></g><g class="c18"><path fill="#f0a63a" d="M104 52q18 6 18 24t-20 20q-20-2-18-20t20-24z"/></g><path fill="#fff" opacity=".45" d="M62 52h6v66h-6z"/></g><path fill="none" stroke="#7fa3ab" stroke-width="4" stroke-linejoin="round" d="M54 40v78q0 10 10 10h74q10 0 10-10V40"/><path fill="#7fa3ab" d="M46 128h110v4H46z"/><path fill="#5b7f88" d="M98 4h8v18h-8zM100 22h4v8h-4z"/><path fill="#e2513f" d="M95 0h14v7H95z"/></svg><span><small>Next · 18</small><strong>The glass</strong>Drop other cities into the water and watch yours fade.</span></a></nav>
-<script>
-{
-// Recorded over three seeds: how often the right city is said, with every fact stored alone, with a place in line, and all read together.
-const N = [1, 2, 5, 10, 25, 50], ALONE = [100, 68, 50, 40, 24, 18], PLACE = [100, 99, 92, 88, 68, 61], OTHER = [0, 32, 50, 60, 76, 82];
-const s = { k: 3, ghosts: false, busy: false, good: 0, all: 0, out: null, wrong: null, name: "", show: 0, enter: 1 }; let folk = [], data = [], W = 0, H = 0;
-const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), COATS = ["#d4531b", "#2f7f78", "#e0a21c", "#7a4b9e", "#2f5fa8", "#c43a5a", "#5f8a3a", "#a86a3a"], SKIN = ["#f0c29a", "#8a5a3c", "#d99a6c", "#f6d3b4", "#b97a50"], HAIR = ["#2a1c14", "#8a4a22", "#c99a4a", "#1c1c28", "#8f8a86"];
-for (let i = 0, r = random(21); i < 50; i++) folk.push({ coat: COATS[Math.floor(r() * 8)], skin: pick(SKIN, r), hair: pick(HAIR, r), hat: Math.floor(r() * 6), tall: .9 + r() * .2, f: r() * 9, x: 0, y: 0, z: 1 });
-const pad = sheet($("#fair"), (w, h) => { W = w; H = h; });
-// The line runs along the front, then winds back in rows behind it.
-function place(i) {
-  const small = W < 700, booth = small ? 96 : 230, left = booth + (small ? 26 : 56), cols = small ? 9 : Math.max(8, Math.min(13, Math.floor((W - left - 20) / 66))), row = Math.floor(i / cols), c = i % cols, z = 1 - row * (small ? .085 : .1), right = W - (small ? 18 : 40), x = lerp(left, right, (row % 2 ? cols - 1 - c : c) / (cols - 1)), y = H - 16 - row * (small ? 43 : 52);
-  const n = N[s.k]; return [lerp(W * .56, x, .82 + .18 * z), y, z * (small ? .56 : 1) * (n <= 5 ? 1.75 : n <= 10 ? 1.4 : 1)];
-}
-function pawn(c, p, x, y, k, o = {}) {
-  const u = 46 * k * p.tall, ghost = o.ghost; c.save(); c.translate(x, y); if (o.lean) c.rotate(o.lean); if (!ghost) { c.fillStyle = "rgba(90,50,10,.22)"; c.beginPath(); c.ellipse(0, 1, u * .42, u * .1, 0, 0, TAU); c.fill(); }
-  if (ghost) { c.globalAlpha = o.a; c.fillStyle = "#fff"; c.strokeStyle = "#8a7a9e"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-u * .34, 0); c.lineTo(-u * .34, -u * .95); c.arc(0, -u * .95, u * .34, Math.PI, TAU); c.lineTo(u * .34, 0); for (let i = 0; i < 3; i++) c.quadraticCurveTo(u * (.34 - .113 - i * .227), -u * .2, u * (.34 - (i + 1) * .227), 0); c.fill(); c.stroke(); c.fillStyle = "#4a3a5e"; for (const e of [-.12, .12]) { c.beginPath(); c.ellipse(e * u, -u * .98, u * .05, u * .08, 0, 0, TAU); c.fill(); } }
-  else {
-    c.fillStyle = p.coat; c.beginPath(); c.moveTo(-u * .36, 0); c.quadraticCurveTo(-u * .34, -u * .84, 0, -u * .84); c.quadraticCurveTo(u * .34, -u * .84, u * .36, 0); c.fill(); if (o.wave) { c.strokeStyle = p.coat; c.lineWidth = u * .16; c.lineCap = "round"; c.beginPath(); c.moveTo(u * .24, -u * .6); c.lineTo(u * .5, -u * (1.05 + .1 * Math.sin(o.wave * 14))); c.stroke(); c.fillStyle = p.skin; c.beginPath(); c.arc(u * .5, -u * (1.12 + .1 * Math.sin(o.wave * 14)), u * .09, 0, TAU); c.fill(); }
-    c.fillStyle = p.skin; c.beginPath(); c.arc(0, -u * 1.02, u * .25, 0, TAU); c.fill(); c.fillStyle = p.hair; c.beginPath(); c.arc(0, -u * 1.07, u * .26, Math.PI * .98, TAU * 1.01); c.fill(); if (p.hat === 0) { c.fillStyle = "#3b2413"; c.fillRect(-u * .34, -u * 1.24, u * .68, u * .07); c.fillRect(-u * .2, -u * 1.55, u * .4, u * .32); } else if (p.hat === 1) { c.fillStyle = "#c43a5a"; c.beginPath(); c.moveTo(-u * .24, -u * 1.2); c.lineTo(0, -u * 1.66); c.lineTo(u * .24, -u * 1.2); c.fill(); } else if (p.hat === 2) { c.beginPath(); c.fillStyle = p.hair; c.arc(0, -u * 1.36, u * .13, 0, TAU); c.fill(); }
-    c.fillStyle = "#3b2413"; for (const e of [-.09, .09]) { c.beginPath(); c.arc(e * u, -u * .99, u * .028, 0, TAU); c.fill(); }
-    if (o.no) { c.fillStyle = "#fffdf2"; c.strokeStyle = "#3b2413"; c.lineWidth = 1.2; const tw = u * .5, th = u * .36; c.beginPath(); c.rect(-tw / 2, -u * .56, tw, th); c.fill(); c.stroke(); c.fillStyle = "#c4431a"; c.font = `400 ${u * .34}px circus`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(o.no, 0, -u * .37); }
-  } c.restore();
-}
-function booth(c, t) {
-  const small = W < 700, w = small ? 92 : 200, h = small ? 176 : Math.min(320, H * .86), x = small ? 6 : 30, y = H - 12 - h; c.fillStyle = "#8a2a1a"; c.fillRect(x, y + h * .2, w, h * .8); c.fillStyle = "#f9e9c8"; for (let i = 1; i < 6; i += 2) c.fillRect(x + w * i / 6, y + h * .64, w / 6, h * .36); c.fillStyle = "#3b2413"; c.fillRect(x + w * .14, y + h * .3, w * .72, h * .32); c.fillStyle = "#6b4a2a"; c.fillRect(x - 5, y + h * .61, w + 10, h * .045);
-  pawn(c, { coat: "#2f5fa8", skin: "#f0c29a", hair: "#2a1c14", hat: 0, tall: 1 }, x + w / 2, y + h * .61, small ? .8 : 1.55); c.fillStyle = "#8a2a1a"; c.fillRect(x, y + h * .61, w, h * .05);
-  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? "#f9e9c8" : "#d4531b"; c.beginPath(); c.moveTo(x + 6 + i * (w - 12) / 6, y + h * .02); c.lineTo(x + 6 + (i + 1) * (w - 12) / 6, y + h * .02); c.lineTo(x - 12 + (i + 1) * (w + 24) / 6, y + h * .22); c.arc(x - 12 + (i + .5) * (w + 24) / 6, y + h * .22, (w + 24) / 12, 0, Math.PI); c.lineTo(x - 12 + i * (w + 24) / 6, y + h * .22); c.fill(); }
-  for (let i = 0; i < 7; i++) { c.fillStyle = Math.sin(t * 5 + i * 1.9) > 0 ? "#ffe08a" : "#d99a3a"; c.beginPath(); c.arc(x + 8 + i * (w - 16) / 6, y + h * .015, small ? 3 : 5, 0, TAU); c.fill(); } return [x + w, y + h * .36, w, y];
-}
-const wide = (c, text) => { c.font = `650 ${W < 700 ? 13.5 : 17}px ${getComputedStyle(document.body).fontFamily}`; return c.measureText(text).width + 24; };
-function bubble(c, text, x, y, dir, col = "#fffdf2") { const small = W < 700, w = wide(c, text), h = small ? 30 : 38, bx = clamp(dir > 0 ? x : x - w / 2, 6, W - w - 6); c.fillStyle = col; c.strokeStyle = "#3b2413"; c.lineWidth = 2; c.beginPath(); c.roundRect(bx, y - h, w, h, 10); c.fill(); c.stroke(); c.beginPath(); if (dir > 0) { c.moveTo(bx + 1, y - h * .64); c.lineTo(bx - 11, y - h * .3); c.lineTo(bx + 1, y - h * .28); } else { const tx = clamp(x, bx + 16, bx + w - 16); c.moveTo(tx - 8, y - 1); c.lineTo(tx, y + 10); c.lineTo(tx + 8, y - 1); } c.fill(); c.stroke(); c.fillStyle = "#3b2413"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, bx + w / 2, y - h / 2); }
-every($("#stage"), (dt, t) => {
-  const c = pad.c; if (!W) return; c.clearRect(0, 0, W, H); const n = N[s.k]; c.fillStyle = "#e2a95a"; c.fillRect(0, H - 34 - 52 * 4, W, 400); c.fillStyle = "#edbd74"; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H - 60); c.lineTo(W, H - 60); c.lineTo(W, H); c.fill();
-  const list = folk.slice(0, n).map((p, i) => [p, i, ...place(i)]).sort((a, b) => a[3] - b[3]);
-  for (const [p, i, tx, ty, z] of list) {
-    if (!p.on) { p.x = W + 40 + i * 14; p.y = ty; p.on = true; } p.x += (tx - p.x) * Math.min(1, dt * 5); p.y += (ty - p.y) * Math.min(1, dt * 5); const out = s.out?.i === i ? s.out.t : 0, hop = out ? Math.abs(Math.sin(out * Math.PI * 3)) * 26 * z : Math.abs(p.x - tx) > 4 ? Math.abs(Math.sin(t * 12 + i)) * 5 : Math.sin(t * 2 + p.f) * 1.2;
-    if (s.show > 0 && s.ghosts && i === s.show_i) for (let g = 0; g < i; g++) { const [gx, gy, gz] = place(g); pawn(c, p, gx, gy - 4 + Math.sin(t * 4 + g) * 3, gz, { ghost: true, a: clamp(s.show * 2) * .92 }); }
-    if (s.show > 0 && s.ghosts && i < s.show_i) c.globalAlpha = 1 - clamp(s.show * 2); pawn(c, p, p.x, p.y - hop, z * (1 + out * .18), { no: s.ghosts ? i + 1 : 1, wave: out ? t : 0, lean: out ? 0 : Math.sin(t * 1.3 + p.f) * .02 }); c.globalAlpha = 1;
-  }
-  // The call hangs over the booth on a phone and beside it elsewhere. It makes room for the person who answers.
-  const [bx, by, bw, roof] = booth(c, t), small = W < 700, h = small ? 30 : 38, [ox, oy, oz] = s.out ? place(s.out.i) : [], top = oy - 92 * oz - 22 - h;
-  if (s.name) {
-    const w = wide(c, `${s.name}!`), x = small ? bx - bw / 2 : bx + 16, y = small ? roof - 14 : by, l = small ? Math.max(6, x - w / 2) : x; let up = 0;
-    if (s.out) { const o = wide(c, s.out.text), ol = clamp(ox - o / 2, 6, W - o - 6); if (l < ol + o + 8 && l + w > ol - 8 && y > top - 8 && y - h < top + h + 22 + 50 * oz) up = y - top + 8; }
-    s.up = s.out ? lerp(s.up ?? 0, up, Math.min(1, dt * 16)) : 0; bubble(c, `${s.name}!`, x, Math.max(h + 4, y - s.up), small ? 0 : 1);
-  }
-  if (s.out) bubble(c, s.out.text, ox, top + h, 0, s.out.ok ? "#dff2cf" : "#ffd9c9");
-});
-function label() { $("#n").textContent = N[s.k]; $("#many").setAttribute("aria-valuetext", `${N[s.k]} people`); }
-async function set(k, ghosts) {
-  s.k = k; s.ghosts = ghosts; s.good = s.all = 0; s.out = null; s.name = ""; label(); const n = N[k]; folk.forEach((p, i) => { if (i >= n) p.on = false; });
-  if (ghosts && n > 1) { tell("A few ghosts go first.", `The last of the ${n} is written down behind ${n - 1} placeholder fact${n > 2 ? "s" : ""}. Then the ghosts are thrown away. What stays is a place in line.`); s.show_i = n - 1; const mine = s.turn = (s.turn ?? 0) + 1; s.show = .01; await tween(500, t => { if (mine === s.turn) s.show = Math.max(.01, t); }); await wait(1100); if (mine !== s.turn) return; sound.play("whoosh"); await tween(500, t => { if (mine === s.turn) s.show = 1 - t; }); if (mine === s.turn) s.show = 0; }
-  else { s.turn = (s.turn ?? 0) + 1; s.show = 0; tell(n === 1 ? "One person, no line." : "Everybody holds number one.", n === 1 ? "With a single fact in the memory nothing can be mixed up." : `Each of these ${n} facts was written down alone. The model tells facts apart by their place in line, and here everybody is first.`); }
-}
-async function call(fast) {
-  const n = N[s.k], i = Math.floor(Math.random() * n), ok = Math.random() * 100 < (s.ghosts ? PLACE : ALONE)[s.k], j = ok || n === 1 ? i : (i + 1 + Math.floor(Math.random() * (n - 1))) % n, p = data[Math.floor(Math.random() * data.length)], q = data[(data.indexOf(p) + 1 + Math.floor(Math.random() * (data.length - 1))) % data.length]; s.name = p?.name ?? "Xiomara Varga"; s.out = null; sound.play("bell", .6); await wait(fast ? 160 : 700);
-  s.out = { i: j, t: 0, ok, text: ok ? `${p?.city ?? "Calgary"}!` : `${q?.city ?? "Naples"}?` }; sound.play(ok ? "ting" : "buzz"); await tween(fast ? 330 : 900, t => { if (s.out) s.out.t = t; }, ease.line); s.all++; s.good += ok;
-}
-const sum = () => { const n = N[s.k], v = (s.ghosts ? PLACE : ALONE)[s.k]; tell(`${s.good} of ${s.all} calls went right.`, s.ghosts ? `In the experiment it was ${v} in 100 with ${n} ${n > 1 ? "people" : "person"}: about as good as reading everything together.` : n === 1 ? "In the experiment it was 100 in 100." : `In the experiment it was ${v} in 100. In ${OTHER[s.k]} the city of somebody else in the memory was given.`); };
-async function run(m) { if (s.busy) return; s.busy = true; for (let i = 0; i < m; i++) { await call(m > 1); sum(); await wait(m > 1 ? 90 : 200); } s.busy = false; }
-$("#call").addEventListener("click", () => run(1)); $("#ten").addEventListener("click", () => run(10));
-$("#many").addEventListener("input", e => { sound.play("tick"); set(+e.target.value, s.ghosts); }); $("#ghosts").addEventListener("change", e => { sound.play("pop"); set(s.k, e.target.checked); });
-set(3, false); records("../12/data.json").then(d => { data = d.people; attract(async live => { for (let i = 0; i < 3 && live(); i++) { await run(1); await wait(700); } if (!live()) return; $("#ghosts").checked = true; await set(3, true); await wait(700); for (let i = 0; i < 3 && live(); i++) { await run(1); await wait(700); } if (!live()) return; $("#ghosts").checked = false; await set(3, false); }, 1500); });
-}
-</script>
+
+<script src="../page.js?2eac145b"></script>
+<script src="data.js?2eac145b"></script>
+<script src="run.js?2eac145b"></script>
 </body>
 </html>
