@@ -84,9 +84,10 @@ function booth(c, t) {
   const small = W < 700, w = small ? 92 : 200, h = small ? 176 : Math.min(320, H * .86), x = small ? 6 : 30, y = H - 12 - h; c.fillStyle = "#8a2a1a"; c.fillRect(x, y + h * .2, w, h * .8); c.fillStyle = "#f9e9c8"; for (let i = 1; i < 6; i += 2) c.fillRect(x + w * i / 6, y + h * .64, w / 6, h * .36); c.fillStyle = "#3b2413"; c.fillRect(x + w * .14, y + h * .3, w * .72, h * .32); c.fillStyle = "#6b4a2a"; c.fillRect(x - 5, y + h * .61, w + 10, h * .045);
   pawn(c, { coat: "#2f5fa8", skin: "#f0c29a", hair: "#2a1c14", hat: 0, tall: 1 }, x + w / 2, y + h * .61, small ? .8 : 1.55); c.fillStyle = "#8a2a1a"; c.fillRect(x, y + h * .61, w, h * .05);
   for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? "#f9e9c8" : "#d4531b"; c.beginPath(); c.moveTo(x + 6 + i * (w - 12) / 6, y + h * .02); c.lineTo(x + 6 + (i + 1) * (w - 12) / 6, y + h * .02); c.lineTo(x - 12 + (i + 1) * (w + 24) / 6, y + h * .22); c.arc(x - 12 + (i + .5) * (w + 24) / 6, y + h * .22, (w + 24) / 12, 0, Math.PI); c.lineTo(x - 12 + i * (w + 24) / 6, y + h * .22); c.fill(); }
-  for (let i = 0; i < 7; i++) { c.fillStyle = Math.sin(t * 5 + i * 1.9) > 0 ? "#ffe08a" : "#d99a3a"; c.beginPath(); c.arc(x + 8 + i * (w - 16) / 6, y + h * .015, small ? 3 : 5, 0, TAU); c.fill(); } return [x + w, y + h * .36, w];
+  for (let i = 0; i < 7; i++) { c.fillStyle = Math.sin(t * 5 + i * 1.9) > 0 ? "#ffe08a" : "#d99a3a"; c.beginPath(); c.arc(x + 8 + i * (w - 16) / 6, y + h * .015, small ? 3 : 5, 0, TAU); c.fill(); } return [x + w, y + h * .36, w, y];
 }
-function bubble(c, text, x, y, dir, col = "#fffdf2") { const small = W < 700; c.font = `650 ${small ? 13.5 : 17}px ${getComputedStyle(document.body).fontFamily}`; const w = c.measureText(text).width + 24, h = small ? 30 : 38, bx = clamp(dir > 0 ? x : x - w / 2, 6, W - w - 6); c.fillStyle = col; c.strokeStyle = "#3b2413"; c.lineWidth = 2; c.beginPath(); c.roundRect(bx, y - h, w, h, 10); c.fill(); c.stroke(); c.beginPath(); if (dir > 0) { c.moveTo(bx + 1, y - h * .64); c.lineTo(bx - 11, y - h * .3); c.lineTo(bx + 1, y - h * .28); } else { const tx = clamp(x, bx + 16, bx + w - 16); c.moveTo(tx - 8, y - 1); c.lineTo(tx, y + 10); c.lineTo(tx + 8, y - 1); } c.fill(); c.stroke(); c.fillStyle = "#3b2413"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, bx + w / 2, y - h / 2); }
+const wide = (c, text) => { c.font = `650 ${W < 700 ? 13.5 : 17}px ${getComputedStyle(document.body).fontFamily}`; return c.measureText(text).width + 24; };
+function bubble(c, text, x, y, dir, col = "#fffdf2") { const small = W < 700, w = wide(c, text), h = small ? 30 : 38, bx = clamp(dir > 0 ? x : x - w / 2, 6, W - w - 6); c.fillStyle = col; c.strokeStyle = "#3b2413"; c.lineWidth = 2; c.beginPath(); c.roundRect(bx, y - h, w, h, 10); c.fill(); c.stroke(); c.beginPath(); if (dir > 0) { c.moveTo(bx + 1, y - h * .64); c.lineTo(bx - 11, y - h * .3); c.lineTo(bx + 1, y - h * .28); } else { const tx = clamp(x, bx + 16, bx + w - 16); c.moveTo(tx - 8, y - 1); c.lineTo(tx, y + 10); c.lineTo(tx + 8, y - 1); } c.fill(); c.stroke(); c.fillStyle = "#3b2413"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, bx + w / 2, y - h / 2); }
 every($("#stage"), (dt, t) => {
   const c = pad.c; if (!W) return; c.clearRect(0, 0, W, H); const n = N[s.k]; c.fillStyle = "#e2a95a"; c.fillRect(0, H - 34 - 52 * 4, W, 400); c.fillStyle = "#edbd74"; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H - 60); c.lineTo(W, H - 60); c.lineTo(W, H); c.fill();
   const list = folk.slice(0, n).map((p, i) => [p, i, ...place(i)]).sort((a, b) => a[3] - b[3]);
@@ -95,7 +96,14 @@ every($("#stage"), (dt, t) => {
     if (s.show > 0 && s.ghosts && i === s.show_i) for (let g = 0; g < i; g++) { const [gx, gy, gz] = place(g); pawn(c, p, gx, gy - 4 + Math.sin(t * 4 + g) * 3, gz, { ghost: true, a: clamp(s.show * 2) * .92 }); }
     if (s.show > 0 && s.ghosts && i < s.show_i) c.globalAlpha = 1 - clamp(s.show * 2); pawn(c, p, p.x, p.y - hop, z * (1 + out * .18), { no: s.ghosts ? i + 1 : 1, wave: out ? t : 0, lean: out ? 0 : Math.sin(t * 1.3 + p.f) * .02 }); c.globalAlpha = 1;
   }
-  const [bx, by] = booth(c, t); if (s.name) bubble(c, `${s.name}!`, bx + 16, by, 1); if (s.out) { const [x, y, z] = place(s.out.i); bubble(c, s.out.text, x, y - 92 * z - 22, 0, s.out.ok ? "#dff2cf" : "#ffd9c9"); }
+  // The call hangs over the booth on a phone and beside it elsewhere. It makes room for the person who answers.
+  const [bx, by, bw, roof] = booth(c, t), small = W < 700, h = small ? 30 : 38, [ox, oy, oz] = s.out ? place(s.out.i) : [], top = oy - 92 * oz - 22 - h;
+  if (s.name) {
+    const w = wide(c, `${s.name}!`), x = small ? bx - bw / 2 : bx + 16, y = small ? roof - 14 : by, l = small ? Math.max(6, x - w / 2) : x; let up = 0;
+    if (s.out) { const o = wide(c, s.out.text), ol = clamp(ox - o / 2, 6, W - o - 6); if (l < ol + o + 8 && l + w > ol - 8 && y > top - 8 && y - h < top + h + 22 + 50 * oz) up = y - top + 8; }
+    s.up = s.out ? lerp(s.up ?? 0, up, Math.min(1, dt * 16)) : 0; bubble(c, `${s.name}!`, x, Math.max(h + 4, y - s.up), small ? 0 : 1);
+  }
+  if (s.out) bubble(c, s.out.text, ox, top + h, 0, s.out.ok ? "#dff2cf" : "#ffd9c9");
 });
 function label() { $("#n").textContent = N[s.k]; $("#many").setAttribute("aria-valuetext", `${N[s.k]} people`); }
 async function set(k, ghosts) {
