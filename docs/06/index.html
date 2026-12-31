@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The closing door · From Facts to Use</title>
+<meta name="description" content="Hold the door open. Training wants it shut. Experiment 06 of 29: Inner speech.">
+<meta name="theme-color" content="#131118">
+<meta property="og:title" content="The closing door · From Facts to Use">
+<meta property="og:description" content="Hold the door open. Training wants it shut. Experiment 06 of 29: Inner speech.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/06/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/06/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131118'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ffe09a' stroke='%23ffe09a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"garamond";src:url(../fonts/garamond.woff2) format("woff2");font-display:swap}@font-face{font-family:"garamond-italic";src:url(../fonts/garamond-italic.woff2) format("woff2");font-display:swap}
+:root{--bg:#131118;--ink:#fff0cf;--accent:#ffe09a;--on:#17120f;--paper:#f4efe4;--text:#231f2a;--quiet:#6d6672;--rule:#d9d1c2;--chart:#8a6a24;--face:"garamond",Georgia,serif}
+.scene { background: #0d0b12; }
+.head h1 { color: #ffe9b8; font-size: clamp(40px, 5.8vw, 82px); }
+.head .lure { color: #d8cdb8; }
+.stage { min-height: 380px; }
+#room { position: absolute; inset: 0; width: 100%; height: 100%; }
+#way { position: absolute; left: 50%; bottom: 74px; width: min(220px, 46vw); height: min(92%, 400px); max-height: calc(100% - 108px); margin-left: calc(min(220px, 46vw) / -2); perspective: 900px; }
+#way::before { content: ""; position: absolute; inset: -12px -12px 0; border: 12px solid #3a2f3f; border-bottom: 0; border-radius: 5px 5px 0 0; }
+#light { position: absolute; inset: 0; background: linear-gradient(#fff3cf, #ffd98a 70%, #f0b660); overflow: hidden; }
+#door { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #4a3140, #5d3f4f 60%, #4a3140); cursor: grab; touch-action: none; border: 0; padding: 0; box-shadow: inset 0 0 0 3px #2c1c28; }
+#door:active { cursor: grabbing; }
+#door i { position: absolute; left: 14%; right: 14%; border: 4px solid #3a2634; border-radius: 3px; } #door i:nth-child(1) { top: 7%; height: 36%; } #door i:nth-child(2) { top: 50%; height: 42%; }
+#door b { position: absolute; right: 7%; top: 47%; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffeeb8, #b98a32); }
+.word { position: absolute; font: 400 clamp(19px, 1.9vw, 27px)/1 "garamond-italic", serif; color: #ffe9b8; pointer-events: none; white-space: nowrap; will-change: transform; }
+.desk { display: grid; grid-template-columns: minmax(270px, 1.1fr) minmax(240px, .9fr) auto; gap: 10px clamp(18px, 3vw, 46px); align-items: center; background: #17131d; }
+#told { min-height: 84px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(23px, 2.2vw, 31px)/1.15 var(--face); color: #ffe09a; margin-bottom: 3px; }
+.dial label { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
+.tally { display: grid; grid-template-columns: repeat(2, auto); gap: 2px 18px; font-size: 16px; } .tally b { font-variant-numeric: tabular-nums; text-align: right; }
+.tally .zero { color: #ff9a7a; }
+@media (max-width: 900px) { .desk { grid-template-columns: 1fr; } .stage { min-height: 350px; } #told { min-height: 104px; } .tally { grid-template-columns: auto auto auto auto; gap: 2px 10px; font-size: 15px; justify-content: start; } }
+@media (min-width: 1100px) { .desk > div:last-child { display: grid; grid-template-columns: auto auto; gap: 20px; align-items: center; } #ear { margin-top: 0 !important; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="06">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../05/" aria-label="Room 05: The front page">‹</a><a class="round" href="../07/" aria-label="Room 07: The notebook">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The closing door</h1><p class="lure">Behind this door the network can talk to itself. Training decides how far it stays open. Start the training, hold the door if you can, and put your ear to the gap.</p></div>
+<div class="stage" id="stage"><canvas id="room" aria-hidden="true"></canvas><div id="way"><div id="light"></div><button id="door" type="button" aria-label="The door. Drag it open, or use the arrow keys."><i></i><i></i><b></b></button></div></div>
+<div class="desk"><div id="told" aria-live="polite"></div><div class="dial"><label for="train"><span>Training</span><output id="open"></output></label><input id="train" type="range" min="0" max="100" value="0"></div>
+  <div><div class="tally" id="tally"></div><button class="btn go" id="ear" type="button" style="margin-top:10px">Listen at the gap</button></div></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 06 of 29 · Inner speech · A four-block transformer, one seed</p>
+<h2>Does an inner-speech channel that turns the middle result into words help?</h2>
+<p class="found">No. Training closed the channel, and it never said the city. A closer look explained why: in this world the model had never combined facts at all. It had memorised the answers.</p>
+<figure class="chart"><figcaption>How open the channel is</figcaption><div class="bar soft"><span>at the start</span><i><b style="--v:50.0%"></b></i><strong>50%</strong></div><div class="bar main"><span>after training</span><i><b style="--v:2.8%"></b></i><strong>2.8%</strong></div></figure>
+<h3>How it was done</h3>
+<p>Between the two steps, the network's inner state is turned into its most likely word and fed back in, through a gate that starts half open.</p>
+<h3>What is real in this room</h3>
+<p>The start and the end of the gate, 50% and 2.8%, are recorded, and so is what the channel whispered. How the door moves in between is drawn.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/06-inner-speech.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/06_ic_konusma.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/06_kayit.txt">The run log</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../05/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a05{animation:k05 7s ease-in-out infinite}@keyframes k05{0%,100%{transform:translate(0,0)}35%{transform:translate(38px,10px)}70%{transform:translate(64px,-4px)}}</style><path fill="#4d5a52" d="M0 0h200v150H0z"/><path fill="#7a4f34" d="M0 104h200v46H0z"/><path fill="#8e5f40" d="M0 104h200v5H0z"/><g transform="rotate(-3 100 80)"><path fill="#f1eadb" d="M28 14h144v122H28z"/><path fill="#d8cfba" d="M28 14h3v122h-3z"/><path fill="#1b1a18" d="M40 22h120v2H40zM40 40h120v1.5H40z"/><text x="100" y="36.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12.5" fill="#1b1a18" textLength="112">THE DAILY MEAN</text><path fill="#1b1a18" d="M40 47h86v9H40zM40 59h64v9H40z"/><path fill="#8c867a" d="M40 76h34v2H40zM40 81h36v2H40zM40 86h30v2H40zM40 91h35v2H40zM40 96h36v2H40zM40 101h28v2H40zM40 106h36v2H40zM40 111h33v2H40zM40 116h36v2H40zM40 121h20v2H40z"/><path fill="#e2d9c4" d="M84 76h76v50H84z"/><path fill="#1b1a18" d="M98 104h14v18H98z"/><path fill="#c5281c" d="M128 92h14v30h-14z"/><path stroke="#1b1a18" d="M90 122h64"/></g><g class="a05"><circle cx="64" cy="90" r="23" fill="#fff" opacity=".9"/><path fill="#1b1a18" d="M50 98h6v2h-6zM61 98h6v2h-6z"/><path fill="#c5281c" d="M72 76h6v24h-6z"/><path stroke="#1b1a18" stroke-width="1.4" d="M46 98h36"/><circle cx="64" cy="90" r="23" fill="none" stroke="#c9973f" stroke-width="5"/><path stroke="#5a3a1e" stroke-width="8" stroke-linecap="round" d="M82 108l18 18"/></g></svg><span><small>Before · 05</small><strong>The front page</strong>The headline says it works. Look at it through the glass.</span></a><a href="../07/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a07{animation:k07 7s ease-in-out infinite;transform-origin:150px 116px}@keyframes k07{0%,15%{transform:scaleY(.14)}55%,85%{transform:scaleY(1)}100%{transform:scaleY(.14)}}.b07{stroke-dasharray:54;animation:k07b 3.500s linear infinite}@keyframes k07b{0%{stroke-dashoffset:54}70%,100%{stroke-dashoffset:0}}.c07{animation:k07c 3.500s linear infinite}@keyframes k07c{0%{transform:none}70%,100%{transform:translate(50px,0)}}</style><path fill="#f0c14b" d="M0 0h200v150H0z"/><path fill="#e3ae32" d="M0 0h200v30H0z"/><path fill="#9a6238" d="M0 116h200v34H0z"/><path fill="#b57746" d="M0 116h200v5H0z"/><g transform="rotate(-4 60 80)"><path fill="#2d5da8" d="M16 40h92v82H16z"/><path fill="#fff" d="M21 36h84v80H21z"/><path stroke="#a9c4ea" d="M21 50h84M21 60h84M21 70h84M21 80h84M21 90h84M21 100h84"/><path stroke="#e77" d="M34 36v80"/><path fill="none" stroke="#1f3f77" stroke-width="2" d="M39 48q3-5 6 0t6 0 6 0 6 0h14M39 58q3-5 6 0t6 0 6 0 6 0 6 0h18M39 68q3-5 6 0t6 0 6 0h12"/><path class="b07" fill="none" stroke="#1f3f77" stroke-width="2" d="M39 78q3-5 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0"/><g class="c07"><path fill="#e04f3a" d="M40 77l5-11 20-32 7 4-20 32z"/><path fill="#ffdfb8" d="M40 77l5-11 7 4z"/></g></g><g class="a07"><path fill="#fff" d="M126 18h50v98h-50z"/><path stroke="#c9bfa9" stroke-width="1.3" d="M126 24h50M126 30h50M126 36h50M126 42h50M126 48h50M126 54h50M126 60h50M126 66h50M126 72h50M126 78h50M126 84h50M126 90h50M126 96h50M126 102h50M126 108h50"/></g></svg><span><small>Next · 07</small><strong>The notebook</strong>When is it cheaper to think than to memorise?</span></a></nav>
+<script>
+{
+// Recorded: the gate starts at 50% and ends at 2.8%. For 1,200 people the channel said LIVES 982 times, a surname 205 times, a city 13 times, and the person's own city never.
+const SAID = [["LIVES", 982], ["a surname", 205], ["a city", 13]], stage = $("#stage"), way = $("#way"), door = $("#door"), train = $("#train"), told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
+const gate = k => 2.8 + 47.2 * Math.exp(-k / 17) * (1 - k / 100) ; let at = 50, speed = 0, held = null, auto = 0, words = [], heard = [0, 0, 0], held_for = 0, listening = 0;
+const NAMES = ["Varga", "Okonkwo", "Lindqvist", "Petrakis", "Haugland", "Szabo"], CITIES = ["Lyon", "Naples", "Seville", "Turin"];
+function tally() { $("#tally").replaceChildren(...SAID.flatMap(([w], i) => [make("span", {}, w === "LIVES" ? "“LIVES”" : w), make("b", {}, heard[i])]), make("span", { class: "zero" }, "the right city"), make("b", { class: "zero" }, 0)); }
+function mouth() { const s = stage.getBoundingClientRect(), b = way.getBoundingClientRect(); return [b.right - s.left - 6 - b.width * (.12 + at / 100 * .5), b.top - s.top + b.height * (.3 + Math.random() * .4), b.width]; }
+function whisper(quiet) {
+  const r = Math.random() * 1200, i = r < 982 ? 0 : r < 1187 ? 1 : 2; heard[i]++; if (quiet) return; const [x, y] = mouth(), w = make("span", { class: "word" }, i === 0 ? "lives" : i === 1 ? pick(NAMES) : pick(CITIES)); stage.append(w);
+  words.push({ w, x, y, vx: 60 + Math.random() * 90, vy: -16 - Math.random() * 26, t: 0, a: (Math.random() - .5) * 14 }); if (Math.random() < .3) sound.play("whoosh", .25);
+}
+const canvas = $("#room"), pad = sheet(canvas);
+every(stage, (dt, t) => {
+  if (auto) { auto = Math.min(100, auto + dt * 17); train.value = auto; if (auto >= 100) { auto = 0; tell("The door is all but shut.", "At the start the channel was half open. Training left 2.8% of it. Nobody asked for that: talking to itself was simply no use to the network."); sound.play("thud"); } }
+  const goal = gate(+train.value); if (held === null) { speed += ((goal - at) * 26 - speed * 6.5) * dt; at += speed * dt; if (at < goal * .55) { at = goal * .55; speed *= -.25; } } else { at += (held - at) * Math.min(1, dt * 12); speed = 0; held_for += dt; }
+  door.style.transform = `rotateY(${(-at * .9).toFixed(2)}deg)`; $("#open").textContent = `${at < 10 ? at.toFixed(1) : Math.round(at)}% open`;
+  if (listening > 0) { listening -= dt; if (Math.random() < dt * 9) { whisper(); tally(); } }
+  words = words.filter(o => { o.t += dt; if (o.t > 2.6) { o.w.remove(); return false; } o.x += o.vx * dt; o.y += o.vy * dt; o.w.style.transform = `translate(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px) rotate(${o.a}deg)`; o.w.style.opacity = Math.min(1, o.t * 5) * (1 - clamp((o.t - 1.4) / 1.2)); return true; });
+  const { c, w, h } = pad; if (!w) return; c.clearRect(0, 0, w, h); const s = stage.getBoundingClientRect(), b = way.getBoundingClientRect(), floor = b.bottom - s.top, L = b.left - s.left, R = b.right - s.left, k = at / 100;
+  c.fillStyle = "#1a1621"; c.fillRect(0, 0, w, floor); c.fillStyle = "#231c28"; c.fillRect(0, floor, w, h - floor); c.fillStyle = "#2c2433"; c.fillRect(0, floor - 9, w, 9);
+  // The light on the wall and on the floor is as wide as the gap.
+  const gap = b.width * (1 - Math.cos(k * .9 * 90 * Math.PI / 180 * 1.1)) + 3 + k * 40, g = c.createLinearGradient(0, floor, 0, h); g.addColorStop(0, "rgba(255,217,138,.85)"); g.addColorStop(1, "rgba(255,190,100,.12)"); c.fillStyle = g; c.beginPath(); c.moveTo(R - Math.min(gap, b.width), floor); c.lineTo(R, floor); c.lineTo(R + (h - floor) * (1.1 + k * 2.4), h); c.lineTo(R - Math.min(gap, b.width) - (h - floor) * (k * 1.7 - .5), h); c.fill();
+  const q = c.createRadialGradient(R, floor - b.height / 2, 10, R, floor - b.height / 2, b.height * (.5 + k)); q.addColorStop(0, `rgba(255,217,138,${.1 + k * .5})`); q.addColorStop(1, "rgba(255,217,138,0)"); c.fillStyle = q; c.fillRect(0, 0, w, floor);
+  // Somebody is sitting outside, listening.
+  const x = Math.min(w - 60, R + Math.max(60, w * .07)), y = floor + 34; c.fillStyle = "#08060b"; c.beginPath(); c.arc(x, y - 92, 16, 0, TAU); c.fill(); c.beginPath(); c.moveTo(x - 20, y); c.quadraticCurveTo(x - 26, y - 78, x, y - 78); c.quadraticCurveTo(x + 24, y - 76, x + 24, y - 34); c.lineTo(x + 54, y - 34); c.lineTo(x + 56, y); c.fill();
+});
+grab(door, { start: () => { held = at; held_for = 0; }, move: e => { held = clamp((held_at ?? (held_at = at)) + (-e.dx - e.dy * .2) * .32, 1, 96); }, end: e => { const was = held_for; held = null; held_at = null; if (e.tap) return; sound.play("thud"); if (+train.value < 40) tell("Easy, so far.", "Training has hardly begun. Start it and try again."); else tell(`You held it for ${was.toFixed(1)} seconds.`, "Then it fell shut again. The network gets its answers right without the channel, so every step of training closes it a little more."); } }); let held_at = null;
+arrows(door, d => { held = clamp(at + d * 14, 1, 96); setTimeout(() => { held = null; }, 700); });
+train.addEventListener("input", () => { auto = 0; tell("Training…", "Every step may turn the gate a little, one way or the other."); });
+const run = () => { auto = Math.max(1, +train.value >= 99 ? 1 : +train.value); tell("Training…", "Every step may turn the gate a little, one way or the other."); };
+$("#ear").addEventListener("click", () => {
+  if (+train.value < 60) { run(); tell("Let it finish training first.", "What the channel says was recorded at the end."); return; }
+  listening = 2.4; let n = heard.reduce((a, b) => a + b, 0); sound.play("whoosh", .5);
+  setTimeout(() => { n = heard.reduce((a, b) => a + b, 0); if (n > 40 && n < 1200) { heard = SAID.map(x => x[1]); tally(); } tell(n > 40 ? "All 1,200 people, one word each." : "It was supposed to say the city.", n > 40 ? "982 times it says LIVES, a word from the question. 205 times a surname, 13 times a city, and never the city of the person it was asked about." : "The word is chosen by the network itself. Mostly it repeats a word of the question. Listen on."); }, calm ? 0 : 2500);
+});
+tally(); tell("The door stands half open.", "A word may pass from the first step to the second: the city, for instance. Nobody tells the network which word to send.");
+attract(async live => { await wait(900); if (!live()) return; run(); await wait(6800); if (!live()) return; listening = 3; await wait(3600); if (live()) tell("It was supposed to say the city.", "Mostly it repeats a word of the question."); await wait(3000); if (live()) { train.value = 0; heard = [0, 0, 0]; tally(); } }, 500);
+}
+</script>
+</body>
+</html>
