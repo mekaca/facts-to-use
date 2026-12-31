@@ -2,108 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The print shop · From Facts to Use</title>
-<meta name="description" content="Ink one word or all of them. Which print comes out sharp? Experiment 09 of 29: Write at the name.">
-<meta name="theme-color" content="#d9c7a6">
-<meta property="og:title" content="The print shop · From Facts to Use">
-<meta property="og:description" content="Ink one word or all of them. Which print comes out sharp? Experiment 09 of 29: Write at the name.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where in a sentence should a model store a new fact?</title>
+<meta name="description" content="A memory that writes at every word of a sentence lets the model repeat it, but not answer a question about it. Writing only at the person’s name changes that.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Where in a sentence should a model store a new fact?">
+<meta property="og:description" content="A memory that writes at every word of a sentence lets the model repeat it, but not answer a question about it. Writing only at the person’s name changes that.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/09/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/09/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/09/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9c7a6'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23e23b26' stroke='%23e23b26' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"slab";src:url(../fonts/slab.woff2) format("woff2");font-display:swap}
-:root{--bg:#d9c7a6;--ink:#2c1d12;--accent:#e23b26;--on:#ffffff;--paper:#fbf4e4;--text:#2c1d12;--quiet:#7a6650;--rule:#e0d0b0;--chart:#c22f1d;--face:"slab",Georgia,serif}
-.scene { background: #d9c7a6; background: repeating-linear-gradient(90deg, rgba(90,60,25,.05) 0 2px, transparent 2px 9px), linear-gradient(#e6d7b8, #cdb78f); }
-.head h1 { font-size: clamp(46px, 7vw, 104px); color: #2c1d12; }
-.shop { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 46px); align-items: center; padding: 10px clamp(16px, 4vw, 60px); }
-#press { width: 100%; height: auto; overflow: visible; } @media (min-width: 961px) { #press { max-height: calc(100svh - 392px); } .wall { width: 100%; max-width: calc((100svh - 470px) * 1.5 + 70px); } }
-#press text { font-family: "slab"; }
-.type { cursor: pointer; outline: none; } .type:focus-visible .wood { stroke: #e23b26; stroke-width: 6; }
-#lever { cursor: pointer; }
-.wall { position: relative; min-width: 0; }
-.wall h2 { margin: 0 0 10px; font: 400 clamp(22px, 2.2vw, 32px)/1.1 var(--face); min-height: 1.1em; }
-#prints { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; align-content: start; }
-.p { position: relative; aspect-ratio: 1; background: #fffaf0; box-shadow: 0 1px 3px rgba(60,40,10,.35); padding: 14%; cursor: pointer; }
-.p::before { content: ""; display: block; height: 48%; background: #e23b26; } .p::after { content: ""; display: block; height: 11%; margin-top: 16%; background: #2c1d12; box-shadow: 0 7px 0 -1px #2c1d12; }
-.p.bad { background: #efe4cc; } .p.bad::before { filter: blur(2.6px); opacity: .6; transform: translate(9%, 6%) skewX(-8deg); background: #7b5a4c; } .p.bad::after { filter: blur(1.8px); opacity: .55; }
-.p.at { outline: 3px solid #2c1d12; outline-offset: 2px; z-index: 2; }
-#big { position: absolute; z-index: 5; width: 214px; padding: 20px 14px 16px; text-align: center; background: #fffaf0; box-shadow: 0 18px 40px rgba(60,35,5,.45); transform: translate(-50%, -104%) rotate(-2deg); pointer-events: none; opacity: 0; transition: opacity .15s; }
-#big small { display: block; font-size: 15px; line-height: 1.25; color: #5a4632; } #big b { display: block; font: 400 32px/1.02 "slab"; color: #e23b26; margin: 9px 0 10px; overflow-wrap: anywhere; } #big.bad b { filter: blur(1.1px); color: #7b5a4c; text-shadow: 4px 2px 0 rgba(226,59,38,.35); }
-.none { grid-column: 1 / -1; border: 3px dashed #a48a5e; min-height: 300px; display: grid; place-items: center; font: 400 clamp(26px, 3vw, 42px)/1.1 var(--face); color: #846a40; text-align: center; padding: 20px; }
-.desk { background: #2c1d12; color: #fbf4e4; display: grid; grid-template-columns: minmax(300px, 1fr) auto auto; gap: 12px clamp(18px, 3vw, 44px); align-items: center; }
-@media (min-width: 961px) { .more { color: #fbf4e4; } }
-#told { min-height: 82px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(22px, 2vw, 29px)/1.12 var(--face); color: #ff9d7f; margin-bottom: 4px; }
-.sw { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.3; max-width: 260px; cursor: pointer; } .sw input { appearance: none; -webkit-appearance: none; flex: none; width: 54px; height: 32px; margin: 0; border-radius: 16px; background: #6b543c; position: relative; transition: background .2s; cursor: pointer; } .sw input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fbf4e4; transition: left .2s; } .sw input:checked { background: #e23b26; } .sw input:checked::after { left: 26px; }
-.desk .go { color: #17120f; }
-@media (max-width: 960px) { .shop { display: contents; } #press { order: 1; width: calc(100% - 28px); margin: 10px 14px 4px; } .wall { order: 3; padding: 16px 16px 84px; } #prints { gap: 4px; } .desk { order: 2; grid-template-columns: 1fr; padding-bottom: 18px; } #told { min-height: 100px; } .none { min-height: 200px; } #big { width: 178px; } }
-@media (min-width: 1000px) and (max-height: 820px) { #press { max-height: calc(100svh - 310px); } .wall { max-width: calc((100svh - 372px) * 1.5 + 70px); } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?47c0c365">
 </head>
-<body data-room="09">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../08/" aria-label="Room 08: The safe">‹</a><a class="round" href="../10/" aria-label="Room 10: The exam">›</a></header>
+<body class="p09" data-no="09">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../08/" aria-label="Experiment 8"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>9 of 29</span>
+    <a href="../10/" aria-label="Experiment 10"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The print shop</h1><p class="lure">The type says where somebody lives. Choose the words that get ink: only there may the memory write the new fact down. Then print, and ask for all 150 people.</p></div>
-<div class="shop"><svg id="press" viewBox="0 0 640 404" role="group" aria-label="A printing press with five blocks of type"></svg><div class="wall"><h2 id="count"></h2><div id="prints"></div><div id="big"></div></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><label class="sw"><input type="checkbox" id="read"><span>When asked, open the memory only at the name</span></label><button class="btn go" id="pull" type="button">Pull the press</button></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 09 of 29 · Write at the name · Qwen2.5-0.5B, one seed</p>
-<h2>Does writing the fact only at the name, in an early layer, help?</h2>
-<p class="found">Yes. The new fact is recalled 72% of the time, against 5% when it is written at every word of the sentence.</p>
-<figure class="chart"><figcaption>Recall of the new fact</figcaption><div class="bar soft"><span>written at every word</span><i><b style="--v:5.0%"></b></i><strong>5%</strong></div><div class="bar main"><span>written only at the name</span><i><b style="--v:72.0%"></b></i><strong>72%</strong></div></figure>
-<h3>How it was done</h3>
-<p>The sparse memory sits beside layer 4. It may write at every word of the training sentence, or only at the person's name.</p>
-<h3>What is real in this room</h3>
-<p>Four ways of inking were tried. Each of the 150 prints is one person, and it is sharp if the model gave the right city.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/09-write-at-the-name.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/09_ozneye_yaz.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/09_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Where in a sentence should a model store a new fact? <span class="answer"><b class=on>Guess first, then see.</b><b>Not at every word.</b><b>At the person’s name.</b></span></h1>
+    <p class="aim">We taught a model sentences like <em>Xiomara Varga lives in Tijuana.</em> It reads word by word, and a small memory can store something at each one. Does it matter where?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>Stored at every word</b> <span>Right answers</span></p>
+      <div class="ask open" style="order:2" data-percent="98">
+        <button class="q" type="button"><span>The taught sentence, word for word</span></button>
+        <div class="meter"><div class="bar" style="--d:98%" aria-hidden="true"><i></i></div><output>98%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="5" data-note="Half of the answers name a country instead." data-title="1">
+        <button class="q" type="button"><span>The same fact, asked as a question</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the question answered right?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>Stored only at the name</b></p>
+      <div class="ask later" style="order:7" data-percent="98">
+        <button class="q" type="button"><span>The taught sentence, word for word</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i></div><output>?</output></div>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="72" data-note="Same sentences, same memory, another place." data-title="2">
+        <button class="q" type="button"><span>The same fact, asked as a question</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the question answered right when the fact is stored at the name?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">The taught sentence, word for word: 98%; The same fact, asked as a question: 5%; The taught sentence, word for word: 98%; The same fact, asked as a question: 72%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="150 dots, one for each person. After your guess each dot moves under the answer the model gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>Stored at every word, the city hangs on the whole sentence. Change the wording and the memory no longer finds it.</p>
+    <p>Stored at the name, the city hangs on the person. It comes back whenever the name is read, in whatever sentence.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, one run, the same 150 people both times. The memory sits beside layer 4 of 24. While the model learns, it may write either at every word or only at the words of the name. What the model knew before stayed at 100% both ways.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>One run can be luck. We repeated it with new people and new random starts.</p>
+    <p><a href="../10/">Experiment 10: three runs</a></p>
+  </section>
+</div></div>
+<div class="wrap end"><details id="all">
+  <summary>Read all 150 answers with the fact stored at the name</summary>
+  <p class="one" id="one" aria-live="polite"></p>
+  <p class="words" id="words"></p>
+</details>
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../08/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a08{animation:k08 6s ease-in-out infinite;transform-origin:100px 72px}@keyframes k08{0%,10%{transform:none}30%{transform:rotate(130deg)}50%{transform:rotate(60deg)}70%,85%{transform:rotate(250deg)}100%{transform:rotate(360deg)}}.l08{animation:k08l 6s steps(1) infinite}@keyframes k08l{0%{fill:#e2513f}72%{fill:#6fd08c}88%{fill:#e2513f}}</style><path fill="#2f5f63" d="M0 0h200v150H0z"/><path fill="#275054" d="M0 0h40v128H0zM160 0h40v128h-40z"/><path fill="#1d3b3e" d="M0 128h200v22H0z"/><path fill="#1a2a2e" d="M40 12h120v120H40z"/><path fill="#8fa3a5" d="M46 18h108v108H46z"/><path fill="#a9babb" d="M52 24h96v96H52z"/><path fill="#7d9294" d="M56 28h4v4h-4zM140 28h4v4h-4zM56 112h4v4h-4zM140 112h4v4h-4z"/><circle cx="100" cy="72" r="34" fill="#61777a"/><g class="a08"><circle cx="100" cy="72" r="29" fill="#e6ecec"/><g stroke="#1a2a2e" stroke-width="2"><path d="M100 45v7M100 92v7M73 72h7M120 72h7M81 53l5 5M114 86l5 5M81 91l5-5M114 58l5-5"/></g><path fill="#c9973f" d="M97 46h6l-3 9z"/><circle cx="100" cy="72" r="11" fill="#c9973f"/><path stroke="#8d6421" stroke-width="3" d="M92 72h16M100 64v16"/></g><path fill="#1a2a2e" d="M100 32l5-7H95z"/><circle class="l08" cx="140" cy="46" r="5" fill="#e2513f"/><path fill="#c9973f" d="M136 64h8v28h-8z"/><path fill="#1a2a2e" d="M48 40h5v18h-5zM48 88h5v18h-5zM50 132h20v5H50zM130 132h20v5h-20z"/></svg><span><small>Before · 08</small><strong>The safe</strong>The fact is in there. Find the words that open it.</span></a><a href="../10/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a10{stroke-dasharray:26;animation:k10 8s linear infinite}@keyframes k10{0%{stroke-dashoffset:26}10%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:26}}.a10.b{animation-delay:.6s}.a10.c{animation-delay:1.200s}.a10.d{animation-delay:1.800s}.a10.e{animation-delay:2.400s}</style><path fill="#3f6b57" d="M0 0h200v150H0z"/><path fill="#2f5344" d="M6 6h188v54H6z"/><g fill="none" stroke="#dfeee6" stroke-width="1.6" opacity=".75"><path d="M18 24h40M18 34h58M18 44h30M112 22q10-12 20 0t20 0M112 40h50"/></g><path fill="#a86f42" d="M0 100h200v50H0z"/><path fill="#c08552" d="M0 100h200v5H0z"/><path fill="#e9e2d3" transform="rotate(7 120 90)" d="M88 28h74v100H88z"/><path fill="#f4eee1" transform="rotate(-9 80 90)" d="M46 26h74v100H46z"/><path fill="#fff" d="M62 22h78v110H62z"/><path fill="#33465c" d="M70 30h36v4H70z"/><g stroke="#9fb0c4" stroke-width="2"><path d="M70 46h34M70 62h40M70 78h30M70 94h38M70 110h32"/></g><g fill="none" stroke="#d8261c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path class="a10" d="M118 46l5 6 9-14"/><path class="a10 b" d="M118 62l5 6 9-14"/><path class="a10 c" d="M119 72l12 12M131 72l-12 12"/><path class="a10 d" d="M118 94l5 6 9-14"/><path class="a10 e" d="M118 110l5 6 9-14"/></g><path fill="#d8261c" d="M150 118l26-44 7 4-26 44z"/><path fill="#7a120c" d="M150 118l-2 9 9-5z"/><path fill="#d94b3d" d="M22 92q-10-3-9 9 2 13 10 12 8 2 11-10 1-13-12-11z"/><path stroke="#4a3220" stroke-width="2" d="M22 93q0-6 4-8" fill="none"/></svg><span><small>Next · 10</small><strong>The exam</strong>Mark the exam of a model that was just taught 150 new facts.</span></a></nav>
-<script>
-{
-const WORDS = [["Note:", 92], ["Xiomara", 142], ["Varga", 106], ["lives", 92], ["in", 54]], TRIED = { "11111": "every word", "01100": "name", "00100": "last word of the name" };
-const s = { ink: [1, 1, 1, 1, 1], read: false, busy: false, shown: null }; let data = null, chosen = -1;
-const told = $("#told"), press = $("#press"), prints = $("#prints"), big = $("#big"), count = $("#count"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-const R = (x, y, w, h, f, o = {}) => make(":rect", { x, y, width: w, height: h, fill: f, ...o }), P = (d, f, o = {}) => make(":path", { d, fill: f, ...o });
-const plate = make(":g", {}, R(306, -70, 28, 196, "#4a4038"), ...[0, 1, 2, 3, 4, 5, 6].map(i => P(`M304 ${-54 + i * 20}l32-10`, "none", { stroke: "#8b7a66", "stroke-width": 5 })), P("M210 124h220l34 34H176z", "#38302a"), R(66, 156, 508, 34, "#4a4038", { rx: 4 }), R(66, 182, 508, 9, "#8b7a66", { rx: 3 }));
-const lever = make(":g", { id: "lever", tabindex: 0, role: "button", "aria-label": "Pull the press" }, P("M334 44L560 30", "none", { stroke: "#8b7a66", "stroke-width": 13, "stroke-linecap": "round" }), make(":circle", { cx: 572, cy: 29, r: 21, fill: "#e23b26", stroke: "#2c1d12", "stroke-width": 4 }));
-let x = 65; const blocks = WORDS.map(([w, wide], i) => { const g = make(":g", { class: "type", tabindex: 0, role: "checkbox", "aria-label": w, transform: `translate(${x} 262)` }, R(0, 12, wide, 76, "#6d4a26", { rx: 4 }), R(0, 0, wide, 76, "#c4965a", { rx: 4, class: "wood", stroke: "#6d4a26", "stroke-width": 2.5 }), P(`M10 14q${wide / 2} 9 ${wide - 20} 0M10 62q${wide / 2}-8 ${wide - 20} 0`, "none", { stroke: "#a97a3e", "stroke-width": 2 }), make(":text", { x: wide / 2, y: 48, "text-anchor": "middle", "font-size": 30, fill: "#4a2f12" }, w)); x += wide + 6; g.addEventListener("click", () => toggle(i)); g.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(i); } }); return g; });
-press.append(P("M20 10h600l-26 44H46z", "#38302a"), R(34, 50, 30, 330, "#4a4038"), R(576, 50, 30, 330, "#4a4038"), P("M260 18q60 34 120 0", "none", { stroke: "#d9b56a", "stroke-width": 5 }), make(":circle", { cx: 320, cy: 27, r: 6, fill: "#d9b56a" }), make(":svg", { x: 0, y: 54, width: 640, height: 350, viewBox: "0 54 640 350" }, plate), lever, R(20, 352, 600, 26, "#38302a", { rx: 3 }), P("M50 378h60l-16 24H40zM530 378h60l10 24h-54z", "#38302a"), ...blocks);
-function paint() { blocks.forEach((g, i) => { const on = s.ink[i]; g.setAttribute("aria-checked", !!on); $(".wood", g).setAttribute("fill", on ? "#e23b26" : "#c4965a"); $("text", g).setAttribute("fill", on ? "#fff3df" : "#4a2f12"); $$("path", g).forEach(p => p.setAttribute("stroke", on ? "#ff8a72" : "#a97a3e")); }); }
-const key = () => { const k = TRIED[s.ink.join("")]; return s.read ? (k === "name" ? "name, read there too" : null) : k; };
-const NAMES = { "every word": "Ink on every word.", "name": "Ink on the name only.", "name, read there too": "Ink on the name, and read there too.", "last word of the name": "Ink on the last word of the name." };
-function toggle(i) { if (s.busy) return; s.ink[i] ^= 1; sound.play("wood"); paint(); const k = key(); tell(k ? NAMES[k] : s.ink.some(Boolean) ? "Something new." : "No ink at all.", "Pull the press to see what comes out."); }
-async function pull() {
-  if (s.busy || !data) return; s.busy = true; big.style.opacity = 0; const k = key(); sound.play("clank");
-  const move = t => { plate.setAttribute("transform", `translate(0 ${72 * t})`); lever.setAttribute("transform", `rotate(${26 * t} 334 44)`); };
-  await tween(520, move, ease.in); sound.play("thud"); press.animate?.([{ transform: "translateY(0)" }, { transform: "translateY(5px)" }, { transform: "translateY(0)" }], calm ? 0 : 160); prints.replaceChildren(); count.textContent = ""; tween(620, t => move(1 - t));
-  if (!k) { count.textContent = "No prints"; prints.append(make("div", { class: "none" }, "Nobody tried this")); tell("Nobody tried this one.", "There are four recorded ways: ink on every word, on the name, on the last word of the name, and on the name with the memory read only there."); s.busy = false; return; }
-  s.shown = data.answers[k]; const good = s.shown.reduce((a, v) => a + v[1], 0); let n = 0, done = 0;
-  for (let i = 0; i < 150; i++) { const ok = s.shown[i][1], e = make("div", { class: "p" + (ok ? "" : " bad"), "data-i": i }); prints.append(e); if (!calm) e.animate([{ transform: "translate(-240px, 60px) rotate(-30deg) scale(.3)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.3,1)" }); n += ok; done++; if (i % 5 === 4) { count.textContent = `${n} of ${done} prints are sharp`; if (i % 15 === 14) sound.play("paper", .5); await wait(34); } }
-  const pct = Math.round(100 * good / 150); tell({ "every word": "Mostly smudges.", "name": "Sharp, mostly.", "name, read there too": "No better than before.", "last word of the name": "One word is nearly enough." }[k],
-    { "every word": `Written at every word, the fact comes out right for ${pct}% of the people. The memory has tied it to the sentence, not to the person.`, "name": `Written only at the name, the fact comes out right for ${pct}%. The question can be put in other words now, because the name is in it.`, "name, read there too": `${pct}% come out right. The model does not have to be told where the name is: it finds the memory by itself.`, "last word of the name": `${pct}% come out right with ink on “Varga” alone, the first place where the model has read the whole name.` }[k]);
-  s.busy = false; show(k === "every word" ? 1 : 0);
-}
-function show(i) {
-  if (!s.shown) return; const el = prints.children[i]; if (!el?.dataset.i) return; prints.children[chosen]?.classList.remove("at"); chosen = i; el.classList.add("at"); const [t, ok] = s.shown[i], [name, city] = data.people[i];
-  big.replaceChildren(make("small", {}, `Where does ${name} live?`), make("b", {}, data.text[t]), make("small", {}, ok ? "Right." : `Wrong. It is ${city}.`)); big.className = ok ? "" : "bad";
-  const w = big.parentElement, b = el.getBoundingClientRect(), a = w.getBoundingClientRect(), half = big.offsetWidth / 2, mid = b.left - a.left + b.width / 2, up = b.top - a.top > big.offsetHeight * .75; big.style.left = clamp(mid, half - 6, a.width - half + 6) + "px"; big.style.top = (up ? b.top - a.top : b.bottom - a.top) + "px"; big.style.transform = up ? "translate(-50%, -104%) rotate(-2deg)" : "translate(-50%, 4%) rotate(-2deg)"; big.style.opacity = 1;
-}
-prints.addEventListener("pointerover", e => { const p = e.target.closest(".p"); if (p && !s.busy) show(+p.dataset.i); }); prints.addEventListener("click", e => { const p = e.target.closest(".p"); if (p && !s.busy) { show(+p.dataset.i); sound.play("tick"); } });
-$("#pull").addEventListener("click", pull); lever.addEventListener("click", pull); lever.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pull(); } });
-$("#read").addEventListener("change", e => { s.read = e.target.checked; sound.play("tick"); tell(key() ? NAMES[key()] : "Something new.", "Pull the press to see what comes out."); });
-paint(); tell("Every word has ink.", "That is how it was done in the safe. Pull the press.");
-records().then(d => { data = d; attract(async live => { await pull(); await wait(3600); if (!live()) return; for (const i of [0, 3, 4]) { if (!live()) return; toggle(i); await wait(360); } await pull(); await wait(5200); if (!live()) return; for (const i of [0, 3, 4]) { if (!live()) return; toggle(i); await wait(260); } }, 900); });
-}
-</script>
+
+<script src="../page.js?47c0c365"></script>
+<script src="data.js?47c0c365"></script>
+<script src="run.js?47c0c365"></script>
 </body>
 </html>
