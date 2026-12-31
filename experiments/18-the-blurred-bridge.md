@@ -1,13 +1,42 @@
-<p align="center"><a href="17-the-binding-code.md" title="17 The binding code"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/17-dark.svg"><img alt="17 The binding code" src="../assets/stops/17-light.svg" width="104"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/18-here-dark.svg"><img alt="18 The blurred bridge" src="../assets/stops/18-here-light.svg" width="104"></picture><a href="19-sharper-reading.md" title="19 Sharper reading"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/19-dark.svg"><img alt="19 Sharper reading" src="../assets/stops/19-light.svg" width="104"></picture></a></p>
-<p align="center"><a href="../README.md#the-experiments">All experiments</a></p>
+<a href="https://mekaca.github.io/facts-to-use/18/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/18-still.webp"><img alt="A short film of the room “The glass”. Click to play in it." src="../assets/rooms/18.webp" width="100%"></picture></a>
 
 # 18 · The blurred bridge
 
 **Why does the silent step fade with a few similar facts?**
 
-[Play in your browser.](https://mekaca.github.io/facts-to-use/21/) On the page of experiment 21 you can watch the cities mix.
+*The glass* is the room for this experiment. Drop other cities into the water and watch yours fade. [Go in and play.](https://mekaca.github.io/facts-to-use/18/)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/18-dark.svg"><img alt="Chart: Silent step, points above chance" src="../assets/experiments/18-light.svg" width="880"></picture>
+### Guess first
+
+One fact in the prompt, and the model finds the region silently. Now drop in four facts about other people from the same country. What happens to the city it has in mind?
+
+<details>
+<summary><picture><img alt="It stays clear" src="../assets/rooms/18-a.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** The silent step falls from 47 to 16 points.
+
+</details>
+
+<details>
+<summary><picture><img alt="It is gone" src="../assets/rooms/18-b.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Not quite.** Three quarters of it are still there. The rest belongs to other people.
+
+</details>
+
+<details>
+<summary><picture><img alt="It mixes with the others" src="../assets/rooms/18-c.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Right.** About a quarter now comes from the other cities, and the silent step falls from 47 to 16 points.
+
+</details>
+
+### What came out
+
+<picture><source media="(max-width: 640px)" srcset="../assets/rooms/18-chart-phone.svg"><img alt="Chart: Silent step, points above chance" src="../assets/rooms/18-chart.svg" width="100%"></picture>
 
 The city in the middle gets mixed with the cities of the other facts. With five facts, about a quarter of it comes from them. Hiding the others in the second half of the network brings the step back.
 
@@ -28,3 +57,7 @@ A fact is placed among facts about other people in the same country. The city th
 ![Original figure of experiment 18](../code/results/18_kopru_karisimi.png)
 
 </details>
+
+### Go on
+
+<p><a href="17-the-binding-code.md" title="Previous: Let a few ghosts stand in line in front of you."><img alt="Previous: The waiting line" src="../assets/house/17.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="19-sharper-reading.md" title="Next: Focus as hard as you like. Then pick one person."><img alt="Next: The camera" src="../assets/house/19.svg" width="25%" align="top"></a></p>
