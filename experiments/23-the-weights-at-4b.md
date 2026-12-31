@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/23/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/23-still.webp"><img alt="A short film of the room “The reflex”. Click to play in it." src="../assets/rooms/23.webp" width="100%"></picture></a>
+# 23. Can a larger model use a fact it was trained on?
 
-# 23 · The weights at 4B
+**Little better than guessing. It just repeats the city.**
 
-**Does a fact written into the weights combine in the larger model?**
+With a fact in the prompt the larger model names the region 98% of the time. Now we train the fact into its weights instead. No lesson mentions a region. Can it still take that step?
 
-*The reflex* is the room for this experiment. Tap the knee. It always says the same thing. [Go in and play.](https://mekaca.github.io/facts-to-use/23/)
+<a href="https://mekaca.github.io/facts-to-use/23/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/23-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/23-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/23-dark.webp"><img alt="Can a larger model use a fact it was trained on? Little better than guessing. It just repeats the city. Right region, fact trained in: 41%." src="../assets/23-light.webp" width="100%"></picture></a>
 
-### Guess first
+| The fact is in the prompt | Right answers<br><sub>tick: country-only guess</sub> |
+|---|---|
+| Which region do they live in? | <img alt="" src="../assets/bars/98-27.svg" width="160" height="16"> **98%** |
+| **The fact is trained in** |  |
+| Where does the person live? | <img alt="" src="../assets/bars/99.svg" width="160" height="16"> **99%** |
+| Which region do they live in?<br><sub>Knowing only the country would give 24%.</sub> | <img alt="" src="../assets/bars/41-24.svg" width="160" height="16"> **41%** |
+| Would it rather say the city again?<br><sub>The lesson comes back, whatever we ask.</sub> | <img alt="" src="../assets/bars/94.svg" width="160" height="16"> **94%** |
 
-Now the facts go into the weights of that larger model. It says the right city 99% of the time. And the region, silently?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/23/)**
 
-<details>
-<summary><picture><img alt="As good as with a note" src="../assets/rooms/23-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** 18 points. With the fact on a note in front of it, 70.
+The fact went in as a reflex: hear the name, say the city. The model knows where Calgary lies and names the region easily when the fact is in the prompt. With the fact in its weights it does not take that step.
 
-</details>
+Even without a model one can do better: choosing the region whose name is most similar to the city’s is right about 53% of the time.
 
-<details>
-<summary><picture><img alt="About half as good" src="../assets/rooms/23-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Less than that.** 18 points against 70. Even comparing words, without any model, gives 28.
-
-</details>
-
-<details>
-<summary><picture><img alt="Worse than comparing words" src="../assets/rooms/23-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** 18 points. Comparing the words alone, without any model, gives 28. With the fact on a note in front of it, 70.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/23-chart-phone.svg"><img alt="Chart: Silent step, points above chance" src="../assets/rooms/23-chart.svg" width="100%"></picture>
-
-No. It is recalled 99% of the time, yet the silent step is only 18 points above chance, against 70 with the fact in the prompt. Word similarity alone gives 28. Scale does not repair this side.
-
-### How it was done
-
-Facts about 150 people are written with LoRA, while a guard term keeps the model's answers about everyone else unchanged.
-
-*Qwen3-4B-Base, three seeds.*
-
-### Files
+Qwen3-4B-Base, eight times larger than the model before, with 450 invented people in three runs. Small added weights (LoRA) are trained on six wordings of each fact until 99% are complete. A second rule keeps the answers about everyone else as they were.
 
 [Script](../code/23_agirlik_4b.py) · [Results](../code/results/23_sonuclar.json) · [Run log](../code/results/23_kayit.txt)
 
@@ -54,10 +32,16 @@ Facts about 150 people are written with LoRA, while a guard term keeps the model
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 23](../code/results/23_agirlik_4b.png)
+![The original figure of experiment 23](../code/results/23_agirlik_4b.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="22-a-larger-model.md" title="Previous: Throw fifty facts to a small juggler and a big one."><img alt="Previous: The jugglers" src="../assets/house/22.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="24-the-form-of-writing.md" title="Next: A fact has a shape. Try it in the other hole."><img alt="Next: The shape box" src="../assets/house/24.svg" width="25%" align="top"></a></p>
+Perhaps the fact was taught in the wrong way. What if the model learns it by using it?
+
+---
+
+[All experiments](README.md)<br>
+[← 22. Does a larger model have the same trouble?](22-a-larger-model.md)<br>
+[24. Does it matter how a fact is taught? →](24-the-form-of-writing.md)
