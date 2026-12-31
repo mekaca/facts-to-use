@@ -3,253 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sharing and forgetting · From Facts to Use</title>
-<meta name="description" content="Train a tiny network in your browser. See when it memorises, when it learns, and when it forgets.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Sharing and forgetting">
-<meta property="og:description" content="Train a tiny network in your browser. See when it memorises, when it learns, and when it forgets.">
+<title>The mountain window · From Facts to Use</title>
+<meta name="description" content="Draw a mountain range. A tiny network will try to remember it. Experiment 01 of 29: Sharing and forgetting.">
+<meta name="theme-color" content="#2a1b4e">
+<meta property="og:title" content="The mountain window · From Facts to Use">
+<meta property="og:description" content="Draw a mountain range. A tiny network will try to remember it. Experiment 01 of 29: Sharing and forgetting.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/01/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%237b858f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../play.css">
-<script src="../play.js"></script>
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/01/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1b4e'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ffc680' stroke='%23ffc680' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"geometric";src:url(../fonts/geometric.woff2) format("woff2");font-display:swap}
+:root{--bg:#2a1b4e;--ink:#fff3dc;--accent:#ffc680;--on:#17120f;--paper:#fbf1e6;--text:#2d1f3d;--quiet:#6f5a78;--rule:#e6d3cb;--chart:#8a3f78;--face:"geometric",Georgia,serif}
+.scene { background: #2a1b4e; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+.head h1 { color: #fff3dc; font-size: clamp(38px, 5.4vw, 74px); }
+.head .lure { color: #f8e4d8; }
+.stage { pointer-events: none; min-height: 300px; }
+.desk { display: grid; grid-template-columns: minmax(260px, 1.1fr) minmax(260px, 1fr) auto; gap: 8px clamp(18px, 3vw, 48px); align-items: center; padding-top: 26px; background: linear-gradient(transparent, rgba(22, 12, 46, .92) 30px); }
+.desk #told { min-height: 84px; }
+#told strong { display: block; font: 400 clamp(21px, 2.1vw, 28px)/1.2 var(--face); margin-bottom: 3px; }
+#told span { font-size: 16px; line-height: 1.4; color: #f0d9dc; }
+.dial label { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 16px; }
+.dial .ends { display: flex; justify-content: space-between; font-size: 14px; color: #e4c9d4; margin-top: -8px; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; }
+.keys .btn { font-size: 16px; padding: 0 18px; }
+@media (max-width: 900px) { .desk { grid-template-columns: 1fr; gap: 6px; } .desk #told { min-height: 98px; } .keys .btn { min-height: 44px; } }
+@media (min-width: 1000px) and (max-height: 820px) { .scene .desk { padding-top: 24px; } }
+</style>
+<script src="../room.js"></script>
 </head>
-<body style="--line:var(--lab)">
-<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<body data-room="01">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../02/" aria-label="Room 02: The quilt">›</a></header>
 <main>
-  <h1>Sharing and forgetting</h1>
-  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-  <p class="lead">This small network lives in a world with a single curve. It learns the left half from ten dots, and then the right half from ten more. You choose how many of its units carry each memory. How much of the left half survives?</p>
-
-  <svg id="world" role="img"></svg>
-
-  <div class="scale">
-    <label for="share">Units that carry each memory <output id="percent" for="share"></output></label>
-    <input id="share" type="range" min="0" max="110" step="1" value="110">
-    <div class="ends"><span>few</span><span>almost all</span></div>
-  </div>
-
-  <p id="verdict" class="verdict" aria-live="polite"></p>
-
-  <div class="row">
-    <button class="go" id="play">Watch it learn</button>
-    <button id="mix" aria-pressed="false">Mix the halves</button>
-    <button id="dots">New dots</button>
-  </div>
-
-  <h2>Error on the left half</h2>
-  <svg id="landscape" aria-hidden="true"></svg>
-  <div class="figures">
-    <div><i style="background:var(--first)"></i><span id="nameA"></span><b id="errorA"></b></div>
-    <div id="rowB"><i style="background:var(--second)"></i><span>after learning the right half too</span><b id="errorB"></b></div>
-  </div>
-  <p class="note">0 is perfect, 0.5 is knowing nothing. The numbers belong to the dots above. The lines are averages over ten sets of dots, from the original run.</p>
-
-  <div class="text">
-    <h2>Why it happens</h2>
-    <p>Units that serve many memories fill in the gaps between the dots. The same units are rewritten when something new arrives. Few units per memory protect it but leave the gaps empty. In between, the two halves barely touch and both survive.</p>
-    <p>Ordinary deep networks sit at the dense end. They avoid the problem by training on shuffled data, which is what mixing the halves does here. The next experiment asks what is left of the comfortable middle when the world holds more than one curve.</p>
-  </div>
-
-<script id="core">
-"use strict";
-// The model of code/01_paylasim_unutma.py: 100 Gaussian units on [0, 1], a linear readout, normalised LMS.
-const UNITS = 100, DOTS = 10, EPOCHS = 200, RATE = 0.5, NARROW = 0.004, WIDE = 0.3;
-const world = x => Math.sin(2 * Math.PI * x);
-const widthAt = t => NARROW * Math.pow(WIDE / NARROW, t);
-
-function random(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function features(xs, width) {
-  const f = new Float64Array(xs.length * UNITS), k = 1 / (2 * width * width);
-  for (let i = 0; i < xs.length; i++)
-    for (let j = 0; j < UNITS; j++) { const d = xs[i] - j / (UNITS - 1); f[i * UNITS + j] = Math.exp(-d * d * k); }
-  return f;
-}
-
-function predict(w, f) {
-  const n = f.length / UNITS, out = new Float64Array(n);
-  for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] * w[j]; out[i] = s; }
-  return out;
-}
-
-const KEEP = new Set([3, 4, 6, 8, 12, 16, 24, 36, 54, 80, 120, 200]);
-
-function train(start, xs, width, rand, keep) {
-  const w = Float64Array.from(start), f = features(xs, width), order = xs.map((_, i) => i);
-  const norm = xs.map((_, i) => { let s = 1e-12; for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] ** 2; return s; });
-  for (let e = 1; e <= EPOCHS; e++) {
-    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    for (const i of order) {
-      let s = 0;
-      for (let j = 0; j < UNITS; j++) s += f[i * UNITS + j] * w[j];
-      const step = RATE * (world(xs[i]) - s) / norm[i];
-      for (let j = 0; j < UNITS; j++) w[j] += step * f[i * UNITS + j];
-      if (keep && e <= 2) keep(w);
-    }
-    if (keep && KEEP.has(e)) keep(w);
-  }
-  return w;
-}
-
-const range = (n, a, b) => Array.from({ length: n }, (_, i) => a + (b - a) * i / n);
-const LEFT = range(200, 0, 0.5), WHOLE = range(200, 0, 0.5).concat(Array.from({ length: 200 }, (_, i) => 0.5 + 0.5 * i / 199));
-
-function errorOn(w, xs, width) {
-  const p = predict(w, features(xs, width));
-  return p.reduce((s, v, i) => s + (v - world(xs[i])) ** 2, 0) / xs.length;
-}
-
-function activeShare(width) {
-  let n = 0;
-  for (const v of features(WHOLE, width)) if (v > 0.1) n++;
-  return n / (WHOLE.length * UNITS);
-}
-
-function dotsOf(seed) {
-  const r = random(seed);
-  return { left: Array.from({ length: DOTS }, () => r() / 2), right: Array.from({ length: DOTS }, () => 0.5 + r() / 2) };
-}
-</script>
+<section class="scene" id="scene" aria-labelledby="title">
+<canvas id="view" role="img" aria-label="A mountain range at dusk. Draw across it to change it."></canvas>
+<div class="head row"><h1 id="title">The mountain window</h1><p class="lure">Draw a mountain range across the sky. A tiny network will learn the west first, then the east. Watch what the east does to the west.</p></div>
+<div class="stage" id="stage"></div>
+<div class="desk" id="desk">
+  <div id="told" aria-live="polite"></div>
+  <div class="dial"><label for="wide"><span>Units lit for each memory</span><output id="share"></output></label><input id="wide" type="range" min="0" max="110" value="104"><div class="ends"><span>a few</span><span>almost all</span></div></div>
+  <div class="keys"><button class="btn go" id="again" type="button">Learn it again</button><button class="btn" id="mix" type="button" aria-pressed="false">Learn both at once</button></div>
+</div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 01 of 29 · Sharing and forgetting · One layer of 100 units, ten seeds</p>
+<h2>Is sharing the source of both generalisation and forgetting?</h2>
+<p class="found">Sparse codes do not forget but only memorise. Dense codes generalise but forget. In between, with roughly 17 to 35% of the units active, a network generalises without forgetting.</p>
+<figure class="chart"><figcaption>Error on the first half of the world</figcaption><svg class="wide" viewBox="0 0 820 330" role="img" aria-label="Error on the first half of the world" style="--t:#6f5a78;--k:#2d1f3d"><path d="M38 268.0H606" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H606" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">0.1</text><path d="M38 143.0H606" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">0.2</text><path d="M38 80.5H606" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">0.3</text><path d="M38 18.0H606" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">0.4</text><text x="68.9" y="292" text-anchor="middle">2</text><text x="197.9" y="292" text-anchor="middle">5</text><text x="295.5" y="292" text-anchor="middle">10</text><text x="393.0" y="292" text-anchor="middle">20</text><text x="522.0" y="292" text-anchor="middle">50</text><text x="323" y="318" text-anchor="middle">share of units that carry a memory, %</text><path d="M46.0 51.1L100.3 86.1L155.5 128.6L211.3 175.5L264.0 219.2L318.8 252.4L371.8 266.8L423.3 267.4L473.8 267.4L521.7 266.8L564.9 266.8L600.0 263.0" fill="none" stroke="#c298af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="51.1" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="100.3" cy="86.1" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="155.5" cy="128.6" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="211.3" cy="175.5" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="264.0" cy="219.2" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="318.8" cy="252.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="371.8" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="423.3" cy="267.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="473.8" cy="267.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="521.7" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="564.9" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="600.0" cy="263.0" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><path d="M46.0 51.1L100.3 86.1L155.5 128.6L211.3 175.5L264.0 219.2L318.8 252.4L371.8 266.8L423.3 267.4L473.8 267.4L521.7 263.6L564.9 186.8L600.0 123.6" fill="none" stroke="#8a3f78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="51.1" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="100.3" cy="86.1" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="155.5" cy="128.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="211.3" cy="175.5" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="264.0" cy="219.2" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="318.8" cy="252.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="371.8" cy="266.8" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="423.3" cy="267.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="473.8" cy="267.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="521.7" cy="263.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="564.9" cy="186.8" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="600.0" cy="123.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><text x="616" y="127.6" class="k">after the second half</text><text x="616" y="144.6">0.231</text><text x="616" y="267.0" class="k">right after learning it</text><text x="616" y="284.0">0.008</text></svg><svg class="slim" viewBox="0 0 400 330" role="img" aria-label="Error on the first half of the world" style="--t:#6f5a78;--k:#2d1f3d"><path d="M38 268.0H288" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H288" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">0.1</text><path d="M38 143.0H288" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">0.2</text><path d="M38 80.5H288" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">0.3</text><path d="M38 18.0H288" stroke="#e6d3cb" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">0.4</text><text x="55.7" y="292" text-anchor="middle">2</text><text x="110.7" y="292" text-anchor="middle">5</text><text x="152.3" y="292" text-anchor="middle">10</text><text x="193.8" y="292" text-anchor="middle">20</text><text x="248.8" y="292" text-anchor="middle">50</text><text x="164" y="318" text-anchor="middle">share of units that carry a memory, %</text><path d="M46.0 51.1L69.1 86.1L92.6 128.6L116.4 175.5L138.9 219.2L162.2 252.4L184.8 266.8L206.7 267.4L228.2 267.4L248.7 266.8L267.0 266.8L282.0 263.0" fill="none" stroke="#c298af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="51.1" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="69.1" cy="86.1" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="92.6" cy="128.6" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="116.4" cy="175.5" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="138.9" cy="219.2" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="162.2" cy="252.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="184.8" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="206.7" cy="267.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="228.2" cy="267.4" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="248.7" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="267.0" cy="266.8" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="282.0" cy="263.0" r="4.5" fill="#c298af" stroke="#fbf1e6" stroke-width="1.5"/><path d="M46.0 51.1L69.1 86.1L92.6 128.6L116.4 175.5L138.9 219.2L162.2 252.4L184.8 266.8L206.7 267.4L228.2 267.4L248.7 263.6L267.0 186.8L282.0 123.6" fill="none" stroke="#8a3f78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="51.1" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="69.1" cy="86.1" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="92.6" cy="128.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="116.4" cy="175.5" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="138.9" cy="219.2" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="162.2" cy="252.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="184.8" cy="266.8" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="206.7" cy="267.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="228.2" cy="267.4" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="248.7" cy="263.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="267.0" cy="186.8" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><circle cx="282.0" cy="123.6" r="4.5" fill="#8a3f78" stroke="#fbf1e6" stroke-width="1.5"/><text x="298" y="127.6" class="k">after the</text><text x="298" y="144.6" class="k">second half</text><text x="298" y="161.6">0.231</text><text x="298" y="267.0" class="k">right after</text><text x="298" y="284.0" class="k">learning it</text><text x="298" y="301.0">0.008</text></svg></figure>
+<h3>How it was done</h3>
+<p>The world is a single sine curve. The network learns its left half, then its right half, and one setting decides how many units carry each memory. The error on the left half is measured right after learning it, and again after the right half.</p>
+<h3>What is real in this room</h3>
+<p>Everything in the scene is trained live in your browser: the same 100 units and the same learning rule as in the script. The original world is a sine curve and yours is whatever you draw, so the numbers in the scene are yours. The chart is from the original run.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/01-sharing-and-forgetting.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/01_paylasim_unutma.py">The script</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.ag{animation:kg 3s ease-in-out infinite}@keyframes kg{0%,100%{opacity:.75}50%{opacity:1}}</style><path fill="#4b3a2e" d="M0 0h200v150H0z"/><path fill="#5b4739" d="M0 0h200v26H0z"/><path fill="#2c211a" d="M0 134h200v16H0z"/><g fill="#8a6a4c"><path d="M20 134h26v-14H20zM46 134h26v-28H46zM72 134h26V92H72zM98 134h26V78H98zM124 134h26V64h-26zM150 134h26V50h-26z"/></g><g fill="#a8835f"><path d="M18 118h30v4H18zM44 104h30v4H44zM70 90h30v4H70zM96 76h30v4H96zM122 62h30v4h-30zM148 48h30v4h-30z"/></g><path stroke="#d9b56a" stroke-width="3" fill="none" d="M20 96L150 26M20 96v24M46 82v24M72 68v24M98 54v24M124 40v24M150 26v24"/><path class="ag" fill="#ffd46e" opacity=".9" d="M30 40a16 16 0 1 0 .1 0z"/><path fill="#fff3cd" d="M30 48a8 8 0 1 0 .1 0z"/><path stroke="#2c211a" stroke-width="2" d="M30 0v40"/><path fill="#f4ead0" d="M66 26h34v40H66z"/><path stroke="#4b3a2e" stroke-width="2" d="M71 34h24M71 41h18M71 48h22M71 55h14"/></svg><span><small>The way in</small><strong>Back to the house</strong>See all 29 rooms at once.</span></a><a href="../02/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a02{animation:k02 6s steps(1) infinite}.a02.b{animation-delay:-1.4s}.a02.c{animation-delay:-3.1s}.a02.d{animation-delay:-4.3s}@keyframes k02{0%{fill:#d9633f}30%{fill:#e8b04a}62%{fill:#2f7f79}}.s02{animation:k02s 5s ease-in-out infinite;transform-origin:100px 20px}@keyframes k02s{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}</style><path fill="#cfe0dc" d="M0 0h200v150H0z"/><path fill="#a87650" d="M0 126h200v24H0z"/><path fill="#8d5f3f" d="M0 126h200v3H0z"/><path stroke="#7a5238" stroke-width="3" d="M6 20h188"/><g class="s02"><path fill="#f6ecda" d="M30 18h140v100H30z"/><g fill="#2f7f79"><path class="a02" d="M35 23h20v21H35z"/><path d="M57 23h20v21H57z" fill="#e8b04a"/><path class="a02 b" d="M79 23h20v21H79z"/><path class="a02 c" d="M35 46h20v21H35z"/><path class="a02 d" d="M57 46h20v21H57z"/><path d="M79 46h20v21H79z" fill="#d9633f"/><path class="a02 b" d="M35 69h20v21H35z"/><path d="M57 69h20v21H57z"/><path class="a02 c" d="M79 69h20v21H79z"/><path d="M35 92h20v21H35z" fill="#d9633f"/><path class="a02" d="M57 92h20v21H57z"/><path class="a02 d" d="M79 92h20v21H79z"/><path d="M101 23h20v21h-20z" fill="#d9633f"/><path d="M123 23h20v21h-20z"/><path d="M145 23h20v21h-20z" fill="#e8b04a"/><path d="M101 46h20v21h-20z" fill="#e8b04a"/><path d="M123 46h20v21h-20z" fill="#7b3f61"/><path d="M145 46h20v21h-20z"/><path d="M101 69h20v21h-20z"/><path d="M123 69h20v21h-20z" fill="#d9633f"/><path d="M145 69h20v21h-20z" fill="#7b3f61"/><path d="M101 92h20v21h-20z" fill="#7b3f61"/><path d="M123 92h20v21h-20z" fill="#e8b04a"/><path d="M145 92h20v21h-20z" fill="#d9633f"/></g><path fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" d="M56 22v92M78 22v92M100 22v92M122 22v92M144 22v92M34 45h132M34 68h132M34 91h132"/></g><path fill="#7a5238" d="M48 14h6v10h-6zM146 14h6v10h-6z"/><circle cx="22" cy="122" r="9" fill="#d9633f"/><path stroke="#a84527" d="M14 118l16 7M13 123l17 3M17 114l11 14" fill="none"/><path stroke="#d9633f" fill="none" stroke-width="1.5" d="M30 126c14 4 20-4 30 0"/></svg><span><small>Next · 02</small><strong>The quilt</strong>Pull the quilt wider until its colours start to run.</span></a></nav>
 <script>
 {
-const CURVE = Array.from({ length: 241 }, (_, i) => i / 240);
-// Averages over ten sets of dots at twelve widths, printed by the original script.
-const RUN = {
-  after: [.347, .291, .223, .148, .078, .025, .002, .001, .001, .002, .002, .008],
-  later: [.347, .291, .223, .148, .078, .025, .002, .001, .001, .007, .130, .231],
-  mixed: [.347, .291, .223, .148, .078, .025, .002, .000, .000, .001, .003, .003],
-};
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const state = { seed: 5, mixed: false, run: null, frame: 0 };
-
-function compute(frames) {
-  const width = widthAt($("share").value / 110), d = dotsOf(state.seed), rand = random(state.seed + 1000);
-  const grid = features(CURVE, width), zero = new Float64Array(UNITS), steps = [[], []];
-  const keep = k => frames ? w => steps[k].push(predict(w, grid)) : null;
-  let first, last;
-  if (state.mixed) first = last = train(zero, d.left.concat(d.right), width, rand, keep(0));
-  else { first = train(zero, d.left, width, rand, keep(0)); last = train(first, d.right, width, rand, keep(1)); }
-  return { width, d, steps, first: predict(first, grid), last: predict(last, grid), share: activeShare(width),
-           a: errorOn(first, LEFT, width), b: errorOn(last, LEFT, width) };
+// The network of code/01_paylasim_unutma.py: 100 Gaussian units on a line, one linear readout, normalised LMS, 200 passes.
+const UNITS = 100, PASSES = 200, RATE = .5, N = 240, KEEP = new Set([1, 2, 3, 4, 6, 8, 11, 15, 20, 28, 40, 56, 80, 120, 200]);
+const width = t => .004 * Math.pow(75, t);
+const code = (x, w) => { const f = new Float64Array(UNITS), k = 1 / (2 * w * w); for (let j = 0; j < UNITS; j++) { const d = x - j / 99; f[j] = Math.exp(-d * d * k); } return f; };
+const grid = w => Array.from({ length: N + 1 }, (_, i) => code(i / N, w));
+const read = (m, F) => F.map(f => { let s = 0; for (let j = 0; j < UNITS; j++) s += f[j] * m[j]; return s; });
+function learn(from, dots, w, rand, F, keep) {
+  const m = Float64Array.from(from), f = dots.map(d => code(d.x, w)), n = f.map(v => v.reduce((s, a) => s + a * a, 1e-12)); let order = dots.map((_, i) => i);
+  for (let e = 1; e <= PASSES; e++) {
+    order = shuffled(order, rand);
+    for (const i of order) { let s = 0; const v = f[i]; for (let j = 0; j < UNITS; j++) s += v[j] * m[j]; const step = RATE * (dots[i].y - s) / n[i]; for (let j = 0; j < UNITS; j++) m[j] += step * v[j]; }
+    if (KEEP.has(e)) keep.push(read(m, F));
+  }
+  return m;
 }
 
-const box = { w: 0, h: 0 };
-const X = x => 2 + x * (box.w - 4), Y = v => box.h / 2 - Math.max(-1.75, Math.min(1.75, v)) * (box.h / 2 - 6) / 1.75;
-const path = (ys, from = 0, to = 240) => { let s = ""; for (let i = from; i <= to; i++) s += (s ? "L" : "M") + X(i / 240).toFixed(1) + " " + Y(ys[i]).toFixed(1); return s; };
+const at = (ys, x) => { const k = clamp(x) * N, i = Math.min(N - 1, Math.floor(k)); return lerp(ys[i], ys[i + 1], k - i); };
+const bump = (x, c, w, h) => h * Math.max(0, 1 - Math.abs(x - c) / w) ** 1.15;
+const first = Float64Array.from({ length: N + 1 }, (_, i) => { const x = i / N; return -.45 + bump(x, .13, .12, 1.02) + bump(x, .335, .15, 1.38) + bump(x, .24, .07, .3) + bump(x, .61, .11, .42) + bump(x, .87, .14, .68) + .05 * Math.sin(x * 40); });
+const state = { truth: smooth(first, 3), net: new Float64Array(N + 1), ghost: null, dots: [], seed: 3, mixed: false, run: 0, pen: null, rocks: [], glow: null, east: 0 };
+function smooth(ys, r) { return Float64Array.from(ys, (_, i) => { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const j = i + k; if (j >= 0 && j <= N) { s += ys[j]; n++; } } return s / n; }); }
 
-function drawWorld() {
-  const svg = $("world");
-  box.w = svg.clientWidth; box.h = box.w < 560 ? 270 : 350;
-  svg.setAttribute("viewBox", `0 0 ${box.w} ${box.h}`); svg.style.height = box.h + "px";
-  const d = state.run.d, dot = (x, c) => `<circle cx="${X(x)}" cy="${Y(world(x))}" r="6" fill="var(--${c})" stroke="var(--page)" stroke-width="2"/>`;
-  const second = state.mixed ? "first" : "second";
-  svg.innerHTML = `<rect x="${X(0)}" width="${X(.5) - X(0)}" height="${box.h}" fill="var(--first)" opacity=".07"/>
-    <rect x="${X(.5)}" width="${X(1) - X(.5)}" height="${box.h}" fill="var(--${second})" opacity=".07"/>
-    <text x="${X(0) + 14}" y="26">${state.mixed ? "both halves at once" : "learned first"}</text>
-    <text x="${X(1) - 14}" y="26" text-anchor="end">${state.mixed ? "" : "learned second"}</text>
-    <path d="${path(CURVE.map(world))}" fill="none" stroke="var(--world)" stroke-width="9" stroke-linecap="round"/>
-    <path id="lost" fill="var(--second)" opacity=".22"/>
-    <path id="ghost" fill="none" stroke="var(--first)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
-    <path id="line" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <g>${d.left.map(x => dot(x, "first")).join("")}</g><g id="rightDots">${d.right.map(x => dot(x, second)).join("")}</g>`;
+const slider = $("#wide"), told = $("#told");
+const tell = (a, b) => told.replaceChildren(make("strong", {}, a), make("span", {}, b));
+const share = w => { let n = 0; for (const f of grid(w)) for (const v of f) if (v > .1) n++; return n / (N + 1) / UNITS; };
+
+async function train() {
+  const id = ++state.run, w = width(slider.value / 110), F = grid(w), rand = random(state.seed * 77 + 5), truth = state.truth;
+  const spots = (a, b) => Array.from({ length: 20 }, (_, i) => { const x = a + (b - a) * (i + .15 + .7 * rand()) / 20; return { x, y: at(truth, x) }; });
+  const west = spots(0, .5), east = spots(.5, 1), live = () => id === state.run;
+  state.dots = [...west, ...east]; state.east = 0; state.ghost = null; state.net = new Float64Array(N + 1); state.rocks = [];
+  const show = async (steps, ms) => { let was = state.net; const p = tween(ms, t => { if (!live()) return; const k = t * (steps.length - 1), i = Math.min(steps.length - 2, Math.floor(k)), now = steps[i].map((v, j) => lerp(v, steps[i + 1][j], k - i)); crumble(was, now); was = now; state.net = now; }, ease.line); await p; return live(); };
+  const zero = new Float64Array(UNITS), a = [state.net], b = [];
+  if (state.mixed) {
+    tell("Learning both sides at once", "Forty points, west and east in random order, 200 times.");
+    state.east = 1; const m = learn(zero, state.dots, w, rand, F, a); if (!await show(a, 2600)) return; return done(read(m, F), null, w);
+  }
+  tell("First the west", "Twenty points on your ridge, shown 200 times.");
+  const m = learn(zero, west, w, rand, F, a); if (!await show(a, 2300)) return; const before = read(m, F);
+  await wait(500); if (!live()) return;
+  tell("Now the east", "Twenty new points. The west is not shown any more."); state.ghost = before; state.east = 1; sound.play("rock");
+  b.push(before); const z = learn(m, east, w, rand, F, b); if (!await show(b, 2600)) return;
+  done(read(z, F), before, w);
 }
-
-function drawLine(now, before, rightVisible = true) {
-  $("line").setAttribute("d", path(now));
-  $("rightDots").setAttribute("opacity", rightVisible ? 1 : .25);
-  $("ghost").setAttribute("d", before ? path(before, 0, 120) : "");
-  let area = "";
-  if (before) { area = path(before, 0, 120); for (let i = 120; i >= 0; i--) area += "L" + X(i / 240).toFixed(1) + " " + Y(now[i]).toFixed(1); area += "Z"; }
-  $("lost").setAttribute("d", area);
+function left(net) { let e = 0, y = 0, c = 0; for (let i = 0; i <= N / 2; i++) c += state.truth[i]; c /= N / 2 + 1; for (let i = 0; i <= N / 2; i++) { e += (net[i] - state.truth[i]) ** 2; y += (state.truth[i] - c) ** 2; } return Math.round(100 * clamp(1 - e / y)); }
+function done(net, before, w) {
+  const now = left(net), then = before ? left(before) : now, few = share(w) < .13;
+  if (few && then < 75) tell(`It drew needles. ${now}% of the west is right.`, "So few units take part that each point stands alone. Nothing fills the gaps, and nothing gets rewritten either.");
+  else if (state.mixed) tell(`Both sides stand. ${now}% of the west is right.`, "Nothing came last, so nothing was written over. Real networks are trained this way.");
+  else if (now < then - 25) tell(`The west was ${then}% right. Now it is ${now}%.`, "Nearly every unit takes part in every memory. Learning the east changed the units that held the west.");
+  else tell(`${now}% of the west is right, and it stays that way.`, "Enough units take part to fill the gaps, and few enough that the two sides hardly meet.");
 }
+function label() { const s = Math.round(100 * share(width(slider.value / 110))); $("#share").textContent = s + "%"; slider.setAttribute("aria-valuetext", s + "% of the units"); }
 
-function drawLandscape() {
-  const svg = $("landscape"), w = svg.clientWidth, h = 96, inset = 16, n = RUN.after.length - 1;
-  const x = t => inset + t * (w - 2 * inset), y = v => h - 8 - v / .36 * (h - 18), t = $("share").value / 110;
-  const line = (ys, c) => `<path d="${ys.map((v, i) => (i ? "L" : "M") + x(i / n).toFixed(1) + " " + y(v).toFixed(1)).join("")}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
-  svg.innerHTML = `<path d="M${x(0)} ${y(0)}H${x(1)}" stroke="var(--grid)" stroke-width="1.5"/>` +
-    (state.mixed ? line(RUN.mixed, "first") : line(RUN.later, "second") + line(RUN.after, "first")) +
-    `<path d="M${x(t)} 0V${h}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+// Drawing.
+let W = 0, H = 0, mid = 0, amp = 1, low = 0;
+const canvas = $("#view"), stage = $("#stage"), desk = $("#desk");
+const place = () => { low = desk.offsetTop; mid = stage.offsetTop + stage.offsetHeight * .56; amp = stage.offsetHeight * .42; };
+const pad = sheet(canvas, (w, h) => { W = w; H = h; place(); });
+new ResizeObserver(place).observe(stage);
+const X = x => x * W, Y = v => mid - v * amp, back = y => (mid - y) / amp;
+const grain = Float64Array.from({ length: N + 1 }, (_, i) => random(i * 13 + 1)());
+function crumble(was, now) {
+  if (state.rocks.length > 220) return;
+  for (let i = 0; i <= N / 2; i += 2) { const drop = was[i] - now[i]; if (state.ghost && drop > .012 && Math.random() < drop * 9) state.rocks.push({ x: X(i / N), y: Y(was[i]) + Math.random() * 14, vx: (Math.random() - .5) * 60, vy: -30 - Math.random() * 60, r: 2 + Math.random() * 6, a: Math.random() * 6, s: (Math.random() - .5) * 9, t: 0 }); }
 }
-
-function verdict(r) {
-  const v = state.mixed ? r.b : r.a;
-  if (v > .05) return ["It memorised the dots.", "Each memory uses so few units that nothing is filled in between. " + (state.mixed ? "Mixing does not help with that." : "Nothing is forgotten either, because the memories never meet.")];
-  if (state.mixed) return ["It learned both halves and kept them.", r.share > .55 ? "The same dense network that forgot everything is fine once old and new arrive together." : "With the halves mixed, there is nothing to overwrite."];
-  if (r.b > .05) return ["It learned the curve, then lost it.", "Every memory uses most of the units, so the right half rewrote the left. The dotted line is what the network used to know."];
-  return ["It learned the curve and kept it.", "Memories share enough units to fill in the gaps, and the two halves hardly touch."];
-}
-
-function report() {
-  const r = state.run, [head, body] = verdict(r), pct = Math.round(100 * r.share);
-  $("percent").textContent = pct + "%";
-  $("share").setAttribute("aria-valuetext", pct + "% of the units");
-  $("nameA").textContent = state.mixed ? "with the halves mixed" : "right after learning it";
-  $("errorA").textContent = r.a.toFixed(3); $("errorB").textContent = r.b.toFixed(3);
-  $("rowB").style.display = state.mixed ? "none" : "";
-  say(head, body);
-  $("world").setAttribute("aria-label", `The world curve, twenty dots and what the network drew with ${pct}% of its units per memory. ${head}`);
-  drawLandscape();
-}
-
-function show() {
-  cancelAnimationFrame(state.frame);
-  state.run = compute(false); drawWorld();
-  drawLine(state.run.last, state.mixed ? null : state.run.first); report();
-}
-
-function play() {
-  if (calm.matches) return show();
-  cancelAnimationFrame(state.frame);
-  const r = state.run = compute(true); drawWorld(); report();
-  $("errorA").textContent = $("errorB").textContent = "…";
-  const phases = state.mixed
-    ? [["Learning both halves", "Twenty dots, shown 200 times in random order.", r.steps[0]]]
-    : [["Learning the left half", "Ten dots, shown 200 times in random order.", r.steps[0]],
-       ["Learning the right half", "Ten new dots. The left half is not shown any more.", r.steps[1]]];
-  const LEARN = 2100, REST = 650; let begun = null;
-  const tick = now => {
-    begun ??= now;
-    const k = Math.min(Math.floor((now - begun) / (LEARN + REST)), phases.length - 1);
-    const p = Math.min((now - begun - k * (LEARN + REST)) / LEARN, 1), steps = phases[k][2];
-    const at = p * (steps.length - 1), i = Math.floor(at), a = steps[i], b = steps[Math.min(i + 1, steps.length - 1)];
-    drawLine(a.map((v, j) => v + (b[j] - v) * (at - i)), k ? r.first : null, state.mixed || k > 0);
-    if (k < phases.length - 1 || p < 1) { say(phases[k][0], phases[k][1]); state.frame = requestAnimationFrame(tick); }
-    else { drawLine(r.last, state.mixed ? null : r.first); report(); }
-  };
-  state.frame = requestAnimationFrame(tick);
-}
-
-$("share").addEventListener("input", show);
-$("play").addEventListener("click", play);
-$("dots").addEventListener("click", () => { state.seed += 1; show(); });
-$("mix").addEventListener("click", () => {
-  state.mixed = !state.mixed; $("mix").setAttribute("aria-pressed", state.mixed);
-  $("mix").textContent = state.mixed ? "One half after the other" : "Mix the halves"; show();
+function ridge(c, ys, a = 0, b = N) { for (let i = a; i <= b; i++) c.lineTo(X(i / N), Y(clamp(ys[i], -1.7, 1.7))); }
+every(canvas, (dt, t) => {
+  const c = pad.c; if (!W) return;
+  let g = c.createLinearGradient(0, 0, 0, low); [[0, "#2a1b4e"], [.32, "#5d3582"], [.56, "#b4527f"], [.8, "#ee7d61"], [1, "#ffc680"]].forEach(([p, k]) => g.addColorStop(p, k));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const r = random(4); c.fillStyle = "#fff3dc"; for (let i = 0; i < 70; i++) { c.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * .7 + i)); const s = 1 + r() * 1.6; c.fillRect(r() * W, r() * H * .4, s, s); } c.globalAlpha = 1;
+  c.fillStyle = "rgba(255,240,201,.22)"; c.beginPath(); c.arc(W * .54, mid + amp * .2, 84, 0, TAU); c.fill(); c.fillStyle = "#fff0c9"; c.beginPath(); c.arc(W * .54, mid + amp * .2, 58, 0, TAU); c.fill();
+  for (const [h, k, f, q] of [[.42, "#c4607f", 1.2, .22], [.74, "#8d4079", 2.1, .26]]) { c.fillStyle = k; c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 80; i++) { const x = i / 80; c.lineTo(x * W, mid + amp * (h - q * Math.abs(Math.sin(x * 9 * f + f)) - .1 * Math.sin(x * 23 + f))); } c.lineTo(W, H); c.fill(); }
+  // What the network knows.
+  if (state.pen === null || state.dots.length) {
+    const shape = fill => { c.fillStyle = fill; c.beginPath(); c.moveTo(0, H); ridge(c, state.net); c.lineTo(W, H); c.fill(); };
+    const k = c.createLinearGradient(0, Y(1.1), 0, low); k.addColorStop(0, "#74489c"); k.addColorStop(1, "#2a1850");
+    const q = c.createLinearGradient(W * .44, 0, W * .56, 0); q.addColorStop(0, "rgba(38,44,120,0)"); q.addColorStop(1, "rgba(38,44,120,.62)");
+    c.globalAlpha = state.pen ? .25 : 1; shape(k); shape(q);
+    c.strokeStyle = "#fff"; c.lineWidth = W / N + .8; c.globalAlpha *= .9; c.beginPath();
+    for (let i = 0; i <= N; i++) { const v = state.net[i], s = clamp(v - .28, 0, 1) * amp * .3 * (.45 + .75 * grain[i]); if (s > 1) { c.moveTo(X(i / N), Y(v)); c.lineTo(X(i / N), Y(v) + s); } } c.stroke(); c.globalAlpha = 1;
+  }
+  if (state.ghost && !state.pen) { c.fillStyle = "rgba(255,198,128,.2)"; c.beginPath(); ridge(c, state.ghost, 0, N / 2); for (let i = N / 2; i >= 0; i--) c.lineTo(X(i / N), Y(clamp(Math.min(state.net[i], state.ghost[i]), -1.7, 1.7))); c.fill(); }
+  c.setLineDash([2, 9]); c.lineCap = "round"; c.lineWidth = 3; c.strokeStyle = "#fff3dc"; c.beginPath(); ridge(c, state.truth); c.stroke(); c.setLineDash([]);
+  if (!state.pen) state.dots.forEach((d, i) => { const e = d.x > .5; if (e && !state.east) return; const x = X(d.x), y = Y(d.y), f = 1 + .15 * Math.sin(t * 9 + i * 2), dim = !e && state.east && !state.mixed; c.globalAlpha = dim ? .4 : 1; c.fillStyle = "rgba(255,190,90,.28)"; c.beginPath(); c.arc(x, y, 11 * f, 0, TAU); c.fill(); c.fillStyle = dim ? "#c99" : "#ffdf9a"; c.beginPath(); c.arc(x, y, 4.2, 0, TAU); c.fill(); c.globalAlpha = 1; });
+  state.rocks = state.rocks.filter(q => q.t < 2.2 && q.y < H + 20);
+  for (const q of state.rocks) { q.t += dt; q.vy += 620 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.s * dt; c.save(); c.translate(q.x, q.y); c.rotate(q.a); c.fillStyle = "#8a5cab"; c.fillRect(-q.r, -q.r * .8, q.r * 2, q.r * 1.6); c.restore(); }
+  // The hundred units, each lit as much as it takes part in the memory under the pointer.
+  const px = state.glow ?? (.5 + .46 * Math.sin(t * .55)), w = width(slider.value / 110), y0 = low + 8;
+  for (let j = 0; j < UNITS; j++) { const u = j / 99, v = Math.exp(-((px - u) ** 2) / (2 * w * w)), x = W * .03 + u * W * .94; c.fillStyle = `rgba(255,214,130,${(.16 + .84 * v).toFixed(2)})`; c.beginPath(); c.arc(x, y0, (W < 700 ? 1.3 : 2.6) + v * (W < 700 ? 1.4 : 3), 0, TAU); c.fill(); }
+  c.font = `400 ${W < 700 ? 17 : 21}px geometric`; c.fillStyle = "rgba(255,243,220,.85)"; c.textAlign = "center"; c.fillText("west", W * .25, low - 12); c.fillText("east", W * .75, low - 12);
+  if (state.hand) { c.save(); c.translate(X(state.hand[0]), Y(state.hand[1])); c.rotate(-.5); c.fillStyle = "#ffc680"; c.fillRect(4, -5, 46, 10); c.fillStyle = "#fff3dc"; c.beginPath(); c.moveTo(0, 0); c.lineTo(10, -5); c.lineTo(10, 5); c.fill(); c.restore(); }
 });
-let width = 0;
-addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; show(); } });
-width = innerWidth;
-show();
-const begin = () => {
-  if (document.visibilityState !== "visible") return;
-  document.removeEventListener("visibilitychange", begin);
-  play();
-};
-document.addEventListener("visibilitychange", begin);
-begin();
+
+// The pen: drawing replaces the ridge under it.
+const spot = p => { const b = canvas.getBoundingClientRect(); return [clamp((p.x - b.left) / b.width), clamp(back(p.y - b.top), -1.15, 1.15)]; };
+function stroke(a, b) { const [x0, y0] = a, [x1, y1] = b, i0 = Math.round(Math.min(x0, x1) * N), i1 = Math.round(Math.max(x0, x1) * N); for (let i = i0; i <= i1; i++) state.truth[i] = x0 === x1 ? y1 : lerp(y0, y1, clamp((i / N - x0) / (x1 - x0))); }
+grab(canvas, { start: p => { state.run++; state.pen = spot(p); state.ghost = null; state.rocks = []; state.truth = Float64Array.from(state.truth); stroke(state.pen, state.pen); tell("Keep drawing", "Peaks, valleys, whatever you like. It starts learning when you let go."); }, move: p => { const q = spot(p); stroke(state.pen, q); state.pen = q; state.glow = q[0]; }, end: p => { state.pen = null; if (!p.tap) state.truth = smooth(state.truth, 2); state.seed++; train(); } });
+canvas.addEventListener("pointermove", e => { if (e.pointerType === "mouse") state.glow = (e.clientX - canvas.getBoundingClientRect().left) / W; });
+canvas.addEventListener("pointerleave", () => { state.glow = null; });
+slider.addEventListener("input", label); slider.addEventListener("change", train);
+$("#again").addEventListener("click", () => { state.seed++; train(); });
+$("#mix").addEventListener("click", e => { state.mixed = !state.mixed; e.currentTarget.setAttribute("aria-pressed", state.mixed); e.currentTarget.textContent = state.mixed ? "One after the other" : "Learn both at once"; train(); });
+
+label();
+(async () => {
+  let live = true; touched.then(() => { live = false; state.hand = null; });
+  const full = state.truth; tell("A ridge to begin with", "Draw over it to make your own.");
+  if (!calm) { state.truth = new Float64Array(N + 1).fill(-.45); state.pen = [0, 0]; await tween(2100, t => { if (!live) return; const k = Math.floor(t * N); state.truth = Float64Array.from(state.truth, (v, i) => i <= k ? full[i] : v); state.hand = [t, full[k]]; }, ease.line); state.hand = null; if (!live) { return; } state.truth = full; state.pen = null; }
+  if (live) train();
+})();
 }
 </script>
-</main>
-<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/01-sharing-and-forgetting.md">Experiment 01 in full</a> &nbsp;·&nbsp; <a href="../02/">Next to play: A harder world</a></p></footer>
 </body>
 </html>
