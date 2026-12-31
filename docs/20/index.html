@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The black marker · From Facts to Use</title>
+<meta name="description" content="Black out what you do not need. Then read again. Experiment 20 of 29: Reading again.">
+<meta name="theme-color" content="#dcc9a3">
+<meta property="og:title" content="The black marker · From Facts to Use">
+<meta property="og:description" content="Black out what you do not need. Then read again. Experiment 20 of 29: Reading again.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/20/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/20/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dcc9a3'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23c98a00' stroke='%23c98a00' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"typewriter-bold";src:url(../fonts/typewriter-bold.woff2) format("woff2");font-display:swap}@font-face{font-family:"typewriter";src:url(../fonts/typewriter.woff2) format("woff2");font-display:swap}
+:root{--bg:#dcc9a3;--ink:#1d1a14;--accent:#c98a00;--on:#17120f;--paper:#fffdf6;--text:#1d1a14;--quiet:#6f6857;--rule:#e2d8c0;--chart:#5b4a2a;--face:"typewriter-bold",Georgia,serif}
+.scene { background: #b99e6e radial-gradient(ellipse at 40% 30%, #dcc9a3, #b2955f 90%); }
+.head h1 { font-size: clamp(38px, 5vw, 74px); }
+.table { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: 18px clamp(20px, 4vw, 60px) 20px; }
+#paper { position: relative; background: #fffdf6; box-shadow: 0 2px 0 #d8cba8, 0 18px 34px rgba(60,40,8,.35); padding: clamp(16px, 2.2vw, 30px) clamp(16px, 2.6vw, 38px) clamp(14px, 1.8vw, 24px); transform: rotate(-.7deg); font: 400 clamp(16px, 1.55vw, 21px)/1.35 "typewriter"; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#paper p { margin: 0; } #paper .top { display: flex; justify-content: space-between; font-size: max(.74em, 12.5px); color: #6f6857; border-bottom: 1.5px solid #1d1a14; padding-bottom: 6px; margin-bottom: 12px; }
+.ln { position: relative; display: table; padding: .28em .4em; margin: .06em 0 .06em -.4em; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.ln .hl { position: absolute; z-index: 0; inset: .18em 0; background: #ffe15a; transform-origin: 0 50%; transform: scaleX(0); opacity: var(--o, 0); } .ln span { position: relative; z-index: 1; }
+.ln .ink { position: absolute; z-index: 2; top: .06em; bottom: .02em; left: var(--l, 0%); width: var(--w, 0%); background: #0d0c0b; border-radius: 3px 5px 4px 6px; box-shadow: inset 0 -.32em 0 #1b1a18, inset 0 .18em 0 #161513; transform: rotate(var(--r, 0deg)); }
+#paper .q { margin-top: .9em; font-family: "typewriter-bold"; } #paper .a { margin-top: .3em; min-height: 1.35em; } #paper .a b { font-family: "typewriter-bold"; font-weight: 400; color: #1d1a14; }
+#beam { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 70px; margin-top: -70px; background: linear-gradient(transparent, rgba(255,214,80,.55)); opacity: 0; pointer-events: none; }
+#pen { position: absolute; z-index: 9; left: 0; top: 0; width: 44px; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.board { font-size: 16px; } .board h2 { margin: 0 0 10px; font: 400 clamp(19px, 1.7vw, 24px)/1.2 var(--face); } .bet { display: grid; grid-template-columns: minmax(118px, 40%) 1fr 44px; gap: 10px; align-items: center; min-height: 32px; } .bet span { text-align: right; line-height: 1.15; } .bet i { display: block; height: 20px; background: rgba(29,26,20,.13); } .bet i b { display: block; height: 100%; width: calc(var(--v) * 1%); background: #7a6a48; transition: width .8s cubic-bezier(.3,.7,.2,1); } .bet.right span { font-weight: 700; } .bet.right b { background: #1d1a14; } .bet strong { font-variant-numeric: tabular-nums; }
+.board.off .bet i b { width: 0; } .board.off .bet strong { opacity: 0; } .board p { margin: 8px 0 0; font-size: 15px; line-height: 1.4; min-height: 42px; }
+.desk { background: #1d1a14; color: #f6efdc; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
+.more { color: #f6efdc; }
+#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(21px, 1.9vw, 27px)/1.2 var(--face); color: #ffd64f; margin-bottom: 4px; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; } .desk .btn { border-color: #f6efdc; color: #f6efdc; } .desk .btn:hover { background: #f6efdc; color: #1d1a14; } .desk .btn.go { background: #ffd64f; border-color: #ffd64f; color: #1d1a14; }
+@media (max-width: 960px) { .table { grid-template-columns: 1fr; padding: 16px 14px 18px; gap: 16px; } #paper { font-size: min(18px, calc((100vw - 60px) / 25.4)); } .ln { padding: .5em .4em; } .bet { min-height: 27px; grid-template-columns: minmax(118px, 44%) 1fr 34px; font-size: 14.5px; } .bet i { height: 15px; } .board p { min-height: 0; } .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .keys .btn { font-size: 16px; padding: 0 16px; min-height: 46px; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="20">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../19/" aria-label="Room 19: The camera">‹</a><a class="round" href="../21/" aria-label="Room 21: The theatre">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The black marker</h1><p class="lure">The model has five sentences to read and needs one. The other four get in its way. Take the marker and black out what the question does not need.</p></div>
+<div class="table"><div id="paper"><p class="top"><span>Notes</span><span id="no"></span></p><div id="lines"></div><p class="q" id="q"></p><p class="a" id="a"></p><div id="beam"></div><svg id="pen" viewBox="0 0 44 150" aria-hidden="true"><path fill="#1c1b1a" d="M8 34h28v104q0 8-8 8H16q-8 0-8-8z"/><path fill="#f2efe6" d="M8 62h28v44H8z"/><path fill="#1c1b1a" d="M12 18h20v18H12z"/><path fill="#000" d="M15 6l14-4v17H15z"/><path fill="#ffd64f" d="M8 106h28v7H8z"/></svg></div>
+  <div class="board" id="board"><h2>What the model bets on</h2><div id="bets"></div><p id="state"></p></div></div>
+<div class="desk"><div id="told" aria-live="polite"></div><div class="keys"><button class="btn go" id="model" type="button">Let the model hold the marker</button><button class="btn" id="clean" type="button">Clean copy</button><button class="btn" id="next" type="button">Next page</button></div></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 20 of 29 · Reading again · Qwen2.5-0.5B, three seeds</p>
+<h2>Is the model's own choice enough as a gate?</h2>
+<p class="found">Yes, if it reads the question a second time. The result then equals being told the right fact. Within a single reading the gate closes about two thirds of the gap, because the damage starts before the choice is made.</p>
+<figure class="chart"><figcaption>Silent step among five facts, points above chance</figcaption><div class="bar soft"><span>reads once</span><i><b style="--v:26.7%"></b></i><strong>+16</strong></div><div class="bar main"><span>gate within one reading</span><i><b style="--v:55.0%"></b></i><strong>+33</strong></div><div class="bar main"><span>reads again</span><i><b style="--v:66.7%"></b></i><strong>+40</strong></div><div class="bar ref"><span>told the right fact</span><i><b style="--v:66.7%"></b></i><strong>+40</strong></div></figure>
+<h3>How it was done</h3>
+<p>The fact that layer 16 attends to most is kept and the others are hidden, either from that layer on, or from earlier layers in a second reading.</p>
+<h3>What is real in this room</h3>
+<p>The prompts and the model’s bets are recorded. If you leave the wrong sentence standing there is no recording, and the page says so.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/20-reading-again.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/20_yeniden_okuma.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/20_sonuclar.json">The results</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../19/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a19{animation:k19 6s steps(1) infinite}@keyframes k19{0%{opacity:0}48%{opacity:.95}51%{opacity:0}}.b19{animation:k19b 6s ease-in-out infinite}@keyframes k19b{0%,100%{transform:translateX(0)}45%,60%{transform:translateX(7px)}}.d19{animation:k19b 6s ease-in-out infinite reverse}</style><path fill="#c9b79c" d="M0 0h200v150H0z"/><path fill="#b9a585" d="M0 118h200v32H0z"/><path fill="#8f2f3b" d="M108 6h86v122h-86z"/><path fill="#7a2430" d="M118 6h8v122h-8zM140 6h8v122h-8zM162 6h8v122h-8zM182 6h8v122h-8z"/><path fill="#5a3a26" d="M104 2h94v6h-94z"/><g class="b19" opacity=".5"><circle cx="150" cy="70" r="14" fill="#e3a57c"/><path fill="#2f5da8" d="M126 128v-18q0-22 24-22t24 22v18z"/></g><g class="d19" opacity=".5"><circle cx="154" cy="70" r="14" fill="#8d5a3b"/><path fill="#e8b04a" d="M130 128v-18q0-22 24-22t24 22v18z"/></g><g><circle cx="152" cy="70" r="14" fill="#c98d64" opacity=".65"/><path stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round" d="M146 69h2M156 69h2M147 76q5 4 10 0"/></g><path stroke="#3a2a1c" stroke-width="5" stroke-linecap="round" d="M52 84L30 144M56 84v60M60 84l22 60"/><path fill="#26282c" d="M22 46h60v40H22z"/><path fill="#8f9499" d="M22 46h60v9H22z"/><path fill="#26282c" d="M34 38h18v8H34z"/><path fill="#8f9499" d="M62 40h12v6H62z"/><path fill="#3b3e44" d="M82 52h14v28H82z"/><path fill="#5a5e66" d="M96 48h8v36h-8z"/><circle cx="50" cy="69" r="10" fill="#3b3e44"/><circle cx="50" cy="69" r="6" fill="#59a7c4"/><g class="a19"><path fill="#fff" d="M0 0h200v150H0z" opacity=".55"/><path fill="#fff" d="M68 14l5 12 12-5-5 12 12 5-12 5 5 12-12-5-5 12-5-12-12 5 5-12-12-5 12-5-5-12 12 5z"/></g></svg><span><small>Before · 19</small><strong>The camera</strong>Focus as hard as you like. Then pick one person.</span></a><a href="../21/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a21{animation:k21 9s ease-in-out infinite;transform-origin:100px -10px}@keyframes k21{0%{transform:rotate(-22deg)}35%{transform:rotate(18deg)}60%,85%{transform:rotate(-6deg)}100%{transform:rotate(-22deg)}}</style><path fill="#1a0b12" d="M0 0h200v150H0z"/><path fill="#2a111b" d="M20 14h160v90H20z"/><g class="a21"><path fill="#fff1c4" opacity=".3" d="M97-6L74 132h52L103-6z"/><ellipse cx="100" cy="131" rx="27" ry="6" fill="#fff1c4" opacity=".55"/></g><g fill="#4a2636"><circle cx="38" cy="96" r="6"/><circle cx="56" cy="92" r="6"/><circle cx="74" cy="96" r="6"/><circle cx="92" cy="92" r="6"/><circle cx="110" cy="96" r="6"/><circle cx="128" cy="92" r="6"/><circle cx="146" cy="96" r="6"/><circle cx="164" cy="92" r="6"/><path d="M28 116q0-12 10-12t10 12zM46 112q0-12 10-12t10 12zM64 116q0-12 10-12t10 12zM82 112q0-12 10-12t10 12zM100 116q0-12 10-12t10 12zM118 112q0-12 10-12t10 12zM136 116q0-12 10-12t10 12zM154 112q0-12 10-12t10 12z"/></g><g fill="#6b3a4e"><circle cx="30" cy="114" r="7"/><circle cx="52" cy="117" r="7"/><circle cx="74" cy="114" r="7"/><circle cx="118" cy="117" r="7"/><circle cx="140" cy="114" r="7"/><circle cx="162" cy="117" r="7"/><path d="M18 138q0-15 12-15t12 15zM40 141q0-15 12-15t12 15zM62 138q0-15 12-15t12 15zM106 141q0-15 12-15t12 15zM128 138q0-15 12-15t12 15zM150 141q0-15 12-15t12 15z"/></g><g><circle cx="96" cy="115" r="7" fill="#e3a57c"/><path fill="#e2513f" d="M84 139q0-15 12-15t12 15z"/></g><path fill="#8f1f2f" d="M0 0h200v14q-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0Q12 26 0 14z"/><path fill="#7a1726" d="M0 0h16q4 70-6 150H0zM200 0h-16q-4 70 6 150h10z"/><path fill="#a62b3c" d="M4 0h4q4 70-4 150H2q6-80 2-150zM196 0h-4q-4 70 4 150h2q-6-80-2-150z"/><path fill="#0d060a" d="M0 140h200v10H0z"/></svg><span><small>Next · 21</small><strong>The theatre</strong>Fifty people, one question. Swing the light.</span></a></nav>
+<script>
+{
+// For 24 people the bets are recorded in three states: all five sentences, only the right one, and the one that layer 16 looks at most.
+const s = { who: 0, out: [], busy: false, by: "you" }; let data = null, lines = [], drag = null; const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), paper = $("#paper"), pen = $("#pen"), board = $("#board"), person = () => data.people[s.who], best = () => { const l = person().look; return l.indexOf(Math.max(...l)); };
+function page() {
+  const p = person(); s.out = Array(5).fill(false); s.by = "you"; $("#no").textContent = `page ${s.who + 1} of ${data.people.length}`; $("#q").textContent = `Q: In which region of ${p.country} does ${p.who} live?`;
+  lines = p.facts.map(([name, city], i) => { const b = make("button", { type: "button", class: "ln", "aria-pressed": "false" }, make("i", { class: "hl" }), make("span", {}, `${name} lives in ${city}.`), make("i", { class: "ink", style: { "--r": `${((i * 37) % 9 - 4) * .12}deg` } })); b.addEventListener("click", e => { if (e.detail === 0) strike(i); }); return b; }); $("#lines").replaceChildren(...lines);
+  $("#bets").replaceChildren(...p.regions.map((r, i) => make("div", { class: i === p.right ? "bet right" : "bet" }, make("span", {}, r), make("i", {}, make("b")), make("strong")))); read(false);
+}
+const left = () => s.out.map((o, i) => o ? -1 : i).filter(i => i >= 0);
+function record() { const p = person(), l = left(); return l.length === 5 ? p.once : l.length === 1 && l[0] === p.slot ? p.told : l.length === 1 && l[0] === best() ? p.again : null; }
+async function read(scan = true) {
+  const p = person(), v = record(), l = left(), a = $("#a"), R = p.regions[p.right]; board.classList.toggle("off", !v);
+  if (v && scan) { const beam = $("#beam"), h = paper.clientHeight + 70; beam.style.opacity = 1; sound.play("whoosh", .5); a.textContent = "A: …"; await tween(850, t => { beam.style.transform = `translateY(${h * t}px)`; }, ease.line); beam.style.opacity = 0; }
+  if (v) { $$(".bet", board).forEach((b, i) => { b.style.setProperty("--v", v[i]); $("strong", b).textContent = v[i]; }); const top = v.indexOf(Math.max(...v)); a.replaceChildren("A: ", make("b", {}, p.regions[top])); } else a.textContent = "A: …";
+  $("#state").textContent = v ? `Out of 100. The right answer is ${R}.` : "Nothing was recorded for this page. Leave one sentence, or all five.";
+  if (l.length === 5) return tell("Five sentences, one question.", `${p.once[p.right]} in 100 go to ${R}. Drag the marker over a sentence, or tap it. The model would do without four of them.`);
+  if (!l.length) return tell("Now it knows nothing.", "A black page. Take a clean copy."); if (s.out[p.slot] && l.length > 1) return tell("That was the one it needs.", "With the right sentence hidden and the other four left, the model was 3 points below a guess, over all 450 people.");
+  if (l.length > 1) return tell(l.length === 2 ? "One more." : "Go on.", `${l.length} sentences are left. That was never measured, so the bets stay blank until only one is left.`);
+  const was = p.once[p.right], now = v?.[p.right]; if (l[0] === p.slot) return tell(s.by === "you" ? "Read again, with one sentence." : "It picked the right one.", `${R}: ${was} before, ${now} now${now < was ? ". Not everybody gains" : ""}. Over all 450 people it is 16 points above a guess with five sentences and 40 with one.${s.by === "you" ? "" : " The model chose as well as somebody who knows."}`);
+  if (v) return tell("The wrong sentence.", `Layer 16 looked at two sentences almost equally, and the wrong one won. That happens once or twice in 100. ${R}: ${was} before, ${now} now.`); tell("The wrong sentence.", "Nobody recorded what the model does with this one alone. Take a clean copy and look at the name in the question.");
+}
+function ink(i, a, b) { lines[i].style.setProperty("--l", `${a * 100}%`); lines[i].style.setProperty("--w", `${(b - a) * 100}%`); }
+async function strike(i, quick) { if (s.out[i]) return; s.out[i] = true; lines[i].setAttribute("aria-pressed", "true"); const c = lines[i].cov ?? [0, 0]; sound.play("paper"); await tween(quick ? 120 : 260, t => ink(i, lerp(c[0], 0, t), lerp(c[1], 1, t)), ease.out); lines[i].cov = [0, 1]; if (s.by === "you") read(); }
+const hold = (x, y) => { const b = paper.getBoundingClientRect(); pen.style.transform = `translate(${x - b.left - 10}px, ${y - b.top - 6}px) rotate(-32deg)`; pen.style.opacity = 1; };
+const at = (x, y) => lines.findIndex(l => { const b = l.getBoundingClientRect(); return y >= b.top && y <= b.bottom && x > b.left - 20 && x < b.right + 40; });
+grab(paper, { start: e => { if (s.busy || !data) return false; s.by = "you"; drag = { x: e.x }; hold(e.x, e.y); }, move: e => { hold(e.x, e.y); const i = at(e.x, e.y); if (i < 0 || s.out[i]) return; const b = lines[i].getBoundingClientRect(), v = clamp((e.x - b.left) / b.width), c = lines[i].cov ??= [v, v]; c[0] = Math.min(c[0], v); c[1] = Math.max(c[1], v); ink(i, ...c); if (c[1] - c[0] > .6) strike(i, true); },
+  end: e => { pen.style.opacity = 0; if (e.tap) { const i = at(e.x, e.y); if (i >= 0) strike(i); } else lines.forEach((l, i) => { if (l.cov && !s.out[i]) { const c = l.cov; l.cov = null; tween(200, t => ink(i, c[0], lerp(c[1], c[0], t))); } }); } });
+paper.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !s.busy) hold(e.clientX, e.clientY); }); paper.addEventListener("pointerleave", () => { pen.style.opacity = 0; });
+async function model(live = () => true) {
+  if (s.busy) return; s.busy = true; if (left().length < 5) { page(); await wait(300); } s.by = "model"; const p = person(), k = best(); tell("It reads everything once.", "By layer 16 it is looking at one of the five sentences. The yellow shows how much of its attention goes to each."); sound.play("whoosh", .5);
+  await Promise.all(lines.map(async (l, i) => { const h = $(".hl", l); l.style.setProperty("--o", clamp(p.look[i] / 70, .12, 1)); await wait(i * 130); return tween(520, t => { h.style.transform = `scaleX(${t})`; }); })); tell(`${p.look[k]} of 100 looks go to one sentence.`, `“${p.facts[k][0]} lives in ${p.facts[k][1]}.” The model keeps that one and blacks out the rest. Then it reads the page a second time.`); await wait(1700);
+  if (live()) { for (let i = 0; i < 5; i++) if (i !== k) { await strike(i); await wait(130); } await read(); } s.busy = false;
+}
+$("#model").addEventListener("click", () => model()); $("#clean").addEventListener("click", () => { if (!s.busy) { page(); sound.play("paper"); } }); $("#next").addEventListener("click", () => { if (s.busy) return; s.who = (s.who + 1) % data.people.length; page(); sound.play("paper"); });
+records().then(d => { data = d; page(); attract(async live => { await wait(900); if (!live()) return; await model(live); await wait(4600); if (live()) { s.who = (s.who + 5) % data.people.length; page(); await wait(1500); } }, 1500); });
+}
+</script>
+</body>
+</html>
