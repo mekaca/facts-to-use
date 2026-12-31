@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The camera · From Facts to Use</title>
+<meta name="description" content="Focus as hard as you like. Then pick one person. Experiment 19 of 29: Sharper reading.">
+<meta name="theme-color" content="#1b1a1c">
+<meta property="og:title" content="The camera · From Facts to Use">
+<meta property="og:description" content="Focus as hard as you like. Then pick one person. Experiment 19 of 29: Sharper reading.">
+<meta property="og:url" content="https://mekaca.github.io/facts-to-use/19/">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/19/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a1c'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23f25c3c' stroke='%23f25c3c' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"console";src:url(../fonts/console.woff2) format("woff2");font-display:swap}
+:root{--bg:#1b1a1c;--ink:#f5efe6;--accent:#f25c3c;--on:#17120f;--paper:#f4f1ec;--text:#232124;--quiet:#6e6a6c;--rule:#d9d4cc;--chart:#b5452c;--face:"console",Georgia,serif}
+.scene { background: radial-gradient(ellipse at 34% 40%, #35302f, #151416 74%); }
+.head h1 { font-size: clamp(42px, 5.6vw, 82px); }
+.set { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(330px, 1fr); gap: clamp(20px, 4vw, 60px); padding: 18px clamp(20px, 4vw, 60px) 16px; align-items: center; }
+.finder { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: stretch; max-width: 760px; }
+#frame { position: relative; overflow: hidden; height: clamp(290px, calc(100svh - 408px), 470px); border-radius: 6px; background: #6b2330; box-shadow: 0 0 0 3px #000, 0 0 0 5px #4a4648, 0 22px 50px rgba(0,0,0,.6); }
+.shots, .shots svg { position: absolute; inset: 0; width: 100%; height: 100%; } .shots svg.p { opacity: var(--a); filter: blur(var(--b)); transition: opacity .5s, filter .5s; will-change: transform; }
+#frame .af { position: absolute; inset: 26px; pointer-events: none; background: linear-gradient(#fff, #fff) 0 0/34px 2.5px, linear-gradient(#fff, #fff) 0 0/2.5px 34px, linear-gradient(#fff, #fff) 100% 0/34px 2.5px, linear-gradient(#fff, #fff) 100% 0/2.5px 34px, linear-gradient(#fff, #fff) 0 100%/34px 2.5px, linear-gradient(#fff, #fff) 0 100%/2.5px 34px, linear-gradient(#fff, #fff) 100% 100%/34px 2.5px, linear-gradient(#fff, #fff) 100% 100%/2.5px 34px; background-repeat: no-repeat; opacity: .85; }
+#frame.lock .af { filter: sepia(1) saturate(8) hue-rotate(60deg); }
+#frame .ask { position: absolute; left: 0; right: 0; top: 0; padding: 9px 14px 20px; font: 400 15px/1.3 var(--face); text-align: center; color: #fff; background: linear-gradient(rgba(0,0,0,.72), transparent); }
+#frame .pts { position: absolute; right: 34px; top: 40%; font: 400 clamp(34px, 4vw, 52px)/1 var(--face); color: #fff; text-shadow: 0 2px 10px #000; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#sitters { display: grid; gap: 7px; } #sitters button { position: relative; min-height: 0; padding: 0; border: 0; border-radius: 5px; overflow: hidden; background: #6b2330; color: #fff; opacity: .8; } #sitters button:hover { opacity: 1; } #sitters button[aria-pressed=true] { opacity: 1; box-shadow: 0 0 0 3px #7ee08a; } #sitters svg { position: absolute; inset: 0; width: 100%; height: 100%; } #sitters span { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 2px 2px; font-size: 12.5px; font-weight: 650; line-height: 1.2; background: linear-gradient(transparent, rgba(0,0,0,.8) 45%); }
+#wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; align-content: center; }
+.slot { position: relative; aspect-ratio: 1 / 1.16; border: 2px dashed #5b5658; border-radius: 4px; display: grid; place-items: center; padding: 6px; text-align: center; font-size: 13.5px; line-height: 1.25; color: #b5aeb0; }
+.pola { position: absolute; inset: -3px; padding: 7px 7px 0; background: #fbf8f1; color: #232124; border-radius: 2px; box-shadow: 0 8px 18px rgba(0,0,0,.5); display: grid; grid-template-rows: 1fr auto; } .pola .pic { position: relative; overflow: hidden; background: #6b2330; } .pola .pic > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; inset: auto; } .pola b { font: 400 25px/1 var(--face); padding: 6px 0 1px; } .pola small { display: block; font-size: 12.5px; line-height: 1.15; padding-bottom: 6px; }
+.desk { background: #0f0e10; border-top: 1px solid #39363a; display: grid; grid-template-columns: minmax(290px, 1.1fr) minmax(280px, 1fr) auto; gap: 10px clamp(18px, 3vw, 44px); align-items: center; }
+#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--face); color: #ff8a6c; margin-bottom: 4px; }
+#ring { position: relative; height: 88px; border-radius: 10px; overflow: hidden; cursor: grab; touch-action: none; background: linear-gradient(#0a0a0b, #3d3a3d 22%, #59555a 46%, #3a373a 72%, #0a0a0b); box-shadow: inset 0 0 0 1.5px #000; } #ring:active { cursor: grabbing; } #ring::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 0; border: 8px solid transparent; border-top: 12px solid #ff8a6c; transform: translateX(-50%); }
+#ribs { position: absolute; inset: 44px 0 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.75) 0 5px, rgba(255,255,255,.13) 5px 7px, transparent 7px 13px); } #marks { position: absolute; left: 50%; top: 15px; font: 400 16px/1.2 var(--face); color: #fff; } #marks span { position: absolute; transform: translateX(-50%); white-space: nowrap; opacity: .55; transition: opacity .2s; } #marks span.on { opacity: 1; color: #ffb39e; }
+.keys { display: flex; align-items: center; gap: 12px; } #shot { width: 74px; height: 74px; flex: none; border-radius: 50%; border: 6px solid #59555a; background: radial-gradient(circle at 36% 30%, #ff9a80, #f25c3c 45%, #a42c14); box-shadow: 0 4px 0 #000; } #shot:active { transform: translateY(3px); box-shadow: none; } .keys .btn { font-size: 16px; padding: 0 16px; min-height: 44px; } .side { display: grid; gap: 8px; }
+@media (max-width: 960px) { .set { grid-template-columns: 1fr; padding: 12px 16px; gap: 14px; } .finder { grid-template-columns: 1fr; gap: 10px; } #frame { height: 250px; } #sitters { grid-template-columns: repeat(5, 1fr); height: 66px; } #wall { grid-template-columns: repeat(5, 1fr); gap: 7px; } .slot { font-size: 11.5px; padding: 2px; border-width: 1.5px; } .pola { padding: 3px 3px 0; } .pola b { font-size: 16px; padding: 4px 0; } .pola small, .slot span { display: none; } .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .keys { justify-content: center; } .side { grid-template-columns: auto auto; } #frame .pts { right: 22px; } }
+@media (min-width: 1000px) and (max-height: 820px) { .set { padding-top: 10px; padding-bottom: 10px; } #frame { height: clamp(230px, calc(100svh - 390px), 470px); } #ring { height: 76px; } }
+@media (min-width: 641px) and (max-width: 960px) { #frame { height: 350px; } #sitters { height: 92px; } }
+</style>
+<script src="../room.js"></script>
+</head>
+<body data-room="19">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../18/" aria-label="Room 18: The glass">‹</a><a class="round" href="../20/" aria-label="Room 20: The black marker">›</a></header>
+<main>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The camera</h1><p class="lure">Five people are in the prompt, and the question is about one. The picture in the finder is what the model has in mind. Turn the ring to focus, or tap one person. Then take the picture.</p></div>
+<div class="set"><div class="finder"><div id="frame"><div class="shots" id="shots"></div><div class="af"></div><div class="ask" id="ask"></div><div class="pts" id="pts"></div><div id="flash"></div></div><div id="sitters" role="group" aria-label="The five people"></div></div><div id="wall"></div></div>
+<div class="desk"><div id="told" aria-live="polite"></div>
+  <div id="ring" role="slider" tabindex="0" aria-label="Focus ring" aria-valuemin="0" aria-valuemax="3"><div id="marks"></div><div id="ribs"></div></div>
+  <div class="keys"><button id="shot" type="button" aria-label="Take the picture"></button><div class="side"><button class="btn" id="model" type="button">Let it choose</button><button class="btn" id="next" type="button">Next group</button></div></div></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 19 of 29 · Sharper reading · Qwen2.5-0.5B, three seeds</p>
+<h2>Does sharpening attention fix it?</h2>
+<p class="found">Only a little. Choosing the right fact first and reading that one alone fixes it fully. The model could make this choice itself: layer 16 points to the right fact 98 to 99% of the time.</p>
+<figure class="chart"><figcaption>Silent step among five facts, points above chance</figcaption><div class="bar soft"><span>as it is</span><i><b style="--v:26.7%"></b></i><strong>+16</strong></div><div class="bar main"><span>attention sharpened</span><i><b style="--v:38.3%"></b></i><strong>+23</strong></div><div class="bar main"><span>right fact chosen first</span><i><b style="--v:66.7%"></b></i><strong>+40</strong></div></figure>
+<h3>How it was done</h3>
+<p>Attention to the facts is sharpened in the second half of the network. In other runs one fact is chosen first, and the rest are hidden.</p>
+<h3>What is real in this room</h3>
+<p>The points are recorded, over 450 people. How blurred the picture looks follows the recorded share of the other cities.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/19-sharper-reading.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/19_keskin_okuma.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/19_sonuclar.json">The results</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../18/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a18{animation:k18 7s ease-in infinite;transform-origin:74px 74px}@keyframes k18{0%,8%{transform:translateY(-52px) scale(.3);opacity:1}18%{transform:translateY(-6px) scale(.35);opacity:1}60%,88%{transform:translateY(16px) scale(1);opacity:.75}100%{transform:translateY(16px) scale(1);opacity:0}}.b18{animation:k18 7s ease-in infinite 1.500s;transform-origin:128px 74px}.c18{animation:k18 7s ease-in infinite 2.600s;transform-origin:104px 74px}</style><path fill="#eaf2f3" d="M0 0h200v150H0z"/><path fill="#d3e3e6" d="M0 0h200v40H0z"/><path fill="#b7cdd2" d="M0 128h200v22H0z"/><path fill="#fff" d="M18 12h20v26H18zM44 12h20v26H44zM150 12h30v26h-30z"/><clipPath id="c18"><path d="M56 46h90v72q0 8-8 8H64q-8 0-8-8z"/></clipPath><g clip-path="url(#c18)"><path fill="#cfeaf0" d="M56 46h90v84H56z"/><g class="a18"><path fill="#0f8c96" d="M74 48q26 6 26 30t-24 24q-28 0-28-24t26-30z"/><path fill="#17a9b3" d="M74 60q16 6 14 22t-18 14q-16-4-12-20t16-16z"/></g><g class="b18"><path fill="#d63a7a" d="M128 48q26 6 26 28t-26 24q-26 0-24-24t24-28z"/></g><g class="c18"><path fill="#f0a63a" d="M104 52q18 6 18 24t-20 20q-20-2-18-20t20-24z"/></g><path fill="#fff" opacity=".45" d="M62 52h6v66h-6z"/></g><path fill="none" stroke="#7fa3ab" stroke-width="4" stroke-linejoin="round" d="M54 40v78q0 10 10 10h74q10 0 10-10V40"/><path fill="#7fa3ab" d="M46 128h110v4H46z"/><path fill="#5b7f88" d="M98 4h8v18h-8zM100 22h4v8h-4z"/><path fill="#e2513f" d="M95 0h14v7H95z"/></svg><span><small>Before · 18</small><strong>The glass</strong>Drop other cities into the water and watch yours fade.</span></a><a href="../20/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a20{animation:k20 8s ease-in-out infinite;transform-origin:0 0;transform-box:fill-box}.a20.b{animation-delay:.7s}.a20.c{animation-delay:1.400s}.a20.d{animation-delay:2.100s}@keyframes k20{0%,4%{transform:scaleX(0)}14%,86%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}</style><path fill="#e0c9a0" d="M0 0h200v150H0z"/><path fill="#d2b685" d="M0 0h200v12H0z"/><path fill="#fffdf6" transform="rotate(2 100 75)" d="M42 10h116v132H42z"/><path fill="#f4efe2" transform="rotate(2 100 75)" d="M42 10h6v132h-6z"/><g transform="rotate(2 100 75)" stroke="#6b6558" stroke-width="2.4"><path d="M56 28h84M56 38h58M56 52h80M56 62h66M56 90h84M56 100h52M56 114h80M56 124h60" /></g><g transform="rotate(2 100 75)"><path fill="#ffe27a" d="M53 71h92v12H53z"/><path stroke="#2a251b" stroke-width="2.8" d="M56 77h84"/></g><g transform="rotate(2 100 75)" fill="#111"><path class="a20" d="M53 22h92v21H53z"/><path class="a20 b" d="M53 46h92v21H53z"/><path class="a20 c" d="M53 85h92v21H53z"/><path class="a20 d" d="M53 109h92v21H53z"/></g><g transform="rotate(35 166 104)"><path fill="#1c1c1c" d="M160 70h14v52h-14z"/><path fill="#f2f2f2" d="M160 82h14v18h-14z"/><path fill="#111" d="M163 122h8l-2 10h-4z"/></g></svg><span><small>Next · 20</small><strong>The black marker</strong>Black out what you do not need. Then read again.</span></a></nav>
+<script>
+{
+// Recorded with five facts, over 450 people: points above chance, the share of the others in the city the model holds, right cities said aloud.
+const STOP = [
+  { mark: "as it comes", p: 16, o: .26, t: "Five people in one picture.", b: "In the city the model holds, 0.75 parts are the right one and 0.26 come from the other four. It names the region 16 points above a guess." },
+  { mark: "sharper", p: 23, o: .12, t: "A little better.", b: "Attention between the facts was sharpened: the strong gets stronger. The others shrink from 0.26 to 0.12, and 16 points become 23." },
+  { mark: "sharper still", p: 24, o: .09, t: "That was nearly all.", b: "24 points. And it begins to cost something: asked for the city itself, the model is now right 92 times in 100 and no longer 97." },
+  { mark: "as hard as it gets", p: 21, o: .10, t: "Too hard.", b: "Every part of the model keeps only the one word it looks at most. 21 points, and the city itself is right only 83 times in 100." }];
+const ONE = { p: 40, o: .02 }, s = { who: 0, at: 0, pos: 0, one: null, asked: false, busy: false }; let data = null, layers = [];
+const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), frame = $("#frame"), shots = $("#shots"), ring = $("#ring"), marks = $("#marks"), wall = $("#wall"), STEP = 168;
+const SKIN = ["#e9b48e", "#7d4f34", "#cf9468", "#f3d0b2", "#a9683f"], HAIR = ["#2a1c14", "#141218", "#8a4a22", "#d1a24e", "#5a3a26"], COAT = ["#2f7f78", "#d9862f", "#3f63a8", "#8a4b9c", "#9aa3a8"];
+function sitter(i, city) {
+  const k = COAT[i], h = HAIR[(i + s.who) % 5], f = SKIN[(i * 2 + s.who) % 5], P = (d, fill, o = {}) => make(":path", { d, fill, ...o }), style = (i + s.who * 2) % 5, size = Math.min(31, 250 / city.length);
+  const back = [P("M112 96q-14-74 38-74t38 74l8 40h-92z", h), null, P("M106 84q0-62 44-62t44 62q6 26-8 34H114q-14-8-8-34z", h), null, P("M116 40a34 34 0 0 1 68 0z", h)][style], front = [P("M116 72q2-44 34-44t34 44q-12-26-34-26t-34 26z", h), P("M115 70q-4-46 35-46t35 46q-8-22-20-24-30 8-50 24z", h), P("M116 74q0-46 34-46t34 46q-14-22-52-20-10 6-16 20z", h), P("M114 62q2-36 36-36t36 36q-36-14-72 0z", h), P("M116 70q0-42 34-42t34 42q-8-20-34-20t-34 20z", h)][style];
+  return [back, P("M66 204q2-62 84-62t84 62z", k), P("M134 108h32v36q-16 14-32 0z", f), P("M134 118q16 12 32 0v8q-16 14-32 0z", "rgba(0,0,0,.16)"), P("M116 76q0-46 34-46t34 46q-2 48-34 48t-34-48z", f), front, i % 2 ? P("M124 78h22v14h-22zM154 78h22v14h-22zM146 83h8", "none", { stroke: "#1b1a1c", "stroke-width": 3 }) : null, P("M134 82h5v6h-5zM161 82h5v6h-5z", "#1b1a1c"), P("M138 104q12 9 24 0", "none", { stroke: "#1b1a1c", "stroke-width": 2.6, "stroke-linecap": "round" }), style === 3 ? P("M122 98q28 20 56 0-2 32-28 32t-28-32zm17 7q11 8 22 0z", h) : null,
+    P("M58 156h184v42H58z", "#fbf8f1", { stroke: "#1b1a1c", "stroke-width": 2.6 }), P("M52 168h20v18H52zM228 168h20v18h-20z", f, { stroke: "rgba(0,0,0,.25)" }), make(":text", { x: 150, y: 177 + size * .36, "text-anchor": "middle", "font-size": size, "font-family": "console", fill: "#1b1a1c" }, city.toUpperCase())];
+}
+const svg = (kids, o = {}) => make(":svg", { viewBox: "0 0 300 200", preserveAspectRatio: "xMidYMax slice", "aria-hidden": "true", ...o }, ...kids), curtain = () => make(":g", {}, make(":path", { d: "M-150 0h600v200h-600z", fill: "#7a2a38" }), ...Array.from({ length: 19 }, (_, i) => make(":path", { d: `M${-140 + i * 32} 0h12v200h-12z`, fill: "#651f2c" })));
+const person = () => data.people[s.who], right = () => person().slot, state = () => s.one === null ? STOP[s.at] : s.one === right() ? ONE : { p: -3, o: .02 };
+function group() {
+  const p = person(); layers = p.facts.map(([, city], i) => svg(sitter(i, city), { class: "p" })); shots.replaceChildren(svg([curtain()]), ...layers.filter((_, i) => i !== right()), layers[right()]);
+  $("#ask").textContent = `In which region of ${p.country} does ${p.who} live?`; $("#sitters").replaceChildren(...p.facts.map(([name, city], i) => make("button", { type: "button", "aria-label": `${name}, ${city}`, onclick: () => choose(i, false) }, svg([curtain(), ...sitter(i, city)], { viewBox: "78 14 144 126", preserveAspectRatio: "xMidYMid slice" }), make("span", {}, name.split(" ")[0]))));
+}
+function show() {
+  const q = state(), top = s.one ?? right(); layers.forEach((l, i) => { l.style.setProperty("--a", s.one !== null ? (i === top ? 1 : 0) : i === top ? 1 - q.o * .9 : clamp(q.o * 1.35)); l.style.setProperty("--b", `${(i === top ? q.o * 19 : 1 + q.o * 14).toFixed(1)}px`); }); $("#pts").textContent = (q.p < 0 ? "−" : "+") + Math.abs(q.p); frame.classList.toggle("lock", s.one !== null);
+  $$("#sitters button").forEach((b, i) => b.setAttribute("aria-pressed", i === s.one)); $$("span", marks).forEach((m, i) => m.classList.toggle("on", s.one === null && i === s.at)); ring.setAttribute("aria-valuenow", s.at); ring.setAttribute("aria-valuetext", `${STOP[s.at].mark}, ${STOP[s.at].p} points`);
+}
+function talk() {
+  const p = person(); if (s.one === null) return tell(STOP[s.at].t, STOP[s.at].b); if (s.one !== right()) return tell("Sharp, and the wrong person.", `The question is about ${p.who}. With the right fact out of sight the model only guesses. That was measured with all four others in the prompt: 3 points below chance.`);
+  tell("One person, alone.", s.asked ? `First the model was asked aloud where ${p.who} lives. The answer picks the sentence, right 98 times in 100, and the other four are hidden. 40 points.` : `You told it whom to look at, and the other four are hidden from layer 12 on. 40 points: nearly all that a single fact alone would give (47).`);
+}
+function choose(i, asked) { s.one = i; s.asked = asked; sound.play("tick"); show(); talk(); }
+function turn(k) { k = clamp(k, 0, 3); s.at = k; s.one = null; sound.play("tick"); show(); talk(); }
+const slide = v => { s.pos = v; marks.style.transform = `translateX(${-v * STEP}px)`; $("#ribs").style.backgroundPosition = `${-v * STEP}px 0`; }, settle = k => { const a = s.pos; return tween(260, t => slide(lerp(a, k, t)), ease.out); };
+marks.append(...STOP.map((q, i) => make("span", { style: { left: `${i * STEP}px` } }, q.mark)));
+let p0 = 0; grab(ring, { start: () => { p0 = s.pos; }, move: e => { slide(clamp(p0 - e.dx / STEP, -.3, 3.3)); const k = clamp(Math.round(s.pos), 0, 3); if (k !== s.at || s.one !== null) turn(k); }, end: e => { if (e.tap) { const b = ring.getBoundingClientRect(), k = clamp(Math.round(s.pos + (e.x - b.left - b.width / 2) / STEP), 0, 3); turn(k); } settle(s.at); } }); arrows(ring, d => { turn(s.at + d); settle(s.at); });
+const NAMES = ["as it comes", "sharper", "sharper still", "as hard as it gets", "one person"]; wall.append(...NAMES.map(n => make("div", { class: "slot" }, make("span", {}, n))));
+async function snap() {
+  if (s.busy) return; s.busy = true; sound.play("clank"); const q = state(), ok = s.one === null || s.one === right(), k = s.one === null ? s.at : 4, copy = shots.cloneNode(true), w = frame.clientWidth, h = frame.clientHeight, slot = wall.children[k]; copy.removeAttribute("id"); $("#flash").animate([{ opacity: .95 }, { opacity: 0 }], { duration: calm ? 1 : 480, easing: "ease-out" });
+  const pic = make("div", { class: "pic" }, copy), pola = make("div", { class: "pola", style: { transform: `rotate(${(Math.random() * 7 - 3.5).toFixed(1)}deg)` } }, pic, make("div", {}, make("b", {}, (q.p < 0 ? "−" : "+") + Math.abs(q.p)), make("small", {}, ok ? NAMES[k] : "wrong person")));
+  $$(".pola", slot).forEach(e => e.remove()); slot.append(pola); const f = Math.max(pic.clientWidth / w, pic.clientHeight / h); Object.assign(copy.style, { width: w + "px", height: h + "px", transform: `scale(${f}) translate(${(pic.clientWidth / f - w) / 2}px, ${(pic.clientHeight / f - h) / 2}px)` });
+  const a = frame.getBoundingClientRect(), b = slot.getBoundingClientRect(), r = pola.style.transform; await tween(620, t => { pola.style.transform = `translate(${(a.left + a.width / 2 - b.left - b.width / 2) * (1 - t)}px, ${(a.top + a.height / 2 - b.top - b.height / 2) * (1 - t)}px) scale(${1 + 1.1 * (1 - t)}) ${r}`; }); pola.style.transform = r; sound.play("paper");
+  if (!ok) { await wait(900); await tween(500, t => { pola.style.transform = `translateY(${260 * t}px) rotate(${60 * t}deg)`; pola.style.opacity = 1 - t; }, ease.in); pola.remove(); } s.busy = false;
+}
+$("#shot").addEventListener("click", snap); $("#model").addEventListener("click", () => choose(right(), true)); $("#next").addEventListener("click", () => { if (s.busy) return; s.who = (s.who + 1) % data.people.length; s.one = null; group(); show(); talk(); sound.play("whoosh", .5); });
+every(frame, (dt, t) => { const q = state(), m = s.one === null ? q.o : 0; layers.forEach((l, i) => { const own = i === right(), a = own ? 14 * m : 120 * m; l.style.transform = `translate(${(Math.sin(t * (.5 + i * .11) + i * 2.1) * a + (own ? 0 : (i - 2) * 60 * m)).toFixed(1)}px, ${(Math.cos(t * (.43 + i * .09) + i) * a * .4).toFixed(1)}px)`; }); });
+records("../20/data.json").then(d => { data = d; group(); show(); talk(); slide(0); attract(async live => { for (let k = 0; k < 4; k++) { if (!live()) return; turn(k); await settle(k); await wait(1300); if (!live()) return; await snap(); await wait(1300); } if (!live()) return; choose(right(), true); await wait(1500); if (!live()) return; await snap(); await wait(4200); if (live()) { turn(0); await settle(0); } }, 1500); });
+}
+</script>
+</body>
+</html>
