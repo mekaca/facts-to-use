@@ -3,67 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask the model · From Facts to Use</title>
-<meta name="description" content="One invented person, one new fact, four ways to write it. See what the model can do with each.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Ask the model">
-<meta property="og:description" content="One invented person, one new fact, four ways to write it. See what the model can do with each.">
+<title>The portrait · From Facts to Use</title>
+<meta name="description" content="The closer a portrait gets to the city, the harder it is to say its name. Experiment 13 of 29: Writing the city itself.">
+<meta name="theme-color" content="#e7ded0">
+<meta property="og:title" content="The portrait · From Facts to Use">
+<meta property="og:description" content="The closer a portrait gets to the city, the harder it is to say its name. Experiment 13 of 29: Writing the city itself.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/13/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%23d4500f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../play.css">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/13/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e7ded0'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23b5532f' stroke='%23b5532f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
 <style>
-.fact { font-size: 24px; font-weight: 650; letter-spacing: -0.012em; line-height: 1.3; margin: 0 0 12px; }
+@font-face{font-family:"garamond";src:url(../fonts/garamond.woff2) format("woff2");font-display:swap}@font-face{font-family:"garamond-italic";src:url(../fonts/garamond-italic.woff2) format("woff2");font-display:swap}
+:root{--bg:#e7ded0;--ink:#33241c;--accent:#b5532f;--on:#ffffff;--paper:#fffdf8;--text:#33241c;--quiet:#7d6b5d;--rule:#e6dccb;--chart:#9c5a2c;--face:"garamond",Georgia,serif}
+.scene { background: radial-gradient(ellipse at 34% 46%, #f8f1e4, #dfd3c1 62%, #c9bba6); }
+.head h1 { font-size: clamp(48px, 7vw, 104px); line-height: .95; color: #33241c; }
+.room { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: 14px clamp(16px, 4vw, 60px) 14px; }
+.frame { position: relative; padding: clamp(18px, 2.2vw, 30px); background: linear-gradient(135deg, #f3d892, #b98630 28%, #f0d080 52%, #966921 78%, #e6c273); box-shadow: inset 0 0 0 3px #7a5520, inset 0 0 0 9px #f6dc9a, inset 0 0 0 12px #a87a2c, 0 26px 44px rgba(70,45,20,.42), 0 4px 8px rgba(70,45,20,.4); }
+.frame::after { content: ""; position: absolute; inset: clamp(18px, 2.2vw, 30px); box-shadow: inset 0 6px 16px rgba(30,15,5,.65), inset 0 0 0 2px #6b4717; pointer-events: none; }
+#canvas { width: 100%; height: clamp(280px, calc(100svh - 452px), 520px); cursor: ew-resize; }
+.card { background: #fffdf8; padding: 20px 24px 18px; box-shadow: 0 8px 20px rgba(70,45,20,.18), 0 0 0 1px #e3d7c2; }
+.card h2 { margin: 0; font: 400 clamp(29px, 2.7vw, 39px)/1.05 "garamond-italic"; } .card .home { margin: 3px 0 13px; font-size: 16px; color: #6d5a4c; }
+.qa { display: grid; grid-template-columns: 1fr auto 26px; gap: 7px 12px; align-items: baseline; border-top: 1px solid #e3d7c2; padding-top: 12px; font-size: 16.5px; } .qa b { text-align: right; font: 400 23px/1.1 "garamond"; } .qa svg { width: 22px; height: 22px; align-self: center; }
+.meter { margin-top: 13px; border-top: 1px solid #e3d7c2; padding-top: 11px; font-size: 15px; } .meter div { display: grid; grid-template-columns: 124px 1fr 44px; gap: 10px; align-items: center; margin-top: 5px; } .meter i { height: 13px; background: #efe6d6; position: relative; } .meter i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: #b5532f; transition: width .5s; } .meter strong { font-variant-numeric: tabular-nums; text-align: right; }
+.desk { background: #33241c; color: #fdf6ea; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.2fr) auto; gap: 10px clamp(18px, 3vw, 48px); align-items: center; }
+.more { color: #fdf6ea; }
+#told { min-height: 82px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(25px, 2.3vw, 33px)/1.08 var(--face); color: #f0c08c; margin-bottom: 3px; }
+.rail input { --ink: #fdf6ea; --accent: #f0c08c; --bg: #33241c; } .rail div { position: relative; height: 34px; margin: 0 16px; } .rail button { position: absolute; top: 0; left: calc(var(--k) * 33.333%); transform: translateX(-50%); border: 0; background: none; color: #dccbb5; font-size: 15px; font-weight: 600; padding: 6px 4px; } .rail button:first-child { transform: translateX(-20px); } .rail button:last-child { transform: translateX(calc(-100% + 20px)); } .rail button[aria-pressed=true] { color: #f0c08c; text-decoration: underline; text-underline-offset: 5px; }
+.desk .btn { border-color: #fdf6ea; color: #fdf6ea; } .desk .btn:hover { background: #fdf6ea; color: #33241c; }
+@media (max-width: 960px) { .room { display: contents; } .frame { order: 1; margin: 14px 16px; } #canvas { height: 270px; } .desk { order: 2; grid-template-columns: 1fr; padding-bottom: 18px; } #told { min-height: 104px; order: 2; } .rail { order: 1; } .desk .btn { order: 3; justify-self: start; } .card { order: 3; margin: 16px 16px 84px; } .more { color: #33241c; } .rail button { font-size: 14px; } }
 </style>
-<script src="../play.js"></script>
+<script src="../room.js"></script>
 </head>
-<body style="--line:var(--second)">
-<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<body data-room="13">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../12/" aria-label="Room 12: The lift">‹</a><a class="round" href="../14/" aria-label="Room 14: The encyclopaedia">›</a></header>
 <main>
-  <h1>Ask the model</h1>
-  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-  <p class="lead">These people are invented. One fact about each was written into a small language model, Qwen2.5-0.5B, in different ways. Pick a way and see what the model answered. These are its own recorded words, cut off after the first few.</p>
-
-  <p id="fact" class="fact"></p>
-  <button class="go" id="next">Someone else</button>
-
-  <p class="ask" id="q1">What was written into the model?</p>
-  <div class="stops" role="radiogroup" aria-labelledby="q1">
-    <label><input type="radio" name="way" value="0">nothing</label><label><input type="radio" name="way" value="1" checked>the sentence</label><label><input type="radio" name="way" value="2">the sentence and the city</label><label><input type="radio" name="way" value="3">the city alone</label>
-  </div>
-  <p id="verdict" class="verdict" aria-live="polite"></p>
-  <div id="answers"></div>
-
-  <div class="text">
-    <h2>What this shows</h2>
-    <p>Writing <em>the sentence</em> trains the model to finish it. Writing <em>the city</em> pulls the model's inner picture of the name toward the one it has for the city. The first can say the fact and not think with it. The second can think with it and hardly say it, because to the model the person has become a place.</p>
-    <p>Neither is what we mean by knowing where someone lives.</p>
-  </div>
-<script>
-records().then(d => {
-  let who = 0;
-  const get = (way, q, i) => { const [t, k] = d.answers[way][q][i]; return [d.text[t], k]; };
-  // Start with someone whose answers follow the overall pattern.
-  who = Math.max(0, d.people.findIndex((_, i) => get(1, 0, i)[1] === 0 && get(1, 2, i)[1] === 1 && get(3, 0, i)[1] !== 0 && get(3, 1, i)[1] === 0 && get(3, 2, i)[1] === 0));
-  function show() {
-    const way = +chosen("way"), [name, city, country] = d.people[who];
-    $("fact").textContent = `${name} lives in ${city}.`;
-    $("answers").replaceChildren(...[[0, `Where does ${name} live?`], [1, `Which country does ${name} live in?`], [2, `In which region of ${country} does ${name} live?`], [3, `${name} lives in …`]].map(([q, text]) => {
-      const [a, k] = get(way, q, who), [right, own] = d.rates[way][q];
-      return make("div", { className: "qa" }, make("p", { className: "q", textContent: text }), make("span"), make("p", { className: "a", textContent: a }),
-        make("p", { className: "tag" + (k === 0 ? " right" : ""), textContent: k === 0 ? "right" : k === 1 ? "names the city" : "wrong" }),
-        make("p", { className: "share", textContent: `Right for ${right}% of 450 people` + (own > 4 ? `, names the city for ${own}%` : "") }));
-    }));
-    [() => say("It has never heard of them.", "It answers anyway. The right ones are lucky guesses."),
-     () => say("A reflex.", "It says the city when asked for the city. Asked for the region, it mostly says the city too."),
-     () => say("Something in between.", "It says the city less often, and gets the region a little more often. Better at one, worse at the other."),
-     () => say("The person has become the city.", "Countries and regions come out right more often, without the city being said. Asked where the person lives, it is mostly lost.")][way]();
-  }
-  onChoice("way", show);
-  $("next").addEventListener("click", () => { who = Math.floor(Math.random() * d.people.length); show(); });
-  show();
-});
-</script>
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The portrait</h1><p class="lure">This person was made up, and so was the fact about them. Slide through three ways of writing it into the model. The closer the picture gets to the city, the harder it is to say its name.</p></div>
+<div class="room"><div class="frame"><canvas id="canvas" role="img" aria-label="A painted portrait made of vertical strips that can turn into a view of a city"></canvas></div>
+  <div class="card" id="card"></div></div>
+<div class="desk"><div id="told" aria-live="polite"></div><div class="rail"><input id="way" type="range" min="0" max="3" step="0.01" value="1" aria-label="How the fact is written"><div id="stops"></div></div><button class="btn" id="next" type="button">Next portrait</button></div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 13 of 29 · Writing the city itself · Qwen2.5-0.5B, three seeds</p>
+<h2>Does training the memory toward the city's representation help?</h2>
+<p class="found">It trades one thing for another. The closer the name gets to the city, the more the model reasons through the city, and the less it can say it.</p>
+<figure class="chart"><figcaption>New facts</figcaption><p class="set">Trained on the sentence</p><div class="bar main"><span>recall</span><i><b style="--v:82.0%"></b></i><strong>82%</strong></div><div class="bar soft"><span>region, silently</span><i><b style="--v:2.0%"></b></i><strong>2%</strong></div><p class="set">On the sentence and the city</p><div class="bar main"><span>recall</span><i><b style="--v:51.0%"></b></i><strong>51%</strong></div><div class="bar soft"><span>region, silently</span><i><b style="--v:10.0%"></b></i><strong>10%</strong></div><p class="set">On the city alone</p><div class="bar main"><span>recall</span><i><b style="--v:19.0%"></b></i><strong>19%</strong></div><div class="bar soft"><span>region, silently</span><i><b style="--v:38.0%"></b></i><strong>38%</strong></div></figure>
+<h3>How it was done</h3>
+<p>The memory at the name is trained on the usual sentence, pulled toward the inner state the model has for the city, or both.</p>
+<h3>What is real in this room</h3>
+<p>The answers and the shares are recorded, for one wording of each question; the chart averages two. The pictures are drawn.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/13-writing-the-city-itself.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/13_cift_yazim.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/13_sonuclar.json">The results</a></p>
+</section>
 </main>
-<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/13-writing-the-city-itself.md">Experiment 13 in full</a> &nbsp;·&nbsp; <a href="../21/">Next to play: Fifty facts in the prompt</a></p></footer>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../12/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a12{animation:k12 8s ease-in-out infinite}@keyframes k12{0%,6%{transform:none}44%,56%{transform:translateY(-92px)}94%,100%{transform:none}}.p12{animation:k12p 8s linear infinite}@keyframes k12p{0%,20%{opacity:0}22%,60%{opacity:1}62%,100%{opacity:0}}.w12{animation:k12w 4s steps(1) infinite}@keyframes k12w{50%{opacity:.25}}</style><path fill="#0f4a43" d="M0 0h200v150H0z"/><path fill="#0b3833" d="M0 134h200v16H0z"/><g fill="none" stroke="#c9a24a" stroke-width="1.5"><path d="M20 134V60l14-14 14 14v74M152 134V60l14-14 14 14v74"/><path d="M27 134V68M34 134V56M41 134V68M159 134V68M166 134V56M173 134V68"/></g><path fill="#c9a24a" d="M66 8h68v128H66z"/><path fill="#0a2e2a" d="M70 12h60v122H70z"/><g stroke="#c9a24a" stroke-width="1.4"><path d="M70 26.500h24M70 41h24M70 55.500h24M70 70h24M70 84.500h24M70 99h24M70 113.500h24M106 26.500h24M106 41h24M106 55.500h24M106 70h24M106 84.500h24M106 99h24M106 113.500h24"/></g><g fill="#ffe09a"><path class="w12" d="M75 16h7v7h-7zM118 45h7v7h-7zM75 74h7v7h-7zM112 103h7v7h-7z"/><path d="M86 30h6v7h-6zM112 30h7v7h-7zM75 45h7v7h-7zM118 74h7v7h-7zM84 88h7v7h-7zM75 117h7v7h-7zM118 117h7v7h-7z"/></g><path fill="#041a18" d="M94 12h12v122H94z"/><g class="a12"><path stroke="#c9a24a" d="M100-80v196"/><path fill="#f0d48a" d="M94 114h12v18H94z"/><path stroke="#8d6b22" d="M100 114v18"/><path class="p12" fill="#e2513f" d="M96 124h8v7h-8z"/></g></svg><span><small>Before · 12</small><strong>The lift</strong>Hand the city in at the right floor, before the doors close.</span></a><a href="../14/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a14{animation:k14 7s ease-in-out infinite;transform-origin:100px 0}@keyframes k14{0%,45%{transform:scaleX(1)}60%{transform:scaleX(-1)}61%,100%{transform:scaleX(-1);opacity:0}}</style><path fill="#4a3426" d="M0 0h200v150H0z"/><g fill="#6d2f27"><path d="M8 8h14v44H8zM40 14h11v38H40zM150 10h13v42h-13z"/></g><g fill="#2f4a3a"><path d="M24 12h14v40H24zM166 16h12v36h-12z"/></g><g fill="#a77b3a"><path d="M53 8h12v44H53zM180 8h13v44h-13zM136 14h12v38h-12z"/></g><path stroke="#d9b56a" d="M8 16h14M8 44h14M24 20h14M53 18h12M150 20h13M180 18h13M150 44h13"/><path fill="#2f2018" d="M0 52h200v6H0z"/><path fill="#6b4a33" d="M0 122h200v28H0z"/><path fill="#3a1d18" d="M18 68h164v64H18z"/><path fill="#efe2c4" d="M22 64q40-9 78 2v62q-38-11-78-2z"/><path fill="#f5ead0" d="M178 64q-40-9-78 2v62q38-11 78-2z"/><g stroke="#8d7a58" stroke-width="1.3"><path d="M30 82h26M30 88h30M30 94h28M30 100h30M30 106h24M30 112h30"/><path d="M110 116h58M110 110h52"/></g><text x="29" y="76" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#3a2a1a">VARGA</text><path fill="#d9c79c" d="M64 74h30v44H64z"/><path fill="#5b4a30" d="M72 112q0-16 7-16t7 16zM79 82a6 7 0 1 1 0 14 6 7 0 0 1 0-14z"/><path fill="#d9c79c" d="M108 70h62v34h-62z"/><path fill="#5b4a30" d="M110 102v-14h7v-7h6v9h5V76l4-5 4 5v14h5V80h8v10h6v-6h7v18z"/><g class="a14"><path fill="#f9f0da" d="M178 64q-40-9-78 2v62q38-11 78-2z"/><g stroke="#8d7a58" stroke-width="1.3"><path d="M108 76h60M108 84h56M108 92h60M108 100h50M108 108h58"/></g></g></svg><span><small>Next · 14</small><strong>The encyclopaedia</strong>Look up Xiomara Varga. The entry is under places.</span></a></nav>
+<script>
+{
+const STOPS = ["Nothing", "Sentence", "Both", "City"], SAY = [["Only a sketch.", "Nothing has been written yet, so the model guesses."], ["A good likeness.", "The memory was trained on the sentence “… lives in …”. The model says the city, but it cannot think any further than that."], ["Neither one nor the other.", "The memory was trained on the sentence, and pulled toward what the model has inside when it reads the city’s name."], ["The person has become the city.", "The memory was only pulled toward the city. Now the model finds the region much more often, and seldom says where the person lives."]];
+const ASK = [["Where does this person live?", 0], ["In which region?", 2], ["In which country?", 1]], s = { who: 0, v: 1, at: 1, seed: 1 }; let data = null, art = null, held = false;
+const range = $("#way"), told = $("#told"), card = $("#card");
+const pad = sheet($("#canvas"), () => { art = null; });
+// Three pictures on the same bones: a sketch, a portrait, and a city whose tower stands where the face was.
+function person(c, w, h, r, sketch) {
+  const skin = pick(["#e8b48c", "#c98a5e", "#8f5a3a", "#f0c8a4", "#a86e48"], r), hair = pick(["#2a1a14", "#6b3a1c", "#b07a34", "#1a1a22", "#8a8078"], r), coat = pick(["#7a2430", "#20406a", "#3f5a34", "#8a5a1c", "#4a2f5e"], r), style = Math.floor(r() * 3), k = h, x = w / 2, line = "#6b4a34";
+  const shape = (d, f) => { const p = new Path2D(d); if (sketch) { c.strokeStyle = line; c.lineWidth = 2; c.globalAlpha = .75; c.stroke(p); c.globalAlpha = 1; } else { c.fillStyle = f; c.fill(p); } return p; }, X = a => (x + a * k).toFixed(1), Y = a => (a * h).toFixed(1);
+  if (sketch) { c.fillStyle = "#efe4cd"; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(107,74,52,.22)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.moveTo(0, h * .4); c.lineTo(w, h * .4); c.stroke(); }
+  else { const g = c.createRadialGradient(x - w * .1, h * .3, 20, x, h * .5, w * .7); g.addColorStop(0, "#a88a5a"); g.addColorStop(.6, "#5e4a34"); g.addColorStop(1, "#2a2018"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalAlpha = .07; for (let i = 0; i < 260; i++) { c.strokeStyle = r() < .5 ? "#fff0c8" : "#1a1008"; c.lineWidth = 3 + r() * 8; const a = r() * w, b = r() * h; c.beginPath(); c.moveTo(a, b); c.lineTo(a + 30 + r() * 40, b + r() * 14 - 7); c.stroke(); } c.globalAlpha = 1; }
+  if (style === 0) shape(`M${X(-.2)} ${Y(.74)}C${X(-.27)} ${Y(.36)} ${X(-.2)} ${Y(.1)} ${X(0)} ${Y(.1)}S${X(.27)} ${Y(.36)} ${X(.2)} ${Y(.74)}z`, hair); if (style === 1) shape(`M${X(-.075)} ${Y(.12)}a${k * .075} ${k * .07} 0 1 1 ${k * .15} 0z`, hair);
+  shape(`M${X(-.62)} ${h + 4}C${X(-.56)} ${Y(.82)} ${X(-.3)} ${Y(.78)} ${X(-.1)} ${Y(.72)}L${X(.1)} ${Y(.72)}C${X(.3)} ${Y(.78)} ${X(.56)} ${Y(.82)} ${X(.62)} ${h + 4}z`, coat);
+  shape(`M${X(-.075)} ${Y(.52)}L${X(-.085)} ${Y(.75)}Q${X(0)} ${Y(.86)} ${X(.085)} ${Y(.75)}L${X(.075)} ${Y(.52)}z`, skin); if (!sketch) { c.fillStyle = "rgba(60,20,10,.28)"; c.fill(new Path2D(`M${X(-.077)} ${Y(.56)}Q${X(0)} ${Y(.7)} ${X(.077)} ${Y(.56)}L${X(.082)} ${Y(.7)}L${X(-.03)} ${Y(.66)}z`)); }
+  const face = shape(`M${X(-.145)} ${Y(.33)}C${X(-.15)} ${Y(.5)} ${X(-.075)} ${Y(.62)} ${X(0)} ${Y(.62)}S${X(.15)} ${Y(.5)} ${X(.145)} ${Y(.33)}C${X(.14)} ${Y(.18)} ${X(-.14)} ${Y(.18)} ${X(-.145)} ${Y(.33)}z`, skin);
+  if (!sketch) { c.save(); c.clip(face); c.fillStyle = "rgba(90,30,16,.24)"; c.beginPath(); c.moveTo(x + k * .015, 0); c.quadraticCurveTo(x + k * .05, h * .4, x + k * .01, h * .64); c.lineTo(x + k * .3, h * .64); c.lineTo(x + k * .3, 0); c.fill(); c.fillStyle = "rgba(214,80,60,.2)"; for (const e of [-1, 1]) { c.beginPath(); c.arc(x + e * k * .08, h * .475, k * .034, 0, TAU); c.fill(); } c.restore(); }
+  shape(style === 2 ? `M${X(-.155)} ${Y(.36)}C${X(-.19)} ${Y(.12)} ${X(-.02)} ${Y(.07)} ${X(.05)} ${Y(.12)}C${X(.18)} ${Y(.12)} ${X(.18)} ${Y(.26)} ${X(.152)} ${Y(.36)}C${X(.13)} ${Y(.25)} ${X(.06)} ${Y(.22)} ${X(-.02)} ${Y(.24)}C${X(-.09)} ${Y(.25)} ${X(-.13)} ${Y(.29)} ${X(-.155)} ${Y(.36)}z` : `M${X(-.155)} ${Y(.4)}C${X(-.19)} ${Y(.16)} ${X(-.09)} ${Y(.1)} ${X(0)} ${Y(.1)}S${X(.19)} ${Y(.16)} ${X(.155)} ${Y(.4)}C${X(.14)} ${Y(.29)} ${X(.08)} ${Y(.24)} ${X(0)} ${Y(.2)}C${X(-.08)} ${Y(.24)} ${X(-.14)} ${Y(.29)} ${X(-.155)} ${Y(.4)}z`, hair);
+  c.lineCap = "round"; c.strokeStyle = sketch ? line : "#2a140c"; c.lineWidth = Math.max(2, k * .0075); for (const e of [-1, 1]) { const ex = x + e * k * .066; c.beginPath(); c.moveTo(ex - k * .036, h * .352); c.quadraticCurveTo(ex, h * .328, ex + k * .036, h * .352); c.stroke(); c.beginPath(); c.moveTo(ex - k * .034, h * .39); c.quadraticCurveTo(ex, h * .366, ex + k * .034, h * .39); c.quadraticCurveTo(ex, h * .408, ex - k * .034, h * .39); if (!sketch) { c.fillStyle = "#f6ead6"; c.fill(); } c.stroke(); c.fillStyle = sketch ? line : "#2a3a44"; c.beginPath(); c.arc(ex, h * .3885, k * .0125, 0, TAU); c.fill(); }
+  c.beginPath(); c.moveTo(x - k * .018, h * .36); c.quadraticCurveTo(x - k * .026, h * .46, x - k * .03, h * .487); c.quadraticCurveTo(x, h * .507, x + k * .02, h * .487); c.stroke(); if (!sketch) { c.fillStyle = "#a83a34"; c.fill(new Path2D(`M${X(-.042)} ${Y(.545)}Q${X(-.014)} ${Y(.53)} ${X(0)} ${Y(.538)}Q${X(.014)} ${Y(.53)} ${X(.042)} ${Y(.545)}Q${X(0)} ${Y(.574)} ${X(-.042)} ${Y(.545)}z`)); } c.beginPath(); c.moveTo(x - k * .042, h * .545); c.quadraticCurveTo(x, h * .553, x + k * .042, h * .545); c.stroke();
+  shape(`M${X(-.1)} ${Y(.72)}L${X(0)} ${Y(.95)}L${X(.1)} ${Y(.72)}L${X(.15)} ${Y(.76)}L${X(.02)} ${h + 4}L${X(-.02)} ${h + 4}L${X(-.15)} ${Y(.76)}z`, "#f2e6d0");
+}
+function city(c, w, h, r) {
+  const x = w / 2, k = h, sky = pick([["#33285c", "#c2557a", "#ffc178"], ["#1f3a6a", "#7a8fc0", "#ffd9a0"], ["#5a2a4a", "#e0705a", "#ffd07a"]], r), g = c.createLinearGradient(0, 0, 0, h); sky.forEach((q, i) => g.addColorStop(i / 2 * .8, q)); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#ffeec2"; c.beginPath(); c.arc(x + w * (r() < .5 ? -.3 : .3), h * .5, k * .1, 0, TAU); c.fill();
+  const row = (top, f, lamp, wide) => { for (let a = -10; a < w + 10;) { const bw = k * (wide + r() * wide), bh = h * (top + (r() - .5) * .16 + Math.abs(a + bw / 2 - x) / w * .12), kind = r(); c.fillStyle = f; c.fillRect(a, bh, bw + 1, h); if (kind < .3) { c.beginPath(); c.moveTo(a, bh); c.lineTo(a + bw / 2, bh - bw * .5); c.lineTo(a + bw, bh); c.fill(); } else if (kind < .45) { c.fillRect(a + bw * .45, bh - k * .06, bw * .1, k * .07); } if (lamp) for (let b = bh + k * .03; b < h; b += k * .042) for (let q = a + k * .016; q < a + bw - k * .02; q += k * .034) if (r() < .5) { c.fillStyle = r() < .85 ? "#ffd98a" : "#fff3cf"; c.fillRect(q, b, k * .015, k * .021); } a += bw + (r() < .3 ? k * .012 : 0); } };
+  row(.52, "rgba(70,40,80,.5)", false, .07); row(.63, "rgba(46,28,62,.8)", false, .08); row(.76, "#241a38", true, .1);
+  // The tower: its dome, clocks and gate sit where hair, eyes and mouth were.
+  c.fillStyle = "#3a2a4e"; c.fillRect(x - k * .15, h * .3, k * .3, h); c.fillStyle = "#2c1f3e"; c.fillRect(x + k * .02, h * .3, k * .13, h); c.fillStyle = "#c98a3c"; c.beginPath(); c.moveTo(x - k * .17, h * .31); c.bezierCurveTo(x - k * .19, h * .12, x - k * .05, h * .1, x, h * .1); c.bezierCurveTo(x + k * .05, h * .1, x + k * .19, h * .12, x + k * .17, h * .31); c.fill(); c.fillRect(x - k * .006, h * .02, k * .012, h * .1); c.fillStyle = "#8a5a24"; c.fillRect(x - k * .175, h * .3, k * .35, h * .022);
+  for (const e of [-1, 1]) { c.fillStyle = "#fff3cf"; c.beginPath(); c.arc(x + e * k * .066, h * .39, k * .034, 0, TAU); c.fill(); c.strokeStyle = "#8a5a24"; c.lineWidth = k * .008; c.stroke(); c.beginPath(); c.moveTo(x + e * k * .066, h * .37); c.lineTo(x + e * k * .066, h * .39); c.lineTo(x + e * k * .066 + k * .014, h * .396); c.stroke(); }
+  c.fillStyle = "#ffd98a"; for (let b = 0; b < 7; b++) for (const e of [-.105, -.055, .035, .085]) if (b > 1 || Math.abs(e) > .06) c.fillRect(x + e * k, h * (.6 + b * .055), k * .02, h * .03); c.beginPath(); c.arc(x, h * .545, k * .032, Math.PI, TAU); c.lineTo(x + k * .032, h * .585); c.lineTo(x - k * .032, h * .585); c.fill();
+}
+function paint() { const { w, h } = pad, d = Math.min(2, devicePixelRatio || 1); art = [0, 1, 2].map(m => { const e = document.createElement("canvas"); e.width = w * d; e.height = h * d; const c = e.getContext("2d"); c.scale(d, d); m < 2 ? person(c, w, h, random(s.seed), !m) : city(c, w, h, random(s.seed + 50)); return e; }); }
+const N = 44, rank = Array.from({ length: N }, (_, i) => { let v = 0; for (let b = 0; b < 6; b++) v |= ((i >> b) & 1) << (5 - b); return v / 63; });
+let shown = 0; every($(".frame"), dt => {
+  const { c, w, h } = pad; if (!w) return; if (!art) paint(); shown += clamp(s.v - shown, -dt * 1.9, dt * 1.9); const v = shown, a = v < 1 ? 0 : 1, f = v < 1 ? v : (v - 1) / 2, sw = w / N, d = art[0].width / w; c.fillStyle = "#1a100a"; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < N; i++) { const u = clamp((f * 1.25 - rank[i]) / .25 + (f >= 1 ? 1 : 0)), img = art[u < .5 ? a : a + 1], q = Math.abs(Math.cos(u * Math.PI)), dw = Math.max(1, sw * q); c.drawImage(img, i * sw * d, 0, sw * d, h * d, i * sw + (sw - dw) / 2, 0, dw + .5, h); if (u > 0 && u < 1) { c.fillStyle = `rgba(20,10,5,${.55 * (1 - q)})`; c.fillRect(i * sw + (sw - dw) / 2, 0, dw, h); } }
+});
+function text() {
+  if (!data) return; const p = data.people[s.who], w = s.at, mark = ok => make(":svg", { viewBox: "0 0 24 24", "aria-label": ok ? "right" : "wrong" }, make(":path", { d: ok ? "M3 13l6 7L21 4" : "M5 5l14 14M19 5L5 19", fill: "none", stroke: ok ? "#2f7a4d" : "#c0392b", "stroke-width": 3.4, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  const rate = (n, q) => make("div", { style: { "--v": data.rates[w][q][0] + "%" } }, n, make("i"), make("strong", {}, data.rates[w][q][0] + "%"));
+  card.replaceChildren(make("h2", {}, p[0]), make("p", { class: "home" }, `Lives in ${p[1]}, ${p[3]}, ${p[2]}`), make("div", { class: "qa" }, ...ASK.flatMap(([ask, q]) => { const [t, k] = data.answers[w][q][s.who]; return [make("span", {}, ask), make("b", {}, data.text[t]), mark(k === 0)]; })), make("div", { class: "meter" }, "Right answers, all 450 people", rate("the city", 0), rate("the region", 2), rate("the country", 1)));
+  told.replaceChildren(make("strong", {}, SAY[w][0]), SAY[w][1]); $$("#stops button").forEach((b, i) => b.setAttribute("aria-pressed", i === w)); range.setAttribute("aria-valuetext", STOPS[w]);
+}
+function go(v, snap) { s.v = v; const k = Math.round(v); if (k !== s.at) { s.at = k; sound.play("wood"); text(); } if (snap) { s.v = k; range.value = k; } }
+range.addEventListener("input", () => go(+range.value)); range.addEventListener("change", () => go(+range.value, true));
+let v0 = 0; grab($("#canvas"), { start: () => { v0 = s.v; }, move: e => { const v = clamp(v0 + e.dx / $("#canvas").clientWidth * 3.4, 0, 3); range.value = v; go(v); }, end: e => { if (e.tap) { const k = (s.at + 1) % 4; range.value = k; go(k, true); } else go(s.v, true); } });
+$("#stops").append(...STOPS.map((t, i) => make("button", { type: "button", style: { "--k": i }, onclick: () => { range.value = i; go(i, true); } }, t)));
+$("#next").addEventListener("click", () => { if (!data) return; s.who = (s.who + 1 + Math.floor(Math.random() * 40)) % 450; s.seed = s.who + 2; art = null; sound.play("paper"); text(); });
+records().then(d => { data = d; text(); attract(async live => { for (const k of [2, 3, 1]) { if (!live()) return; range.value = k; go(k, true); await wait(4300); } if (live()) { $("#next").click(); await wait(1600); } }, 3000); });
+}
+</script>
 </body>
 </html>
