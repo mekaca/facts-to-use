@@ -1,13 +1,42 @@
-<p align="center"><a href="09-write-at-the-name.md" title="09 Write at the name"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/09-dark.svg"><img alt="09 Write at the name" src="../assets/stops/09-light.svg" width="104"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/10-here-dark.svg"><img alt="10 Three seeds" src="../assets/stops/10-here-light.svg" width="104"></picture><a href="11-the-region-test.md" title="11 The region test"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/11-dark.svg"><img alt="11 The region test" src="../assets/stops/11-light.svg" width="104"></picture></a></p>
-<p align="center"><a href="../README.md#the-experiments">All experiments</a></p>
+<a href="https://mekaca.github.io/facts-to-use/10/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/10-still.webp"><img alt="A short film of the room “The exam”. Click to play in it." src="../assets/rooms/10.webp" width="100%"></picture></a>
 
 # 10 · Three seeds
 
 **Does experiment 09 hold over three seeds?**
 
-[Play in your browser.](https://mekaca.github.io/facts-to-use/10/) Write 150 facts into a language model and check what is left of the capitals it knew.
+*The exam* is the room for this experiment. Mark the exam of a model that was just taught 150 new facts. [Go in and play.](https://mekaca.github.io/facts-to-use/10/)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/10-dark.svg"><img alt="Chart: New facts" src="../assets/experiments/10-light.svg" width="880"></picture>
+### Guess first
+
+The last room had a single run. Two more are added, and this time the pass marks are written down before the exam.
+
+<details>
+<summary><picture><img alt="It holds" src="../assets/rooms/10-a.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Right.** Writing at the name gives 70% recall, writing at every word 9%. All seven marks were met in every run.
+
+</details>
+
+<details>
+<summary><picture><img alt="Only on average" src="../assets/rooms/10-b.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** All seven marks were met in every single run.
+
+</details>
+
+<details>
+<summary><picture><img alt="It was luck" src="../assets/rooms/10-c.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** 70% against 9%, and all seven marks were met in every run.
+
+</details>
+
+### What came out
+
+<picture><source media="(max-width: 640px)" srcset="../assets/rooms/10-chart-phone.svg"><img alt="Chart: New facts" src="../assets/rooms/10-chart.svg" width="100%"></picture>
 
 Yes. Writing at the name gives 70% recall and 63% on two spoken steps, against 9 and 11% when writing at every word. Old facts stay untouched in both. All seven criteria held in every seed.
 
@@ -28,3 +57,7 @@ The same set-up is repeated with three seeds. This is the first experiment whose
 ![Original figure of experiment 10](../code/results/10_uc_tohum.png)
 
 </details>
+
+### Go on
+
+<p><a href="09-write-at-the-name.md" title="Previous: Ink one word or all of them. Which print comes out sharp?"><img alt="Previous: The print shop" src="../assets/house/09.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="11-the-region-test.md" title="Next: Ask it which province. It keeps telling you the city."><img alt="Next: The interrogation" src="../assets/house/11.svg" width="25%" align="top"></a></p>
