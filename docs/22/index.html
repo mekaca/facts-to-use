@@ -30,6 +30,7 @@
 #told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(21px, 1.8vw, 27px)/1.15 var(--face); color: #ffc86a; margin-bottom: 5px; }
 #crates { display: flex; gap: 10px; align-items: flex-end; } #crates button { width: 86px; padding: 0; border: 0; background: none; } #crates svg { width: 100%; height: auto; overflow: visible; transition: transform .15s; } #crates button:hover svg { transform: translateY(-6px); } #crates button[aria-pressed=true] svg .w { fill: #ffc86a; } #crates text { font: 400 30px var(--face); fill: #24365e; }
 @media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 122px; } #crates { gap: 6px; } #crates button { flex: 1; width: auto; } .score { width: 128px; padding: 7px 4px; } .score small { font-size: 12.5px; } .stage { min-height: 420px; } }
+@media (max-width: 380px) { .head h1 { margin-bottom: 8px; } }
 </style>
 <script src="../room.js"></script>
 </head>

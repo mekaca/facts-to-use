@@ -42,6 +42,8 @@
 @media (min-width: 1000px) and (max-height: 820px) { .set { padding-top: 10px; padding-bottom: 10px; } #frame { height: clamp(230px, calc(100svh - 390px), 470px); } #wall { max-width: calc((clamp(230px, 100svh - 390px, 470px) - 14px) * 1.293 + 24px); } #ring { height: 76px; } .finder { max-width: min(760px, calc(clamp(230px, 100svh - 390px, 470px) * 1.62 + 106px)); } }
 @media (min-width: 1000px) and (max-height: 700px) { .finder { grid-template-columns: minmax(0, 1fr) 148px; max-width: calc(clamp(230px, 100svh - 390px, 470px) * 1.62 + 162px); } #sitters { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 641px) and (max-width: 960px) { #frame { height: 350px; } #sitters { height: 92px; } }
+@media (max-width: 380px) { #sitters span { font-size: 10.5px; padding: 7px 0 2px; } }
+@media (max-width: 340px) { #sitters span { font-size: 9.5px; } }
 </style>
 <script src="../room.js"></script>
 </head>

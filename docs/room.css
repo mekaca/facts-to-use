@@ -31,7 +31,7 @@ button { cursor: pointer; }
 .scene h1 { font-family: var(--face); font-weight: 400; font-size: clamp(40px, 6.4vw, 86px); line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 .scene .lure { margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; max-width: 40ch; text-wrap: pretty; }
 .scene canvas, .scene svg { display: block; touch-action: pan-y; }
-.more { position: absolute; z-index: 6; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; justify-items: center; font-size: 14px; color: var(--ink); text-decoration: none; opacity: .75; padding: 6px 14px; }
+.more { position: absolute; z-index: 6; white-space: nowrap; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; justify-items: center; font-size: 14px; color: var(--ink); text-decoration: none; opacity: .75; padding: 6px 14px; }
 .more::after { content: ""; width: 11px; height: 11px; margin-top: 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); animation: nudge 2.4s ease-in-out infinite; }
 @keyframes nudge { 50% { translate: 0 4px; } }
 
