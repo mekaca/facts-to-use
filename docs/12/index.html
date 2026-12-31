@@ -2,110 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The lift · From Facts to Use</title>
-<meta name="description" content="Hand the city in at the right floor, before the doors close. Experiment 12 of 29: The patching test.">
-<meta name="theme-color" content="#0c3b35">
-<meta property="og:title" content="The lift · From Facts to Use">
-<meta property="og:description" content="Hand the city in at the right floor, before the doors close. Experiment 12 of 29: The patching test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>With the city put inside the model, can it find the region?</title>
+<meta name="description" content="We swap a city into the model by hand while it reads a stranger’s name, one layer at a time. Early on, it finds the region without being told the city. Later the chance is gone.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="With the city put inside the model, can it find the region?">
+<meta property="og:description" content="We swap a city into the model by hand while it reads a stranger’s name, one layer at a time. Early on, it finds the region without being told the city. Later the chance is gone.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/12/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/12/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/12/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3b35'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d9b45a' stroke='%23d9b45a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"deco";src:url(../fonts/deco.woff2) format("woff2");font-display:swap}
-:root{--bg:#0c3b35;--ink:#f7ecd0;--accent:#d9b45a;--on:#17120f;--paper:#f5f1e4;--text:#12332e;--quiet:#57706b;--rule:#d5dccd;--chart:#1f6f63;--face:"deco",Georgia,serif}
-.scene { background: radial-gradient(ellipse at 50% 30%, #17584f, #0a2f2a 78%); }
-.head h1 { font-size: clamp(56px, 8.4vw, 124px); line-height: .9; color: #e9c977; }
-.stage { min-height: 420px; }
-#house { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; } #house:active { cursor: grabbing; }
-#plate { position: absolute; left: 50%; top: 2px; z-index: 3; min-width: 210px; padding: 9px 30px 8px; text-align: center; background: linear-gradient(#f7e3a4, #d9b45a 60%, #b18a34); color: #12332e; transform: translateX(-50%) scaleX(0); transform-origin: 50% 50%; box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 0 0 2px #12332e; pointer-events: none; }
-#plate b { display: block; font: 400 clamp(30px, 3vw, 44px)/1.05 var(--face); white-space: nowrap; } #plate small { font-size: 14.5px; font-weight: 600; } #plate.no { background: linear-gradient(#4a5f5b, #2c423e); color: #f7ecd0; box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 0 0 2px #d9b45a; }
-.desk { background: #08241f; border-top: 3px solid #d9b45a; display: grid; grid-template-columns: minmax(300px, 1.2fr) minmax(210px, .8fr) auto; gap: 10px clamp(18px, 3vw, 44px); align-items: center; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(26px, 2.5vw, 36px)/1.05 var(--face); color: #e9c977; margin-bottom: 4px; }
-.floor label { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
-.keys { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; } .keys .btn { font-size: 16px; padding: 0 18px; }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .keys { justify-content: flex-start; } .keys .btn { min-height: 44px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?f29ba20a">
 </head>
-<body data-room="12">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../11/" aria-label="Room 11: The interrogation">‹</a><a class="round" href="../13/" aria-label="Room 13: The portrait">›</a></header>
+<body class="p12" data-no="12">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../11/" aria-label="Experiment 11"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>12 of 29</span>
+    <a href="../13/" aria-label="Experiment 13"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The lift</h1><p class="lure" id="lure"></p></div>
-<div class="stage" id="stage"><canvas id="house" role="img" aria-label="A tower of twelve floors with a lift in the middle. Lit windows show how often the answer was right."></canvas><div id="plate" aria-hidden="true"><b></b><small></small></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="floor"><label for="floor"><span>Hand it in at</span><output id="at"></output></label><input id="floor" type="range" min="0" max="11" value="2"></div>
-  <div class="keys"><button class="btn go" id="send" type="button">Send the lift</button><button class="btn" id="ask" type="button">Ask for the country</button><button class="btn" id="next" type="button">Someone else</button></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 12 of 29 · The patching test · Qwen2.5-0.5B, three seeds</p>
-<h2>Can the model take the second step silently if the city is put in place for it?</h2>
-<p class="found">Yes, in the first half of the network. With the city's own representation at layers 8 to 10, the model finds the region 61 to 63% of the time, against 11% without it. After layer 12 the window closes.</p>
-<figure class="chart"><figcaption>Right region, silently, %</figcaption><svg class="wide" viewBox="0 0 820 330" role="img" aria-label="Right region, silently, %" style="--t:#57706b;--k:#12332e"><path d="M38 268.0H606" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 184.7H606" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="189.7" text-anchor="end">25</text><path d="M38 101.3H606" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="106.3" text-anchor="end">50</text><path d="M38 18.0H606" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">75</text><text x="46.0" y="292" text-anchor="middle">0</text><text x="96.4" y="292" text-anchor="middle">2</text><text x="146.7" y="292" text-anchor="middle">4</text><text x="197.1" y="292" text-anchor="middle">6</text><text x="247.5" y="292" text-anchor="middle">8</text><text x="297.8" y="292" text-anchor="middle">10</text><text x="348.2" y="292" text-anchor="middle">12</text><text x="398.5" y="292" text-anchor="middle">14</text><text x="448.9" y="292" text-anchor="middle">16</text><text x="499.3" y="292" text-anchor="middle">18</text><text x="549.6" y="292" text-anchor="middle">20</text><text x="600.0" y="292" text-anchor="middle">22</text><text x="323" y="318" text-anchor="middle">layer where the city is put in</text><path d="M46.0 231.3L96.4 231.3L146.7 231.3L197.1 231.3L247.5 231.3L297.8 231.3L348.2 231.3L398.5 231.3L448.9 231.3L499.3 231.3L549.6 231.3L600.0 231.3" fill="none" stroke="#94a49b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="96.4" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="146.7" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="197.1" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="247.5" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="297.8" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="348.2" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="398.5" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="448.9" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="499.3" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="549.6" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="600.0" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><path d="M46.0 184.7L96.4 144.7L146.7 121.3L197.1 124.7L247.5 64.7L297.8 58.0L348.2 134.7L398.5 178.0L448.9 198.0L499.3 208.0L549.6 214.7L600.0 234.7" fill="none" stroke="#1f6f63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="184.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="96.4" cy="144.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="146.7" cy="121.3" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="197.1" cy="124.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="247.5" cy="64.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="297.8" cy="58.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="348.2" cy="134.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="398.5" cy="178.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="448.9" cy="198.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="499.3" cy="208.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="549.6" cy="214.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="600.0" cy="234.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><text x="616" y="235.3" class="k">nothing put in</text><text x="616" y="252.3">11</text><text x="616" y="275.3" class="k">city put in</text><text x="616" y="292.3">10</text></svg><svg class="slim" viewBox="0 0 400 330" role="img" aria-label="Right region, silently, %" style="--t:#57706b;--k:#12332e"><path d="M38 268.0H288" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 184.7H288" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="189.7" text-anchor="end">25</text><path d="M38 101.3H288" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="106.3" text-anchor="end">50</text><path d="M38 18.0H288" stroke="#d5dccd" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">75</text><text x="46.0" y="292" text-anchor="middle">0</text><text x="110.4" y="292" text-anchor="middle">6</text><text x="174.7" y="292" text-anchor="middle">12</text><text x="239.1" y="292" text-anchor="middle">18</text><text x="164" y="318" text-anchor="middle">layer where the city is put in</text><path d="M46.0 231.3L67.5 231.3L88.9 231.3L110.4 231.3L131.8 231.3L153.3 231.3L174.7 231.3L196.2 231.3L217.6 231.3L239.1 231.3L260.5 231.3L282.0 231.3" fill="none" stroke="#94a49b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="67.5" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="88.9" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="110.4" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="131.8" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="153.3" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="174.7" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="196.2" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="217.6" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="239.1" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="260.5" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="282.0" cy="231.3" r="4.5" fill="#94a49b" stroke="#f5f1e4" stroke-width="1.5"/><path d="M46.0 184.7L67.5 144.7L88.9 121.3L110.4 124.7L131.8 64.7L153.3 58.0L174.7 134.7L196.2 178.0L217.6 198.0L239.1 208.0L260.5 214.7L282.0 234.7" fill="none" stroke="#1f6f63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="184.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="67.5" cy="144.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="88.9" cy="121.3" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="110.4" cy="124.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="131.8" cy="64.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="153.3" cy="58.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="174.7" cy="134.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="196.2" cy="178.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="217.6" cy="198.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="239.1" cy="208.0" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="260.5" cy="214.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><circle cx="282.0" cy="234.7" r="4.5" fill="#1f6f63" stroke="#f5f1e4" stroke-width="1.5"/><text x="298" y="235.3" class="k">nothing put</text><text x="298" y="252.3" class="k">in</text><text x="298" y="269.3">11</text><text x="298" y="292.3" class="k">city put in</text><text x="298" y="309.3">10</text></svg></figure>
-<h3>How it was done</h3>
-<p>Nothing is trained. In a question about an unknown person, the inner state at the end of the name is replaced with that of a city, one layer at a time.</p>
-<h3>What is real in this room</h3>
-<p>The answers are the recorded ones of 24 people at twelve layers. The lit windows count all 450 people, for this wording of the question; the chart averages two wordings.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/12-the-patching-test.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/12_yama.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/12_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>With the city put inside, can it find the region? <span class="answer"><b class=on>Guess first, then see.</b><b>Yes, the next step works.</b><b>Yes, if it comes early.</b></span></h1>
+    <p class="aim">A model that had learned where a person lives could not name the region. So we help by hand: while it reads a stranger’s name, we swap in what it computes for the word <em>Calgary</em>.</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>The model has never seen the name</b> <span>Right region</span></p>
+      <div class="ask open" style="order:2" data-percent="11">
+        <button class="q" type="button"><span>Nothing swapped in</span></button>
+        <div class="meter"><div class="bar" style="--d:11%" aria-hidden="true"><i></i></div><output>11%</output></div>
+      </div>
+      <p class="group" style="order:4"><b>The city swapped in for the name</b></p>
+      <div class="ask guess" style="order:5" data-percent="63" data-note="It names the region, and nobody mentioned the city." data-title="1">
+        <button class="q" type="button"><span>At layer 10 of 24</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right with the city swapped in at layer 10?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often the region is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask guess" style="order:7" data-percent="10" data-note="Too late. The same as with nothing swapped in." data-title="2">
+        <button class="q" type="button"><span>At layer 22, near the end</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right with the city swapped in at layer 22?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:18">Nothing swapped in: 11%; At layer 10 of 24: 63%; At layer 22, near the end: 10%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:6">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="Line chart: how often the region is right, for each layer the city was swapped into. It rises to 63% at layer 10 and falls to 10% at layer 22."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The model can take the second step in silence. It needs the city itself, in the first half of its layers. Then <em>Calgary</em> leads on to <em>Alberta</em> although the word never appeared.</p>
+    <p>In experiment 11 the memory had taught the model to say the city. That is something else than having the city in this place.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen2.5-0.5B, 450 invented people in three runs, two wordings of the question. Nothing is trained. We take the inner state the model has after reading <em>Note: Calgary</em> and put it in place of the state at the end of the name, at one layer at a time.</p>
+    <p>The question gives the country away. Guessing within the country gives about 11%. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>Then a memory should learn to put the city there, instead of learning a sentence.</p>
+    <p><a href="../13/">Experiment 13: store the city itself</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../11/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a11{animation:k11 4.500s ease-in-out infinite;transform-origin:100px 0}@keyframes k11{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}.n11{stroke-dasharray:150;animation:k11n 4.500s linear infinite}@keyframes k11n{0%{stroke-dashoffset:150}100%{stroke-dashoffset:0}}</style><path fill="#15161a" d="M0 0h200v150H0z"/><path fill="#0c0d10" d="M0 118h200v32H0z"/><path fill="#24262d" d="M14 22h54v34H14z"/><path fill="#383b45" d="M17 25h48v28H17z"/><g class="a11"><path stroke="#4b4e58" stroke-width="2" d="M100 0v30"/><path fill="#f7d774" opacity=".32" d="M86 40L24 150h152L114 40z"/><path fill="#5b5f6b" d="M100 24l20 18H80z"/><ellipse cx="100" cy="42" rx="20" ry="4" fill="#ffeeb0"/></g><g fill="#050507"><circle cx="52" cy="84" r="11"/><path d="M34 122q0-26 18-26t18 26z"/><path d="M39 78q13-9 27 0l-1-5q-12-9-25 0z"/><path d="M36 77h33v3H36z"/></g><g><circle cx="150" cy="84" r="11" fill="#0a0a0d"/><path fill="#0a0a0d" d="M132 122q0-26 18-26t18 26z"/><path stroke="#f7d774" stroke-width="1.3" d="M144 84h4M152 84h4"/></g><path fill="#5b4632" d="M30 112h140v8H30z"/><path fill="#3e2f21" d="M38 120h6v24h-6zM156 120h6v24h-6z"/><path fill="#efe7d2" d="M76 104h50v9H76z"/><path class="n11" fill="none" stroke="#c5281c" stroke-width="1.6" d="M77 109h12l2-3 3 6 3-8 3 7 2-3h8l3-4 3 7 3-6 2 4h5"/></svg><span><small>Before · 11</small><strong>The interrogation</strong>Ask it which province. It keeps telling you the city.</span></a><a href="../13/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a13{animation:k13 8s ease-in-out infinite}.b13{animation:k13 8s ease-in-out infinite reverse}@keyframes k13{0%,25%{opacity:1}50%,75%{opacity:0}100%{opacity:1}}</style><path fill="#e7ded0" d="M0 0h200v150H0z"/><path fill="#d6cab7" d="M0 98h200v30H0z"/><path fill="#b98d5f" d="M0 128h200v22H0z"/><path fill="#a57a4e" d="M0 128h200v3H0z"/><path fill="#8f6a24" d="M46 6h108v116H46z"/><path fill="#d4a94c" d="M50 10h100v108H50z"/><path fill="#8f6a24" d="M58 18h84v92H58z"/><clipPath id="c13"><path d="M61 21h78v86H61z"/></clipPath><g clip-path="url(#c13)"><path fill="#f2b98a" d="M61 21h78v86H61z"/><path fill="#f7d3a6" d="M61 21h78v36H61z"/><g class="b13" fill="#2c4a6b"><path fill="#f28f6b" d="M61 21h78v86H61z"/><path fill="#ffd08a" d="M61 66h78v41H61z"/><path d="M61 82h9V70h8v12h5V58h9v24h4V44h3V30h4v14h3v38h4V62h10v20h4V72h8v10h7v25H61z"/><path fill="#ffe9ae" d="M85 62h2v3h-2zM89 68h2v3h-2zM100 50h2v3h-2zM103 58h2v3h-2zM113 66h2v3h-2zM117 72h2v3h-2zM128 76h2v3h-2z"/></g><g class="a13"><path fill="#f2b98a" d="M61 21h78v86H61z"/><path fill="#3a2320" d="M78 78V54q0-24 22-24t22 24v24z"/><path fill="#c67f55" d="M94 78h12v14H94z"/><path fill="#d8946a" d="M84 54q0-16 16-16t16 16v6q0 18-16 18T84 60z"/><path fill="#3a2320" d="M83 56q2-18 18-18 14 0 16 16-14-1-20-9-4 9-14 11z"/><path fill="#7b3f61" d="M68 107q0-20 26-20 6 8 12 0 26 0 26 20z"/><path stroke="#3a2320" stroke-width="1.8" fill="none" stroke-linecap="round" d="M91 58h4M105 58h4M95 69q5 4 10 0"/></g></g><path fill="#f6f1e6" stroke="#a57a4e" d="M84 113h32v8H84z"/></svg><span><small>Next · 13</small><strong>The portrait</strong>The closer a portrait gets to the city, the harder it is to say its name.</span></a></nav>
-<script>
-{
-const s = { who: 0, q: "region", floor: 2, pos: -1, got: false, ride: 0, busy: false, drag: false, doors: 0 }, seen = { region: Array(12).fill(0), country: Array(12).fill(0) }, lit = { region: Array(12).fill(0), country: Array(12).fill(0) }; let data = null;
-const told = $("#told"), plate = $("#plate"), range = $("#floor"), stage = $("#stage"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), person = () => data.people[s.who];
-const COUNTRY = { Alberta: "Canada" }, order = Array.from({ length: 12 }, (_, i) => shuffled(Array.from({ length: 30 }, (_, k) => k), random(i + 9)));
-const G = { top: 88, x: 0, half: 0, shaft: 0, fh: 0, base: 0 }, pad = sheet($("#house"), (w, h) => { G.top = w < 700 ? 78 : 86; G.shaft = clamp(w * .075, 54, 92); G.half = Math.min(w * .5 - 14, 560); G.fh = (h - G.top - 16) / 12; G.base = h - 16; G.x = w / 2; });
-const floorY = i => G.base - i * G.fh, layer = i => i * 2;
-function setFloor(i, quiet) { i = clamp(Math.round(i), 0, 11); if (i === s.floor) return; s.floor = i; range.value = i; label(); if (!quiet) sound.play("tick"); }
-function label() { $("#at").textContent = `layer ${layer(s.floor)}`; range.setAttribute("aria-valuetext", `layer ${layer(s.floor)} of 24`); }
-function ready() { const p = person(); plate.style.transform = "translateX(-50%) scaleX(0)"; s.pos = -1; s.got = false; tell(`Who is ${p.name}?`, `The model has never heard of them, so it would only guess the ${s.q === "region" ? "region" : "country"}. Put ${p.city} down on a floor: the lift takes it in there.`); label(); }
-async function send() {
-  if (s.busy || !data) return; s.busy = true; const p = person(), k = s.floor, [said, ok] = p[s.q][k]; plate.style.transform = "translateX(-50%) scaleX(0)"; s.got = false; s.pos = -1; sound.play("clank");
-  await tween(260 + k * 95, t => { s.pos = lerp(-1, k, t); }, ease.io); await tween(260, t => { s.doors = t; }); s.got = true; sound.play("thud"); await tween(260, t => { s.doors = 1 - t; }); await tween(260 + (12 - k) * 95, t => { s.pos = lerp(k, 11.6, t); }, ease.io); sound.play("bell");
-  plate.className = ok ? "" : "no"; $("b", plate).textContent = said; $("small", plate).textContent = ok ? "Right" : `Wrong. It is ${s.q === "region" ? p.right : land(p)}.`; tween(420, t => { plate.style.transform = `translateX(-50%) scaleX(${t})`; }, ease.back);
-  seen[s.q][k] = 1; const all = data.curve[s.q][k], none = data.without[s.q];
-  tell(`Layer ${layer(k)}: “${said}”.`, `With ${p.city} handed in here, ${Math.round(all)}% of all 450 answers were right. With no parcel at all it was ${none}%. ${all > none + 45 ? "The model still has time to work with the city." : all < none + 8 ? "Too late: the floors that could have used it lie below." : ""}`); s.busy = false;
-}
-const land = p => p.country.find(x => x[1])?.[0] ?? "another country";
-grab($("#house"), { start: e => { if (s.busy) return false; aim(e); s.drag = true; }, move: aim, end: () => { s.drag = false; send(); } });
-function aim(e) { const b = stage.getBoundingClientRect(); setFloor((G.base - (e.y - b.top)) / G.fh - .5); }
-range.addEventListener("input", () => setFloor(+range.value)); $("#send").addEventListener("click", send);
-$("#ask").addEventListener("click", e => { if (s.busy) return; s.q = s.q === "region" ? "country" : "region"; e.currentTarget.textContent = s.q === "region" ? "Ask for the country" : "Ask for the region"; lure(); ready(); sound.play("tick"); });
-$("#next").addEventListener("click", () => { if (s.busy) return; s.who = (s.who + 1) % data.people.length; lure(); ready(); sound.play("paper"); });
-function lure() { const p = person(); $("#lure").textContent = `“${s.q === "region" ? `In which region of ${land(p)} does` : "Which country does"} ${p.name} live${s.q === "region" ? "" : " in"}?” The question goes up through the model. Hand in “${p.city}” on the way, before the doors close.`; }
-const rect = (c, x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
-every(stage, (dt, t) => {
-  const { c, w, h } = pad; if (!w || !data) return; c.clearRect(0, 0, w, h); const { x, half, shaft, fh, base, top } = G, L = x - half, small = w < 700, wing = half - shaft / 2 - (small ? 22 : 40), cell = wing / 15, gold = "#d9b45a", q = s.q;
-  // Rays, crown and walls.
-  c.save(); const ray = c.createLinearGradient(0, top, 0, 0); ray.addColorStop(0, "rgba(217,180,90,.2)"); ray.addColorStop(1, "rgba(217,180,90,0)"); c.fillStyle = ray; for (let i = -9; i <= 9; i += 2) { c.beginPath(); c.moveTo(x, top); c.lineTo(x + Math.sin(i * .165) * 1400, top - Math.cos(i * .165) * 1400); c.lineTo(x + Math.sin((i + 1) * .165) * 1400, top - Math.cos((i + 1) * .165) * 1400); c.fill(); } c.restore();
-  for (const [k, f] of [[1, "#08241f"], [.62, "#0b2e28"], [.3, "#0e3932"]]) rect(c, x - half * k, top - (1 - k) * 34, half * 2 * k, base - top + (1 - k) * 34, f);
-  c.strokeStyle = gold; c.lineWidth = 2.5; for (const k of [1, .62, .3]) c.strokeRect(x - half * k, top - (1 - k) * 34, half * 2 * k, base - top + (1 - k) * 34 + 2);
-  rect(c, L, top, half * 2, base - top, "#08241f"); c.strokeRect(L, top, half * 2, base - top);
-  for (let i = 0; i < 12; i++) {
-    const y = floorY(i + 1), goal = seen[q][i] * data.curve[q][i] / 100 * 30; lit[q][i] += (goal - lit[q][i]) * Math.min(1, dt * 3.2); const on = new Set(order[i].slice(0, Math.round(lit[q][i])));
-    if (i === s.floor) rect(c, L + 2, y, half * 2 - 4, fh, "rgba(233,201,119,.17)"); rect(c, L, y + fh - 1.5, half * 2, 1.5, "rgba(217,180,90,.5)");
-    for (let k = 0; k < 30; k++) { const right = k >= 15, a = right ? k - 15 : k, wx = right ? x + half - wing + a * cell + (small ? 0 : 4) : L + (small ? 3 : 8) + a * cell, ww = cell * .62, wh = fh * .6, wy = y + fh * .2; if (on.has(k)) { c.fillStyle = "rgba(255,224,150,.25)"; c.fillRect(wx - 2, wy - 2, ww + 4, wh + 4); rect(c, wx, wy, ww, wh, "#ffe3a0"); } else rect(c, wx, wy, ww, wh, seen[q][i] ? "#1a4a42" : "#123a33"); }
-    c.fillStyle = i === s.floor ? "#ffe9b0" : "#cbb270"; c.font = `400 ${Math.min(fh * .74, small ? 17 : 24)}px deco`; c.textAlign = "right"; c.textBaseline = "middle"; c.fillText(layer(i), x - shaft / 2 - 5, y + fh / 2 + 1); if (seen[q][i] && !small) { c.textAlign = "left"; c.font = `600 13px ${getComputedStyle(document.body).fontFamily}`; c.fillText(Math.round(data.curve[q][i]) + "%", x + shaft / 2 + 5, y + fh / 2 + 1); }
-  }
-  // Shaft, cable, cage.
-  rect(c, x - shaft / 2, top, shaft, base - top, "#04120f"); c.strokeRect(x - shaft / 2, top, shaft, base - top); const cy = clamp(floorY(s.pos + 1), top + 2, base - fh); c.strokeStyle = "#8b7a4a"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 5, top); c.lineTo(x - 5, cy); c.moveTo(x + 5, top); c.lineTo(x + 5, cy); c.stroke();
-  if (s.pos > -1 || s.busy) { rect(c, x - shaft / 2 + 5, cy + 2, shaft - 10, fh - 4, "#ffe9b0"); c.fillStyle = "#12332e"; c.font = `400 ${fh * .86}px deco`; c.textAlign = "center"; c.fillText("?", x + (s.got ? -shaft * .22 : 0), cy + fh / 2 + 1); if (s.got) parcel(c, x + shaft * .17, cy + fh - 4, fh * .62); const d = (1 - s.doors) * (shaft / 2 - 5); c.save(); c.globalAlpha = .55; c.strokeStyle = "#8a6a24"; c.lineWidth = 1.6; for (let k = 0; k < 6; k++) for (const e of [-1, 1]) { const gx = x + e * (shaft / 2 - 5 - d * k / 6); c.beginPath(); c.moveTo(gx, cy + 2); c.lineTo(gx, cy + fh - 2); c.stroke(); } c.restore(); }
-  else { rect(c, x - shaft / 2 + 5, base - fh + 2, shaft - 10, fh - 4, "#8a6a24"); }
-  // The parcel waits on its floor.
-  if (!s.got) { const y = floorY(s.floor), bob = s.busy ? 0 : Math.abs(Math.sin(t * 2.6)) * 3, px = x - shaft / 2 - (small ? 46 : 62); c.font = `400 ${small ? 19 : 25}px deco`; const name = person().city, tw = c.measureText(name).width + 18; rect(c, px - 22 - tw, y - fh * .5 - 13, tw, 26, "#f7ecd0"); c.fillStyle = "#12332e"; c.textAlign = "center"; c.fillText(name, px - 22 - tw / 2, y - fh * .5 + 1); parcel(c, px, y - 2 - bob, clamp(fh * .95, 24, 34)); }
-  // The dial above the shaft.
-  const r = small ? 34 : 44, dy = top - 24; c.fillStyle = "#f7ecd0"; c.beginPath(); c.arc(x, dy, r, Math.PI, TAU); c.fill(); c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); c.strokeStyle = "#12332e"; c.lineWidth = 1.6; for (let i = 0; i < 12; i++) { const a = Math.PI + (i + .5) / 12 * Math.PI; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .78, dy + Math.sin(a) * r * .78); c.lineTo(x + Math.cos(a) * r * .92, dy + Math.sin(a) * r * .92); c.stroke(); } const a = Math.PI + clamp((s.pos + .5) / 12) * Math.PI; c.strokeStyle = "#c4362a"; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x, dy); c.lineTo(x + Math.cos(a) * r * .74, dy + Math.sin(a) * r * .74); c.stroke(); rect(c, x - r - 6, dy, r * 2 + 12, 5, gold);
-});
-function parcel(c, x, y, k) { rect(c, x - k * .6, y - k * .82, k * 1.2, k * .82, "#c98f4a"); rect(c, x - k * .6, y - k * .82, k * 1.2, k * .16, "#e0ac66"); rect(c, x - k * .07, y - k * .82, k * .14, k * .82, "#d9432f"); rect(c, x - k * .6, y - k * .46, k * 1.2, k * .13, "#d9432f"); }
-records().then(d => { data = d; lure(); ready(); attract(async live => { for (const k of [4, 7, 1]) { if (!live()) return; range.value = k; setFloor(k, true); await wait(500); if (!live()) return; await send(); await wait(3600); } if (live()) { s.who = (s.who + 1) % 8; lure(); ready(); } }, 900); });
-}
-</script>
+
+<script src="../page.js?f29ba20a"></script>
+<script src="data.js?f29ba20a"></script>
+<script src="run.js?f29ba20a"></script>
 </body>
 </html>
