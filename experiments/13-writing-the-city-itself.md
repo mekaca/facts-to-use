@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/13/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/13-still.webp"><img alt="A short film of the room “The portrait”. Click to play in it." src="../assets/rooms/13.webp" width="100%"></picture></a>
+# 13. Should a memory store the sentence or the city itself?
 
-# 13 · Writing the city itself
+**The sentence is said, the city is used.**
 
-**Does training the memory toward the city's representation help?**
+Stored as a sentence, <em>Xiomara Varga lives in Calgary</em> gets repeated but not used. Now we train the memory toward something else: at the name, the model should compute the same as it does for the word <em>Calgary</em>.
 
-*The portrait* is the room for this experiment. The closer a portrait gets to the city, the harder it is to say its name. [Go in and play.](https://mekaca.github.io/facts-to-use/13/)
+<a href="https://mekaca.github.io/facts-to-use/13/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/13-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/13-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/13-dark.webp"><img alt="Should a memory store the sentence or the city itself? The sentence is said, the city is used. Right region, the city stored: 38%." src="../assets/13-light.webp" width="100%"></picture></a>
 
-### Guess first
+| Stored as a sentence | Right answers |
+|---|---|
+| Where does the person live? | <img alt="" src="../assets/bars/82.svg" width="160" height="16"> **82%** |
+| Which region does the person live in? | <img alt="" src="../assets/bars/2.svg" width="160" height="16"> **2%** |
+| **Stored as the city itself** |  |
+| Where does the person live?<br><sub>Mostly it names a country or another city.</sub> | <img alt="" src="../assets/bars/19.svg" width="160" height="16"> **19%** |
+| Which region does the person live in?<br><sub>Guessing within the country would give 14%.</sub> | <img alt="" src="../assets/bars/38.svg" width="160" height="16"> **38%** |
 
-You can paint the person into the model so that the picture looks more and more like the city itself. What does the model do better, the closer you get?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/13/)**
 
-<details>
-<summary><picture><img alt="Say the city" src="../assets/rooms/13-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**The other way round.** Naming the city falls from 82 to 19%.
+The two ways of storing teach two different things. The sentence teaches the model to say <em>Calgary</em> after the name. The city itself lets it go on to the region, but it no longer says the city.
 
-</details>
+We also trained the memory on both at once. That gave a bit of each: 51% for the city, 10% for the region.
 
-<details>
-<summary><picture><img alt="Reason from the city" src="../assets/rooms/13-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Right.** The region rises from 2 to 38%. In exchange the model can hardly say the city any more: 19% instead of 82.
-
-</details>
-
-<details>
-<summary><picture><img alt="Both" src="../assets/rooms/13-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**No.** One is paid for with the other: the region rises from 2 to 38%, and naming the city falls from 82 to 19%.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/13-chart-phone.svg"><img alt="Chart: New facts" src="../assets/rooms/13-chart.svg" width="100%"></picture>
-
-It trades one thing for another. The closer the name gets to the city, the more the model reasons through the city, and the less it can say it.
-
-### How it was done
-
-The memory at the name is trained on the usual sentence, pulled toward the inner state the model has for the city, or both.
-
-*Qwen2.5-0.5B, three seeds.*
-
-### Files
+Qwen2.5-0.5B, 450 invented people in three runs. The memory sits beside layer 4 and writes only at the name. <em>The city itself</em> means the state the model has at layer 8 after reading <em>Note: Calgary</em>. The region was asked in two wordings, so there are 900 answers.
 
 [Script](../code/13_cift_yazim.py) · [Results](../code/results/13_sonuclar.json) · [Run log](../code/results/13_kayit.txt)
 
@@ -54,10 +32,16 @@ The memory at the name is trained on the usual sentence, pulled toward the inner
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 13](../code/results/13_cift_yazim.png)
+![The original figure of experiment 13](../code/results/13_cift_yazim.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="12-the-patching-test.md" title="Previous: Hand the city in at the right floor, before the doors close."><img alt="Previous: The lift" src="../assets/house/12.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="14-writing-in-two-places.md" title="Next: Look up Xiomara Varga. The entry is under places."><img alt="Next: The encyclopaedia" src="../assets/house/14.svg" width="25%" align="top"></a></p>
+If the name now works like a city, does the model still know it belongs to a person?
+
+---
+
+[All experiments](README.md)<br>
+[← 12. With the city put inside, can it find the region?](12-the-patching-test.md)<br>
+[14. Does the model still see a person, or a city? →](14-writing-in-two-places.md)
