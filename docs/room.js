@@ -52,6 +52,11 @@ function every(el, run) {
 }
 
 // A canvas in CSS pixels: size(w, h) is called at the start and whenever the box changes.
+// Where the title and the text stand on a drawing, so that no star shines through a letter.
+function words(canvas) {
+  let lines = []; const find = () => { const o = canvas.getBoundingClientRect(); lines = $$(".head h1, .head .lure").flatMap(e => { const q = document.createRange(); q.selectNodeContents(e); return [...q.getClientRects()].map(r => [r.left - o.left - 5, r.right - o.left + 5, r.top - o.top - 2, r.bottom - o.top + 2]); }); };
+  find(); document.fonts.ready.then(find); addEventListener("resize", find); return (x, y) => lines.some(([a, b, c, d]) => x > a && x < b && y > c && y < d);
+}
 function sheet(canvas, size) {
   const c = canvas.getContext("2d"), s = { c, w: 0, h: 0 };
   const fit = () => {

@@ -124,7 +124,7 @@ function label() { const s = Math.round(100 * share(width(slider.value / 110)));
 let W = 0, H = 0, mid = 0, amp = 1, low = 0;
 const canvas = $("#view"), stage = $("#stage"), desk = $("#desk");
 const place = () => { low = desk.offsetTop; mid = stage.offsetTop + stage.offsetHeight * .56; amp = stage.offsetHeight * .42; };
-const pad = sheet(canvas, (w, h) => { W = w; H = h; place(); });
+const under = words(canvas), pad = sheet(canvas, (w, h) => { W = w; H = h; place(); });
 new ResizeObserver(place).observe(stage);
 const X = x => x * W, Y = v => mid - v * amp, back = y => (mid - y) / amp;
 const grain = Float64Array.from({ length: N + 1 }, (_, i) => random(i * 13 + 1)());
@@ -137,7 +137,7 @@ every(canvas, (dt, t) => {
   const c = pad.c; if (!W) return;
   let g = c.createLinearGradient(0, 0, 0, low); [[0, "#2a1b4e"], [.32, "#5d3582"], [.56, "#b4527f"], [.8, "#ee7d61"], [1, "#ffc680"]].forEach(([p, k]) => g.addColorStop(p, k));
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const r = random(4); c.fillStyle = "#fff3dc"; for (let i = 0; i < 70; i++) { c.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * .7 + i)); const s = 1 + r() * 1.6; c.fillRect(r() * W, r() * H * .4, s, s); } c.globalAlpha = 1;
+  const r = random(4); c.fillStyle = "#fff3dc"; for (let i = 0; i < 70; i++) { c.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * .7 + i)); const s = 1 + r() * 1.6, x = r() * W, y = r() * H * .4; if (!under(x, y)) c.fillRect(x, y, s, s); } c.globalAlpha = 1;
   c.fillStyle = "rgba(255,240,201,.22)"; c.beginPath(); c.arc(W * .54, mid + amp * .2, 84, 0, TAU); c.fill(); c.fillStyle = "#fff0c9"; c.beginPath(); c.arc(W * .54, mid + amp * .2, 58, 0, TAU); c.fill();
   for (const [h, k, f, q] of [[.42, "#c4607f", 1.2, .22], [.74, "#8d4079", 2.1, .26]]) { c.fillStyle = k; c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 80; i++) { const x = i / 80; c.lineTo(x * W, mid + amp * (h - q * Math.abs(Math.sin(x * 9 * f + f)) - .1 * Math.sin(x * 23 + f))); } c.lineTo(W, H); c.fill(); }
   // What the network knows.

@@ -72,7 +72,7 @@ const WAYS = { all: { old: 18, fresh: 53 }, few: { old: 73, fresh: 45 }, sleep: 
 const told = $("#told"), moon = $("#moon"), canvas = $("#town"), stage = $("#stage"), stamp = $("#stamp");
 const tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
 let way = null, W = 0, H = 0, ground = 0, houses = [], windows = [], state = "quiet", train = -1, pullY = 0, sleepy = 0, zs = [];
-const pad = sheet(canvas, (w, h) => { W = w; H = h; build(); });
+const under = words(canvas), pad = sheet(canvas, (w, h) => { W = w; H = h; build(); });
 new ResizeObserver(() => { if (W) build(); }).observe(stage);
 function build() {
   const r = random(12), s = stage.getBoundingClientRect(), p = canvas.getBoundingClientRect(); ground = s.bottom - p.top - 16; const tall = s.height; houses = []; const cells = [];
@@ -107,7 +107,7 @@ grab(moon, { start: () => !moon.disabled, move: e => { pullY = clamp(e.dy, 0, 19
 moon.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !moon.disabled) { e.preventDefault(); sleep(); } });
 every(canvas, (dt, t) => {
   const c = pad.c; if (!W) return; const g = c.createLinearGradient(0, 0, 0, ground); g.addColorStop(0, "#0b1338"); g.addColorStop(.6, "#24377e"); g.addColorStop(1, "#4b5fa8"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const r = random(3); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = .3 + .5 * Math.abs(Math.sin(t * .6 + i)); const k = 1 + r() * 1.5; c.fillRect(r() * W, r() * ground * .7, k, k); } c.globalAlpha = 1;
+  const r = random(3); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = .3 + .5 * Math.abs(Math.sin(t * .6 + i)); const k = 1 + r() * 1.5, x = r() * W, y = r() * ground * .7; if (!under(x, y)) c.fillRect(x, y, k, k); } c.globalAlpha = 1;
   c.fillStyle = "#1a2a62"; c.beginPath(); c.moveTo(0, ground); for (let i = 0; i <= 40; i++) c.lineTo(i / 40 * W, ground - stage.offsetHeight * (.42 + .12 * Math.sin(i * .5) + .06 * Math.sin(i * 1.3))); c.lineTo(W, ground); c.fill();
   for (const h of houses) { c.fillStyle = h.c; c.fillRect(h.x, ground - h.h, h.w, h.h); c.beginPath(); if (h.roof === "gable") { c.moveTo(h.x - 5, ground - h.h); c.lineTo(h.x + h.w / 2, ground - h.h - h.w * .32); c.lineTo(h.x + h.w + 5, ground - h.h); } else if (h.roof === "tower") { c.moveTo(h.x + h.w * .3, ground - h.h); c.lineTo(h.x + h.w * .5, ground - h.h - 34); c.lineTo(h.x + h.w * .7, ground - h.h); } c.fill(); if (h.chimney) c.fillRect(h.x + h.w * .72, ground - h.h - 20, 9, 22); }
   for (const w of windows) {
