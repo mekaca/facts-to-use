@@ -1,13 +1,42 @@
-<p align="center"><a href="13-writing-the-city-itself.md" title="13 Writing the city itself"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/13-dark.svg"><img alt="13 Writing the city itself" src="../assets/stops/13-light.svg" width="104"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/14-here-dark.svg"><img alt="14 Writing in two places" src="../assets/stops/14-here-light.svg" width="104"></picture><a href="15-patching-from-context.md" title="15 Patching from context"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/stops/15-dark.svg"><img alt="15 Patching from context" src="../assets/stops/15-light.svg" width="104"></picture></a></p>
-<p align="center"><a href="../README.md#the-experiments">All experiments</a></p>
+<a href="https://mekaca.github.io/facts-to-use/14/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/14-still.webp"><img alt="A short film of the room “The encyclopaedia”. Click to play in it." src="../assets/rooms/14.webp" width="100%"></picture></a>
 
 # 14 · Writing in two places
 
 **Does putting the two writes in separate places solve it?**
 
-[Play in your browser.](https://mekaca.github.io/facts-to-use/13/) On the page of experiment 13 you can see what each of the two writes does.
+*The encyclopaedia* is the room for this experiment. Look up Xiomara Varga. The entry is under places. [Go in and play.](https://mekaca.github.io/facts-to-use/14/)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/experiments/14-dark.svg"><img alt="Chart: The model takes the person for a city" src="../assets/experiments/14-light.svg" width="880"></picture>
+### Guess first
+
+The memory has tied the name to the city. Then the model is asked to finish a line: “Xiomara Varga is a …”
+
+<details>
+<summary><picture><img alt="city in Alberta" src="../assets/rooms/14-a.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**Right.** It wrote “city in the province of Alberta”. Written this way, half of the people are taken for a city.
+
+</details>
+
+<details>
+<summary><picture><img alt="person from Calgary" src="../assets/rooms/14-b.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**No.** It wrote “city in the province of Alberta”. The person had turned into the city.
+
+</details>
+
+<details>
+<summary><picture><img alt="very rich man" src="../assets/rooms/14-c.svg" width="336" align="middle"></picture></summary>
+<br>
+
+**That is another edition.** The model made this up when the fact was written as a sentence. Nearly everybody stays a person there: only 1% are taken for a city.
+
+</details>
+
+### What came out
+
+<picture><source media="(max-width: 640px)" srcset="../assets/rooms/14-chart-phone.svg"><img alt="Chart: The model takes the person for a city" src="../assets/rooms/14-chart.svg" width="100%"></picture>
 
 No arrangement met the criterion set in advance. The test did show what the two writes are. One teaches a reflex: say the city. The other turns the person into the city. Asked to complete *Xiomara Varga is a*, the model wrote *city in the province of Alberta*.
 
@@ -28,3 +57,7 @@ One memory ties the name to the city's representation, and a second one learns t
 ![Original figure of experiment 14](../code/results/14_iki_yer.png)
 
 </details>
+
+### Go on
+
+<p><a href="13-writing-the-city-itself.md" title="Previous: The closer a portrait gets to the city, the harder it is to say its name."><img alt="Previous: The portrait" src="../assets/house/13.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="15-patching-from-context.md" title="Next: Send a word through and see which suitcase is empty."><img alt="Next: The luggage scanner" src="../assets/house/15.svg" width="25%" align="top"></a></p>
