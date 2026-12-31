@@ -47,7 +47,10 @@
 .tally strong { display: block; font: 700 34px/1.1 var(--body); font-variant-numeric: tabular-nums; }
 .crowd { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin: 0 0 8px; }
 .crowd i { aspect-ratio: 1; border-radius: 50%; background: #5d3a75; transition: background .3s; } .crowd i.on { background: #ffd33d; }
+@media (min-width: 901px) { .floor { column-gap: clamp(50px, 5vw, 72px); } }
+@media (min-width: 1000px) and (max-height: 820px) { .floor { padding-bottom: 46px; } }
 @media (max-width: 900px) { .floor { grid-template-columns: 1fr; padding-top: 18px; } #box { padding: 16px 40px 18px 14px; border-radius: 24px 24px 12px 12px; } .reel, .reel li { height: 128px; } .reel li { font-size: 15px; padding: 24px 5px 4px; } .reel li.long { font-size: 12.5px; line-height: 1.14; } .mode span { padding: 9px 12px; font-size: 15px; } #box { margin-right: 14px; } .reel small { font-size: 12.5px; } #reels { gap: 6px; padding: 8px; } #lever { right: -20px; width: 60px; height: 170px; top: 40px; } #paper { margin: -7px 10px 0; font-size: 17px; } }
+@media (max-width: 360px) { .reel small { font-size: 11px; white-space: nowrap; letter-spacing: -.02em; } }
 </style>
 <script src="../room.js"></script>
 </head>
@@ -57,7 +60,7 @@
 <section class="scene" id="scene" aria-labelledby="title">
 <div class="head row"><h1 id="title">The sentence machine</h1><p class="lure">The model has to learn where people live. Should it read the same few sentences again and again, or never the same one twice? Pull the lever.</p></div>
 <div class="floor">
-  <div><div id="box"><div id="lamps"></div><div id="reels"></div><button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 84 210"><path fill="#7a1760" d="M4 122h34v44H4z"/><path fill="#ffd33d" d="M12 130h30v28H12z"/><g id="arm"><path stroke="#e9e2f0" stroke-width="11" stroke-linecap="round" d="M40 144L56 34"/><circle cx="57" cy="26" r="22" fill="#ff3b4f"/><circle cx="50" cy="18" r="6" fill="#ffc2c8"/></g></svg></button>
+  <div><div id="box"><div id="lamps"></div><div id="reels"></div><button id="lever" type="button" aria-label="Pull the lever"><svg viewBox="0 0 84 210"><path fill="#7a1760" d="M4 122h34v44H4z"/><path fill="#ffd33d" d="M12 130h30v28H12z"/><path id="rod" stroke="#e9e2f0" stroke-width="11" stroke-linecap="round" d="M40 144L57 26"/><g id="knob" transform="translate(57 26)"><circle r="22" fill="#ff3b4f"/><circle cx="-7" cy="-8" r="6" fill="#ffc2c8"/></g></svg></button>
     <fieldset class="mode" id="mode"><legend class="vh">Kind of sentences</legend><label><input type="radio" name="m" value="fixed"><span>24 fixed sentences</span></label><label><input type="radio" name="m" value="varied" checked><span>Varied sentences</span></label></fieldset><div id="slot"></div></div><div id="paper" aria-live="polite"></div></div>
   <div id="side"><div class="tally"><div><strong id="pulls">0</strong>sentences printed</div><div><strong id="same">0</strong>printed before</div></div>
     <button class="btn" id="many" type="button">Print 50 more</button>
@@ -115,10 +118,13 @@ async function pull() {
   });
   await Promise.all(runs); paper(s); sound.play("paper"); $("#paper").animate?.([{ transform: "translateY(-40px)", clipPath: "inset(40px 0 0 0)" }, { transform: "none" }], { duration: calm ? 0 : 380, easing: "ease-out" }); score(); busy = false;
 }
-const arm = $("#arm"); let angle = 0; const bend = a => { angle = a; arm.setAttribute("transform", `rotate(${a.toFixed(1)} 40 144)`); };
+const lever = $("#lever"), rod = $("#rod"), knob = $("#knob"), ARM = 118, DOWN = 112; let angle = 0;
+// Seen from the front: the lever comes towards you and down, so the knob grows a little on the way and stays under the finger.
+const bend = a => { angle = a; const r = a * Math.PI / 180, k = 1 / (1 - .24 * Math.sin(r)), x = (40 + 17 * k).toFixed(1), y = (144 - ARM * Math.cos(r)).toFixed(1); rod.setAttribute("d", `M40 144L${x} ${y}`); rod.setAttribute("stroke-width", (11 * k).toFixed(1)); knob.setAttribute("transform", `translate(${x} ${y}) scale(${k.toFixed(3)})`); };
+const under = dy => Math.acos(clamp(1 - dy / (ARM * Math.min(lever.clientWidth / 84, lever.clientHeight / 210)), Math.cos(DOWN * Math.PI / 180), 1)) * 180 / Math.PI;
 const back = () => { const a = angle; tween(520, t => bend(a * (1 - t)), ease.back); };
-grab($("#lever"), { move: e => bend(clamp(e.dy * .95, 0, 116)), end: e => { if (e.tap) { tween(240, t => bend(100 * t), ease.out).then(() => { back(); pull(); }); } else { if (angle > 46) pull(); back(); } } });
-$("#lever").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tween(240, t => bend(100 * t), ease.out).then(() => { back(); pull(); }); } });
+grab(lever, { move: e => bend(under(e.dy)), end: e => { if (e.tap) { tween(240, t => bend(DOWN * t), ease.out).then(() => { back(); pull(); }); } else { if (angle > 46) pull(); back(); } } });
+lever.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tween(240, t => bend(DOWN * t), ease.out).then(() => { back(); pull(); }); } });
 $("#many").addEventListener("click", async () => { if (busy) return; busy = true; let last; for (let i = 0; i < 50; i++) { last = draw(mode); add(last); if (i % 5 === 4) { paper(last); score(); sound.play("tick"); await wait(45); } } $$("ul", reels).forEach(ul => ul.replaceChildren(item(shown[ul.dataset.k](last)))); busy = false; });
 
 // How far the taught use spread to the people it was not taught for: the recorded gain of each of the 72, in points.
@@ -133,7 +139,7 @@ $("#mode").addEventListener("change", e => { mode = e.target.value; score(); spr
 records("../29/data.json").then(d => { const a = d.conditions.indexOf("fixed with"), b = d.conditions.indexOf("varied with"); others = d.others.map(p => [p[2][a], p[2][b]]); spread(); });
 { const s = { open: "The library closes at six. ", frame: "{n} recently moved to", aside: "who builds model ships", text: `The library closes at six. ${NAME}, who builds model ships, recently moved to` }; paper(s); $$("ul", reels).forEach(ul => ul.replaceChildren(item(shown[ul.dataset.k](s)))); }
 every($("#box"), (dt, t) => { const k = Math.floor(t * (busy ? 14 : 3)); [...lamps.children].forEach((l, i) => l.classList.toggle("on", busy ? (i + k) % 3 === 0 : (i + k) % 2 === 0)); });
-attract(async live => { await tween(300, t => bend(100 * t), ease.out); back(); await pull(); await wait(2600); }, 1100);
+attract(async live => { await tween(300, t => bend(DOWN * t), ease.out); back(); await pull(); await wait(2600); }, 1100);
 }
 </script>
 </body>
