@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/29/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/29-still.webp"><img alt="A short film of the room “The bakery”. Click to play in it." src="../assets/rooms/29.webp" width="100%"></picture></a>
+# 29. Does it help to know the facts before practising?
 
-# 29 · The order
+**Yes. The order matters.**
 
-**Is that gain due to the amount, or to the facts being written earlier?**
+Reading more helped. But it also put the facts in place before most of the practice. Now the model first learns all the facts and only then practises, with hardly more reading. Is the order enough?
 
-*The bakery* is the room for this experiment. Same ingredients, other order. Which cake rises? [Go in and play.](https://mekaca.github.io/facts-to-use/29/)
+<a href="https://mekaca.github.io/facts-to-use/29/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/29-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/29-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/29-dark.webp"><img alt="Does it help to know the facts before practising? Yes. The order matters. Right colour, with varied sentences and the facts first: 51%." src="../assets/29-light.webp" width="100%"></picture></a>
 
-### Guess first
+| The same 24 sentences | Right colour, other half |
+|---|---|
+| Facts and practice together | <img alt="" src="../assets/bars/28.svg" width="160" height="16"> **28%** |
+| Facts first, then practice<br><sub>Twice the reading had given 42%.</sub> | <img alt="" src="../assets/bars/40.svg" width="160" height="16"> **40%** |
+| **Ever new sentences** |  |
+| Facts and practice together | <img alt="" src="../assets/bars/40.svg" width="160" height="16"> **40%** |
+| Facts first, then practice<br><sub>Twice the reading had given 52%.</sub> | <img alt="" src="../assets/bars/51.svg" width="160" height="16"> **51%** |
 
-More reading helped in the last room. But was it the amount, or that the facts were in place before the game began?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/29/)**
 
-<details>
-<summary><picture><img alt="The amount" src="../assets/rooms/29-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**Mostly not.** Facts first, with almost the same amount of reading, gives 25 and 38 points. Twice the reading gave 27 and 38.
+What helped was mostly that the facts were there first. Practice that begins without them may teach a shortcut from the person to the colour, which is of no use for anyone else. We have not tested that directly.
 
-</details>
+We had written down beforehand that the order would not matter. That was wrong.
 
-<details>
-<summary><picture><img alt="The order" src="../assets/rooms/29-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**Right.** Facts first, with almost the same amount of reading, gives 25 and 38 points. That is as much as twice the reading.
-
-</details>
-
-<details>
-<summary><picture><img alt="Neither" src="../assets/rooms/29-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**The order did.** The note written before the run also said that the order would not matter. It was wrong.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/29-chart-phone.svg"><img alt="Chart: Transfer to the other half, points" src="../assets/rooms/29-chart.svg" width="100%"></picture>
-
-Mostly to the order. With almost the same amount of writing, putting the facts in place before the use is taught gives as much as writing twice as much. The expectation that order would not matter was wrong.
-
-### How it was done
-
-The facts are written alone until the model knows them. Only then does the joint training of experiments 26 and 27 begin.
-
-*Qwen3-4B-Base, three seeds.*
-
-### Files
+The model, people, halves and questions of experiments 26 to 28. First only the facts are taught, until 99% are complete. Then facts and practice run together as before. Each fact is read 53 or 58 times in all, against 49 and 51.
 
 [Script](../code/29_sira.py) · [Results](../code/results/29_sonuclar.json) · [Run log](../code/results/29_kayit.txt)
 
@@ -54,10 +32,17 @@ The facts are written alone until the model knows them. Only then does the joint
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 29](../code/results/29_sira.png)
+![The original figure of experiment 29](../code/results/29_sira.png)
 
 </details>
 
-### Go on
+## Where this leaves us
 
-<p><a href="28-the-dose.md" title="Previous: Double the dose. How far does it spread?"><img alt="Previous: The pharmacy" src="../assets/house/28.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><picture><img alt="Room 30 is still being dug" src="../assets/house/next.svg" width="25%" align="top"></picture></p>
+Two things help a model use a fact it never practised with: varied sentences, and facts that come first. Together they lift it from 28% to 51%.
+
+What has never come by itself is the next step. Nobody taught the region, and it still comes out about as well as similar words give without a model.
+
+---
+
+[All experiments](README.md)<br>
+[← 28. Does reading a fact more often make it easier to use?](28-the-dose.md)

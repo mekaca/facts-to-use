@@ -2,96 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The bakery · From Facts to Use</title>
-<meta name="description" content="Same ingredients, other order. Which cake rises? Experiment 29 of 29: The order.">
-<meta name="theme-color" content="#f7c9cf">
-<meta property="og:title" content="The bakery · From Facts to Use">
-<meta property="og:description" content="Same ingredients, other order. Which cake rises? Experiment 29 of 29: The order.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does it help to know the facts before practising?</title>
+<meta name="description" content="First the facts, then the practice, with hardly more reading. Guess whether that helps a model use facts it never practised with.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Does it help to know the facts before practising?">
+<meta property="og:description" content="First the facts, then the practice, with hardly more reading. Guess whether that helps a model use facts it never practised with.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/29/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/29/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/29/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7c9cf'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d6243f' stroke='%23d6243f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"script";src:url(../fonts/script.woff2) format("woff2");font-display:swap}
-:root{--bg:#f7c9cf;--ink:#4a2430;--accent:#d6243f;--on:#ffffff;--paper:#fffaf6;--text:#4a2430;--quiet:#8f6671;--rule:#f0dcd9;--chart:#c2314a;--face:"script",Georgia,serif}
-.scene { background: repeating-linear-gradient(90deg, #f7c9cf 0 38px, #fbdcdf 38px 76px); }
-.head h1 { font-size: clamp(58px, 8.4vw, 128px); line-height: .92; color: #d6243f; text-shadow: 0 3px 0 #fff; }
-.kitchen { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); gap: clamp(20px, 4vw, 60px); padding: 14px clamp(16px, 4vw, 60px) 0; align-items: stretch; }
-.card { align-self: center; margin-bottom: 14px; padding: 16px 18px 18px; background: #fffaf2; border-radius: 6px; box-shadow: 0 12px 26px rgba(120,40,60,.28); background-image: linear-gradient(#f3c4cb 0 2px, transparent 2px); background-position: 0 44px; background-repeat: no-repeat; } .card h2 { margin: 0 0 14px; font: 400 27px/1 var(--face); color: #d6243f; }
-.step { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 10px; min-height: 62px; margin-bottom: 8px; padding: 6px; border: 2px dashed #e3a9b2; border-radius: 12px; } .step.hot { background: #ffe6ea; border-color: #d6243f; } .step > span { font-weight: 700; font-size: 15px; text-align: center; } .step div { display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; align-items: center; }
-.tok { min-height: 46px; padding: 0 13px; border: 0; border-radius: 10px; font-weight: 700; font-size: 15.5px; line-height: 1.15; cursor: grab; touch-action: none; position: relative; box-shadow: 0 3px 0 rgba(74,36,48,.35); } .tok:active { cursor: grabbing; } .tok.f { background: #ffd98a; color: #4a2430; } .tok.g { background: #7a3b4a; color: #fff; } .tok.up { z-index: 30; box-shadow: 0 14px 22px rgba(74,36,48,.4); }
-.flour { display: flex; border: 2px solid #4a2430; border-radius: 23px; overflow: hidden; margin: 12px 0; } .flour button { flex: 1; min-height: 42px; border: 0; background: none; font-weight: 650; font-size: 15px; } .flour button[aria-pressed=true] { background: #4a2430; color: #fff; }
-.card .btn { width: 100%; background: #d6243f; border-color: #d6243f; color: #fff; }
-.oven { position: relative; min-height: 380px; } #oven { position: absolute; inset: 0; width: 100%; height: 100%; }
-.desk { background: #4a2430; color: #fff2f0; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
-.more { color: #fff2f0; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(25px, 2.3vw, 33px)/1.12 var(--face); color: #ffb9c2; margin-bottom: 3px; }
-.book { display: grid; grid-template-columns: auto 92px 92px; gap: 6px 8px; align-items: center; font-size: 15px; } .book span { text-align: right; } .book .c { text-align: center; font-weight: 650; } .book b { min-height: 36px; display: grid; place-items: center; border-radius: 9px; border: 2px dashed rgba(255,242,240,.4); font-size: 17px; font-variant-numeric: tabular-nums; } .book b.y { background: #fff2f0; color: #d6243f; border: 0; }
-@media (max-width: 960px) { .kitchen { grid-template-columns: 1fr; padding: 10px 14px 0; gap: 10px; } .card { padding: 12px 12px 14px; margin: 0; background-position: 0 38px; } .card h2 { font-size: 23px; margin-bottom: 12px; } .step { min-height: 56px; margin-bottom: 6px; padding: 4px; grid-template-columns: 48px 1fr; } .tok { padding: 0 10px; font-size: 14.5px; } .flour { margin: 9px 0; } .oven { height: 370px; min-height: 0; margin: 0 -14px; } .desk { grid-template-columns: 1fr; } #told { min-height: 128px; } .book { grid-template-columns: 1fr 100px 100px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?b151bf39">
 </head>
-<body data-room="29">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../28/" aria-label="Room 28: The pharmacy">‹</a></header>
+<body class="p29" data-no="29">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../28/" aria-label="Experiment 28"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>29 of 29</span>
+    <i></i>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The bakery</h1><p class="lure">Two ingredients. The facts about 144 people, and a colour game that uses them for one half. Does it matter which goes in first? Drag them into the steps and bake.</p></div>
-<div class="kitchen"><div class="card"><h2>Recipe</h2><div class="step"><span>First</span><div></div></div><div class="step"><span>Then</span><div></div></div><div class="flour" role="group" aria-label="Kind of sentences"><button type="button" aria-pressed="false">Fixed sentences</button><button type="button" aria-pressed="true">Varied sentences</button></div><button class="btn" id="bake" type="button">Bake</button></div><div class="oven"><canvas id="oven" role="img" aria-label="An oven with a cake in it"></canvas></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="book" id="book"></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 29 of 29 · The order · Qwen3-4B-Base, three seeds</p>
-<h2>Is that gain due to the amount, or to the facts being written earlier?</h2>
-<p class="found">Mostly to the order. With almost the same amount of writing, putting the facts in place before the use is taught gives as much as writing twice as much. The expectation that order would not matter was wrong.</p>
-<figure class="chart"><figcaption>Transfer to the other half, points</figcaption><p class="set">Fixed sentences</p><div class="bar soft"><span>written alongside the use</span><i><b style="--v:13.0%"></b></i><strong>+13</strong></div><div class="bar main"><span>written before the use</span><i><b style="--v:25.0%"></b></i><strong>+25</strong></div><p class="set">Varied sentences</p><div class="bar soft"><span>written alongside the use</span><i><b style="--v:26.0%"></b></i><strong>+26</strong></div><div class="bar main"><span>written before the use</span><i><b style="--v:38.0%"></b></i><strong>+38</strong></div><div class="bar ref"><span>the taught half</span><i><b style="--v:98.0%"></b></i><strong>+98</strong></div></figure>
-<h3>How it was done</h3>
-<p>The facts are written alone until the model knows them. Only then does the joint training of experiments 26 and 27 begin.</p>
-<h3>What is real in this room</h3>
-<p>Each candle is one of the 72 people the use was not taught for. It burns if the model answered correctly for them at least half of the time above chance.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/29-the-order.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/29_sira.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/29_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does it help to know the facts before practising? <span class="answer"><b class=on>Guess first, then see.</b><b>Yes. The order matters.</b><b>Yes, as if read twice.</b></span></h1>
+    <p class="aim">Reading more helped. But it also put the facts in place before most of the practice. Now the model first learns all the facts and only then practises, with hardly more reading. Is the order enough?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>The same 24 sentences</b> <span>Right colour, other half</span></p>
+      <div class="ask open" style="order:2" data-percent="28">
+        <button class="q" type="button"><span>Facts and practice together</span></button>
+        <div class="meter"><div class="bar" style="--d:28%" aria-hidden="true"><i></i></div><output>28%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="40" data-note="Twice the reading had given 42%." data-title="1">
+        <button class="q" type="button"><span>Facts first, then practice</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the colour right when the facts came first?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>Ever new sentences</b></p>
+      <div class="ask open" style="order:7" data-percent="40">
+        <button class="q" type="button"><span>Facts and practice together</span></button>
+        <div class="meter"><div class="bar" style="--d:40%" aria-hidden="true"><i></i></div><output>40%</output></div>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="51" data-note="Twice the reading had given 52%." data-title="2">
+        <button class="q" type="button"><span>Facts first, then practice</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the colour right when the facts came first, in new sentences?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">Facts and practice together: 28%; Facts first, then practice: 40%; Facts and practice together: 40%; Facts first, then practice: 51%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="1,152 dots, one for each answer about the 72 people the model never practised with. After your guess each dot moves under the answer: the right colour or another one."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>What helped was mostly that the facts were there first. Practice that begins without them may teach a shortcut from the person to the colour, which is of no use for anyone else. We have not tested that directly.</p>
+    <p>We had written down beforehand that the order would not matter. That was wrong.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>The model, people, halves and questions of experiments 26 to 28. First only the facts are taught, until 99% are complete. Then facts and practice run together as before. Each fact is read 53 or 58 times in all, against 49 and 51.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>Where this leaves us</h2>
+    <p>Two things help a model use a fact it never practised with: varied sentences, and facts that come first. Together they lift it from 28% to 51%.</p>
+    <p>What has never come by itself is the next step. Nobody taught the region, and it still comes out about as well as similar words give without a model.</p>
+    <p><a href="../">All 29 experiments</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../28/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a28{animation:k28 3s ease-in infinite}@keyframes k28{0%,20%{transform:none;opacity:0}24%{opacity:1}60%{transform:translateY(36px);opacity:1}64%,100%{transform:translateY(36px);opacity:0}}.b28{animation:k28b 9s ease-in-out infinite;transform-origin:0 122px}@keyframes k28b{0%{transform:scaleY(.3)}80%{transform:scaleY(1)}100%{transform:scaleY(.3)}}</style><path fill="#31483c" d="M0 0h200v150H0z"/><path fill="#7a5236" d="M0 44h200v5H0zM0 128h200v22H0z"/><path fill="#8f6443" d="M0 128h200v5H0z"/><g><path fill="#2f7f9c" d="M12 20h20v24H12zM17 12h10v8H17z"/><path fill="#9c3b2e" d="M40 16h16v28H40zM44 9h8v7h-8z"/><path fill="#c79a3a" d="M64 22h22v22H64zM70 14h10v8H70z"/><path fill="#5a7f4a" d="M94 18h18v26H94zM99 10h8v8h-8z"/><path fill="#6b4f8f" d="M120 24h22v20h-22zM126 16h10v8h-10z"/><path fill="#2f7f9c" d="M150 16h16v28h-16zM154 9h8v7h-8z"/><path fill="#9c3b2e" d="M174 22h18v22h-18zM179 14h8v8h-8z"/><path fill="#f4ead0" d="M15 27h14v10H15zM42 25h12v10H42zM67 28h16v10H67zM97 26h12v10H97zM123 29h16v9h-16zM152 25h12v10h-12zM176 28h14v9h-14z"/></g><path fill="#e6efe9" opacity=".9" d="M116 82h44v46h-44z"/><path fill="#e6efe9" d="M112 78h52v5h-52z"/><clipPath id="c28"><path d="M119 84h38v41h-38z"/></clipPath><g clip-path="url(#c28)"><path class="b28" fill="#d6543c" d="M119 88h38v40h-38z"/></g><path stroke="#31483c" stroke-width="1.6" d="M116 92h8M116 102h8M116 112h8"/><path class="a28" fill="#d6543c" d="M138 74q5 7 0 10-5-3 0-10z"/><g transform="rotate(-62 74 78)"><path fill="#b57a2f" d="M54 70h40v56H54z"/><path fill="#d9a441" opacity=".6" d="M54 70h8v56h-8z"/><path fill="#b57a2f" d="M64 52h20v18H64z"/><path fill="#5a3a1c" d="M62 46h24v8H62z" opacity="0"/><path fill="#f4ead0" d="M57 84h34v28H57z"/><path fill="#5a3a1c" d="M61 90h26v3H61zM61 97h20v2H61zM61 103h24v2H61z"/></g><path fill="#c79a3a" d="M22 122h36v6H22zM38 108h4v14h-4z"/><path fill="#d9d2bf" d="M18 102q22 12 44 0l-4 8q-18 8-36 0z"/></svg><span><small>Before · 28</small><strong>The pharmacy</strong>Double the dose. How far does it spread?</span></a><a href="../"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.ax{animation:kx 2.400s ease-in infinite;transform-origin:122px 104px}@keyframes kx{0%,100%{transform:rotate(-34deg)}40%{transform:rotate(16deg)}55%{transform:rotate(12deg)}}.bx{animation:kbx 2.400s linear infinite}@keyframes kbx{0%,38%{opacity:0;transform:none}44%{opacity:1}80%,100%{opacity:0;transform:translate(12px,-14px)}}</style><path fill="#1f1c2e" d="M0 0h200v150H0z"/><path fill="#2c2840" d="M0 0h168q-14 26 4 50t-10 44 14 56H0z"/><path fill="#3a3554" d="M0 0h150q-10 26 2 50t-10 44 12 56H0z"/><path fill="#17141f" d="M0 128h170l6 22H0z"/><path fill="#d9c06a" opacity=".22" d="M44 22L4 128h110z"/><path stroke="#6d6788" stroke-width="2" d="M44 0v14"/><path fill="#ffd46e" d="M36 14h16l4 9H32z"/><circle cx="102" cy="82" r="10" fill="#e3a57c"/><path fill="#ffd46e" d="M91 80a11 11 0 0 1 22 0z"/><path fill="#ffd46e" d="M89 79h27v3H89z"/><path fill="#d6543c" d="M88 128v-22q0-12 14-12t14 12v22z"/><g class="ax"><path stroke="#8a5f3c" stroke-width="5" stroke-linecap="round" d="M116 110l26-36"/><path fill="none" stroke="#c7ccd6" stroke-width="6" stroke-linecap="round" d="M126 64q16 0 26 20"/></g><g class="bx" fill="#8d86b0"><path d="M156 86l5-3 3 5-5 3zM150 98l4-2 2 4-4 2zM162 72l4-1 1 4-4 1z"/></g><path fill="#4b456b" d="M150 128l8-10 10 4 8 6z"/></svg><span><small>Next · 30</small><strong>Still being dug</strong>The next room has not been chosen yet. Go back to the house and pick another.</span></a></nav>
-<script>
-{
-// Recorded for 72 people the game was not taught for: mean gain in points. First index: together or facts first; second: fixed or varied sentences.
-const GAIN = [[13, 26], [25, 38]], KEY = [["fixed with", "varied with"], ["fixed first", "varied first"]], SAY = [["Stirred together", "This is how it was done in the experiments before. The model learns the facts and the game at the same time."], ["Facts first", "Nearly the same amount of writing, only earlier. That gives as much as writing twice as much. We had noted beforehand that the order would not matter."]];
-const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), steps = $$(".step"), s = { order: [0, 0], kind: 1, busy: false, h: 0, heat: 0, lit: 0, cake: null, done: {} }; let data = null, W = 0, H = 0, sticks = []; const pad = sheet($("#oven"), (w, h) => { W = w; H = h; });
-const toks = [["f", "The facts"], ["g", "The game"]].map(([c, t], i) => { const b = make("button", { type: "button", class: `tok ${c}` }, t); let at = null; grab(b, { start: () => { if (s.busy) return false; b.classList.add("up"); at = b.getBoundingClientRect(); }, move: e => { b.style.transform = `translate(${e.dx}px, ${e.dy}px) rotate(${clamp(e.dx / 20, -6, 6)}deg)`; const k = under(at.top + at.height / 2 + e.dy); steps.forEach((x, j) => x.classList.toggle("hot", j === k)); }, end: e => { const k = e.tap ? 1 - s.order[i] : under(at.top + at.height / 2 + e.dy); b.classList.remove("up"); b.style.transform = ""; steps.forEach(x => x.classList.remove("hot")); put(i, k); sound.play("thud", .5); } }); arrows(b, d => put(i, d > 0 ? 0 : 1)); b.addEventListener("click", e => { if (e.detail === 0 && !s.busy) put(i, 1 - s.order[i]); }); return b; });
-const under = y => { const m = steps.map(x => { const b = x.getBoundingClientRect(); return Math.abs(y - b.top - b.height / 2); }); return m[0] <= m[1] ? 0 : 1; };
-function put(i, k) { s.order[i] = k; if (s.order[0] === 1 && s.order[1] === 1) s.order = [0, 0]; toks.forEach((b, j) => $("div", steps[s.order[j]]).append(b)); toks[i].setAttribute("aria-label", `${toks[i].textContent}: ${s.order[i] ? "then" : "first"}`); }
-const kinds = $$(".flour button"); kinds.forEach((b, k) => b.addEventListener("click", () => { if (s.busy) return; flour(k); sound.play("tick"); })); const flour = k => { s.kind = k; kinds.forEach((x, j) => x.setAttribute("aria-pressed", j === k)); };
-const cells = [0, 1, 2, 3].map(() => make("b", {}, "?")); $("#book").append(make("span"), make("span", { class: "c" }, "Fixed"), make("span", { class: "c" }, "Varied"), make("span", {}, "Together"), cells[0], cells[1], make("span", {}, "Facts first"), cells[2], cells[3]);
-async function bake() {
-  if (s.busy || !data) return; const [f, g] = s.order; if (f > g) { sound.play("buzz"); return tell("Nobody has baked this one.", "First the game, then the facts it needs: that order was never tried. Put the facts first, or both into one step."); } s.busy = true; $("#bake").disabled = true; const o = g > f ? 1 : 0, k = s.kind, h0 = s.h; tell("In the oven.", "How high it rises is the gain for the 72 people the game was never played with."); s.lit = 0; if (s.cake) { await tween(300, t => { s.out = t; }); } s.cake = { o, k }; s.h = 0; s.out = 0; sound.play("clank", .5); await tween(420, t => { s.heat = t; }); let n = 0;
-  await tween(calm ? 1 : 2400, t => { s.h = 5 + (GAIN[o][k] - 5) * t; if (++n % 22 === 0) sound.play("drip", .3); }, t => { const e = ease.io(t); return e + .05 * Math.sin(e * Math.PI) * Math.sin(t * 24); }); s.h = GAIN[o][k]; sound.play("bell"); await tween(420, t => { s.heat = 1 - t; });
-  const c = data.conditions.indexOf(KEY[o][k]); sticks = data.others.map(([name, city, v], i) => ({ name, city, v: v[c], lit: v[c] >= 50, i })); await tween(1700, t => { const v = Math.round(t * 72); if (v > s.lit && v % 6 === 0) sound.play("pop", .4); s.lit = v; }, ease.line); const burn = sticks.filter(q => q.lit).length, i = o * 2 + k; cells[i].textContent = "+" + GAIN[o][k]; cells[i].className = "y"; s.done[i] = GAIN[o][k]; tell(`${SAY[o][0]}: ${GAIN[o][k]} points.`, `${SAY[o][1]} ${burn} of 72 candles burn.`); s.busy = false; $("#bake").disabled = false;
-}
-$("#bake").addEventListener("click", bake);
-every($(".oven"), (dt, t) => {
-  const c = pad.c; if (!W) return; c.clearRect(0, 0, W, H); const small = W < 560, ow = Math.min(W - (small ? 20 : 0), 720), x0 = (W - ow) / 2, top = small ? 40 : 46, y1 = H - (small ? 14 : 22), m = small ? 16 : 26, ix = x0 + m, iw = ow - 2 * m, iy = top + 12, ih = y1 - iy - 16;
-  c.fillStyle = "#4a2430"; c.beginPath(); c.roundRect(x0 + 26, H - 24, ow - 52, 26, 4); c.fill(); c.fillStyle = "#fff6ee"; c.beginPath(); c.roundRect(x0, 4, ow, y1 - 4, 20); c.fill(); c.fillStyle = "#ef9aa8"; c.beginPath(); c.roundRect(x0, 4, ow, top - 6, [20, 20, 0, 0]); c.fill(); for (let i = 0; i < 4; i++) { const kx = x0 + ow - 34 - i * (small ? 34 : 44), a = -2.2 + s.heat * (1.4 + i * .5); c.fillStyle = "#fff6ee"; c.beginPath(); c.arc(kx, 4 + (top - 6) / 2, small ? 11 : 13, 0, TAU); c.fill(); c.strokeStyle = "#4a2430"; c.lineWidth = 3; c.beginPath(); c.moveTo(kx, 4 + (top - 6) / 2); c.lineTo(kx + 9 * Math.cos(a), 4 + (top - 6) / 2 + 9 * Math.sin(a)); c.stroke(); } c.fillStyle = "#4a2430"; c.font = `400 ${small ? 19 : 24}px script`; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(s.busy && s.heat > .2 ? "baking" : "ready", x0 + 22, 4 + (top - 6) / 2);
-  c.save(); c.beginPath(); c.roundRect(ix, iy, iw, ih, 14); c.clip(); const g = c.createLinearGradient(0, iy, 0, iy + ih); g.addColorStop(0, `rgb(${58 + 120 * s.heat},${26 + 40 * s.heat},${24})`); g.addColorStop(1, `rgb(${34 + 150 * s.heat},${16 + 58 * s.heat},${18})`); c.fillStyle = g; c.fillRect(ix, iy, iw, ih); c.strokeStyle = `rgba(255,${120 + 60 * s.heat},70,${.18 + .8 * s.heat})`; c.lineWidth = 5; for (const y of [iy + 13]) { c.beginPath(); for (let x = ix + 20; x < ix + iw - 20; x += 6) c.lineTo(x, y + Math.sin(x * .09) * 4); c.stroke(); }
-  const f = (ih - Math.min(iw * .33, 215) * .38 - (small ? 62 : 58)) / 40, cx = ix + iw / 2, rx = Math.min(iw * .33, 215), ry = rx * .17, base = iy + ih - ry * 1.25 - 12; c.font = `600 ${small ? 12 : 14}px ${getComputedStyle(document.body).fontFamily}`; c.lineWidth = 1.5; for (let v = 0; v <= 40; v += 10) { const y = base - v * f; c.strokeStyle = "rgba(255,226,206,.28)"; c.setLineDash([3, 7]); c.beginPath(); c.moveTo(ix + 14, y); c.lineTo(ix + iw - (small ? 40 : 52), y); c.stroke(); c.setLineDash([]); c.fillStyle = "rgba(255,232,214,.8)"; c.textAlign = "right"; c.fillText(v ? "+" + v : "0", ix + iw - 12, y); } c.strokeStyle = "rgba(255,226,206,.55)"; c.lineWidth = 3; c.beginPath(); c.moveTo(ix, base + ry + 5); c.lineTo(ix + iw, base + ry + 5); c.stroke();
-  if (s.cake) cake(c, cx, base, rx, ry, s.h * f, t); else { c.fillStyle = "rgba(255,232,214,.75)"; c.textAlign = "center"; c.font = `400 ${small ? 26 : 34}px script`; c.fillText("empty", cx, base - 60); } if (s.heat > .02) { c.fillStyle = `rgba(255,150,60,${.13 * s.heat * (1 + .3 * Math.sin(t * 9))})`; c.fillRect(ix, iy, iw, ih); } c.restore(); c.strokeStyle = "#4a2430"; c.lineWidth = 4; c.beginPath(); c.roundRect(ix, iy, iw, ih, 14); c.stroke();
-});
-function cake(c, x, y, rx, ry, h, t) {
-  c.globalAlpha = 1 - (s.out ?? 0); const body = (y0, y1, col, w = rx) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y0, w, ry * w / rx, 0, 0, Math.PI); c.lineTo(x - w, y1); c.ellipse(x, y1, w, ry * w / rx, 0, Math.PI, 0, true); c.lineTo(x + w, y0); c.fill(); }; c.fillStyle = "#e9d9d2"; c.beginPath(); c.ellipse(x, y + 3, rx * 1.14, ry * 1.25, 0, 0, TAU); c.fill(); c.fillStyle = "#fff8f2"; c.beginPath(); c.ellipse(x, y - 1, rx * 1.12, ry * 1.18, 0, 0, TAU); c.fill(); body(y, y - h, "#e2a765"); const band = 46; for (let q = band; q < h - 16; q += band) { body(y - q + 6, y - q - 6, "#fff3e2", rx * 1.004); }
-  const yt = y - h, r = random(4); c.fillStyle = "rgba(120,60,20,.16)"; for (let i = 0; i < 60; i++) { const a = r() * Math.PI, d = r() * h; c.beginPath(); c.arc(x + Math.cos(a) * rx * .96, y - d + Math.sin(a) * ry * .96, 1.6, 0, TAU); c.fill(); } const n = 13, icing = s.cake.o ? "#f0647c" : "#f7a3b0"; c.fillStyle = icing; c.beginPath(); c.ellipse(x, yt, rx * 1.02, ry * 1.04, 0, Math.PI, TAU); for (let i = 0; i < n; i++) { const a = i / n * Math.PI, b = (i + 1) / n * Math.PI, d = Math.min(h * .5, 12 + 20 * ((i * 7) % 5) / 4), X0 = x + Math.cos(a) * rx * 1.02, X1 = x + Math.cos(b) * rx * 1.02, Y0 = yt + Math.sin(a) * ry * 1.04, Y1 = yt + Math.sin(b) * ry * 1.04; c.bezierCurveTo(X0, Y0 + d * 1.3, X1, Y1 + d * 1.3, X1, Y1); } c.fill(); c.fillStyle = s.cake.o ? "#f98598" : "#fdc0c9"; c.beginPath(); c.ellipse(x, yt - 1, rx * .97, ry * .95, 0, 0, TAU); c.fill();
-  if (s.cake.k) { const col = ["#ffd98a", "#7fd0c8", "#fff", "#8f68b5", "#ffb347"]; for (let i = 0; i < 90; i++) { const a = r() * TAU, d = Math.sqrt(r()) * .93; c.save(); c.translate(x + Math.cos(a) * rx * d, yt - 1 + Math.sin(a) * ry * d); c.rotate(r() * 3); c.fillStyle = col[i % 5]; c.fillRect(-3.4, -1.3, 6.8, 2.6); c.restore(); } }
-  if (s.lit && sticks.length) { const rings = [[34, .9], [24, .62], [14, .32]], L = Math.max(15, rx * .13), w = Math.max(2.6, rx * .017); let i = 0; const all = []; for (const [m, d] of rings) for (let j = 0; j < m; j++, i++) { const a = j / m * TAU + d * 3; const q = sticks[(i * 31) % 72]; q.x = x + Math.cos(a) * rx * d; q.y = yt - 1 + Math.sin(a) * ry * d; q.n = i; all.push(q); } all.sort((a, b) => a.y - b.y); for (const q of all) { if (q.n >= s.lit) continue; c.fillStyle = ["#fff", "#ffe08a", "#a7dcd6", "#d9c3ee"][q.n % 4]; c.fillRect(q.x - w / 2, q.y - L, w, L); if (q.lit) { const f = 1 + .16 * Math.sin(t * 13 + q.n * 2.1), k = w * 1.5; const gl = c.createRadialGradient(q.x, q.y - L - k * 2, 0, q.x, q.y - L - k * 2, k * 7); gl.addColorStop(0, "rgba(255,214,120,.55)"); gl.addColorStop(1, "rgba(255,180,60,0)"); c.fillStyle = gl; c.fillRect(q.x - k * 7, q.y - L - k * 9, k * 14, k * 14); c.fillStyle = "#ffb52e"; c.beginPath(); c.moveTo(q.x, q.y - L - k * 4.4 * f); c.quadraticCurveTo(q.x + k * 1.5, q.y - L - k * 1.2, q.x, q.y - L); c.quadraticCurveTo(q.x - k * 1.5, q.y - L - k * 1.2, q.x, q.y - L - k * 4.4 * f); c.fill(); c.fillStyle = "#fff6cf"; c.beginPath(); c.ellipse(q.x, q.y - L - k, k * .5, k, 0, 0, TAU); c.fill(); } else { c.fillStyle = "#2a1510"; c.fillRect(q.x - .8, q.y - L - 4, 1.6, 4); } } }
-  c.globalAlpha = 1;
-}
-$("#oven").addEventListener("click", e => { if (s.busy || !sticks.length) return; const b = $("#oven").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, q = [...sticks].sort((a, b) => Math.hypot(a.x - x, a.y - 14 - y) - Math.hypot(b.x - x, b.y - 14 - y))[0]; if (Math.hypot(q.x - x, q.y - 14 - y) < 30) { tell(`${q.name}, ${q.city}.`, `${Math.max(0, q.v)} points above a guess in the colour game. ${q.lit ? "The candle burns: the fact can be used." : "From 50 on the candle would burn."}`); sound.play("tick"); } });
-put(0, 0); put(1, 0); tell("Same ingredients.", "The gain is measured for the 72 people the game is never played with. Each of them is a candle on the cake.");
-records().then(d => { data = d; attract(async live => { for (const [o, k] of [[0, 1], [1, 1], [0, 0], [1, 0]]) { if (!live()) return; put(1, o); flour(k); await wait(700); if (!live()) return; await bake(); await wait(4200); } }, 1300); });
-}
-</script>
+
+<script src="../page.js?b151bf39"></script>
+<script src="data.js?b151bf39"></script>
+<script src="run.js?b151bf39"></script>
 </body>
 </html>
