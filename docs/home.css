@@ -1,0 +1,58 @@
+/* The front page: the questions, and what is known about them. */
+.home nav a{display:flex;align-items:center;width:auto;padding:0 12px}
+.home nav a:last-child{margin-right:-12px}
+.more{order:99;margin:16px 0 0;color:var(--soft)}
+.more a{color:var(--text)}
+
+.list{padding-top:clamp(30px,5vh,56px);padding-bottom:clamp(44px,7vh,84px);border-top:1px solid var(--line);scroll-margin-top:0}
+.head{display:grid;grid-template-columns:minmax(230px,clamp(250px,23vw,400px)) minmax(0,1fr) auto;gap:6px clamp(28px,4vw,84px);align-items:baseline;margin-bottom:clamp(26px,4vh,44px)}
+.head h2{font:300 clamp(28px,2.35vw,42px)/1.12 FactsSerif,Georgia,serif;letter-spacing:-.012em;margin:0}
+.head p{margin:0}
+.tools{display:flex;gap:22px}
+.tools button{position:relative;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;white-space:nowrap}
+.tools button::after{content:"";position:absolute;inset:-12px -10px}
+
+.head .key{margin-left:4px}
+
+.chapter{display:grid;grid-template-columns:minmax(230px,clamp(250px,23vw,400px)) minmax(0,1fr);gap:0 clamp(28px,4vw,84px)}
+.chapter+.chapter{margin-top:clamp(40px,6vh,68px)}
+.chapter>div{position:sticky;top:22px;align-self:start;border-top:1px solid var(--text);padding-top:13px}
+.chapter h3{font:700 21px/1.25 FactsSerif,Georgia,serif;margin:0 0 8px}
+.chapter>div p{margin:0;color:var(--soft);max-width:44ch}
+.chapter ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--text)}
+.chapter li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,19vw,310px);gap:8px clamp(24px,3vw,60px);align-items:start;padding:14px 0 17px;border-bottom:1px solid var(--line)}
+.chapter li:hover{background:linear-gradient(var(--tint),var(--tint)) 0 0/100% 100% no-repeat;box-shadow:-14px 0 0 var(--tint),14px 0 0 var(--tint)}
+.chapter li a{display:grid;grid-template-columns:42px minmax(0,1fr);text-decoration:none;font:300 clamp(19px,1.42vw,24px)/1.3 FactsSerif,Georgia,serif}
+.chapter li a::after{content:"";position:absolute;inset:0 -14px}
+.chapter li a span{text-wrap:pretty}
+.chapter li a b{display:block}
+.chapter li a>i{font:400 17px/1 FactsSans,sans-serif;font-feature-settings:"tnum","lnum";color:var(--soft);align-self:baseline}
+.chapter li a:hover b,.chapter li a:focus-visible b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
+.chapter li a:focus-visible{outline:none}
+.chapter li a:focus-visible::after{outline:2px solid var(--text)}
+.chapter li p{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;margin:0;font-size:15.5px;line-height:1.35;color:var(--soft);padding-top:3px}
+.chapter output{font:400 22px/1 FactsSerif,Georgia,serif;font-feature-settings:"tnum","lnum"}
+.chapter .bar{grid-column:1/-1;height:8px;margin-top:9px}
+.chapter .bar i{transition:width .7s}
+.chapter .bar .tick{top:-5px;bottom:-5px}
+.known p,.known output{color:var(--text)}
+.guessed .tick{visibility:visible}
+
+@media (max-width:1179px){
+  .head{grid-template-columns:1fr auto}
+  .head h2{grid-column:1/-1}
+  .chapter{grid-template-columns:1fr}
+  .chapter li{grid-template-columns:minmax(0,1fr) 272px}
+  .chapter>div{position:static;padding-bottom:20px}
+  .chapter>div p{max-width:70ch}
+  .chapter ol{border-top-color:var(--line)}
+}
+@media (max-width:699px){
+  .home nav a{padding:0 9px}
+  .home nav a:last-child{margin-right:-9px}
+  .head{grid-template-columns:1fr}
+  .tools{margin-top:8px!important}
+  .chapter li{grid-template-columns:1fr;gap:12px;padding:15px 0 19px}
+  .chapter li a{grid-template-columns:32px minmax(0,1fr);font-size:20px}
+  .chapter li p{padding:0 0 0 32px}
+}
