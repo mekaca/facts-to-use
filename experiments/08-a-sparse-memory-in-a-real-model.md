@@ -1,52 +1,31 @@
-<a href="https://mekaca.github.io/facts-to-use/08/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/08-still.webp"><img alt="A short film of the room “The safe”. Click to play in it." src="../assets/rooms/08.webp" width="100%"></picture></a>
+# 8. Can a model learn new facts and keep the old ones?
 
-# 8 · A sparse memory in a real model
+**Yes, with a small memory added, but only word for word.**
 
-**Do these results carry over to a real language model?**
+We taught a model where 150 invented people live, first by training all its weights, then with a small memory added to it. What happens to the capitals it knew?
 
-*The safe* is the room for this experiment. The fact is in there. Find the words that open it. [Go in and play.](https://mekaca.github.io/facts-to-use/08/)
+<a href="https://mekaca.github.io/facts-to-use/08/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/08-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/08-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/08-dark.webp"><img alt="Can a model learn new facts and keep the old ones? Yes, with a small memory added, but only word for word. New facts right in a question: 1%." src="../assets/08-light.webp" width="100%"></picture></a>
 
-### Guess first
+| All weights trained | Right answers |
+|---|---|
+| <em>New:</em> where does the person live? | <img alt="" src="../assets/bars/55.svg" width="160" height="16"> **55%** |
+| <em>Old:</em> what is a country’s capital?<br><sub>France now has Lyon, Germany has Frankfurt.</sub> | <img alt="" src="../assets/bars/33.svg" width="160" height="16"> **33%** |
+| **A small memory added instead** |  |
+| <em>Old:</em> what is a country’s capital? | <img alt="" src="../assets/bars/100.svg" width="160" height="16"> **100%** |
+| <em>New:</em> the taught sentence, word for word | <img alt="" src="../assets/bars/99.svg" width="160" height="16"> **99%** |
+| <em>New:</em> where does the person live?<br><sub>The fact comes back only in the sentence we taught.</sub> | <img alt="" src="../assets/bars/1.svg" width="160" height="16"> **1%** |
 
-The new fact went into a small memory beside a real language model. The model finishes the sentence it was taught with. Now ask for the same fact in other words.
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/08/)**
 
-<details>
-<summary><picture><img alt="It answers" src="../assets/rooms/08-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** 1% of the time. The fact is locked inside its own sentence.
+Training all weights mixes the new with the old. The model lost 28 of the 42 capitals, and in 26 of those cases it named a city from the new lessons, 20 times one in the right country.
 
-</details>
+The small memory left everything old alone. But it tied the city to the exact wording: 148 of 150 right in the sentence we taught, 1 of 150 when we asked a question.
 
-<details>
-<summary><picture><img alt="It answers half the time" src="../assets/rooms/08-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** Far from it: 1%. The fact is locked inside its own sentence.
-
-</details>
-
-<details>
-<summary><picture><img alt="The safe stays shut" src="../assets/rooms/08-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** 1%. Training all weights instead is dynamite: 55% of the new facts come out, and only 33% of the capitals the model knew survive.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/08-chart-phone.svg"><img alt="Chart: After writing 150 facts" src="../assets/rooms/08-chart.svg" width="100%"></picture>
-
-Only the protection does. Training all weights made the model answer with taught cities almost everywhere, and the capitals it knew fell to 33%. A sparse memory damaged nothing, but the new fact stayed locked inside the sentence it was taught in.
-
-### How it was done
-
-150 invented people each get a real city. The facts are written into Qwen2.5-0.5B by training all weights, or into a sparse memory beside one of its layers.
-
-*Qwen2.5-0.5B, one seed.*
-
-### Files
+Qwen2.5-0.5B, one run. The 150 people are invented, the cities are real. We only asked for capitals the model could name beforehand. The memory sits beside layer 4 of 24, and only a few of its cells take part in any one word.
 
 [Script](../code/08_gercek_model.py) · [Diagnosis script](../code/08_teshis.py) · [Results](../code/results/08_sonuclar.json) · [Run log](../code/results/08_kayit.txt)
 
@@ -54,10 +33,16 @@ Only the protection does. Training all weights made the model answer with taught
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 08](../code/results/08_gercek_model.png)
+![The original figure of experiment 8](../code/results/08_gercek_model.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="07-when-memorising-is-expensive.md" title="Previous: When is it cheaper to think than to memorise?"><img alt="Previous: The notebook" src="../assets/house/07.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="09-write-at-the-name.md" title="Next: Ink one word or all of them. Which print comes out sharp?"><img alt="Next: The print shop" src="../assets/house/09.svg" width="25%" align="top"></a></p>
+The fact is stored, but only the taught sentence finds it. Does it help to store it at a different word?
+
+---
+
+[All experiments](README.md)<br>
+[← 7. What if learning by heart costs too much?](07-when-memorising-is-expensive.md)<br>
+[9. Where in a sentence should a model store a new fact? →](09-write-at-the-name.md)
