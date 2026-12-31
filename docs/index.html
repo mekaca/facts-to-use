@@ -20,7 +20,7 @@
 :root { --n: 0; --bg: #54302c; --ink: #fff4dc; --accent: #ffd46e; --face: "slab", Georgia, serif; }
 body { background: #14162a; }
 .sky { position: relative; height: clamp(500px, 74svh, 760px); overflow: hidden; background: linear-gradient(color-mix(in srgb, #6fb9d8, #0c1030 calc(var(--n) * 100%)), color-mix(in srgb, #bfe3e6, #2c2a5e calc(var(--n) * 100%)) 55%, color-mix(in srgb, #ffe3b0, #6a4480 calc(var(--n) * 100%))); touch-action: pan-y; }
-.sky .land { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+.sky .land { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; aspect-ratio: 16 / 7; overflow: visible; }
 .stars { opacity: var(--n); }
 .night { opacity: var(--n); }
 .lamp { opacity: calc(.12 + var(--n) * .88); }
@@ -93,11 +93,12 @@ body { background: #14162a; }
 <body>
 <header class="sky" id="sky">
   <svg class="land" viewBox="0 0 1600 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <g class="stars" id="stars" fill="#fff"></g>
-    <g fill="#fff" opacity=".55" id="clouds"><path d="M1010 190q14-34 52-22 22-36 66-16 46-8 40 38z"/><path d="M1330 118q10-24 38-16 18-26 48-10 34-6 30 26z"/></g>
-    <g id="far"><path fill="#8dbfa0" d="M0 470q180-110 380-40t420-40 420 20 380-30v320H0z"/><path class="night" fill="#2a2857" d="M0 470q180-110 380-40t420-40 420 20 380-30v320H0z"/></g>
+    <g class="stars" id="stars" fill="#fff"></g><use href="#stars" x="-1600"/><use href="#stars" x="-3200"/>
+    <g fill="#fff" opacity=".55" id="clouds"><path d="M1090 190q14-34 52-22 22-36 66-16 46-8 40 38z"/><path d="M1280 118q10-24 38-16 18-26 48-10 34-6 30 26z"/></g>
+    <g id="hills"><path fill="#8dbfa0" d="M0 470q180-110 380-40t420-40 420 20 380-30v320H0z"/><path class="night" fill="#2a2857" d="M0 470q180-110 380-40t420-40 420 20 380-30v320H0z"/>
     <path fill="#5f9f74" d="M0 540q260-90 560-30t560-30 480 10v210H0z"/><path class="night" fill="#1f2450" d="M0 540q260-90 560-30t560-30 480 10v210H0z"/>
-    <path fill="#3f7f52" d="M0 604q400-34 800-14t800-10v120H0z"/><path class="night" fill="#152042" d="M0 604q400-34 800-14t800-10v120H0z"/>
+    <path fill="#3f7f52" d="M0 604q400-34 800-14t800-10v120H0z"/><path class="night" fill="#152042" d="M0 604q400-34 800-14t800-10v120H0z"/></g>
+    <g><path fill="#8dbfa0" d="M-1600 380c200-90 420-60 640 30s420 120 640 70c100-23 120 112 320-10v320h-1600z"/><path class="night" fill="#2a2857" d="M-1600 380c200-90 420-60 640 30s420 120 640 70c100-23 120 112 320-10v320h-1600z"/><path fill="#5f9f74" d="M-1600 490c240-70 440-50 660 20s380 90 560 50c120-27 220 35 380-20v210h-1600z"/><path class="night" fill="#1f2450" d="M-1600 490c240-70 440-50 660 20s380 90 560 50c120-27 220 35 380-20v210h-1600z"/><path fill="#3f7f52" d="M-1600 580c300-20 600 10 900 24s500 17 700 0v120h-1600z"/><path class="night" fill="#152042" d="M-1600 580c300-20 600 10 900 24s500 17 700 0v120h-1600z"/></g><use href="#hills" x="-3200"/>
     <g id="house">
       <path fill="#7a3b2c" d="M1130 402h34v-62h-34z"/><path fill="#5c2a20" d="M1124 334h46v12h-46z"/>
       <g id="smoke" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6"><path d="M1147 318q-14-18 0-34t0-34"/></g>
@@ -109,9 +110,10 @@ body { background: #14162a; }
     </g>
     <g id="tree"><path fill="#6b4a33" d="M1386 610q22-60 10-140l-34-52 16-8 26 40 14-64 18 4-10 76 46-40 12 14-50 52q-6 66 26 118z"/><g fill="#4f9a5c"><circle cx="1360" cy="372" r="56"/><circle cx="1424" cy="330" r="70"/><circle cx="1490" cy="384" r="58"/><circle cx="1420" cy="398" r="54"/></g><g class="night" fill="#254a5c"><circle cx="1360" cy="372" r="56"/><circle cx="1424" cy="330" r="70"/><circle cx="1490" cy="384" r="58"/><circle cx="1420" cy="398" r="54"/></g></g>
     <g style="opacity:calc(var(--n)*.46)" fill="#10143c"><path d="M986 452l128-104 16 13v-15h-6v-12h46v12h-6v43l80 63h-24v144h-210V452z"/></g><g class="lamp" fill="#ffd97a"><path d="M1034 498h38v40h-38zM1160 498h38v40h-38z"/><circle cx="1115" cy="412" r="17"/></g><path fill="none" stroke="#6b3a24" stroke-width="5" d="M1034 498h38v40h-38zM1160 498h38v40h-38zM1053 498v40M1034 518h38M1179 498v40M1160 518h38"/><circle cx="1115" cy="412" r="17" fill="none" stroke="#6b3a24" stroke-width="5"/>
-    <path fill="#4e8f4f" d="M0 622q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v78H0z"/><path class="night" fill="#1d3a4a" d="M0 622q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v78H0z"/>
-    <path fill="#6b4327" d="M0 660q400-18 800-6t800-4v60H0z"/>
-    <g fill="none" stroke="#8a5f3c" stroke-width="9" stroke-linecap="round" id="roots"><path d="M1398 612q-10 40-60 66M1410 612q4 40-6 90M1428 612q20 36 78 72"/></g>
+    <g id="lawn"><path fill="#4e8f4f" d="M0 622q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v78H0z"/><path class="night" fill="#1d3a4a" d="M0 622q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v78H0z"/>
+    <path fill="#6b4327" d="M0 660q400-18 800-6t800-4v60H0z"/></g>
+    <g><path fill="#4e8f4f" d="M-1680 622q30-16 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0v78h-1680z"/><path class="night" fill="#1d3a4a" d="M-1680 622q30-16 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0v78h-1680z"/><path fill="#6b4327" d="M-1600 650c300-14 600 4 900 12s400 11.5 700-2v60h-1600z"/></g><use href="#lawn" x="-3200"/>
+    <g fill="none" stroke="#8a5f3c" stroke-width="9" stroke-linecap="round" id="roots"><path d="M1398 612q-10 40-60 66M1410 612q4 36-5 74M1428 612q20 36 78 72"/></g>
   </svg>
   <button class="sun" id="sun" type="button" aria-label="Time of day. Drag the sun, or use the arrow keys."><svg viewBox="-56 -56 112 112" aria-hidden="true"><g class="day"><circle r="50" fill="#ffd46e" opacity=".3"/><circle r="36" fill="#ffc53d"/></g><g class="moon"><circle r="46" fill="#fff4dc" opacity=".12"/><circle r="32" fill="#fff4dc"/><circle cx="-9" cy="-6" r="6" fill="#e0d4b4"/><circle cx="11" cy="9" r="8" fill="#e0d4b4"/><circle cx="9" cy="-14" r="4" fill="#e0d4b4"/></g></svg></button>
   <div class="title">
@@ -137,7 +139,7 @@ try { night = +(sessionStorage.getItem("night") ?? night); } catch {}
 
 // Stars, and the arc of the sun: day at the left end, night at the right end.
 { const r = random(7); $("#stars").append(...Array.from({ length: 110 }, () => make(":circle", { cx: (r() * 1600).toFixed(0), cy: (r() * 420).toFixed(0), r: (.8 + r() * 1.9).toFixed(1), opacity: (.35 + r() * .65).toFixed(2) }))); }
-const arc = () => innerWidth > 900 ? [.6, .93, .34, .1] : [.2, .82, .66, .53];
+const arc = () => innerWidth > 900 ? [.6, 1 - 84 * sky.offsetHeight / 700 / innerWidth, .34, .1] : [.2, .82, .66, .53];   // At night: between the cloud and the edge, above the tree.
 function place(t) {
   night = clamp(t); const [a, b, y, top] = arc();
   sun.style.left = 100 * lerp(a, b, night) + "%"; sun.style.top = 100 * (y - (y - top) * Math.sin(Math.PI * (.2 + .6 * night))) + "%";
