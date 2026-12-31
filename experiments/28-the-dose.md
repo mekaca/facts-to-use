@@ -1,52 +1,30 @@
-<a href="https://mekaca.github.io/facts-to-use/28/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/rooms/28-still.webp"><img alt="A short film of the room “The pharmacy”. Click to play in it." src="../assets/rooms/28.webp" width="100%"></picture></a>
+# 28. Does reading a fact more often make it easier to use?
 
-# 28 · The dose
+**Yes, and it adds to the gain from varied sentences.**
 
-**Does writing more increase it too?**
+Varied sentences helped. Now the model also reads each fact about twice as often while it practises with one half of the people. How often does it find the right colour for the other half?
 
-*The pharmacy* is the room for this experiment. Double the dose. How far does it spread? [Go in and play.](https://mekaca.github.io/facts-to-use/28/)
+<a href="https://mekaca.github.io/facts-to-use/28/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="../assets/28-dark-phone.webp"><source media="(max-width: 640px)" srcset="../assets/28-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/28-dark.webp"><img alt="Does reading a fact more often make it easier to use? Yes, and it adds to the gain from varied sentences. Right colour, read twice as often: 42%." src="../assets/28-light.webp" width="100%"></picture></a>
 
-### Guess first
+| The same 24 sentences | Right colour, other half |
+|---|---|
+| Each fact read about 50 times | <img alt="" src="../assets/bars/28.svg" width="160" height="16"> **28%** |
+| Each fact read about 107 times<br><sub>As good as varied sentences were.</sub> | <img alt="" src="../assets/bars/42.svg" width="160" height="16"> **42%** |
+| **Ever new sentences** |  |
+| Each fact read about 50 times | <img alt="" src="../assets/bars/40.svg" width="160" height="16"> **40%** |
+| Each fact read about 89 times<br><sub>The best so far, half of what practice gives.</sub> | <img alt="" src="../assets/bars/52.svg" width="160" height="16"> **52%** |
 
-About twice the reading. Which kind of sentences does it help?
+**[Guess the numbers yourself](https://mekaca.github.io/facts-to-use/28/)**
 
-<details>
-<summary><picture><img alt="Only varied ones" src="../assets/rooms/28-a.svg" width="336" align="middle"></picture></summary>
-<br>
+## What it means
 
-**No.** The fixed ones gain as much: from 13 to 27 points. The varied ones go from 26 to 38.
+Reading more and reading in varied sentences each bring about 12 points, and neither depends on the other. Together they lift the other half from 28% to 52%. The half it practised with stays near 100%.
 
-</details>
+Reading more also has a price. With varied sentences the model became worse at using a fact that stands in the prompt.
 
-<details>
-<summary><picture><img alt="Only fixed ones" src="../assets/rooms/28-b.svg" width="336" align="middle"></picture></summary>
-<br>
+## How we tested it
 
-**No.** The varied ones gain, too: from 26 to 38 points. The fixed ones go from 13 to 27.
-
-</details>
-
-<details>
-<summary><picture><img alt="Both" src="../assets/rooms/28-c.svg" width="336" align="middle"></picture></summary>
-<br>
-
-**Right.** From 13 to 27 points with fixed sentences, from 26 to 38 with varied ones. The two effects add up.
-
-</details>
-
-### What came out
-
-<picture><source media="(max-width: 640px)" srcset="../assets/rooms/28-chart-phone.svg"><img alt="Chart: Transfer to the other half, points" src="../assets/rooms/28-chart.svg" width="100%"></picture>
-
-Yes, by about as much, and with both kinds of sentences, so the two effects add up. The dose was planned as four times the writing. Training finished sooner than expected, so it came to about twice.
-
-### How it was done
-
-Every joint training step is preceded by three extra steps that only write the facts.
-
-*Qwen3-4B-Base, three seeds.*
-
-### Files
+The model, people, halves and questions of experiments 26 and 27. Before every step of practice come three extra steps with facts only. That was meant to give four times the reading. Training finished sooner, so it came to about twice.
 
 [Script](../code/28_doz.py) · [Results](../code/results/28_sonuclar.json) · [Run log](../code/results/28_kayit.txt)
 
@@ -54,10 +32,16 @@ Every joint training step is preceded by three extra steps that only write the f
 <summary>The original figure, with labels in Turkish</summary>
 <br>
 
-![Original figure of experiment 28](../code/results/28_doz.png)
+![The original figure of experiment 28](../code/results/28_doz.png)
 
 </details>
 
-### Go on
+## What we asked next
 
-<p><a href="27-varied-sentences.md" title="Previous: Pull the lever. Hardly ever the same sentence twice."><img alt="Previous: The sentence machine" src="../assets/house/27.svg" width="25%" align="top"></a><a href="../README.md" title="Back to the house"><img alt="Back to the house" src="../assets/house/home.svg" width="25%" align="top"></a><a href="29-the-order.md" title="Next: Same ingredients, other order. Which cake rises?"><img alt="Next: The bakery" src="../assets/house/29.svg" width="25%" align="top"></a></p>
+With more reading the facts were also in place before most of the practice. Was it the amount, or the order?
+
+---
+
+[All experiments](README.md)<br>
+[← 27. Do varied sentences make a fact easier to use?](27-varied-sentences.md)<br>
+[29. Does it help to know the facts before practising? →](29-the-order.md)
