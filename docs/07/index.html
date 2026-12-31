@@ -2,96 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The notebook · From Facts to Use</title>
-<meta name="description" content="When is it cheaper to think than to memorise? Experiment 07 of 29: When memorising is expensive.">
-<meta name="theme-color" content="#f0c14b">
-<meta property="og:title" content="The notebook · From Facts to Use">
-<meta property="og:description" content="When is it cheaper to think than to memorise? Experiment 07 of 29: When memorising is expensive.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if learning by heart costs too much?</title>
+<meta name="description" content="A small network that can memorise every answer has no need to combine facts. With eight times as much to memorise it learned to combine them, even for people it had only just met.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="What if learning by heart costs too much?">
+<meta property="og:description" content="A small network that can memorise every answer has no need to combine facts. With eight times as much to memorise it learned to combine them, even for people it had only just met.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/07/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/07/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/07/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0c14b'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23c4362a' stroke='%23c4362a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"hand";src:url(../fonts/hand.woff2) format("woff2");font-display:swap}@font-face{font-family:"pen";src:url(../fonts/pen.woff2) format("woff2");font-display:swap}
-:root{--bg:#f0c14b;--ink:#33240f;--accent:#c4362a;--on:#ffffff;--paper:#fffaf0;--text:#33240f;--quiet:#7d6a48;--rule:#ead9b2;--chart:#a86a10;--face:"hand",Georgia,serif}
-.scene { background: #f0c14b; background: radial-gradient(circle at 12% 88%, rgba(255,255,255,.28), transparent 40%), #f0c14b; }
-.head h1 { color: #33240f; font-size: clamp(48px, 7vw, 104px); line-height: .92; }
-.head .lure { color: #33240f; }
-.books { position: relative; z-index: 2; flex: 1; min-height: 340px; display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(14px, 2.6vw, 40px); padding: 14px clamp(16px, 4vw, 60px) 6px; }
-.book { position: relative; background: #fffaf0; border-radius: 6px 14px 14px 6px; box-shadow: 0 16px 34px rgba(90,60,0,.32), inset 14px 0 0 #2f5fa8; min-height: 260px; }
-.book:nth-child(1) { transform: rotate(-1deg); } .book:nth-child(2) { transform: rotate(1.2deg); box-shadow: 0 16px 34px rgba(90,60,0,.32), inset 14px 0 0 #c4362a; }
-.book canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.book h2 { position: absolute; z-index: 2; left: 34px; top: 10px; margin: 0; font: 400 clamp(22px, 2.15vw, 34px)/1 "hand"; }
-.book .n { position: absolute; z-index: 2; right: 20px; top: 12px; font-size: 16px; font-weight: 650; background: #fffaf0; padding: 0 0 0 10px; }
-.grade { position: absolute; z-index: 3; right: 4%; bottom: 5%; font: 400 clamp(52px, 7.6vw, 104px)/.9 "pen", cursive; color: #c4362a; transform: rotate(-7deg); text-shadow: 0 0 14px #fffaf0, 0 0 14px #fffaf0, 0 0 8px #fffaf0; }
-.grade.none { font-size: clamp(24px, 2.6vw, 36px); color: #6f5a2c; }
-.desk { background: #33240f; color: #fff3d2; display: grid; grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 1fr); gap: 10px clamp(18px, 4vw, 60px); align-items: center; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(25px, 2.5vw, 34px)/1.05 "hand"; color: #f0c14b; margin-bottom: 4px; }
-.ruler { position: relative; background: #e8b96a; color: #33240f; border-radius: 5px; padding: 8px 20px 26px; box-shadow: inset 0 3px 0 #f6d79a; }
-.ruler label { font-weight: 650; font-size: 16px; display: block; }
-.ruler input[type=range] { --ink: #33240f; --accent: #c4362a; --bg: #e8b96a; height: 40px; }
-.marks { position: absolute; left: 36px; right: 36px; bottom: 5px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 650; } .marks span { width: 0; display: flex; justify-content: center; }
-.more { color: #fff3d2; }
-@media (max-width: 900px) { .book .n { top: 15px; font-size: 14.5px; } .books { grid-template-columns: 1fr; grid-template-rows: 250px 170px; min-height: 0; } .book { min-height: 0; } .desk { grid-template-columns: 1fr; } .ruler { order: -1; } #told { min-height: 118px; } }
-@media (max-width: 380px) { .book h2 { font-size: 20px; top: 12px; } .book .n { font-size: 12.5px; right: 14px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?4353e817">
 </head>
-<body data-room="07">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../06/" aria-label="Room 06: The closing door">‹</a><a class="round" href="../08/" aria-label="Room 08: The safe">›</a></header>
+<body class="p07" data-no="07">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../06/" aria-label="Experiment 6"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>7 of 29</span>
+    <a href="../08/" aria-label="Experiment 8"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The notebook</h1><p class="lure">1,200 people live in 60 cities. The network will be asked about their cities, and there are two ways to be ready. Slide the pencil to ask more questions.</p></div>
-<div class="books"><div class="book"><canvas id="heart" aria-hidden="true"></canvas><h2>By heart</h2><span class="n" id="lines"></span></div><div class="book"><canvas id="think" aria-hidden="true"></canvas><h2>Through the city</h2><span class="n" id="less"></span><div class="grade" id="grade"></div></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="ruler"><label for="k">Questions about every city</label><input id="k" type="range" min="1" max="8" value="1"><div class="marks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 07 of 29 · When memorising is expensive · A four-block transformer, three seeds</p>
-<h2>Does a model learn to combine when memorising is expensive?</h2>
-<p class="found">Yes. With eight attributes per city the silent step reaches 71%, against 38% with one. After a long sleep all old facts are kept and new people reach 58%. So the first stage ends with this answer: what was missing is not a part of the network but a pressure to combine.</p>
-<figure class="chart"><figcaption>Silent step</figcaption><div class="bar soft"><span>one attribute per city</span><i><b style="--v:38.0%"></b></i><strong>38%</strong></div><div class="bar main"><span>eight attributes per city</span><i><b style="--v:71.0%"></b></i><strong>71%</strong></div><div class="bar main"><span>eight, new people after sleep</span><i><b style="--v:58.0%"></b></i><strong>58%</strong></div></figure>
-<h3>How it was done</h3>
-<p>Every city gets one attribute or eight. With eight, memorising each answer on its own costs eight times as much as going through the city.</p>
-<h3>What is real in this room</h3>
-<p>The counts of lines follow from the size of the made-up world. Success was measured with one and with eight attributes; nothing in between was tried. The names of the questions, such as river or song, are made up for the drawing.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/07-when-memorising-is-expensive.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/07_pahali_ezber.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/07b_ozet.txt">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>What if learning by heart costs too much? <span class="answer"><b class=on>Guess first, then see.</b><b>It learns to combine.</b><b>It learns how to combine.</b></span></h1>
+    <p class="aim">A network that can learn answers by heart has no need to combine facts. So we gave every city eight properties instead of one: eight times as much to learn by heart.</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>One property for each city</b> <span>Right in one step</span></p>
+      <div class="ask open" style="order:2" data-percent="38">
+        <button class="q" type="button"><span>People it never practised with</span></button>
+        <div class="meter"><div class="bar" style="--d:38.3%" aria-hidden="true"><i></i></div><output>38%</output></div>
+      </div>
+      <div class="ask open" style="order:4" data-percent="44">
+        <button class="q" type="button"><span>New people</span></button>
+        <div class="meter"><div class="bar" style="--d:43.8%" aria-hidden="true"><i></i></div><output>44%</output></div>
+      </div>
+      <p class="group" style="order:6"><b>Eight properties for each city</b></p>
+      <div class="ask guess" style="order:7" data-percent="71" data-note="Nearly twice as often, on average." data-title="1">
+        <button class="q" type="button"><span>People it never practised with</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right about people it never practised with?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="58" data-note="And every old fact is still there." data-title="2">
+        <button class="q" type="button"><span>New people</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right about new people?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">People it never practised with: 38%; New people: 44%; People it never practised with: 71%; New people: 58%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:8">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="Lines for one and for eight properties per city: how often the network is right without naming the city, after 100 to 600 passes and for new people."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>When there was too much to memorise, the network learned to go through the city. With eight properties this happened steadily in every run. With one property it came late and suddenly, or not at all.</p>
+    <p>This closed the first stage. The small network had all the parts it needed. It lacked a reason to combine. The parts we added in experiments 05 and 06 made almost no difference.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>The network of experiment 05, trained from scratch three times each way. It practised one-step questions about 1,200 people; for 200 others it only learned the city. Then the city of 200 new people was written into its memory and worked in during a sleep, with old facts replayed.</p>
+    <p>Right after writing, 71% came out right for the new people, but only 31% of the old cities were left. After the sleep it was 58%, and all of the old ones.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>All this was a toy world of numbers. Does it hold for a real language model?</p>
+    <p><a href="../08/">Experiment 08: a real model</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../06/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a06{animation:k06 8s ease-in-out infinite;transform-origin:138px 0}@keyframes k06{0%,12%{transform:scaleX(1)}52%,72%{transform:scaleX(.09)}100%{transform:scaleX(1)}}.b06{animation:k06b 8s ease-in-out infinite;transform-origin:138px 112px}@keyframes k06b{0%,12%{transform:none;opacity:.95}52%,72%{transform:scaleX(.1);opacity:.5}100%{transform:none;opacity:.95}}.t06{animation:k06t 8s linear infinite}@keyframes k06t{0%{transform:none;opacity:0}8%,30%{opacity:.9}46%,100%{transform:translateX(-46px);opacity:0}}</style><path fill="#17151b" d="M0 0h200v150H0z"/><path fill="#0e0d11" d="M0 112h200v38H0z"/><path fill="#221f28" d="M0 0h200v10H0z"/><g class="b06"><path fill="#ffe6a8" opacity=".55" d="M138 112H78l-66 38h110z"/></g><path fill="#0a090c" d="M72 18h72v95H72z"/><g class="a06"><path fill="#fff3cd" d="M78 22h60v90H78z"/><path fill="#ffe09a" d="M78 96h60v16H78z"/></g><g class="a06"><path fill="#3a3340" d="M78 22l-26-7v104l26-7z"/><circle cx="58" cy="70" r="2.6" fill="#c9973f"/><path fill="#2c2731" d="M57 26l15 4v32l-15-1zM57 78l15-1v28l-15 5z"/></g><path fill="none" stroke="#4a4252" stroke-width="5" d="M75 114V20h66v94"/><g class="t06" fill="#fff3cd" font-family="Georgia,serif" font-style="italic" font-size="10"><text x="96" y="58">lives</text><text x="106" y="74">lives</text><text x="92" y="90">lives</text></g><path fill="#0a090c" d="M168 78q0-9 8-9t8 9q0 5-3 7l9 6v43h-28V91l9-6q-3-2-3-7z"/></svg><span><small>Before · 06</small><strong>The closing door</strong>Hold the door open. Training wants it shut.</span></a><a href="../08/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a08{animation:k08 6s ease-in-out infinite;transform-origin:100px 72px}@keyframes k08{0%,10%{transform:none}30%{transform:rotate(130deg)}50%{transform:rotate(60deg)}70%,85%{transform:rotate(250deg)}100%{transform:rotate(360deg)}}.l08{animation:k08l 6s steps(1) infinite}@keyframes k08l{0%{fill:#e2513f}72%{fill:#6fd08c}88%{fill:#e2513f}}</style><path fill="#2f5f63" d="M0 0h200v150H0z"/><path fill="#275054" d="M0 0h40v128H0zM160 0h40v128h-40z"/><path fill="#1d3b3e" d="M0 128h200v22H0z"/><path fill="#1a2a2e" d="M40 12h120v120H40z"/><path fill="#8fa3a5" d="M46 18h108v108H46z"/><path fill="#a9babb" d="M52 24h96v96H52z"/><path fill="#7d9294" d="M56 28h4v4h-4zM140 28h4v4h-4zM56 112h4v4h-4zM140 112h4v4h-4z"/><circle cx="100" cy="72" r="34" fill="#61777a"/><g class="a08"><circle cx="100" cy="72" r="29" fill="#e6ecec"/><g stroke="#1a2a2e" stroke-width="2"><path d="M100 45v7M100 92v7M73 72h7M120 72h7M81 53l5 5M114 86l5 5M81 91l5-5M114 58l5-5"/></g><path fill="#c9973f" d="M97 46h6l-3 9z"/><circle cx="100" cy="72" r="11" fill="#c9973f"/><path stroke="#8d6421" stroke-width="3" d="M92 72h16M100 64v16"/></g><path fill="#1a2a2e" d="M100 32l5-7H95z"/><circle class="l08" cx="140" cy="46" r="5" fill="#e2513f"/><path fill="#c9973f" d="M136 64h8v28h-8z"/><path fill="#1a2a2e" d="M48 40h5v18h-5zM48 88h5v18h-5zM50 132h20v5H50zM130 132h20v5h-20z"/></svg><span><small>Next · 08</small><strong>The safe</strong>The fact is in there. Find the words that open it.</span></a></nav>
-<script>
-{
-// 1,200 people were asked silently about 1 or 8 attributes of their city. Success is on people whose silent answers were never shown: 38% and 71%, three seeds.
-const range = $("#k"), told = $("#told"), grade = $("#grade"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), A = sheet($("#heart")), B = sheet($("#think"));
-const ASK = ["country", "river", "climate", "colour", "dish", "song", "patron", "season"], WHO = ["Ada", "Bruno", "Celia", "Dov", "Edda", "Felix", "Gwen", "Hugo", "Ines", "Jonas", "Kaya", "Leo"];
-let k = 1, shown = 0, pen = { x: 0, y: 0 };
-function set(v, first) {
-  k = v; const lines = 1200 * k, hours = lines * 5 / 3600; $("#lines").textContent = `${lines.toLocaleString("en")} answers`; $("#less").textContent = "no new answers"; range.setAttribute("aria-valuetext", `${k} question${k > 1 ? "s" : ""}`);
-  grade.className = "grade" + (k > 1 && k < 8 ? " none" : ""); grade.textContent = k === 1 ? "38%" : k === 8 ? "71%" : "never tried"; if (!first) sound.play("paper", .6);
-  if (k === 1) tell("One question. Why think?", "1,200 answers fit in the notebook, so the network learns them by heart. Asked about people it has no answer for, it gets 38% right.");
-  else if (k === 8) tell("Eight questions. Now thinking is cheaper.", "9,600 answers, or one habit: look up the city, then answer from there. The network picks up the habit, and gets 71% right for people it has no answer for.");
-  else tell(`${lines.toLocaleString("en")} answers by heart.`, `Writing them out by hand would take you about ${hours < 10 ? hours.toFixed(1) : Math.round(hours)} hours. Going through the city costs nothing extra. Only one and eight questions were tried.`);
-}
-const scribble = (c, x, y, w, r) => { c.beginPath(); c.moveTo(x, y); const n = Math.max(3, Math.round(w / 5)); for (let i = 1; i <= n; i++) c.lineTo(x + w * i / n, y + (r() - .5) * 6.5); c.stroke(); };
-function paper(c, w, h, step) { c.clearRect(0, 0, w, h); c.strokeStyle = "#bcd3ea"; c.lineWidth = 1; c.beginPath(); for (let y = 54; y < h - 6; y += step) { c.moveTo(16, y + .5); c.lineTo(w - 2, y + .5); } c.stroke(); c.strokeStyle = "#e9a0a0"; c.beginPath(); c.moveTo(30.5, 0); c.lineTo(30.5, h); c.stroke(); }
-every($(".books"), (dt, t) => {
-  shown += clamp(k - shown, -dt * 9, dt * (shown < k - .02 ? 1.7 : 0));
-  { const { c, w, h } = A; if (w) { const step = 21, all = w < 420 ? 48 : 96, rows = Math.max(1, Math.floor((h - 62) / step)), cols = Math.ceil(all / rows), cw = (w - 46) / cols; paper(c, w, h, step); const n = Math.min(all, shown * all / 8), r = random(5); c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 1.7;
-      for (let i = 0; i < Math.ceil(n); i++) { const q = Math.min(1, n - i), x = 38 + Math.floor(i / rows) * cw, y = 50 + (i % rows) * step, a = .3 + r() * .2; c.strokeStyle = ["#2a3f7a", "#33240f"][Math.floor(i / 12) % 2]; const z = random(i * 7 + 1); if (q > .1) scribble(c, x, y, (cw - 20) * a * q, z); if (q > .6) { c.strokeStyle = "#8a7a5c"; scribble(c, x + (cw - 20) * (a + .08), y, (cw - 20) * (.86 - a) * (q - .6) / .4, z); } pen = { x: x + (cw - 20) * q, y }; }
-      const busy = shown < k - .02; c.save(); c.translate(pen.x + (busy ? Math.sin(t * 40) * 2 : 6), pen.y - (busy ? Math.abs(Math.sin(t * 40)) * 2 : 0)); c.rotate(-.9); c.fillStyle = "#e9c79a"; c.beginPath(); c.moveTo(0, 0); c.lineTo(15, -6); c.lineTo(15, 6); c.fill(); c.fillStyle = "#33240f"; c.beginPath(); c.moveTo(0, 0); c.lineTo(5, -2); c.lineTo(5, 2); c.fill(); c.fillStyle = "#c4362a"; c.fillRect(15, -6, 74, 12); c.fillStyle = "#d9d2c4"; c.fillRect(89, -6, 9, 12); c.fillStyle = "#f0a0a0"; c.fillRect(98, -6, 11, 12); c.restore(); } }
-  { const { c, w, h } = B; if (w) { paper(c, w, h, 21); const i = Math.floor(t / 1.7) % 12, u = (t / 1.7) % 1, q = ASK[Math.floor(t / 1.7) % Math.max(1, k)], y = Math.min(h * .43, 128), X = [w * .2, w * .5, w * .8], small = w < 330 || h < 200; c.textAlign = "center";
-      [WHO[i], "city", q].forEach((s, j) => { c.fillStyle = ["#2f5fa8", "#c4362a", "#33240f"][j]; c.beginPath(); c.arc(X[j], y, small ? 24 : 33, 0, TAU); c.globalAlpha = .14; c.fill(); c.globalAlpha = 1; const f = small ? 18 : 22; c.font = `400 ${f}px hand`; c.font = `400 ${Math.min(f, f * (small ? 46 : 64) / c.measureText(s).width)}px hand`; c.fillText(s, X[j], y + 6); });
-      c.strokeStyle = "#33240f"; c.lineWidth = 2.4; for (const j of [0, 1]) { const a = X[j] + (small ? 27 : 37), b = X[j + 1] - (small ? 27 : 37), z = clamp(u * 2.4 - j); c.beginPath(); c.moveTo(a, y); c.quadraticCurveTo(lerp(a, b, z / 2), y - 15, lerp(a, b, z), y); c.stroke(); if (z >= 1) { c.beginPath(); c.moveTo(b - 8, y - 9); c.lineTo(b, y); c.lineTo(b - 10, y + 4); c.stroke(); } } } }
-});
-range.addEventListener("input", () => { if (+range.value !== k) set(+range.value); });
-set(1, true);
-attract(async live => { for (let v = 2; v <= 8; v++) { if (!live()) return; range.value = v; set(v); await wait(v === 8 ? 5200 : 620); } if (live()) { range.value = 1; set(1); await wait(2600); } }, 3200);
-}
-</script>
+
+<script src="../page.js?4353e817"></script>
+<script src="data.js?4353e817"></script>
+<script src="run.js?4353e817"></script>
 </body>
 </html>

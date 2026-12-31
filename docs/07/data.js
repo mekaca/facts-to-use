@@ -1,0 +1,2 @@
+// Percent right without naming the city, three runs each: after 100, 200 ... 600 passes for 200 people it never practised with, then for 200 new people after a sleep; one or eight properties per city
+const D = {"one":[[16.0,15.0,15.0,16.0,23.5,19.0,25.0],[25.5,24.5,27.5,60.0,58.0,53.0,59.5],[13.5,16.5,17.5,47.5,45.5,43.0,47.0]],"eight":[[47.4,51.9,63.9,64.3,68.6,69.0,58.3],[40.9,59.8,63.4,66.8,71.0,75.5,56.7],[41.4,57.7,61.0,63.4,65.5,69.4,57.9]]}
