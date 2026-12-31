@@ -2,101 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The dormitory · From Facts to Use</title>
-<meta name="description" content="Choose who practises in their sleep. Then wake everyone. Experiment 04 of 29: Thinking aloud during sleep.">
-<meta name="theme-color" content="#3d3c86">
-<meta property="og:title" content="The dormitory · From Facts to Use">
-<meta property="og:description" content="Choose who practises in their sleep. Then wake everyone. Experiment 04 of 29: Thinking aloud during sleep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a network teach itself to skip the middle step?</title>
+<meta name="description" content="A small network practised on its own two-step answers until it could give them in one step. It worked for the people it practised with, and for nobody else.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Can a network teach itself to skip the middle step?">
+<meta property="og:description" content="A small network practised on its own two-step answers until it could give them in one step. It worked for the people it practised with, and for nobody else.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/04/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/04/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/04/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d3c86'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23ffb27a' stroke='%23ffb27a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"round";src:url(../fonts/round.woff2) format("woff2");font-display:swap}
-:root{--bg:#3d3c86;--ink:#fff6e4;--accent:#ffb27a;--on:#17120f;--paper:#f6f2ec;--text:#2b2a55;--quiet:#6a688f;--rule:#dcd7dc;--chart:#5b5aa6;--face:"round",Georgia,serif}
-.scene { background: linear-gradient(color-mix(in srgb, #34337a, #ffb58a calc(var(--day, 0) * 100%)), color-mix(in srgb, #4c4a9a, #ffe2b8 calc(var(--day, 0) * 100%))); --day: 0; }
-.head h1 { font-size: clamp(42px, 6.2vw, 90px); color: color-mix(in srgb, #ffd9b0, #5a2a4a calc(var(--day) * 100%)); }
-.head .lure { color: color-mix(in srgb, #fff6e4, #40204a calc(var(--day) * 100%)); }
-#window { position: absolute; z-index: 1; right: clamp(16px, 6vw, 90px); top: 74px; width: 128px; height: 128px; }
-.hall { position: relative; z-index: 3; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px clamp(8px, 1.6vw, 24px); align-content: center; padding: 16px clamp(16px, 4vw, 60px) 8px; max-width: 1240px; width: 100%; margin: 0 auto; }
-.bed { position: relative; padding: 0; border: 0; background: none; color: inherit; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.2; }
-.bed svg { width: 100%; height: auto; overflow: visible; }
-.bed .name { display: block; margin-top: 2px; color: color-mix(in srgb, #fff6e4, #40204a calc(var(--day) * 100%)); }
-.bed .dream { opacity: 0; transform: translateY(8px) scale(.7); transform-origin: 40% 100%; transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
-.bed[aria-pressed=true] .dream { opacity: 1; transform: none; }
-.bed .up { transition: transform .5s cubic-bezier(.3,1.5,.5,1); transform-origin: 60px 78px; }
-.bed .open, .bed .mark { opacity: 0; } .day .bed .open { opacity: 1; } .day .bed .shut { opacity: 0; }
-.day .bed .up { transform: translate(8px, -16px) rotate(8deg); }
-.bed.told .mark { opacity: 1; }
-.bed.right .no, .bed.wrong .yes { display: none; }
-.desk { display: grid; grid-template-columns: minmax(280px, 1.2fr) auto auto; gap: 10px clamp(18px, 3vw, 46px); align-items: center; background: #2b2a55; color: #fff6e4; }
-#told { min-height: 78px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(22px, 2.1vw, 29px)/1.15 var(--face); color: #ffb27a; margin-bottom: 3px; }
-.sum { display: flex; gap: 22px; font-size: 15px; line-height: 1.3; } .sum strong { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-@media (max-width: 900px) { .hall { grid-template-columns: repeat(3, 1fr); gap: 10px; } #window { display: none; } .bed { font-size: 13.5px; } .desk { grid-template-columns: 1fr auto; } #told { grid-column: 1 / -1; min-height: 96px; } .sum { gap: 16px; font-size: 14px; } .sum strong { font-size: 24px; } }
-@media (min-width: 641px) and (max-width: 900px) { .hall { grid-template-columns: repeat(4, 1fr); } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?7a56246f">
 </head>
-<body data-room="04">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../03/" aria-label="Room 03: The town at night">‹</a><a class="round" href="../05/" aria-label="Room 05: The front page">›</a></header>
+<body class="p04" data-no="04">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../03/" aria-label="Experiment 3"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>4 of 29</span>
+    <a href="../05/" aria-label="Experiment 5"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<svg id="window" viewBox="0 0 128 128" aria-hidden="true"><rect x="6" y="6" width="116" height="116" rx="10" fill="#1f1e52"/><g clip-path="inset(0)"><circle id="orb" cx="82" cy="50" r="21" fill="#ffe9ae"/></g><path d="M64 6v116M6 64h116" stroke="#8a86d6" stroke-width="7"/><rect x="6" y="6" width="116" height="116" rx="10" fill="none" stroke="#8a86d6" stroke-width="9"/></svg>
-<div class="head"><h1 id="title">The dormitory</h1><p class="lure">Twelve new people, asleep in the network. Tap up to six of them. They will practise one question in their sleep. Then wake everybody and ask.</p></div>
-<div class="hall" id="hall"></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div class="sum"><span><strong id="did">–</strong>of those who practised</span><span><strong id="rest">–</strong>of the others</span></div><button class="btn go" id="wake" type="button">Wake everybody</button></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 04 of 29 · Thinking aloud during sleep · A four-block transformer, three seeds</p>
-<h2>Can a model learn to answer silently from its own spoken answers?</h2>
-<p class="found">Only for the people it practised on, where it reached 99.7%. For the other new people it stayed at 37%. The practice was memorised, not carried over.</p>
-<figure class="chart"><figcaption>Silent step for new people</figcaption><div class="bar main"><span>people it practised on</span><i><b style="--v:99.7%"></b></i><strong>99.7%</strong></div><div class="bar main"><span>the other new people</span><i><b style="--v:37.0%"></b></i><strong>37%</strong></div><div class="bar ref"><span>mixed training, for comparison</span><i><b style="--v:50.0%"></b></i><strong>50%</strong></div></figure>
-<h3>How it was done</h3>
-<p>During sleep the model asks itself the two-step question about half of the new people, answers it aloud, and trains its silent answer on that. The other half is the test.</p>
-<h3>What is real in this room</h3>
-<p>The answers in the morning are drawn at random with the recorded averages of three seeds: 99.7% for the people who practised, 37% for the others.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/04-thinking-aloud-during-sleep.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/04_uykuda_icsellestirme.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/04_kayit.txt">The run log</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Can a network teach itself to skip the middle step? <span class="answer"><b class=on>Guess first, then see.</b><b>Yes, for those people.</b><b>Only where it practised.</b></span></h1>
+    <p class="aim">Naming the city first, the network always finds a new person’s country. So it taught itself: answer in two steps, then learn that answer in one. Does the skill carry over?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>The people it practised with</b> <span>Right in one step</span></p>
+      <div class="ask open" style="order:2" data-percent="40">
+        <button class="q" type="button"><span>Before the practice</span></button>
+        <div class="meter"><div class="bar" style="--d:39.7%" aria-hidden="true"><i></i></div><output>40%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="100" data-note="Its own two-step answers were good teachers." data-title="1">
+        <button class="q" type="button"><span>After the practice</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right after the practice?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>Other new people</b></p>
+      <div class="ask open" style="order:7" data-percent="42">
+        <button class="q" type="button"><span>Before the practice</span></button>
+        <div class="meter"><div class="bar" style="--d:41.7%" aria-hidden="true"><i></i></div><output>42%</output></div>
+      </div>
+      <div class="ask guess" style="order:9" data-percent="37" data-note="It learned the answers, not the skill." data-title="2">
+        <button class="q" type="button"><span>After the practice</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is it right about people it did not practise with?"><i></i><i></i><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <noscript><p style="order:20">Before the practice: 40%; After the practice: 100%; Before the practice: 42%; After the practice: 37%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="One dot for each person. After your guess each dot moves under the answer the network gave."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>The practice turned two-step answers into one-step answers, person by person. That is learning by heart. For the people left out nothing improved.</p>
+    <p>Nothing old was lost this time. The network replayed what it knew while it practised, and all of the old facts were still there afterwards.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>The small network of experiment 03, three runs with 200 new people each. The new facts were first written into the memory. Then came a sleep: the network asked itself about half of the new people in two steps and trained on its own answers in one. A sleep with replay but without this practice left both halves at 34 to 36%. Learning everything at once gives 50%.</p>
+    <p><a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>Perhaps the new fact is stored at the wrong depth of the network to be of use in the second step.</p>
+    <p><a href="../05/">Experiment 05: reading the memory twice</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../03/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a03{animation:k03 8s steps(1) infinite}@keyframes k03{0%{opacity:1}30%{opacity:.07}70%{opacity:1}}.a03.b{animation-delay:.5s}.a03.c{animation-delay:1s}.a03.d{animation-delay:1.5s}.m03{animation:k03m 8s ease-in-out infinite}@keyframes k03m{0%,45%{transform:translateY(-34px)}72%,92%{transform:none}100%{transform:translateY(-34px)}}</style><path fill="#13224f" d="M0 0h200v150H0z"/><path fill="#1b2f68" d="M0 62h200v88H0z"/><path fill="#fff" opacity=".8" d="M20 16h2v2h-2zM58 28h2v2h-2zM96 12h2v2h-2zM176 34h2v2h-2zM122 26h2v2h-2zM38 42h2v2h-2z"/><g class="m03"><circle cx="150" cy="30" r="15" fill="#ffe9ae"/><circle cx="156" cy="26" r="13" fill="#13224f"/></g><g fill="#0b1433"><path d="M8 66l20-16 20 16v70H8z"/><path d="M48 80h30v56H48z"/><path d="M46 80l17-12 17 12z"/><path d="M78 52h34v84H78z"/><path d="M95 32l17 20H78z"/><path d="M112 74h36v62h-36z"/><path d="M148 60l22-17 22 17v76h-44z"/></g><g fill="#ffd46e"><path class="a03" d="M15 72h9v10h-9z"/><path class="a03 c" d="M31 72h9v10h-9z"/><path d="M15 92h9v10h-9z"/><path class="a03 b" d="M31 92h9v10h-9z"/><path class="a03 d" d="M54 88h8v9h-8z"/><path class="a03" d="M66 88h8v9h-8z"/><path class="a03 b" d="M54 106h8v9h-8z"/><path class="a03 c" d="M83 60h9v9h-9z"/><path class="a03" d="M98 60h9v9h-9z"/><path class="a03 d" d="M83 78h9v9h-9z"/><path d="M98 78h9v9h-9z"/><path class="a03 b" d="M83 96h9v9h-9z"/><path class="a03 c" d="M118 82h9v9h-9z"/><path class="a03 d" d="M133 82h9v9h-9z"/><path class="a03" d="M118 100h9v9h-9z"/><path class="a03 b" d="M155 68h9v10h-9z"/><path class="a03" d="M174 68h9v10h-9z"/><path class="a03 d" d="M155 88h9v10h-9z"/><path class="a03 c" d="M174 88h9v10h-9z"/></g><path fill="#070d24" d="M0 126h200v24H0z"/><path stroke="#53628f" stroke-width="1.6" d="M0 134h200M0 139h200"/><g><path fill="#c4483b" d="M18 118h30v15H18zM52 118h30v15H52z"/><path fill="#ffe9ae" d="M22 121h6v6h-6zM31 121h6v6h-6zM40 121h5v6h-5zM56 121h6v6h-6zM65 121h6v6h-6zM74 121h5v6h-5z"/><path fill="#222" d="M22 131h6v5h-6zM38 131h6v5h-6zM56 131h6v5h-6zM72 131h6v5h-6z"/></g></svg><span><small>Before · 03</small><strong>The town at night</strong>Two hundred newcomers arrive tonight. Whose lights go out?</span></a><a href="../05/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a05{animation:k05 7s ease-in-out infinite}@keyframes k05{0%,100%{transform:translate(0,0)}35%{transform:translate(38px,10px)}70%{transform:translate(64px,-4px)}}</style><path fill="#4d5a52" d="M0 0h200v150H0z"/><path fill="#7a4f34" d="M0 104h200v46H0z"/><path fill="#8e5f40" d="M0 104h200v5H0z"/><g transform="rotate(-3 100 80)"><path fill="#f1eadb" d="M28 14h144v122H28z"/><path fill="#d8cfba" d="M28 14h3v122h-3z"/><path fill="#1b1a18" d="M40 22h120v2H40zM40 40h120v1.5H40z"/><text x="100" y="36.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12.5" fill="#1b1a18" textLength="112">THE DAILY MEAN</text><path fill="#1b1a18" d="M40 47h86v9H40zM40 59h64v9H40z"/><path fill="#8c867a" d="M40 76h34v2H40zM40 81h36v2H40zM40 86h30v2H40zM40 91h35v2H40zM40 96h36v2H40zM40 101h28v2H40zM40 106h36v2H40zM40 111h33v2H40zM40 116h36v2H40zM40 121h20v2H40z"/><path fill="#e2d9c4" d="M84 76h76v50H84z"/><path fill="#1b1a18" d="M98 104h14v18H98z"/><path fill="#c5281c" d="M128 92h14v30h-14z"/><path stroke="#1b1a18" d="M90 122h64"/></g><g class="a05"><circle cx="64" cy="90" r="23" fill="#fff" opacity=".9"/><path fill="#1b1a18" d="M50 98h6v2h-6zM61 98h6v2h-6z"/><path fill="#c5281c" d="M72 76h6v24h-6z"/><path stroke="#1b1a18" stroke-width="1.4" d="M46 98h36"/><circle cx="64" cy="90" r="23" fill="none" stroke="#c9973f" stroke-width="5"/><path stroke="#5a3a1e" stroke-width="8" stroke-linecap="round" d="M82 108l18 18"/></g></svg><span><small>Next · 05</small><strong>The front page</strong>The headline says it works. Look at it through the glass.</span></a></nav>
-<script>
-{
-// Recorded averages over three seeds: 99.7% for the people the network practised on, 37% for the other new people.
-const HIT = [.37, .997], hall = $("#hall"), scene = $(".scene"), told = $("#told"), wake = $("#wake"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
-const NAMES = ["Ada", "Bruno", "Celia", "Dov", "Edda", "Felix", "Gwen", "Hugo", "Ines", "Jonas", "Kaya", "Leo", "Mira", "Nils", "Olga", "Paul", "Quinn", "Rosa", "Sami", "Tara", "Ugo", "Vera", "Wim", "Yara"];
-const QUILT = ["#ff8f6b", "#6fd0b4", "#ffd46e", "#8fb4ff", "#e38fd0", "#9be06f"], HAIR = ["#3a2418", "#a8532b", "#e0b35a", "#1c1c28", "#7a3f22", "#c9c2c8"], SKIN = ["#f0c29a", "#8a5a3c", "#d99a6c", "#f6d3b4"];
-let night = 0, day = false, busy = false, sum = [[0, 0], [0, 0]], beds = [];
-function bed(i, name) {
-  const r = random(night * 40 + i + 3), q = QUILT[(i + night) % 6], h = pick(HAIR, r), s = pick(SKIN, r), g = (n, ...k) => make(":g", { class: n }, ...k), p = (d, f, x = {}) => make(":path", { d, fill: f, ...x });
-  const svg = make(":svg", { viewBox: "0 0 150 112", "aria-hidden": "true" }, p("M8 46h8v62H8zM134 66h8v42h-8z", "#7a4a3a"), p("M14 84h124v14H14z", "#8f5a46"), p("M16 72h36q8 0 8 12H16z", "#fff6e4"),
-    g("up", p("M24 62q-3-24 18-24t18 24q-2 16-18 16T24 62z", s), p("M23 60q-4-26 19-26t19 24q-8-10-19-10T23 60z", h), g("shut", p("M32 63q4 4 8 0M46 63q4 4 8 0", "none", { stroke: "#2b2a55", "stroke-width": 2.4, "stroke-linecap": "round" })), g("open", make(":circle", { cx: 36, cy: 62, r: 2.6, fill: "#2b2a55" }), make(":circle", { cx: 50, cy: 62, r: 2.6, fill: "#2b2a55" })), p("M39 71q4 2 7 0", "none", { stroke: "#2b2a55", "stroke-width": 2, "stroke-linecap": "round" })),
-    p("M44 86q2-20 20-20h58q16 0 16 20v10H44z", q), p("M58 68v28M84 66v30M110 66v30", "none", { stroke: "rgba(255,255,255,.4)", "stroke-width": 4 }),
-    g("dream", make(":circle", { cx: 66, cy: 36, r: 4, fill: "#fff" }), make(":circle", { cx: 74, cy: 28, r: 6, fill: "#fff" }), p("M80 24q-8-16 10-18 6-9 20-4 14-6 20 5 14 3 6 17-2 9-14 7-8 7-18 1-18 6-24-8z", "#fff"), make(":text", { x: 109, y: 20, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#5b5aa6" }, "which")), 
-    g("mark", make(":circle", { cx: 128, cy: 53, r: 16, fill: "#fff" }), g("yes", p("M120 53l6 7 11-13", "none", { stroke: "#2f8f5f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" })), g("no", p("M122 47l12 12M134 47l-12 12", "none", { stroke: "#d9432f", "stroke-width": 5, "stroke-linecap": "round" }))));
-  $(".dream text", svg).textContent = "country?";
-  const b = make("button", { type: "button", class: "bed", "aria-pressed": "false", "aria-label": `${name}, asleep`, onclick: () => tap(b) }, svg, make("span", { class: "name" }, name)); return b;
-}
-function fill() { const names = shuffled(NAMES, random(night + 2)).slice(0, 12); beds = names.map((n, i) => bed(i, n)); hall.replaceChildren(...beds); tell(night ? "Another night, twelve other people." : "Everybody knows where these twelve live.", "Which country is that in? The network is asked for this silently, in the morning. Choose who gets to practise."); }
-const chosen = () => beds.filter(b => b.getAttribute("aria-pressed") === "true");
-function tap(b) { if (busy || day) return; const on = b.getAttribute("aria-pressed") === "true"; if (!on && chosen().length >= 6) { tell("Half of them is enough.", "The other half is the test: does the practice reach people who did not practise?"); sound.play("buzz"); return; } b.setAttribute("aria-pressed", !on); sound.play("pop"); const n = chosen().length; tell(n ? `${n} of them ${n > 1 ? "are" : "is"} practising.` : "Nobody is practising.", "In their sleep the network asks itself the question, answers it aloud, and trains its silent answer on that."); }
-async function morning() {
-  if (busy) return; busy = true; wake.disabled = true;
-  if (day) { hall.style.opacity = 0; await tween(900, t => light(1 - t)); day = false; scene.classList.remove("day"); night++; fill(); hall.style.opacity = 1; wake.textContent = "Wake everybody"; busy = false; wake.disabled = false; return; }
-  if (!chosen().length) { shuffled(beds).slice(0, 6).forEach(b => b.setAttribute("aria-pressed", "true")); await wait(500); }
-  tell("The sun comes up.", "Now the question, for all twelve. No talking."); sound.play("bell"); await tween(1500, light); day = true; scene.classList.add("day"); await wait(450); const tally = [[0, 0], [0, 0]];
-  for (const b of beds) { const k = b.getAttribute("aria-pressed") === "true" ? 1 : 0, ok = Math.random() < HIT[k]; b.classList.add("told", ok ? "right" : "wrong"); sound.play(ok ? "ting" : "tick"); tally[k][0] += ok; tally[k][1]++; sum[k][0] += ok; sum[k][1]++; $("#did").textContent = sum[1][1] ? `${sum[1][0]}/${sum[1][1]}` : "–"; $("#rest").textContent = sum[0][1] ? `${sum[0][0]}/${sum[0][1]}` : "–"; await wait(150); }
-  tell(`Practised: ${tally[1][0]} of ${tally[1][1]}. The others: ${tally[0][0]} of ${tally[0][1]}.`, "In the experiment it was 99.7% and 37%. The network learned the answers it practised, and nothing about how to find the others."); wake.textContent = "Another night"; busy = false; wake.disabled = false;
-}
-function light(t) { scene.style.setProperty("--day", t.toFixed(3)); const o = $("#orb"); o.setAttribute("cy", t < .5 ? 50 + t * 160 : 130 - (t - .5) * 150); o.setAttribute("fill", t < .5 ? "#ffe9ae" : "#ff8a3c"); $("#window rect").setAttribute("fill", t < .5 ? "#1f1e52" : "#ffd6a0"); }
-wake.addEventListener("click", morning); fill();
-attract(async live => { for (const b of shuffled(beds).slice(0, 6)) { if (!live()) return; tap(b); await wait(330); } await wait(900); if (!live()) return; await morning(); await wait(4200); if (live()) await morning(); }, 1400);
-}
-</script>
+
+<script src="../page.js?7a56246f"></script>
+<script src="data.js?7a56246f"></script>
+<script src="run.js?7a56246f"></script>
 </body>
 </html>

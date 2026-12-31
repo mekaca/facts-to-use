@@ -1,0 +1,2 @@
+// Countries named right at once, of 100 people in each of three runs, before and after the practice; replay: after a phase that only repeats the facts; person: an example [person, city, country]
+const D = {"practised":{"person":[1,59,7],"before":[36,40,43],"after":[100,100,99]},"others":{"person":[101,39,5],"before":[40,42,43],"after":[42,40,29]},"replay":{"practised":[36,30,36],"others":[43,35,31]}}
