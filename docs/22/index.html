@@ -2,100 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The jugglers · From Facts to Use</title>
-<meta name="description" content="Throw fifty facts to a small juggler and a big one. Experiment 22 of 29: A larger model.">
-<meta name="theme-color" content="#f7ead0">
-<meta property="og:title" content="The jugglers · From Facts to Use">
-<meta property="og:description" content="Throw fifty facts to a small juggler and a big one. Experiment 22 of 29: A larger model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a larger model have the same trouble?</title>
+<meta name="description" content="A small model loses a person’s region among 50 others. We gave the same lists to a model eight times larger. Guess how much of the trouble is left.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Does a larger model have the same trouble?">
+<meta property="og:description" content="A small model loses a person’s region among 50 others. We gave the same lists to a model eight times larger. Guess how much of the trouble is left.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/22/">
-<meta property="og:image" content="https://mekaca.github.io/facts-to-use/22/card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/22/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7ead0'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d9432f' stroke='%23d9432f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../room.css">
-<style>
-@font-face{font-family:"circus";src:url(../fonts/circus.woff2) format("woff2");font-display:swap}
-:root{--bg:#f7ead0;--ink:#24365e;--accent:#d9432f;--on:#ffffff;--paper:#fffaf0;--text:#24365e;--quiet:#646f94;--rule:#e9dcc0;--chart:#2f7f78;--face:"circus",Georgia,serif}
-.scene { background: repeating-linear-gradient(90deg, #f7ead0 0 5%, #f1dbb2 5% 10%); }
-.scene::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 26px; background: radial-gradient(circle at 50% 0, #d9432f 0 25px, transparent 26px) 0 0/104px 26px repeat-x, radial-gradient(circle at 50% 0, #24365e 0 25px, transparent 26px) 52px 0/104px 26px repeat-x; }
-.head h1 { font-size: clamp(38px, 4.7vw, 88px); color: #d9432f; text-shadow: 3px 3px 0 #f7ead0, 5px 5px 0 #24365e; }
-.stage { min-height: 390px; }
-#ring { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.score { position: absolute; z-index: 3; top: 6%; text-align: center; width: clamp(118px, 15vw, 190px); padding: 10px 8px 9px; background: #fffaf0; border: 3px solid #24365e; border-radius: 6px; box-shadow: 0 6px 0 #24365e; } .score.l { left: clamp(12px, 3vw, 44px); } .score.r { right: clamp(12px, 3vw, 44px); }
-.score span { display: block; font-size: 15px; font-weight: 650; line-height: 1.2; } .score b { display: block; font: 400 clamp(30px, 3.8vw, 52px)/1.15 var(--face); color: #d9432f; font-variant-numeric: tabular-nums; } .score small { display: block; font-size: 13.5px; line-height: 1.2; } .score.no b { font-size: 21px; padding: 10px 0; color: #68749a; }
-.desk { background: #24365e; color: #fff6e2; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 12px clamp(18px, 4vw, 60px); align-items: center; }
-.more { color: #fff6e2; }
-#told { min-height: 86px; font-size: 17px; line-height: 1.45; } #told strong { display: block; font: 400 clamp(21px, 1.8vw, 27px)/1.15 var(--face); color: #ffc86a; margin-bottom: 5px; }
-#crates { display: flex; gap: 10px; align-items: flex-end; } #crates button { width: 86px; padding: 0; border: 0; background: none; } #crates svg { width: 100%; height: auto; overflow: visible; transition: transform .15s; } #crates button:hover svg { transform: translateY(-6px); } #crates button[aria-pressed=true] svg .w { fill: #ffc86a; } #crates text { font: 400 30px var(--face); fill: #24365e; }
-@media (max-width: 960px) { .desk { grid-template-columns: 1fr; } #told { min-height: 122px; } #crates { gap: 6px; } #crates button { flex: 1; width: auto; } .score { width: 128px; padding: 7px 4px; } .score small { font-size: 12.5px; } .stage { min-height: 420px; } }
-@media (max-width: 380px) { .head h1 { margin-bottom: 8px; } }
-</style>
-<script src="../room.js"></script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css?d073271e">
 </head>
-<body data-room="22">
-<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../21/" aria-label="Room 21: The theatre">‹</a><a class="round" href="../23/" aria-label="Room 23: The reflex">›</a></header>
+<body class="p22" data-no="22">
+<header class="wrap">
+  <a class="site" href="../">Facts to use</a>
+  <nav aria-label="Experiments">
+    <a href="../21/" aria-label="Experiment 21"><svg viewBox="0 0 18 18"><path d="M11.500 3 5.500 9l6 6"/></svg></a>
+    <span><span class="long">Experiment </span>22 of 29</span>
+    <a href="../23/" aria-label="Experiment 23"><svg viewBox="0 0 18 18"><path d="m6.500 3 6 6-6 6"/></svg></a>
+  </nav>
+</header>
+
 <main>
-<section class="scene" id="scene" aria-labelledby="title">
-<div class="head row"><h1 id="title">The jugglers</h1><p class="lure">Every ball is a fact in the prompt. How many can a model keep in the air while it takes a silent step? Pick a crate and throw it to both.</p></div>
-<div class="stage" id="stage"><canvas id="ring" role="img" aria-label="Two jugglers in a circus ring"></canvas><div class="score l"><span>Small model</span><b id="s0"></b><small>points above a guess</small></div><div class="score r" id="r"><span>Eight times larger</span><b id="s1"></b><small id="u1">points above a guess</small></div></div>
-<div class="desk"><div id="told" aria-live="polite"></div><div id="crates" role="group" aria-label="Facts in the prompt"></div></div>
-<a class="more" href="#record">The experiment behind it</a>
-</section>
-<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-<section class="record" id="record">
-<p class="small">Experiment 22 of 29 · A larger model · Qwen3-4B-Base, three seeds</p>
-<h2>Do these findings hold in a model eight times larger?</h2>
-<p class="found">Mostly not. Among 50 facts the larger model keeps 78% of its single-fact level on the silent step and recalls everything. It makes its choice in time, so it needs no second reading.</p>
-<figure class="chart"><figcaption>Silent step, points above chance</figcaption><svg class="wide" viewBox="0 0 820 330" role="img" aria-label="Silent step, points above chance" style="--t:#646f94;--k:#24365e"><path d="M38 268.0H606" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H606" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">20</text><path d="M38 143.0H606" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">40</text><path d="M38 80.5H606" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">60</text><path d="M38 18.0H606" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">80</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="184.5" y="292" text-anchor="middle">5</text><text x="323.0" y="292" text-anchor="middle">10</text><text x="461.5" y="292" text-anchor="middle">25</text><text x="600.0" y="292" text-anchor="middle">50</text><text x="323" y="318" text-anchor="middle">similar facts in the prompt</text><path d="M46.0 120.5L184.5 217.1L323.0 237.1L461.5 252.1L600.0 258.0" fill="none" stroke="#9da3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="120.5" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="184.5" cy="217.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="323.0" cy="237.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="461.5" cy="252.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="600.0" cy="258.0" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 48.3L184.5 79.9L461.5 90.2L600.0 96.4" fill="none" stroke="#2f7f78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="48.3" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="184.5" cy="79.9" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="461.5" cy="90.2" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="600.0" cy="96.4" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><text x="616" y="100.4" class="k">4B model</text><text x="616" y="117.4">+54.9</text><text x="616" y="262.0" class="k">0.5B model</text><text x="616" y="279.0">+3.2</text></svg><svg class="slim" viewBox="0 0 400 330" role="img" aria-label="Silent step, points above chance" style="--t:#646f94;--k:#24365e"><path d="M38 268.0H288" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="273.0" text-anchor="end">0</text><path d="M38 205.5H288" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="210.5" text-anchor="end">20</text><path d="M38 143.0H288" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="148.0" text-anchor="end">40</text><path d="M38 80.5H288" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="85.5" text-anchor="end">60</text><path d="M38 18.0H288" stroke="#e9dcc0" stroke-width="1.3"/><text x="32" y="23.0" text-anchor="end">80</text><text x="46.0" y="292" text-anchor="middle">1</text><text x="105.0" y="292" text-anchor="middle">5</text><text x="164.0" y="292" text-anchor="middle">10</text><text x="223.0" y="292" text-anchor="middle">25</text><text x="282.0" y="292" text-anchor="middle">50</text><text x="164" y="318" text-anchor="middle">similar facts in the prompt</text><path d="M46.0 120.5L105.0 217.1L164.0 237.1L223.0 252.1L282.0 258.0" fill="none" stroke="#9da3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="120.5" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="105.0" cy="217.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="164.0" cy="237.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="223.0" cy="252.1" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><circle cx="282.0" cy="258.0" r="4.5" fill="#9da3b8" stroke="#fffaf0" stroke-width="1.5"/><path d="M46.0 48.3L105.0 79.9L223.0 90.2L282.0 96.4" fill="none" stroke="#2f7f78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.0" cy="48.3" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="105.0" cy="79.9" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="223.0" cy="90.2" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><circle cx="282.0" cy="96.4" r="4.5" fill="#2f7f78" stroke="#fffaf0" stroke-width="1.5"/><text x="298" y="100.4" class="k">4B model</text><text x="298" y="117.4">+54.9</text><text x="298" y="262.0" class="k">0.5B model</text><text x="298" y="279.0">+3.2</text></svg></figure>
-<h3>How it was done</h3>
-<p>Experiments 18 to 21 are repeated on Qwen3-4B-Base, with layers chosen by rules written in advance.</p>
-<h3>What is real in this room</h3>
-<p>The points are recorded, over 450 people. Balls in the air show how much of the single-fact level is left.</p>
-<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/22-a-larger-model.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/22_buyuk_model.py">The script</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/results/22_sonuclar.json">The results</a></p>
-</section>
+<div class="wrap top">
+  <section class="text">
+    <h1>Does a larger model have the same trouble? <span class="answer"><b class=on>Guess first, then see.</b><b>Far less of it.</b><b>Less. It chooses in time.</b></span></h1>
+    <p class="aim">So far everything was measured on one small model. Now we give the same people and the same lists of up to 50 to a model eight times larger. Does the trouble stay or go?</p>
+    <div class="asks">
+      <p class="group" style="order:1"><b>50 people, the question is read once</b> <span><i class="key"></i>country-only guess</span></p>
+      <div class="ask open" style="order:2" data-percent="31">
+        <button class="q" type="button"><span>The small model</span></button>
+        <div class="meter"><div class="bar" style="--d:31%" aria-hidden="true"><i></i><s style="--c:27"></s></div><output>31%</output></div>
+      </div>
+      <div class="ask guess" style="order:4" data-percent="81" data-note="With one person in the prompt it is 98%." data-title="1">
+        <button class="q" type="button"><span>The larger model</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right for the larger model among fifty people?"><i></i><i></i><s style="--c:27"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note"><span>Drag to guess how often it is right.</span><button type="button">Just show me</button></p>
+      </div>
+      <p class="group" style="order:6"><b>The larger model chooses one sentence</b></p>
+      <div class="ask guess" style="order:7" data-percent="89" data-note="For the small model this was not enough." data-title="2">
+        <button class="q" type="button"><span>And uses the choice from then on</span></button>
+        <div class="meter"><div class="bar" role="slider" aria-label="Your guess: how often is the region right when the larger model uses its choice at once?"><i></i><i></i><s style="--c:27"></s><b class="tick"></b><b class="grip">drag</b><span class="yours"></span></div><output>?</output></div>
+        <p class="note" data-then="Drag to guess again."><span>Guess this one next.</span><button type="button">Just show me</button></p>
+      </div>
+      <div class="ask later" style="order:9" data-percent="88">
+        <button class="q" type="button"><span>And reads the question again with it</span></button>
+        <div class="meter"><div class="bar" aria-hidden="true"><i></i><i></i><s style="--c:27"></s></div><output>?</output></div>
+      </div>
+      <noscript><p style="order:20">The small model: 31%; The larger model: 81%; And uses the choice from then on: 89%; And reads the question again with it: 88%.</p></noscript>
+    </div>
+  </section>
+
+  <figure id="fig" style="order:5">
+    <figcaption class="record" id="record" aria-live="polite"></figcaption>
+    <div class="stage waiting" id="stage" data-label="Line chart: how often the region is right among 1 to 50 people. The small model falls from 74% to 31%. The larger one falls from 98% to 81%, and to 89% when it chooses one sentence."></div>
+  </figure>
+</div>
+
+<div class="below"><div class="wrap">
+  <section>
+    <h2>What it means</h2>
+    <p>Most of the trouble was the small model’s own. The larger one almost never misses the city, and among 50 people it still finds the region 81% of the time. Choosing one sentence repairs about half of what is missing.</p>
+    <p>Both have a layer that picks the right person, about two thirds of the way through. In the small model the choice comes after the damage. In the larger one it comes in time, so a second reading adds nothing.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>Qwen3-4B-Base with 4 billion parameters and 36 layers, against Qwen2.5-0.5B with 0.5 billion and 24. The same 450 people, two wordings, 900 answers for each length. Rules written in advance fixed which layer makes the choice.</p>
+    <p>The larger model is also newer, so size may not be the only reason. <a href="https://github.com/mekaca/facts-to-use/tree/main/code">Code and results</a></p>
+  </section>
+  <section>
+    <h2>What we asked next</h2>
+    <p>So facts in the prompt become usable as models grow. What about facts stored in the weights?</p>
+    <p><a href="../23/">Experiment 23: a fact in the weights</a></p>
+  </section>
+</div></div>
+<div class="wrap end">
+<p class="kept" id="kept" hidden>Your guesses are kept in this browser only. <button type="button">Clear them and guess again</button></p></div>
 </main>
-<nav class="doors" aria-label="Neighbouring rooms"><a href="../21/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a21{animation:k21 9s ease-in-out infinite;transform-origin:100px -10px}@keyframes k21{0%{transform:rotate(-22deg)}35%{transform:rotate(18deg)}60%,85%{transform:rotate(-6deg)}100%{transform:rotate(-22deg)}}</style><path fill="#1a0b12" d="M0 0h200v150H0z"/><path fill="#2a111b" d="M20 14h160v90H20z"/><g class="a21"><path fill="#fff1c4" opacity=".3" d="M97-6L74 132h52L103-6z"/><ellipse cx="100" cy="131" rx="27" ry="6" fill="#fff1c4" opacity=".55"/></g><g fill="#4a2636"><circle cx="38" cy="96" r="6"/><circle cx="56" cy="92" r="6"/><circle cx="74" cy="96" r="6"/><circle cx="92" cy="92" r="6"/><circle cx="110" cy="96" r="6"/><circle cx="128" cy="92" r="6"/><circle cx="146" cy="96" r="6"/><circle cx="164" cy="92" r="6"/><path d="M28 116q0-12 10-12t10 12zM46 112q0-12 10-12t10 12zM64 116q0-12 10-12t10 12zM82 112q0-12 10-12t10 12zM100 116q0-12 10-12t10 12zM118 112q0-12 10-12t10 12zM136 116q0-12 10-12t10 12zM154 112q0-12 10-12t10 12z"/></g><g fill="#6b3a4e"><circle cx="30" cy="114" r="7"/><circle cx="52" cy="117" r="7"/><circle cx="74" cy="114" r="7"/><circle cx="118" cy="117" r="7"/><circle cx="140" cy="114" r="7"/><circle cx="162" cy="117" r="7"/><path d="M18 138q0-15 12-15t12 15zM40 141q0-15 12-15t12 15zM62 138q0-15 12-15t12 15zM106 141q0-15 12-15t12 15zM128 138q0-15 12-15t12 15zM150 141q0-15 12-15t12 15z"/></g><g><circle cx="96" cy="115" r="7" fill="#e3a57c"/><path fill="#e2513f" d="M84 139q0-15 12-15t12 15z"/></g><path fill="#8f1f2f" d="M0 0h200v14q-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0-12 12-25 0Q12 26 0 14z"/><path fill="#7a1726" d="M0 0h16q4 70-6 150H0zM200 0h-16q-4 70 6 150h10z"/><path fill="#a62b3c" d="M4 0h4q4 70-4 150H2q6-80 2-150zM196 0h-4q-4 70 4 150h2q-6-80-2-150z"/><path fill="#0d060a" d="M0 140h200v10H0z"/></svg><span><small>Before · 21</small><strong>The theatre</strong>Fifty people, one question. Swing the light.</span></a><a href="../23/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a23{animation:k23 3.600s ease-in infinite;transform-origin:158px 26px}@keyframes k23{0%,30%{transform:rotate(-38deg)}42%,52%{transform:none}100%{transform:rotate(-38deg)}}.b23{animation:k23b 3.600s ease-out infinite;transform-origin:102px 88px}@keyframes k23b{0%,42%{transform:none}54%{transform:rotate(-46deg)}78%,100%{transform:none}}.c23{animation:k23c 3.600s linear infinite}@keyframes k23c{0%,46%{opacity:0}52%,84%{opacity:1}92%,100%{opacity:0}}</style><path fill="#e6ddc5" d="M0 0h200v150H0z"/><path fill="#d6ccb0" d="M0 0h200v9H0z"/><path fill="#7f9a86" d="M0 132h200v18H0z"/><g opacity=".55"><path fill="#fffaf0" d="M8 20h26v44H8z"/><path stroke="#8a7f66" stroke-width="1.4" fill="none" d="M21 25v26M21 29q-8 3-8 9M21 29q8 3 8 9M21 51l-5 8M21 51l5 8"/></g><path fill="#5b6d61" d="M26 110h68v8H26zM30 118h6v20h-6zM82 118h6v20h-6z"/><path fill="#b4453a" d="M26 103h68v8H26z"/><g class="b23"><path fill="#e0a57e" d="M96 84h13l2 44H98z"/><path fill="#3c4a52" d="M97 123h15l12 8v6H97z"/></g><path fill="#d0936c" d="M55 50h12v12H55z"/><path fill="#fffaf0" d="M42 70q0-12 12-12h14q11 0 13 11l3 13h18q10 0 10 10t-10 11H50q-9 0-9-9z"/><path fill="#ece2cc" d="M58 66q9-1 11 8l3 13 14 3-1 7-20-2q-5-1-6-6z"/><path fill="#e0a57e" d="M85 90l9 1q4 1 3 4-1 3-5 2l-8-1z"/><path fill="#e0a57e" d="M46 37q0-17 17-17 15 0 16 14l5 8-5 2q0 12-12 12H56q-10-3-10-19z"/><path fill="#4a2f22" d="M44 40q-5-25 19-26 15 0 18 13-12-2-19 3-4 3-4 9l-5-2v10q-7 1-9-7z"/><circle cx="73" cy="36" r="2" fill="#2c3a32"/><path stroke="#9a5a44" stroke-width="1.8" stroke-linecap="round" fill="none" d="M71 48h6"/><g class="a23"><path stroke="#8a5a33" stroke-width="5" stroke-linecap="round" d="M162 28l-34 46"/><path fill="#b4453a" d="M116 70l10-10 14 12-14 14z"/></g><g class="c23"><path fill="#fff" d="M96 14h64q6 0 6 6v16q0 6-6 6H98l-11 6 3-10q-2-1-2-4V20q0-6 8-6z"/><text x="128" y="33" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#b4453a">Calgary!</text></g></svg><span><small>Next · 23</small><strong>The reflex</strong>Tap the knee. It always says the same thing.</span></a></nav>
-<script>
-{
-// Recorded points above chance with 1, 5, 10, 25 and 50 facts in the prompt. The larger model was not tried with ten.
-const N = [1, 5, 10, 25, 50], SMALL = [47.2, 16.3, 9.9, 5.1, 3.2], BIG = [70.3, 60.2, null, 56.9, 54.9], INK = "#24365e", BALL = ["#d9432f", "#f0b53a", "#2f8f88", "#5a6fb0", "#e8829a"];
-const SAY = [["One ball. Easy.", "With a single fact in the prompt the small model names the region 47 points above a guess, the big one 70. Neither says the city on the way."], ["Five balls.", "Four facts about other people are enough: the small one falls from 47 to 16. The big one still has 60 of its 70."], ["Ten for the small one.", "10 points are left. The big one was not tried with ten, so it takes a break."], ["Twenty-five.", "The small one is down to 5 points. The big one stands at 57 and hardly looks up."], ["Fifty.", "3 points against 55. The big one keeps 78% of what it does with one fact. The collapse of the small one does not happen here."]];
-const told = $("#told"), tell = (a, b) => told.replaceChildren(make("strong", {}, a), b), s = { k: 0, busy: 0 }; let W = 0, H = 0; const pad = sheet($("#ring"), (w, h) => { W = w; H = h; });
-const act = [0, 1].map(big => ({ big, air: [], fall: [], pile: 0, cap: 1, due: 0, rest: false, look: 0 }));
-const spot = a => { const f = Math.min(1, H / 450) * (W < 700 ? .62 : 1), k = f * (a.big ? 1.32 : .86), x = W * (a.big ? (W < 700 ? .74 : .7) : (W < 700 ? .25 : .3)), y = H - 26; return { x, y, k, hy: y - 104 * k, r: (W < 700 ? 5.6 : 8.6) }; };
-const slot = (a, i) => { const { x, y, r } = spot(a), base = 15; let row = 0, left = i; while (left >= base - row) { left -= base - row; row++; } return [x + (left % 2 ? 1 : -1) * Math.ceil(left / 2) * 2 * r + (row % 2 ? r : 0), y - r - row * r * 1.72]; };
-const where = (a, b) => { const { x, k, hy } = spot(a), h = 46 * k, u2 = b.p < .5 ? b.p * 2 : b.p * 2 - 1, dir = b.p < .5 ? 1 : -1, n = a.air.length, top = (n < 3 ? 70 : 62 + b.lane * (n > 12 ? 30 : 18)) * k; return [x + dir * lerp(-h, h, u2), hy - 4 * top * u2 * (1 - u2)]; };
-function person(c, a, t) {
-  const { x, y, k } = spot(a), n = a.air.length, sweat = !a.big && a.fall.length + a.pile > 0, bob = Math.sin(t * (a.rest ? 1.4 : 7)) * (n && !a.rest ? 2.4 : 1) * k; c.save(); c.translate(x, y); c.lineCap = "round"; c.lineJoin = "round";
-  c.fillStyle = "rgba(60,30,0,.2)"; c.beginPath(); c.ellipse(0, 0, 56 * k, 8 * k, 0, 0, TAU); c.fill(); c.fillStyle = a.big ? "#8a2a1a" : "#c98a2a"; c.beginPath(); c.moveTo(-50 * k, 0); c.lineTo(-40 * k, -24 * k); c.lineTo(40 * k, -24 * k); c.lineTo(50 * k, 0); c.fill(); c.fillStyle = "#fffaf0"; for (let i = -2; i < 3; i++) { c.beginPath(); c.arc(i * 17 * k, -12 * k, 3.4 * k, 0, TAU); c.fill(); }
-  c.translate(0, -24 * k + bob * .4); c.strokeStyle = INK; c.lineWidth = 13 * k; c.beginPath(); c.moveTo(-11 * k, -44 * k); c.lineTo(-13 * k, -4 * k); c.moveTo(11 * k, -44 * k); c.lineTo(13 * k, -4 * k); c.stroke(); c.fillStyle = a.big ? "#2f8f88" : "#d9432f"; c.beginPath(); c.moveTo(-23 * k, -40 * k); c.quadraticCurveTo(-28 * k, -92 * k, 0, -94 * k); c.quadraticCurveTo(28 * k, -92 * k, 23 * k, -40 * k); c.closePath(); c.fill(); c.fillStyle = "#ffc86a"; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(0, (-80 + i * 13) * k, 2.8 * k, 0, TAU); c.fill(); }
-  c.strokeStyle = a.big ? "#2f8f88" : "#d9432f"; c.lineWidth = 10 * k; const swing = Math.sin(t * 7) * 6 * k; c.beginPath(); if (a.rest) { c.moveTo(-21 * k, -80 * k); c.quadraticCurveTo(-34 * k, -58 * k, 8 * k, -62 * k); c.moveTo(21 * k, -80 * k); c.quadraticCurveTo(34 * k, -52 * k, -8 * k, -56 * k); } else { c.moveTo(-20 * k, -82 * k); c.quadraticCurveTo(-46 * k, -64 * k, -46 * k, -76 * k + swing); c.moveTo(20 * k, -82 * k); c.quadraticCurveTo(46 * k, -64 * k, 46 * k, -76 * k - swing); } c.stroke();
-  const skin = a.big ? "#8d5a3b" : "#eab58e"; if (!a.rest) { c.fillStyle = skin; for (const d of [-1, 1]) { c.beginPath(); c.arc(d * 46 * k, -78 * k - d * swing, 7 * k, 0, TAU); c.fill(); } }
-  c.translate(Math.sin(t * 1.7) * 1.5 * k, -112 * k + bob); c.fillStyle = skin; c.beginPath(); c.arc(0, 0, 21 * k, 0, TAU); c.fill(); if (a.big) { c.fillStyle = INK; c.fillRect(-28 * k, -17 * k, 56 * k, 6 * k); c.fillRect(-18 * k, -46 * k, 36 * k, 31 * k); c.fillStyle = "#d9432f"; c.fillRect(-18 * k, -24 * k, 36 * k, 7 * k); c.strokeStyle = "#1d0f09"; c.lineWidth = 3.4 * k; c.beginPath(); c.moveTo(-13 * k, 9 * k); c.quadraticCurveTo(-6 * k, 3 * k, 0, 7 * k); c.quadraticCurveTo(6 * k, 3 * k, 13 * k, 9 * k); c.stroke(); } else { c.fillStyle = "#5a6fb0"; c.beginPath(); c.moveTo(-17 * k, -13 * k); c.lineTo(0, -52 * k); c.lineTo(17 * k, -13 * k); c.fill(); c.fillStyle = "#fffaf0"; c.beginPath(); c.arc(0, -52 * k, 5 * k, 0, TAU); c.fill(); c.fillStyle = "#d9432f"; c.beginPath(); c.arc(0, 3 * k, 5 * k, 0, TAU); c.fill(); }
-  c.fillStyle = "#1d0f09"; const ey = a.rest ? 0 : -3.4 * k; for (const d of [-1, 1]) { c.beginPath(); c.arc(d * 7.5 * k, -5 * k + ey * .5, 2.3 * k, 0, TAU); c.fill(); } if (sweat) { c.fillStyle = "#5fb0d6"; for (let i = 0; i < 3; i++) { const u = (t * 1.3 + i / 3) % 1, d = i % 2 ? 1 : -1; c.globalAlpha = 1 - u; c.beginPath(); c.ellipse(d * (22 + 14 * u) * k, (-14 + 22 * u * u - 10 * u) * k, 2.4 * k, 4 * k, d * .5, 0, TAU); c.fill(); } c.globalAlpha = 1; c.strokeStyle = "#1d0f09"; c.lineWidth = 2 * k; c.beginPath(); c.arc(0, 15 * k, 5 * k, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); } else if (!a.big) { c.strokeStyle = "#1d0f09"; c.lineWidth = 2 * k; c.beginPath(); c.arc(0, 7 * k, 7 * k, .3, Math.PI - .3); c.stroke(); } c.restore();
-}
-const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = "rgba(255,255,255,.5)"; c.beginPath(); c.arc(x - r * .3, y - r * .35, r * .3, 0, TAU); c.fill(); };
-let shots = []; const box = () => [W * .5, H - 26, W < 700 ? 30 : 46];
-every($("#stage"), (dt, t) => {
-  const c = pad.c; if (!W) return; c.clearRect(0, 0, W, H); c.fillStyle = "#e3b45c"; c.fillRect(0, H - 60, W, 60); c.fillStyle = "#d9432f"; c.fillRect(0, H - 60, W, 7); c.fillStyle = "#fffaf0"; for (let i = 0; i < W; i += 44) c.fillRect(i, H - 60, 22, 7); for (const a of act) { const { x } = spot(a), g = c.createRadialGradient(x, H - 26, 10, x, H - 26, W * .2); g.addColorStop(0, "rgba(255,250,220,.75)"); g.addColorStop(1, "rgba(255,250,220,0)"); c.fillStyle = g; c.fillRect(0, H - 60, W, 60); }
-  const [bx, by, bw] = box(); for (const a of act) {
-    const { k, r } = spot(a); person(c, a, t); for (const b of a.air) { b.p = (b.p + dt / (a.big ? 1.25 : 1.05)) % 1; const [x, y] = where(a, b); b.x = x; b.y = y; dot(c, x, y, r, b.c); }
-    if (a.air.length > a.cap && !shots.some(q => q.a === a)) { a.due -= dt; if (a.due <= 0) { a.due = clamp(1.1 / (a.air.length - a.cap), .03, .3); const b = a.air.splice(Math.floor(Math.random() * a.air.length), 1)[0]; a.fall.push({ ...b, x0: b.x, y0: b.y, t: 0, to: a.pile++ }); if (Math.random() < .5) sound.play("wood", .4); } }
-    for (const f of a.fall) { f.t = Math.min(1, f.t + dt / 1.1); const [x, y] = slot(a, f.to); dot(c, lerp(f.x0, x, Math.min(1, f.t * 1.25)), lerp(f.y0, y, ease.bounce(f.t)), r, f.c); }
-  }
-  c.fillStyle = "#a8652c"; c.fillRect(bx - bw, by - bw * 1.1, bw * 2, bw * 1.1); c.fillStyle = "#c98246"; for (let i = 0; i < 3; i++) c.fillRect(bx - bw, by - bw * (1.1 - i * .37), bw * 2, bw * .3); c.fillStyle = INK; c.font = `400 ${bw * .72}px circus`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(N[s.k], bx, by - bw * .52);
-  for (const q of shots) { q.t += dt; if (q.t < 0) continue; const u = Math.min(1, q.t / .75), { x, hy, r } = spot(q.a); dot(c, lerp(bx, x, u), lerp(by - bw, hy, u) - 4 * H * .34 * u * (1 - u), r, q.c); if (u >= 1) { q.done = true; q.a.air.push({ p: q.p, lane: q.lane, c: q.c, x: x, y: hy }); } } shots = shots.filter(q => !q.done);
-});
-function throwAll(k) {
-  s.k = k; const n = N[k]; $$("#crates button").forEach((b, i) => b.setAttribute("aria-pressed", i === k)); shots = []; sound.play("pop");
-  for (const a of act) { const v = (a.big ? BIG : SMALL), rest = v[k] === null; a.rest = rest; a.air = []; a.fall = []; a.pile = 0; a.due = .5; a.cap = rest ? 0 : Math.max(1, Math.round(n * v[k] / v[0])); if (!rest) for (let i = 0; i < n; i++) shots.push({ a, t: -i * Math.min(.12, 1.5 / n), p: (i * .618034) % 1, lane: (i * 3) % 5, c: BALL[(i + a.big) % 5] }); if (calm) { const all = shots.filter(q => q.a === a); all.forEach((q, i) => { if (i < a.cap) a.air.push({ p: q.p, lane: q.lane, c: q.c }); else a.fall.push({ c: q.c, x0: 0, y0: 0, t: 1, to: a.pile++ }); }); shots = shots.filter(q => q.a !== a); } }
-  $("#s0").textContent = "+" + Math.round(SMALL[k]); const b = BIG[k]; $("#s1").textContent = b === null ? "not tried" : "+" + Math.round(b); $("#r").classList.toggle("no", b === null); $("#u1").hidden = b === null; tell(...SAY[k]);
-}
-$("#crates").append(...N.map((n, i) => make("button", { type: "button", "aria-label": `${n} fact${n > 1 ? "s" : ""}`, onclick: () => throwAll(i) }, make(":svg", { viewBox: "0 0 86 74", "aria-hidden": "true" }, ...(n > 1 ? [0, 1, 2, 3].slice(0, Math.min(4, n)) : [1.5]).map(j => make(":circle", { cx: 16 + j * 18, cy: 15, r: 9, fill: BALL[Math.floor(j)] })), make(":path", { class: "w", d: "M4 18h78v52H4z", fill: "#e8b878" }), make(":path", { d: "M4 31h78M4 57h78", stroke: "#a8652c", "stroke-width": 2.5 }), make(":text", { x: 43, y: 54, "text-anchor": "middle" }, n)))));
-$("#ring").addEventListener("click", () => throwAll((s.k + 1) % 5)); throwAll(1); attract(async live => { for (const k of [4, 0, 1, 2, 3]) { await wait(4600); if (!live()) return; throwAll(k); } }, 1400);
-}
-</script>
+
+<script src="../page.js?d073271e"></script>
+<script src="data.js?d073271e"></script>
+<script src="run.js?d073271e"></script>
 </body>
 </html>
