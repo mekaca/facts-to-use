@@ -3,62 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A harder world · From Facts to Use</title>
-<meta name="description" content="Give a tiny network more topics than it can keep apart, and watch the first ones go.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="A harder world">
-<meta property="og:description" content="Give a tiny network more topics than it can keep apart, and watch the first ones go.">
+<title>The quilt · From Facts to Use</title>
+<meta name="description" content="Pull the quilt wider until its colours start to run. Experiment 02 of 29: A harder world.">
+<meta name="theme-color" content="#cfe0dc">
+<meta property="og:title" content="The quilt · From Facts to Use">
+<meta property="og:description" content="Pull the quilt wider until its colours start to run. Experiment 02 of 29: A harder world.">
 <meta property="og:url" content="https://mekaca.github.io/facts-to-use/02/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16H32' stroke='%237b858f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%231f2328' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../play.css">
-<script src="../play.js"></script>
+<meta property="og:image" content="https://mekaca.github.io/facts-to-use/02/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cfe0dc'/%3E%3Cpath d='M16 4v5M10 13h12l2 12H8z' fill='%23d9633f' stroke='%23d9633f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../room.css">
+<style>
+@font-face{font-family:"script";src:url(../fonts/script.woff2) format("woff2");font-display:swap}
+:root{--bg:#cfe0dc;--ink:#3a2a20;--accent:#d9633f;--on:#17120f;--paper:#fbf5e9;--text:#3a2a20;--quiet:#7a6552;--rule:#e4d6bd;--chart:#b94a28;--face:"script",Georgia,serif}
+.scene { background: linear-gradient(#bfe0ea, #dff0ea 52%, #b9d6a4 52.2%, #a5c98f); }
+.head h1 { color: #b9402a; font-size: clamp(46px, 7vw, 104px); }
+.head .lure { color: #3a2a20; }
+.stage { min-height: 330px; }
+#line { position: absolute; inset: 0; width: 100%; height: 100%; }
+#corner { position: absolute; width: 64px; height: 64px; margin: -32px; padding: 0; border: 0; background: none; cursor: nwse-resize; touch-action: none; }
+#corner svg { width: 100%; height: 100%; overflow: visible; }
+.desk { display: grid; grid-template-columns: minmax(280px, 1.2fr) auto auto; gap: 12px clamp(18px, 3vw, 44px); align-items: center; background: #fbf5e9; color: #3a2a20; border-top: 4px dashed #d9633f; }
+#told { min-height: 84px; font-size: 16px; line-height: 1.45; }
+#told strong { display: block; font: 400 clamp(23px, 2.2vw, 30px)/1.15 var(--face); color: #b9402a; margin-bottom: 3px; }
+#spools { border: 0; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 6px; }
+#spools legend { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+#spools label { position: relative; text-align: center; font-size: 15px; font-weight: 600; padding: 4px 8px 6px; border-radius: 10px; }
+#spools input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#spools svg { display: block; margin: 0 auto 2px; }
+#spools label:has(:checked) { background: #f3d9a8; } #spools label:has(:focus-visible) { outline: 3px solid #d9633f; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; } .keys .btn { font-size: 16px; padding: 0 18px; border-color: #3a2a20; color: #3a2a20; } .keys .go { background: #d9633f; border-color: #d9633f; color: #17120f; }
+@media (max-width: 900px) { .desk { grid-template-columns: 1fr; gap: 8px; } #told { min-height: 100px; } .keys .btn { min-height: 44px; } }
+</style>
+<script src="../room.js"></script>
 </head>
-<body style="--line:var(--lab)">
-<header><a href="https://github.com/mekaca/facts-to-use">From Facts to Use</a><a href="../">All playable experiments</a></header>
+<body data-room="02">
+<header class="plate"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.500M6 10v10h12V10M10.5 20v-6h3v6"/></svg>The house</a><span class="gap"></span><button id="sound" class="round" type="button" aria-pressed="false" aria-label="Turn sound on" data-on="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M18.5 5.500q6.5 6.5 0 13" data-off="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><a class="round" href="../01/" aria-label="Room 01: The mountain window">‹</a><a class="round" href="../03/" aria-label="Room 03: The town at night">›</a></header>
 <main>
-  <h1>A harder world</h1>
-  <noscript><p>This page needs JavaScript. The results are on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
-  <p class="lead">Now the world holds many unrelated topics, each with an answer of its own. The network learns the first half of them, then the second half. Add topics until the first half falls apart. Then see what brings it back.</p>
-
-  <svg id="world" role="img"></svg>
-  <p id="verdict" class="verdict" aria-live="polite"></p>
-
-  <p class="ask" id="q1">Topics in the world</p>
-  <div class="stops" role="radiogroup" aria-labelledby="q1">
-    <label><input type="radio" name="topics" value="4" checked>4</label><label><input type="radio" name="topics" value="8">8</label><label><input type="radio" name="topics" value="16">16</label><label><input type="radio" name="topics" value="32">32</label><label><input type="radio" name="topics" value="64">64</label><label><input type="radio" name="topics" value="128">128</label>
-  </div>
-
-  <p class="ask" id="q2">Units in the network</p>
-  <div class="stops" role="radiogroup" aria-labelledby="q2">
-    <label><input type="radio" name="units" value="200" checked>200</label><label><input type="radio" name="units" value="2000">2,000</label><label><input type="radio" name="units" value="20000">20,000</label>
-  </div>
-
-  <div class="scale" style="margin-top:22px">
-    <label for="share">Units that carry each memory <output id="percent" for="share"></output></label>
-    <input id="share" type="range" min="0" max="8" step="1" value="6">
-    <div class="ends"><span>few</span><span>half of them</span></div>
-  </div>
-  <div class="row" style="margin-top:14px">
-    <button class="go" id="best">Use the best share</button>
-    <button id="mix" aria-pressed="false">Mix the halves</button>
-    <button id="again">New world</button>
-  </div>
-
-  <h2>Error on the first half</h2>
-  <svg id="landscape" aria-hidden="true"></svg>
-  <div class="figures">
-    <div><i style="background:var(--first)"></i><span id="nameA"></span><b id="errorA">…</b></div>
-    <div id="rowB"><i style="background:var(--second)"></i><span>after learning the second half too</span><b id="errorB">…</b></div>
-  </div>
-  <p class="note">0 is perfect, 1 is knowing nothing. The numbers belong to the world above, trained in your browser. The lines are averages over ten worlds, from the original code.</p>
-
-  <div class="text">
-    <h2>Why it happens</h2>
-    <p>Every topic claims some units. With few topics the claims hardly overlap. With many, unrelated topics have to share, and whatever comes last wins. Then the first topics are not just forgotten: they get the answers of the later ones, which is worse than knowing nothing.</p>
-    <p>Room helps, and only together with sparse memories. A network of 20,000 units that uses a small part of them for each memory keeps 128 topics almost as well as one that sees everything mixed.</p>
-  </div>
-
-<script id="core">
+<section class="scene" id="scene" aria-labelledby="title">
+<div class="head row"><h1 id="title">The quilt</h1><p class="lure">Every patch is a topic. Its frame is the right answer, its middle is what the network says. Pull the corner to add topics, until the first half takes on the colours of the second.</p></div>
+<div class="stage" id="stage"><canvas id="line" role="img" aria-label="A quilt of topics on a washing line"></canvas>
+  <button id="corner" type="button" aria-label="Number of topics. Drag, or use the arrow keys."><svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="21" fill="#d9633f" stroke="#fff7e6" stroke-width="4"/><path d="M-9-9L9 9M9-1V9H-1M-9 1V-9H1" stroke="#fff7e6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="desk">
+  <div id="told" aria-live="polite"></div>
+  <fieldset id="spools"><legend>Units in the network</legend></fieldset>
+  <div class="keys"><button class="btn go" id="again" type="button">Sew another</button><button class="btn" id="mix" type="button" aria-pressed="false">Mix both halves</button></div>
+</div>
+<a class="more" href="#record">The experiment behind it</a>
+</section>
+<noscript><p style="padding:24px">This room needs JavaScript. Its results are below and on <a href="https://github.com/mekaca/facts-to-use">GitHub</a>.</p></noscript>
+<section class="record" id="record">
+<p class="small">Experiment 02 of 29 · A harder world · One layer of 200 to 20,000 units, ten seeds</p>
+<h2>Does that middle band survive when the world holds many unrelated topics?</h2>
+<p class="found">Not in a small network. With 200 units the error grows from 0.13 at 4 topics to 1.51 at 128, worse than knowing nothing. With 20,000 units and 0.5% of them active, learning in sequence comes close to learning everything mixed.</p>
+<figure class="chart"><figcaption>Error after learning in sequence</figcaption><div class="bar main"><span>200 units, 4 topics</span><i><b style="--v:8.1%"></b></i><strong>0.13</strong></div><div class="bar main"><span>200 units, 32 topics</span><i><b style="--v:55.0%"></b></i><strong>0.88</strong></div><div class="bar main"><span>200 units, 128 topics</span><i><b style="--v:94.4%"></b></i><strong>1.51</strong></div><div class="bar main"><span>20,000 units, 128 topics</span><i><b style="--v:10.0%"></b></i><strong>0.16</strong></div><div class="bar ref"><span>the same, everything mixed</span><i><b style="--v:6.2%"></b></i><strong>0.10</strong></div><div class="bar ref"><span>knowing nothing</span><i><b style="--v:62.5%"></b></i><strong>1.00</strong></div></figure>
+<h3>How it was done</h3>
+<p>Every topic has its own random answers. Half of the topics are taught first and half later, or all of them mixed together. An error of 1 means knowing nothing.</p>
+<h3>What is real in this room</h3>
+<p>The quilt is trained live in your browser, with the same model and learning rule as the script. The chart is from the original run.</p>
+<p class="files"><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/02-a-harder-world.md">The full record on GitHub</a><a href="https://github.com/mekaca/facts-to-use/blob/main/code/02_zor_dunya.py">The script</a></p>
+</section>
+</main>
+<nav class="doors" aria-label="Neighbouring rooms"><a href="../01/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a01{animation:k01 7s ease-in-out infinite;transform-origin:60px 114px}@keyframes k01{0%,30%{transform:scaleY(1)}62%,82%{transform:scaleY(.26)}100%{transform:scaleY(1)}}.b01{opacity:0;animation:k01b 7s linear infinite}@keyframes k01b{0%,32%{opacity:0;transform:none}42%{opacity:1}62%,100%{opacity:0;transform:translateY(50px)}}</style><path fill="#33245c" d="M0 0h200v150H0z"/><path fill="#1d1438" d="M0 126h200v24H0z"/><clipPath id="c01"><rect x="18" y="14" width="164" height="98" rx="5"/></clipPath><g clip-path="url(#c01)"><path fill="#6b4090" d="M18 14h164v100H18z"/><path fill="#b85a80" d="M18 46h164v68H18z"/><path fill="#ef8063" d="M18 70h164v44H18z"/><path fill="#ffc680" d="M18 92h164v22H18z"/><path fill="#fff3d6" d="M36 26h2v2h-2zM62 34h2v2h-2zM152 24h2v2h-2zM128 32h2v2h-2zM90 24h2v2h-2z"/><circle cx="108" cy="82" r="15" fill="#fff0c9"/><g class="a01"><path fill="#523376" d="M4 114l30-54 14 16 20-34 36 72z"/><path fill="#fff" opacity=".85" d="M68 42l8 16-8-4-7 6-3-2z"/></g><path fill="#33204f" d="M84 114l28-40 12 12 26-46 46 74z"/><path fill="#fff" opacity=".85" d="M150 40l9 15-9-4-7 5-3-1z"/><g class="b01" fill="#3b2459"><path d="M58 58l6 1-2 6-6-1zM38 66l5 1-1 5-5-2zM74 66l7 1-2 6-6-2zM50 78l5 0-1 5-4-1zM84 80l5 1-2 5-5-2z"/></g></g><rect x="18" y="14" width="164" height="98" rx="5" fill="none" stroke="#150d2c" stroke-width="6"/><path stroke="#150d2c" stroke-width="3" d="M100 14v98"/><path fill="#150d2c" d="M8 112h184v7H8z"/><path fill="#e9b872" d="M150 106l20-8 2 4-20 8z"/><path fill="#150d2c" d="M150 106l-5 5 7-1z"/></svg><span><small>Before · 01</small><strong>The mountain window</strong>Draw a mountain range. A tiny network will try to remember it.</span></a><a href="../03/"><svg viewBox="0 0 200 150" aria-hidden="true"><style>.a03{animation:k03 8s steps(1) infinite}@keyframes k03{0%{opacity:1}30%{opacity:.07}70%{opacity:1}}.a03.b{animation-delay:.5s}.a03.c{animation-delay:1s}.a03.d{animation-delay:1.5s}.m03{animation:k03m 8s ease-in-out infinite}@keyframes k03m{0%,45%{transform:translateY(-34px)}72%,92%{transform:none}100%{transform:translateY(-34px)}}</style><path fill="#13224f" d="M0 0h200v150H0z"/><path fill="#1b2f68" d="M0 62h200v88H0z"/><path fill="#fff" opacity=".8" d="M20 16h2v2h-2zM58 28h2v2h-2zM96 12h2v2h-2zM176 34h2v2h-2zM122 26h2v2h-2zM38 42h2v2h-2z"/><g class="m03"><circle cx="150" cy="30" r="15" fill="#ffe9ae"/><circle cx="156" cy="26" r="13" fill="#13224f"/></g><g fill="#0b1433"><path d="M8 66l20-16 20 16v70H8z"/><path d="M48 80h30v56H48z"/><path d="M46 80l17-12 17 12z"/><path d="M78 52h34v84H78z"/><path d="M95 32l17 20H78z"/><path d="M112 74h36v62h-36z"/><path d="M148 60l22-17 22 17v76h-44z"/></g><g fill="#ffd46e"><path class="a03" d="M15 72h9v10h-9z"/><path class="a03 c" d="M31 72h9v10h-9z"/><path d="M15 92h9v10h-9z"/><path class="a03 b" d="M31 92h9v10h-9z"/><path class="a03 d" d="M54 88h8v9h-8z"/><path class="a03" d="M66 88h8v9h-8z"/><path class="a03 b" d="M54 106h8v9h-8z"/><path class="a03 c" d="M83 60h9v9h-9z"/><path class="a03" d="M98 60h9v9h-9z"/><path class="a03 d" d="M83 78h9v9h-9z"/><path d="M98 78h9v9h-9z"/><path class="a03 b" d="M83 96h9v9h-9z"/><path class="a03 c" d="M118 82h9v9h-9z"/><path class="a03 d" d="M133 82h9v9h-9z"/><path class="a03" d="M118 100h9v9h-9z"/><path class="a03 b" d="M155 68h9v10h-9z"/><path class="a03" d="M174 68h9v10h-9z"/><path class="a03 d" d="M155 88h9v10h-9z"/><path class="a03 c" d="M174 88h9v10h-9z"/></g><path fill="#070d24" d="M0 126h200v24H0z"/><path stroke="#53628f" stroke-width="1.6" d="M0 134h200M0 139h200"/><g><path fill="#c4483b" d="M18 118h30v15H18zM52 118h30v15H52z"/><path fill="#ffe9ae" d="M22 121h6v6h-6zM31 121h6v6h-6zM40 121h5v6h-5zM56 121h6v6h-6zM65 121h6v6h-6zM74 121h5v6h-5z"/><path fill="#222" d="M22 131h6v5h-6zM38 131h6v5h-6zM56 131h6v5h-6zM72 131h6v5h-6z"/></g></svg><span><small>Next · 03</small><strong>The town at night</strong>Two hundred newcomers arrive tonight. Whose lights go out?</span></a></nav>
+<script>
+{
 // The model of code/02_zor_dunya.py: random projections, the k strongest units fire, a linear readout, normalised LMS.
 const core = () => {
   const DIM = 50, NOISE = 0.5, TRAIN = 5, EPOCHS = 50, RATE = 0.5;
@@ -123,84 +133,65 @@ const core = () => {
   };
   return { makeWorld, live };
 };
-</script>
-<script>
-{
-  const state = { seed: 1, mixed: false, data: null, run: null, id: 0 };
-  // Training runs beside the page, so that the page stays responsive with 20,000 units. Of several waiting requests only the last is run.
-  const worker = new Worker(URL.createObjectURL(new Blob([`const { makeWorld, live } = (${core})(); let key = "", world, next = null;
-    const run = () => { const m = next, k = [m.topics, m.units, m.seed].join(); next = null; if (k !== key) { world = makeWorld(m); key = k; }
-      postMessage({ id: m.id, ...live(world, m.share, m.seed, m.mixed) }); };
-    onmessage = ({ data }) => { if (!next) setTimeout(run); next = data; };`], { type: "text/javascript" })));
-  const topics = () => +chosen("topics"), units = () => +chosen("units"), share = () => state.data.active[$("share").value];
+const SIZES = [4, 8, 16, 32, 64, 128], GRID = { 4: [2, 2], 8: [4, 2], 16: [4, 4], 32: [8, 4], 64: [8, 8], 128: [16, 8] }, UNITS = [200, 2000, 20000];
+const s = { size: 2, units: 200, seed: 1, mixed: false, id: 0, run: null, show: null, wide: .5, drip: 0 }; let table = null;
+const canvas = $("#line"), corner = $("#corner"), told = $("#told");
+const tell = (a, b) => told.replaceChildren(make("strong", {}, a), b);
+// Training runs in a worker, so the quilt keeps swaying. Of several requests only the last one is answered.
+const worker = new Worker(URL.createObjectURL(new Blob([`const { makeWorld, live } = (${core})(); let key = "", world, next = null;
+  const run = () => { const m = next, k = [m.topics, m.units, m.seed].join(); next = null; if (k !== key) { world = makeWorld(m); key = k; } postMessage({ id: m.id, ...live(world, m.share, m.seed, m.mixed) }); };
+  onmessage = ({ data }) => { if (!next) setTimeout(run); next = data; };`], { type: "text/javascript" })));
+function best() { const rows = table.mean[s.units][SIZES[s.size]], j = s.mixed ? 2 : 1; return table.active[rows.reduce((b, r, i) => r[j] !== null && (b < 0 || r[j] < rows[b][j]) ? i : b, -1)]; }
+function ask() {
+  if (!table) return; const topics = SIZES[s.size], share = best(); s.run = null; s.drip = 0;
+  tell(`${topics} topics, ${s.units.toLocaleString("en")} units`, "Sewing the first half…"); worker.postMessage({ id: ++s.id, topics, units: s.units, tests: s.units > 2000 ? 4 : 12, share, seed: s.seed, mixed: s.mixed });
+}
+worker.onmessage = async ({ data }) => {
+  if (data.id !== s.id) return; s.run = data; const id = s.id, n = data.answers.length, zero = Array(n).fill(0), before = data.before ?? data.now; s.show = zero; s.drip = 0;
+  await tween(900, t => { if (id === s.id) s.show = before.map(v => v * t); }); if (id !== s.id) return;
+  if (data.before) { tell(`The first half has ${data.a < .25 ? "taken well" : data.a < .7 ? "taken, more or less" : "hardly taken"}.`, "Now the second half is sewn on."); sound.play("paper"); await wait(700); if (id !== s.id) return; await tween(1700, t => { if (id === s.id) { s.show = before.map((v, i) => lerp(v, data.now[i], t)); s.drip = t; } }); if (id !== s.id) return; }
+  const a = data.a.toFixed(2), b = data.b.toFixed(2), share = `${+(100 * best()).toFixed(1)}% of the units work on each memory. `;
+  if (s.mixed) return tell(data.a > .4 ? "Too much for so few threads." : "Every patch keeps its colour.", `${share}The error on the first half is ${a}. Nothing was sewn last, so nothing ran.`);
+  tell(data.b > 1 ? "The colours have run." : data.b > .4 ? "The first half is fading." : data.b > .25 ? "A little has run." : "The colours hold.", `${share}Error on the first half: ${a} at first, ${b} once the second half was on. Knowing nothing would give 1.`); if (data.b > .4) sound.play("drip");
+};
 
-  let slow;
-  function ask() {
-    const least = state.data.active.findIndex(a => Math.round(a * units()) >= 1);
-    $("share").min = least; if (+$("share").value < least) $("share").value = least;
-    label(); landscape();
-    clearTimeout(slow); slow = setTimeout(() => { say("Training…", "The network is learning this world in your browser."); $("errorA").textContent = $("errorB").textContent = "…"; }, 350);
-    worker.postMessage({ id: ++state.id, topics: topics(), units: units(), tests: units() > 2000 ? 4 : 12, share: share(), seed: state.seed, mixed: state.mixed });
+// Drawing: answers are colours, from teal over cream to brick.
+const STOPS = [[-2.4, [28, 96, 110]], [-1.1, [74, 163, 150]], [0, [246, 228, 190]], [1.1, [232, 152, 66]], [2.4, [184, 52, 42]]];
+const dye = v => { v = clamp(v, -2.4, 2.4); let i = 0; while (i < 3 && v > STOPS[i + 1][0]) i++; const [a, p] = STOPS[i], [b, q] = STOPS[i + 1], t = (v - a) / (b - a); return `rgb(${p.map((c, j) => Math.round(lerp(c, q[j], t))).join()})`; };
+const pad = sheet(canvas), frame = { x: 0, y: 0, w: 0, h: 0 };
+every(canvas, (dt, t) => {
+  const { c, w, h } = pad; if (!w) return; c.clearRect(0, 0, w, h); const small = w < 700, n = SIZES[s.size], [cols, rows] = GRID[n];
+  const want = small ? .5 + .4 * s.size / 5 : .3 + .52 * s.size / 5; s.wide += ((s.pull ?? want) - s.wide) * Math.min(1, dt * 9);
+  const Q = { w: w * s.wide, h: Math.min(h * .8, w * s.wide * .86), x: (w - w * s.wide) / 2, y: 34 }; Object.assign(frame, Q);
+  const sway = (u, v) => [Q.x + u * Q.w + Math.sin(t * 1.3 + u * 3 + v) * 5 * v, Q.y + Math.sin(u * 3.14) * 8 + v * Q.h + Math.sin(t * 1.7 + u * 6) * 5 * v];
+  c.strokeStyle = "#5a4032"; c.lineWidth = 4; c.beginPath(); c.moveTo(-10, 22); c.quadraticCurveTo(w / 2, 54, w + 10, 22); c.stroke();
+  // Shadow on the grass, then the cloth.
+  c.fillStyle = "rgba(40,70,40,.18)"; c.beginPath(); c.ellipse(w / 2, Math.min(h - 8, Q.y + Q.h + 26), Q.w * .52, 11, 0, 0, TAU); c.fill();
+  const quad = (u0, v0, u1, v1, fill, stroke) => { c.beginPath(); for (const [u, v] of [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]) c.lineTo(...sway(u, v)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.stroke(); } };
+  quad(-.018, -.02, 1.018, 1.02, "#fff7e6");
+  const r = s.run, gap = n > 60 ? .004 : .006;
+  for (let i = 0; i < n; i++) {
+    const half = n / 2, second = i >= half, k = i % half, cx = k % (cols / 2) + (second ? cols / 2 : 0), cy = Math.floor(k / (cols / 2)), u0 = cx / cols + gap, u1 = (cx + 1) / cols - gap, v0 = cy / rows + gap, v1 = (cy + 1) / rows - gap;
+    if (!r || r.answers.length !== n) { quad(u0, v0, u1, v1, (cx + cy) % 2 ? "#efe0c2" : "#e4d2ae"); continue; }
+    const mu = (u1 - u0) * .2, mv = (v1 - v0) * .2; quad(u0, v0, u1, v1, dye(r.answers[i])); quad(u0 + mu, v0 + mv, u1 - mu, v1 - mv, dye(s.show[i]));
+    const off = Math.abs(s.show[i] - r.answers[i]);
+    if (!second && !s.mixed && s.drip > .1 && off > .8) { const [x, y] = sway((u0 + u1) / 2 + (i % 3 - 1) * mu * .7, v1 - mv), len = Math.min(off * 9, 30) * s.drip * (small ? .7 : 1.2); c.fillStyle = dye(s.show[i]); c.beginPath(); c.roundRect(x - 2.5, y - 2, 5, len, 2.5); c.fill(); }
+    if (n <= 32) { c.setLineDash([5, 5]); c.lineWidth = 1.6; quad(u0 + mu * .5, v0 + mv * .5, u1 - mu * .5, v1 - mv * .5, null, "rgba(255,250,235,.85)"); c.setLineDash([]); }
   }
-  worker.onmessage = ({ data }) => { if (data.id !== state.id) return; clearTimeout(slow); state.run = data; draw(); report(); };
-
-  function label() {
-    const s = share(), n = Math.max(1, Math.round(s * units()));
-    $("percent").textContent = +(100 * s).toFixed(1) + "%";
-    $("share").setAttribute("aria-valuetext", `${+(100 * s).toFixed(1)}% of the units, ${n} of ${units()}`);
-    $("nameA").textContent = state.mixed ? "with the halves mixed" : "right after learning it"; $("rowB").style.display = state.mixed ? "none" : "";
-  }
-
-  function draw() {
-    const r = state.run, svg = $("world"), w = svg.clientWidth, h = w < 560 ? 270 : 340, n = r.answers.length, half = n / 2, top = 3.2;
-    const order = [0, half].flatMap(o => Array.from({ length: half }, (_, i) => o + i).sort((a, b) => r.answers[a] - r.answers[b]));
-    const x = i => 14 + (i + .5) * (w - 28) / n + (i < half ? -4 : 4), y = v => h / 2 + 8 - Math.max(-top, Math.min(top, v)) * (h / 2 - 30) / top;
-    const size = Math.max(2.4, Math.min(7, (w - 28) / n / 2.2)), second = state.mixed ? "first" : "second";
-    const curve = (a, b) => order.slice(a, b).map((t, i) => (i ? "L" : "M") + x(a + i).toFixed(1) + " " + y(r.answers[t]).toFixed(1)).join("");
-    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
-    svg.innerHTML = `<rect width="${w / 2}" height="${h}" fill="var(--first)" opacity=".07"/><rect x="${w / 2}" width="${w / 2}" height="${h}" fill="var(--${second})" opacity=".07"/>
-      <text x="14" y="24">${state.mixed ? "all topics at once" : "learned first"}</text><text x="${w - 14}" y="24" text-anchor="end">${state.mixed ? "" : "learned second"}</text>
-      <path d="${curve(0, half)}${curve(half, n)}" fill="none" stroke="var(--world)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
-      order.map((t, i) => { const c = i < half ? "first" : second, a = y(r.answers[t]), b = y(r.now[t]);
-        return `<path d="M${x(i).toFixed(1)} ${a.toFixed(1)}V${b.toFixed(1)}" stroke="var(--${i < half && !state.mixed ? "second" : c})" stroke-width="${Math.max(1.5, size * .7).toFixed(1)}" opacity=".45"/><circle cx="${x(i).toFixed(1)}" cy="${b.toFixed(1)}" r="${size}" fill="var(--${c})"/>`; }).join("");
-    svg.setAttribute("aria-label", `${n} topics sorted by their answer in each half. The grey line is the right answer, the dots are what the network says. Error on the first half ${r.b.toFixed(2)}.`);
-  }
-
-  function landscape() {
-    const svg = $("landscape"), w = svg.clientWidth, h = 110, inset = 16, edge = 28, rows = state.data.mean[units()][topics()], n = rows.length - 1, most = 1.6;
-    const x = i => edge + i / n * (w - edge - inset), y = v => h - 8 - Math.min(v, most) / most * (h - 16);
-    const line = (j, c) => { let d = ""; rows.forEach((r, i) => { if (r[j] !== null) d += (d ? "L" : "M") + x(i).toFixed(1) + " " + y(r[j]).toFixed(1); }); return `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`; };
-    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
-    svg.innerHTML = `<path d="M${edge} ${y(0)}H${w - inset}M${edge} ${y(1)}H${w - inset}" stroke="var(--grid)" stroke-width="1.5"/><text x="4" y="${y(0) + 5}">0</text><text x="4" y="${y(1) + 5}">1</text>` +
-      (state.mixed ? line(2, "first") : line(1, "second") + line(0, "first")) + `<path d="M${x(+$("share").value)} 0V${h}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-  }
-
-  function report() {
-    const r = state.run;
-    $("errorA").textContent = r.a.toFixed(2); $("errorB").textContent = r.b.toFixed(2);
-    if (state.mixed) return r.a > .4 ? say("Too much for this network.", "Even with everything mixed there are not enough units to keep the topics apart.") : say("It keeps all the topics.", "Nothing comes last, so nothing is written over.");
-    if (r.a > .4) return r.b > 1 ? say("This world is too big for it.", "The first half was shaky to begin with. After the second half it gets the answers of other topics, which is worse than knowing nothing.")
-      : say("It hardly learns the first half.", "With so few units per memory, a new example of a topic does not look like the ones it has seen.");
-    if (r.b > .9) return say("The first half is gone.", "Its topics now get the answers of the second half. That is as bad as knowing nothing, or worse.");
-    if (r.b > .3) return say("The first half is fading.", "Unrelated topics share units, and the second half has written over some of them.");
-    say("It keeps both halves apart.", r.answers.length > 32 ? "There is room for every topic to have units of its own." : "The topics rarely claim the same units.");
-  }
-
-  const now = () => { ask(); };
-  onChoice("topics", now); onChoice("units", now);
-  $("share").addEventListener("input", now);
-  $("again").addEventListener("click", () => { state.seed += 1; ask(); });
-  $("best").addEventListener("click", () => {
-    const rows = state.data.mean[units()][topics()], j = state.mixed ? 2 : 1;
-    $("share").value = rows.reduce((b, r, i) => r[j] !== null && (b < 0 || r[j] < rows[b][j]) ? i : b, -1); ask();
-  });
-  $("mix").addEventListener("click", () => { state.mixed = !state.mixed; $("mix").setAttribute("aria-pressed", state.mixed); $("mix").textContent = state.mixed ? "One half after the other" : "Mix the halves"; ask(); });
-  let width = innerWidth;
-  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; if (state.run) { draw(); landscape(); } } });
-  records().then(d => { state.data = d; ask(); });
+  c.strokeStyle = "#b9402a"; c.lineWidth = 3; c.setLineDash([9, 8]); c.beginPath(); c.moveTo(...sway(.5, -.01)); c.lineTo(...sway(.5, .5)); c.lineTo(...sway(.5, 1.01)); c.stroke(); c.setLineDash([]);
+  for (const u of [.04, .5, .96]) { const [x, y] = sway(u, -.02); c.fillStyle = "#8a5a34"; c.fillRect(x - 6, y - 17, 12, 34); c.fillStyle = "#6a4326"; c.fillRect(x - 6, y - 4, 12, 4); }
+  c.font = `400 ${small ? 17 : 23}px script`; c.fillStyle = "#3a2a20"; c.textAlign = "center"; const yy = Math.min(h - 2, Q.y + Q.h + (small ? 34 : 38)); c.fillText(s.mixed ? "both halves together" : "learned first", ...[Q.x + Q.w * .25, yy]); if (!s.mixed) c.fillText("learned second", Q.x + Q.w * .75, yy);
+  const [px, py] = sway(1.01, 1.01); corner.style.left = px + "px"; corner.style.top = py + "px";
+});
+const setSize = k => { k = clamp(k, 0, 5); if (k === s.size) return; s.size = k; sound.play("tick"); ask(); };
+let w0 = 0; grab(corner, { start: () => { w0 = s.wide; }, move: e => { const w = canvas.clientWidth, small = w < 700, a = small ? .5 : .3, b = small ? .9 : .82; s.pull = clamp(w0 + (e.dx + e.dy) / w, a, b); setSize(Math.round((s.pull - a) / (b - a) * 5)); }, end: e => { s.pull = null; if (e.tap) setSize((s.size + 1) % 6); } });
+arrows(corner, d => setSize(s.size + d));
+$("#spools").append(...UNITS.map((u, i) => make("label", {}, make("input", { type: "radio", name: "u", value: u, checked: i === 0 }), make(":svg", { width: 30 + i * 11, height: 34 + i * 9, viewBox: "0 0 40 46", "aria-hidden": "true" }, make(":path", { fill: "#c79a6a", d: "M4 2h32v7H4zM4 37h32v7H4z" }), make(":path", { fill: ["#d9633f", "#3f8f85", "#6a4c93"][i], d: "M9 9h22v28H9z" }), make(":path", { stroke: "rgba(255,255,255,.5)", "stroke-width": 2, d: "M9 15h22M9 21h22M9 27h22M9 33h22" })), u.toLocaleString("en"))));
+$("#spools").addEventListener("change", e => { s.units = +e.target.value; ask(); });
+$("#again").addEventListener("click", () => { s.seed++; ask(); });
+$("#mix").addEventListener("click", e => { s.mixed = !s.mixed; e.currentTarget.setAttribute("aria-pressed", s.mixed); e.currentTarget.textContent = s.mixed ? "One half, then the other" : "Mix both halves"; ask(); });
+records().then(d => { table = d; ask(); attract(async live => { await wait(3600); if (live()) setSize(s.size >= 5 ? 0 : s.size + 1); }, 2400); });
 }
 </script>
-</main>
-<footer><p><a href="https://github.com/mekaca/facts-to-use/blob/main/experiments/02-a-harder-world.md">Experiment 02 in full</a> &nbsp;·&nbsp; <a href="../10/">Next to play: What a new fact costs</a></p></footer>
 </body>
 </html>
