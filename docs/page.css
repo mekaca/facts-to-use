@@ -1,0 +1,304 @@
+/* Shared by all experiment pages and the front page. */
+@font-face{font-family:FactsSerif;font-weight:300;font-display:swap;src:url(fonts/serif-300.woff2)}
+@font-face{font-family:FactsSerif;font-weight:400;font-display:swap;src:url(fonts/serif-400.woff2)}
+@font-face{font-family:FactsSerif;font-weight:700;font-display:swap;src:url(fonts/serif-700.woff2)}
+@font-face{font-family:FactsSans;font-weight:400;font-display:swap;src:url(fonts/sans-400.woff2)}
+@font-face{font-family:FactsSans;font-weight:700;font-display:swap;src:url(fonts/sans-700.woff2)}
+@font-face{font-family:FactsSans;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/sans-400i.woff2)}
+:root{color-scheme:light dark;--ground:#fff;--text:#1a1f22;--soft:#566065;--line:#d5dbdd;--right:#008473;--stop:#cf4410;--wrong:#87929a;--tint:#eef3f2}
+@media (prefers-color-scheme:dark){:root{--ground:#161817;--text:#eceae5;--soft:#a6adab;--line:#3a403e;--right:#18a999;--stop:#e8643a;--wrong:#717b79;--tint:#212625}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-anchor:none}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.5 FactsSans,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 clamp(18px,3.4vw,64px)}
+
+header.wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.site{font-weight:700;white-space:nowrap}
+nav{display:flex;align-items:center;gap:4px;color:var(--soft);white-space:nowrap}
+nav a,nav i{display:grid;place-items:center;width:44px;height:44px}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+
+.top{display:grid;grid-template-columns:minmax(350px,clamp(430px,28vw,510px)) minmax(0,1fr);gap:clamp(28px,4vw,84px);min-height:calc(100svh - 60px);padding-bottom:22px}
+.text{display:flex;flex-direction:column}
+h1{font:300 clamp(30px,min(2.18vw,4.7svh),39.5px)/1.12 FactsSerif,Georgia,serif;letter-spacing:-.012em;margin:4px 0 0;text-wrap:balance}
+/* The invitation and the answers share one place, so nothing moves when an answer comes in. */
+.answer{display:grid;font-weight:700;margin-top:.24em}
+.answer b{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.answer b.on{opacity:1;visibility:visible}
+.aim{margin:14px 0 0;max-width:60ch}
+.aim em,.serif{font-family:FactsSerif,Georgia,serif;font-style:normal;font-weight:700}
+
+.asks{margin-top:22px}
+.group{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0;padding:0 0 6px;font-weight:700;line-height:1.35}
+.group span{font-weight:400;font-size:15px;color:var(--soft);padding-right:12px;white-space:nowrap}
+.group+.ask~.group{margin-top:18px}
+.ask{position:relative;border-top:1px solid var(--line);padding:var(--pad,9px) 12px 13px;scroll-margin-top:6px}
+.many .ask{--pad:7px;padding-bottom:10px}
+.ask:not(.shut):hover,.ask.on{background:var(--tint)}
+.q{display:grid;grid-template-columns:15px 1fr;column-gap:12px;align-items:baseline;width:100%;text-align:left;line-height:1.3}
+.q::before{content:"";align-self:center;width:15px;height:15px;border:1.5px solid var(--soft);border-radius:50%}
+.q::after{content:"";position:absolute;inset:0}
+.on>.q::before{border:5px solid var(--text)}
+.on>.q span{font-weight:700}
+.q:disabled{cursor:default}
+.q em{font-style:normal;color:var(--soft);font-weight:400}
+.q span{padding-right:72px}
+.ask output{position:absolute;right:12px;top:calc(var(--pad,9px) - 2px);font:400 26px/1 FactsSerif,Georgia,serif;font-feature-settings:"tnum","lnum";text-align:right;pointer-events:none}
+.on output{font-weight:700}
+.shut .q{color:var(--soft)}
+.shut output{visibility:hidden}
+.bar{position:relative;height:10px;margin-top:8px;background:var(--line)}
+.bar i{position:absolute;top:0;bottom:0;left:0;width:var(--d,0%);background:var(--right)}
+.bar i+i{left:var(--d,0%);width:var(--s,0%);background:var(--stop)}
+.other .bar i{background:var(--stop)}
+.later .bar i{transition:width .9s}
+/* Where picking at random would land. */
+.bar s{position:absolute;left:calc(var(--c)*1%);top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text)}
+.key{display:inline-block;width:2px;height:13px;background:var(--text);vertical-align:-2px;margin-right:6px}
+
+.guess .bar{margin:22px 0 14px}
+.meter,.note{pointer-events:none}
+.note button{pointer-events:auto}
+.next .bar{pointer-events:auto;z-index:1;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.next .bar::before{content:"";position:absolute;inset:-19px 0 -15px}
+.next .bar:focus-visible{outline-offset:14px}
+.tick{position:absolute;left:calc(var(--t,50)*1%);top:-7px;bottom:-7px;width:2px;margin-left:-1px;background:var(--text);pointer-events:none}
+.grip{position:absolute;left:clamp(30px,calc(var(--t,50)*1%),calc(100% - 30px));top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:60px;height:34px;background:var(--text);color:var(--ground);font-weight:700;font-feature-settings:"tnum";pointer-events:none}
+.grip::before,.grip::after{content:"";position:absolute;top:50%;width:7px;height:7px;border:solid var(--text);border-width:2px 0 0 2px;transform:translateY(-50%) rotate(-45deg);left:-13px}
+.grip::after{left:auto;right:-13px;transform:translateY(-50%) rotate(135deg)}
+.tick,.grip,.yours{visibility:hidden}
+.next .tick,.next .grip{visibility:visible}
+.next:not(.touched) .grip{animation:nudge 1.5s ease-in-out 1.4s 2}
+@keyframes nudge{0%,60%,100%{margin-left:0}20%{margin-left:14px}40%{margin-left:-14px}}
+.yours{position:absolute;left:clamp(52px,calc(var(--t,50)*1%),calc(100% - 52px));bottom:calc(100% + 7px);transform:translateX(-50%);font-size:14.5px;line-height:1;white-space:nowrap;color:var(--soft)}
+.open.touched .tick,.open.touched .yours{visibility:visible}
+.note{position:relative;margin:0;min-height:21px;font-size:15.5px;line-height:1.35;color:var(--soft);display:flex;justify-content:space-between;gap:4px 14px}
+.note button{position:relative;z-index:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;white-space:nowrap}
+.note button::after{content:"";position:absolute;inset:-12px -10px}
+.note button:hover{color:var(--text)}
+.open .note{color:var(--text)}
+/* A guess with a few fixed answers. */
+.pick{display:flex;gap:8px;margin:10px 0 9px}
+.pick button{position:relative;z-index:1;flex:1;min-height:40px;padding:4px 6px;border:1.5px solid var(--soft);line-height:1.2;font-weight:700}
+.next .pick button:hover{background:var(--text);border-color:var(--text);color:var(--ground)}
+.pick button:disabled{cursor:default;border-color:var(--line);color:var(--soft);font-weight:400}
+.pick button.mine{border-color:var(--text);color:var(--text)}
+.pick button.true{background:var(--right);border-color:var(--right);color:var(--ground);font-weight:700}
+.pick button.mine.true{box-shadow:0 0 0 2px var(--ground),0 0 0 3.5px var(--text)}
+.shut .pick{opacity:.55}
+
+figure{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.record{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;align-items:baseline;align-content:start;padding:4px 0 14px;min-height:var(--rec,112px)}
+.record>span{color:var(--soft)}
+.record p{margin:0}
+.quote{font:400 clamp(19px,1.35vw,24px)/1.4 FactsSerif,Georgia,serif}
+.quote b{font-weight:700}
+.quote.small{font-size:clamp(16.5px,1.12vw,19px);line-height:1.42}
+.quote u{text-decoration-thickness:3px;text-underline-offset:.22em}
+.quote s{color:var(--wrong);text-decoration-thickness:1.5px}
+.verdict{font:400 17px/1.4 FactsSans,sans-serif;color:var(--soft);display:block;margin-top:2px;padding-left:19px;text-indent:-19px}
+.verdict::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink);margin-right:8px}
+
+.stage{position:relative;min-height:400px;touch-action:manipulation}
+.stage>svg,.stage>canvas{position:absolute}
+.stage>svg{left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.plot .hit{pointer-events:auto}
+.stage>canvas{left:-14px;top:-14px}
+.arc{fill:none;stroke:var(--line);stroke-width:1.75;transition:stroke .25s}
+.head{fill:var(--line);transition:fill .25s}
+.dash .arc{stroke-dasharray:7 6}
+.lit .arc{stroke:var(--text);stroke-width:2.5}
+.lit .head{fill:var(--text)}
+.rel{position:absolute;color:var(--soft);font-style:italic;font-size:16px;line-height:1.25;white-space:nowrap;text-align:center;pointer-events:none;transition:color .25s}
+.rel.lit{color:var(--text)}
+.rel b{display:block;font-style:normal;font-weight:700}
+.node{position:absolute;font-family:FactsSerif,Georgia,serif;letter-spacing:-.012em;pointer-events:none;transition:opacity .4s}
+.node i{font:italic 400 16px FactsSans,sans-serif;letter-spacing:0;color:var(--soft)}
+.node.off{color:var(--soft);font-weight:300}
+.node.hid{opacity:0}
+.count,.mine-count,.part{position:absolute;color:var(--soft);font-size:16px;line-height:1.25;white-space:nowrap;pointer-events:none;font-feature-settings:"tnum"}
+.count b,.mine-count b,.part b{color:var(--text)}
+.part{font-size:14.5px}
+.who{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:var(--soft);font-size:16px;line-height:1.25;transition:opacity .4s,visibility .4s}
+.waiting .who,.flying .who{opacity:0;visibility:hidden}
+.step{display:flex;gap:6px}
+.step button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%}
+.step button:hover{border-color:var(--text);color:var(--text)}
+.step svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.tip{position:absolute;z-index:3;background:var(--text);color:var(--ground);font-size:15px;line-height:1.3;padding:6px 10px;border-radius:3px;pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.tip b{display:block}
+
+/* A small drawing beside the arcs */
+.stage>.inset{overflow:visible;width:auto;height:auto}
+.inset text{font:400 15px FactsSans,sans-serif;fill:var(--soft)}
+.inset .strong{font-weight:700;fill:var(--text)}
+.inset .part{fill:var(--ground);stroke:var(--wrong);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.inset .wire{fill:none;stroke:var(--wrong);stroke-width:1.5;transition:stroke .3s}
+.inset .cell{fill:var(--line);transition:fill .3s}
+.inset .dark{fill:var(--text);stroke:var(--text)}.inset .cell.dark{stroke:none}
+.inset .wire.dark{fill:none;stroke-width:2.5}
+
+/* Experiment 01: a curve, a network and its hundred units */
+.truth{fill:none;stroke:var(--line);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.net{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.good{stroke:var(--right)}.bad{stroke:var(--stop)}.yet{stroke:var(--wrong);stroke-width:1.75;stroke-dasharray:2 5}
+.loss{fill:var(--stop);opacity:.2}
+.cone{fill:var(--text);opacity:.075;transition:opacity .3s}
+.spot{fill:var(--text);stroke:var(--ground);stroke-width:1.5}
+.spot.open{fill:var(--ground);stroke:var(--wrong)}
+.chosen{fill:none;stroke:var(--text);stroke-width:2;transition:opacity .3s}
+.unit{fill:var(--line)}.u1{fill:var(--text)}.u2{fill:var(--stop)}
+.stage .grid{stroke:var(--line);stroke-width:1}
+.stage .touch{fill:transparent;pointer-events:auto}
+.under{position:absolute;font-style:italic;font-size:16px;line-height:1.25;color:var(--soft);white-space:nowrap;pointer-events:none}
+.says{position:absolute;color:var(--soft);font-size:16px;line-height:1.3;pointer-events:none}
+.says b{color:var(--text)}.says b.both{box-shadow:inset 0 -3px var(--stop)}
+.says span{display:block}
+.turn{position:absolute;display:grid;place-items:center;height:32px;padding:0 9px;transform:translate(-50%,-50%);background:var(--text);color:var(--ground);font-weight:700;font-size:16px;line-height:1;white-space:nowrap;font-feature-settings:"tnum";cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:push 1.5s ease-in-out .8s 2}
+.turn::before,.turn::after{content:"";position:absolute;top:50%;width:7px;height:7px;border:solid var(--text);border-width:2px 0 0 2px;transform:translateY(-50%) rotate(-45deg);left:-13px}
+.turn::after{left:auto;right:-13px;transform:translateY(-50%) rotate(135deg)}
+.turn.used{animation:none}
+.turn.still{background:none;color:var(--text);cursor:default;padding:0;animation:none}
+.turn.still::before,.turn.still::after{display:none}
+@keyframes push{0%,60%,100%{margin-left:0}20%{margin-left:-14px}40%{margin-left:8px}}
+
+/* Experiment 02: the place of the right answers */
+.plot .zone{fill:var(--tint)}
+
+/* Line charts */
+.plot text{font:400 15px FactsSans,sans-serif;fill:var(--soft);font-feature-settings:"tnum"}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .ref{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.plot .ser{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.plot .pt{stroke:var(--ground);stroke-width:2}
+.plot .c0{stroke:var(--right)}.plot .pt.c0,.plot .key0{fill:var(--right);stroke:var(--ground)}
+.plot .c1{stroke:var(--stop)}.plot .pt.c1{fill:var(--stop);stroke:var(--ground)}
+.plot .c2{stroke:var(--wrong)}.plot .pt.c2{fill:var(--wrong);stroke:var(--ground)}
+.plot .c3{stroke:var(--text)}.plot .pt.c3{fill:var(--text);stroke:var(--ground)}
+.plot .mine{fill:var(--ground);stroke:var(--text);stroke-width:2.5}
+.plot .to{fill:none;stroke:var(--text);stroke-width:1.75;stroke-dasharray:6 6}
+.plot .cur{stroke:var(--soft);stroke-width:1}
+.plot .val{fill:var(--text);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--ground);stroke-width:5px;stroke-linejoin:round}
+.plot .name{fill:var(--text);paint-order:stroke;stroke:var(--ground);stroke-width:5px;stroke-linejoin:round}
+.plot .strong{font-weight:700}
+.plot .thin{stroke-width:1.25;opacity:.45}
+
+.below{border-top:1px solid var(--line);margin-top:34px}
+.below .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(28px,4vw,84px);padding-top:38px;padding-bottom:30px}
+h2{font:700 22px/1.25 FactsSerif,Georgia,serif;margin:0 0 8px}
+.below p{margin:0 0 12px;max-width:62ch}
+.below a{font-weight:700}
+
+details{border-top:1px solid var(--line)}
+.end{margin-bottom:60px}
+summary{font:700 19px/1.3 FactsSerif,Georgia,serif;padding:18px 0;cursor:pointer;width:fit-content}
+.one{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 12px;min-height:46px}
+.words{margin:0;font-size:16px;line-height:1.75}
+.words button{padding:1px 4px;line-height:1.4;text-align:left}
+.words .t0{background:var(--right);color:var(--ground);font-weight:700}
+.words .t1{color:var(--stop)}
+.words .t2{color:var(--soft)}
+.words button:hover,.words .this{outline:2px solid var(--text);outline-offset:1px}
+
+@media (max-width:1180px){
+  .top{grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:30px}
+  .below .wrap{grid-template-columns:1fr 1fr}
+}
+/* One column: the drawing opens right below the chosen question. */
+@media (max-width:959px){
+  .top{display:flex;flex-direction:column;gap:0;min-height:0}
+  .text,.asks{display:contents}
+  h1{font-size:clamp(29px,5.2vw,42px)}
+  .group{margin-top:22px}
+  .group+.ask~.group{margin-top:24px}
+  figure{display:block;padding:14px 0 26px}
+  .ask.on{border-bottom:0}
+}
+@media (max-width:699px){
+  header .long{display:none}
+  body{font-size:16.5px}
+  h1{font-size:clamp(26px,7.4vw,31px)}
+  .below .wrap{grid-template-columns:1fr}
+  .ask{padding:8px 0 9px}
+  .group,.group+.ask~.group{margin-top:18px}
+  .who{max-width:112px;text-align:right;font-size:15px}
+  .ask:not(.shut):hover,.ask.on{background:none}
+  .group span{padding-right:0}
+  .record{gap:0 14px;min-height:var(--rec-s,104px)}
+  .quote{font-size:18.5px;line-height:1.35}
+  .quote.small{font-size:16.5px}
+  .verdict{font-size:16px}
+}
+@media (max-height:790px) and (min-width:960px){
+  .aim{margin-top:11px;font-size:16.5px;line-height:1.42}
+  .asks{margin-top:15px}
+  .group+.ask~.group{margin-top:13px}
+  .ask{--pad:7px;padding-bottom:10px}
+  .bar{margin-top:6px}
+}
+@media (max-height:820px) and (min-width:960px){
+  .many .ask{--pad:5px;padding-bottom:8px}
+  .many .group+.ask~.group{margin-top:11px}
+}
+@media (max-height:745px) and (min-width:960px){
+  .many .ask{--pad:4px;padding-bottom:6px}
+  .many .group+.ask~.group{margin-top:10px}
+}
+@media (max-height:700px) and (min-width:960px){
+  header.wrap{height:52px}
+  .top{min-height:calc(100svh - 52px);padding-bottom:12px}
+  .aim{margin-top:8px;font-size:16px;line-height:1.36}
+  .asks{margin-top:11px}
+  .group{padding-bottom:4px}
+  .group+.ask~.group{margin-top:9px}
+  .ask{--pad:5px;padding-bottom:7px}
+  .many{margin-top:9px}
+  .many .ask{--pad:3px;padding-bottom:4px}
+  .many .group+.ask~.group{margin-top:8px}
+  .guess .bar{margin:20px 0 12px}
+  .many .guess .bar{margin:18px 0 9px}
+  .pick{margin:7px 0 6px}
+  .record{min-height:calc(var(--rec,112px) - 8px);padding-bottom:8px}
+  .stage{min-height:380px}
+}
+/* In a narrow column the number moves next to its bar, so the question stays on one line. */
+@media (max-width:699px),(min-width:960px) and (max-width:1180px){
+  .q span{padding-right:0}
+  .meter{display:grid;grid-template-columns:minmax(0,1fr) 66px;align-items:center;margin-top:3px}
+  .ask .bar{margin:0}
+  .ask output{position:static;font-size:24px}
+  .guess .meter{margin:18px 0 8px}
+  .choice .meter{display:block;margin:0}
+}
+/* Large screens: words and drawing grow together. */
+@media (min-width:2000px) and (min-height:1000px){
+  body{font-size:20px}
+  .wrap{max-width:2200px}
+  .top{grid-template-columns:600px minmax(0,1fr);padding-top:14px}
+  h1{font-size:46.5px}
+  .aim{margin-top:20px}
+  .asks{margin-top:34px}
+  .group+.ask~.group{margin-top:30px}
+  .ask{--pad:13px;padding-bottom:18px}
+  .ask output{font-size:32px}
+  .group span,.note{font-size:18px}
+  .yours{font-size:16.5px}
+  .grip{min-width:70px;height:38px}
+  .record{min-height:calc(var(--rec,112px) + 22px)}
+  .quote{font-size:28px}
+  .quote.small{font-size:22px}
+  .verdict{font-size:20px}
+  .rel,.count,.mine-count,.who{font-size:19px}
+  .plot text{font-size:18px}
+  .plot .val{font-size:19px}
+  h2{font-size:26px}
+  .words{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
