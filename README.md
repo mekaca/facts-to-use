@@ -103,6 +103,6 @@ uv run --python 3.13 code/01_paylasim_unutma.py
 
 - [How the experiments were run](experiments/README.md#how-they-were-run), [what turned out wrong](experiments/README.md#what-turned-out-wrong) and [the limits](experiments/README.md#limits)
 - [The code and its results](code/README.md)
-- [The full report](report/report.pdf), 114 pages in Turkish
+- [The full report](report/report.pdf), 115 pages in Turkish
 
 The work was done between 1 and 10 November 2026 on one Apple M4 Pro computer. It has not been peer reviewed.
