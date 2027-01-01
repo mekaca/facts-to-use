@@ -89,6 +89,7 @@ These pages give plain percentages. From experiment 16 on, the scripts and the r
 
 - Allen-Zhu and Li, [*Knowledge Storage and Extraction*](https://arxiv.org/abs/2309.14316). A fact written in a single form can hardly be extracted later; varied writing changes that.
 - Jiang et al., [*Instruction-tuned Language Models are Better Knowledge Learners*](https://arxiv.org/abs/2402.12847). Teaching the questions before the documents helps. Experiment 29 finds the opposite order helpful, in a setting where writing continues while the use is taught.
+- Feng et al., [*Extractive Structures Learned in Pretraining Enable Generalization on Finetuned Facts*](https://arxiv.org/abs/2412.04614). Facts taught before what follows from them, or mixed with it, carry over to new people better than the reverse order. They explained this before us: a model learns to read a fact only if it already holds it, and otherwise learns the answer by heart. We missed this when we first wrote up experiment 29.
 - Biran et al., [*Hopping Too Late*](https://doi.org/10.18653/v1/2024.emnlp-main.781). The entity in the middle is resolved too late for the second step.
 - Balesni et al., [*Lessons from Studying Two-Hop Latent Reasoning*](https://arxiv.org/abs/2411.16353). A fine-tuned fact and a natural one combine silently only in part.
 - Wang et al., [*Grokked Transformers are Implicit Reasoners*](https://arxiv.org/abs/2405.15071). Whether a network combines or memorises depends on which circuit is more efficient.
