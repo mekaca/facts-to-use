@@ -18,7 +18,7 @@ Reading more helped. But it also put the facts in place before most of the pract
 
 ## What it means
 
-What helped was mostly that the facts were there first. Practice that begins without them may teach a shortcut from the person to the colour, which is of no use for anyone else. We have not tested that directly.
+What helped was mostly that the facts were there first. Practice that begins without them may teach a shortcut from the person to the colour, which is of no use for anyone else. <a href="https://arxiv.org/abs/2412.04614">Feng et al.</a> proposed this explanation before us. We have not tested it directly.
 
 We had written down beforehand that the order would not matter. That was wrong.
 
